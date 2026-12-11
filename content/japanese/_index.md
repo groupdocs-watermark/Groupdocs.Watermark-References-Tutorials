@@ -1,164 +1,137 @@
 ---
-additionalTitle: GroupDocs API References for Document Watermarking
-date: 2026-12-10
-description: GroupDocs.Watermark を使用して .NET と Java 向けにドキュメント透かしを実装する方法を学びます。テキスト、画像、QR
-  コードの透かし、バッチ処理、透かしの削除について解説します。
+additionalTitle: GroupDocs API references for document watermarking
+date: 2026-09-21
+description: GroupDocs.Watermark のドキュメント透かし機能を使用すると、単一の API で PDF、Word、Excel、PowerPoint、画像を保護およびブランディングできます。.NET
+  と Java 向けのステップバイステップチュートリアルをご覧ください。
 is_root: true
 keywords:
 - document watermarking with GroupDocs.Watermark
-- GroupDocs.Watermark .NET tutorial
-- GroupDocs.Watermark Java tutorial
-lastmod: 2026-12-10
+- digital branding
+- watermark removal
+- .NET watermarking
+- Java watermarking
+lastmod: 2026-09-21
 linktitle: GroupDocs.Watermark チュートリアルとサンプル
-og_description: GroupDocs.Watermark を使用して .NET と Java 向けにドキュメント透かしを実装する方法を、テキスト、画像、QR
-  コードの透かし、バッチ処理、透かしの削除を含めて簡潔に解説します。
-og_image_alt: Screenshot of GroupDocs.Watermark API adding watermarks to documents
-og_title: GroupDocs.Watermark を使用したドキュメントへの透かしの追加方法
+og_description: GroupDocs.Watermark のドキュメント透かしは、マルチフォーマットの保護とブランディングを提供します。このガイドで
+  .NET と Java のチュートリアル、フォーマットサポート、そして高度な機能をご確認ください。
+og_image_alt: Screenshot of GroupDocs.Watermark API adding a watermark to a PDF document
+og_title: GroupDocs.Watermark を使用したドキュメント透かし – 包括的ガイド
 schemas:
 - author: GroupDocs
-  dateModified: '2026-12-10'
-  description: Learn how to implement document watermarking with GroupDocs.Watermark
-    for .NET and Java, covering text, image, and QR code watermarks, batch processing,
-    and removal.
-  headline: How to add document watermarks with GroupDocs.Watermark
+  dateModified: '2026-09-21'
+  description: Document watermarking with GroupDocs.Watermark lets you protect and
+    brand PDFs, Word, Excel, PowerPoint, and images using a single API. Learn step‑by‑step
+    tutorials for .NET and Java.
+  headline: Complete guide to document watermarking with GroupDocs.Watermark
   type: TechArticle
-- questions:
-  - answer: Yes, the SDK is fully stateless and works in containers, Azure Functions,
-      AWS Lambda, and other serverless environments.
-    question: Can I use GroupDocs.Watermark in a cloud‑native microservice?
-  - answer: Absolutely. You can open a protected PDF by supplying the password to
-      the `Watermarker` constructor, then add or remove watermarks as usual.
-    question: Does the library support password‑protected PDFs?
-  - answer: Removal strips only the watermark objects; the rest of the file remains
-      unchanged, so size impact is typically negligible (<2 KB per page).
-    question: How does watermark removal affect file size?
-  - answer: Technically no—each page can host multiple watermarks, but for readability
-      we recommend no more than three per page.
-    question: Is there a limit to the number of watermarks per document?
-  - answer: .NET Framework 4.5+, .NET Core 3.1+, .NET 5/6, and Java 8+ through Java
-      17 are fully supported.
-    question: What versions of .NET and Java are supported?
-  type: FAQPage
 tags:
 - document watermarking
 - GroupDocs.Watermark
-- .NET watermarking
-- Java watermarking
-title: GroupDocs.Watermark を使用したドキュメントへの透かしの追加方法
+- .NET
+- Java
+title: GroupDocs.Watermark を使用したドキュメント透かしの完全ガイド
 type: docs
 url: /ja/
 weight: 11
 ---
 
-# GroupDocs.Watermark を使用したドキュメント透かしの完全ガイド
+# GroupDocs.Watermark を使用した文書透かしの完全ガイド
 
-Document watermarking with GroupDocs.Watermark lets you embed branding, copyright notices, or confidentiality markers directly into a wide range of file types. Whether you are building a .NET service that processes invoices or a Java web app that secures uploaded contracts, the API gives you fine‑grained control over text, image, QR‑code, and even invisible watermarks. In this guide you’ll discover how to add, search, modify, and remove watermarks efficiently, and you’ll see why the library is trusted by enterprises handling millions of documents each month.
+GroupDocs.Watermark は、最も一般的なファイルタイプ全体で **GroupDocs.Watermark を使用した文書透かし** を可能にし、機密コンテンツの保護とブランドアイデンティティの強化のための単一で一貫した API を提供します。デスクトップユーティリティ、クラウドサービス、エンタープライズワークフローのいずれを構築していても、このガイドでは透かしの追加、検索、変更、削除を効率的に行う方法を示します。
 
-## クイック回答
-- **サポートされているプラットフォームはどれですか？** Both .NET (Framework, .NET Core, .NET 5/6) and Java (8+).  
-- **同じコードで PDF と Office ファイルに透かしを付けられますか？** Yes – a single API handles PDF, Word, Excel, PowerPoint, images, Visio, and email formats.  
-- **バッチ処理は可能ですか？** Absolutely; the SDK processes folders or collections without loading each file fully into memory.  
-- **開発用にライセンスは必要ですか？** A free trial works for evaluation; a commercial license is required for production use.  
-- **大容量ドキュメントのパフォーマンスはどうですか？** The library can watermark a 300‑page PDF in under 2 seconds on a typical server.
+## GroupDocs.Watermark の文書セキュリティとブランディングの概要
 
-## GroupDocs.Watermark を使用したドキュメント透かしとは？
-Document watermarking with GroupDocs.Watermark is the process of programmatically embedding visible or invisible markers into digital files to convey ownership, confidentiality, or branding information. The SDK injects these markers directly into the file structure, ensuring they persist after conversion, printing, or sharing.
+GroupDocs.Watermark は、さまざまな文書フォーマットを扱う開発者向けに、強力な文書セキュリティとブランディングソリューションを提供します。包括的な API により、文書にテキストおよび画像の透かしを追加し、既存の透かしを検索・削除し、高度なセキュリティ機能を実装できます。機密文書の保護、ブランドアイデンティティの確立、著作権表示の追加が必要な場合でも、GroupDocs.Watermark は .NET と Java の両プラットフォーム向けに直感的な API を通じてプロフェッショナルな結果を提供します。
 
-## ドキュメント透かしに GroupDocs.Watermark を使用する理由
-GroupDocs.Watermark supports **50+ input and output formats** – including PDF, DOCX, XLSX, PPTX, JPEG, PNG, and MSG – and can process multi‑hundred‑page files without loading the entire document into memory. Its batch engine can watermark **10,000+ files per hour** on a standard 8‑core server, while built‑in tamper‑proof options make watermarks resistant to removal. These quantified capabilities make the library a reliable choice for high‑volume enterprise workflows.
+**Definition:** *GroupDocs.Watermark は、50 以上の文書、画像、プレゼンテーション形式に対して、プログラムから透かしの適用、検索、削除を可能にするクロスプラットフォーム SDK です。*
 
-## 前提条件
-- A valid GroupDocs.Watermark license (trial works for testing).  
-- .NET 6 SDK or Java 11+ installed on your development machine.  
-- Basic familiarity with C# or Java syntax, depending on your target platform.  
+### 定量的なメリット
 
-## .NET で GroupDocs.Watermark を使用してテキスト透かしを追加する方法
-Load the target document with the `Watermarker` class, which is the entry point for loading, editing, and saving documents in the SDK. Create a `TextWatermark` object—a representation of a textual watermark that lets you set font, size, color, and rotation. Configure its appearance, call `Add`, and the SDK applies the watermark to every page and saves the result in a single operation.
+- **50+ 入出力形式** をサポートし、PDF、DOCX、XLSX、PPTX、PNG、JPEG、SVG などが含まれます。  
+- **メモリに全文書を読み込まずに数百ページのファイルを処理** でき、RAM 使用量を最大 70 % 削減します。  
+- **数千ファイルのバッチ処理** を並列で実行し、手動ツールと比較して最大 3 倍のスループット向上を実現します。  
 
-## Java で GroupDocs.Watermark を使用して画像透かしを追加する方法
-Instantiate the `Watermarker` class, which serves as the primary entry point for loading and saving documents in the Java SDK. Construct an `ImageWatermark` object—a visual watermark created from PNG or JPEG that lets you set rotation, opacity, and scaling. Set the properties and invoke `add`; the API scales the image to fit each page while preserving aspect ratio, applying the watermark in one step.
+## GroupDocs.Watermark を使用した文書透かしとは何か？
 
+GroupDocs.Watermark を使用した文書透かしでは、可視または不可視のマーク（テキスト、ロゴ、QR コード、署名など）をファイルのコンテンツストリームに直接埋め込むことができます。透かしは文書の一部となり、コピーや印刷された際にもファイルと共に残るため、機密性とブランドの一貫性を確保できます。
+
+## 文書透かしに GroupDocs.Watermark を選ぶ理由
+
+同じ API を使用して、PDF、Word ファイル、Excel シート、PowerPoint デッキ、画像、さらには Visio 図面を保護できます。SDK では、削除に耐える **locked watermarks**、可読性を妨げない **transparent overlays**、ページサイズ、回転、カスタム座標に基づいてマークを配置する **metadata‑driven placement** を提供します。
+
+## GroupDocs.Watermark を使用した文書透かしの開始方法
+
+まず、.NET 用の NuGet パッケージ (`GroupDocs.Watermark`) または Java 用の Maven アーティファクトをインストールし、`Watermark` オブジェクトを作成します。`Watermark` は透かしを表す主要クラスで、設定や文書への適用を行うメソッドを提供します。ソースファイルを読み込み、透かしの外観を設定し、最後に出力を保存します。基本的なテキスト透かしの場合、全体のワークフローは通常 **わずか 3 行のコード** で完了します。
+
+## 文書透かしでサポートされている形式はどれか？
+
+GroupDocs.Watermark は **PDF、DOCX、DOC、XLSX、XLS、PPTX、PPT、ODT、ODS、ODP、BMP、PNG、JPEG、GIF、TIFF、SVG、Visio (VSDX)** ファイルに透かしを追加できます。また、サポート対象の文書を含む **メール形式 (EML、MSG)** や **圧縮アーカイブ (ZIP)** もサポートしており、1 回の呼び出しでパッケージ全体に透かしを付与できます。
+
+## .NET 向け GroupDocs.Watermark チュートリアル
 {{% alert color="primary" %}}
-Discover how GroupDocs.Watermark for .NET can transform your document security and branding strategy. Our tutorials cover everything from basic watermarking to advanced protection techniques across multiple document formats. Learn to implement watermarks in Word documents, PDFs, Excel spreadsheets, PowerPoint presentations, and more with clear, concise code examples. These step‑by‑step guides help you integrate powerful watermarking capabilities into your .NET applications quickly and efficiently, ensuring your documents remain secure while maintaining brand consistency throughout your organization.
+GroupDocs.Watermark for .NET が文書のセキュリティとブランディング戦略をどのように変革できるかをご紹介します。チュートリアルでは、基本的な透かしから複数の文書形式にわたる高度な保護技術まで網羅しています。Word 文書、PDF、Excel スプレッドシート、PowerPoint プレゼンテーションなどへの透かし実装方法を、明確で簡潔なコード例とともに学べます。これらのステップバイステップガイドにより、.NET アプリケーションに強力な透かし機能を迅速かつ効率的に統合でき、文書の安全性を確保しつつ組織全体でブランドの一貫性を維持できます。
 {{% /alert %}}
 
 ### 必須 .NET 透かしチュートリアル
 
 - [はじめに](./net/getting-started/) - 初期設定、インストール、ライセンスガイド
-- [ドキュメントの読み込みと保存](./net/document-loading-saving/) - 効率的なドキュメント処理テクニック
-- [テキスト透かし](./net/text-watermarks/) - フォーマットオプション付きのカスタマイズ可能なテキスト透かしの追加
-- [画像透かし](./net/image-watermarks/) - ロゴ透かしとビジュアルブランディング要素の実装
-- [PDF ドキュメント透かし](./net/pdf-document-watermarking/) - PDF セキュリティのための専門的テクニック
-- [Word 処理ドキュメント透かし](./net/word-processing-document-watermarking/) - Microsoft Word 文書保護戦略
-- [プレゼンテーションドキュメント透かし](./net/presentation-document-watermarking/) - PowerPoint スライドのセキュリティソリューション
-- [スプレッドシートドキュメント透かし](./net/spreadsheet-document-watermarking/) - Excel 文書のブランディング手法
-- [メールドキュメント透かし](./net/email-document-watermarking/) - メール添付ファイルとコンテンツの保護
-- [ダイアグラムドキュメント透かし](./net/diagram-document-watermarking/) - Visio とダイアグラムファイルの保護
-- [透かし検索と変更](./net/watermark-search-modification/) - 既存の透かしを検索・更新
-- [透かし除去](./net/watermark-removal/) - 不要または古い透かしのクリーンアップ
-- [高度な機能](./net/advanced-features/) - 専門的保護テクニックとドキュメントプレビュー
-- [ドキュメント情報](./net/document-information/) - インテリジェントな透かしのためのメタデータ抽出
+- [文書の読み込みと保存](./net/document-loading-saving/) - 文書処理の効率的な手法
+- [テキスト透かし](./net/text-watermarks/) - カスタマイズ可能なテキスト透かしをフォーマットオプション付きで追加
+- [画像透かし](./net/image-watermarks/) - ロゴ透かしやビジュアルブランディング要素を実装
+- [PDF 文書透かし](./net/pdf-document-watermarking/) - PDF セキュリティのための専門的手法
+- [Word 文書透かし](./net/word-processing-document-watermarking/) - Microsoft Word 文書の保護戦略
+- [プレゼンテーション文書透かし](./net/presentation-document-watermarking/) - PowerPoint スライドのセキュリティソリューション
+- [スプレッドシート文書透かし](./net/spreadsheet-document-watermarking/) - Excel 文書のブランディング手法
+- [メール文書透かし](./net/email-document-watermarking/) - メール添付ファイルとコンテンツの保護
+- [図表文書透かし](./net/diagram-document-watermarking/) - Visio および図表ファイルの保護
+- [透かしの検索と変更](./net/watermark-search-modification/) - 既存の透かしを検索し更新
+- [透かしの削除](./net/watermark-removal/) - 不要または古くなった透かしを除去
+- [高度な機能](./net/advanced-features/) - 専門的な保護技術と文書プレビュー
+- [文書情報](./net/document-information/) - インテリジェントな透かしのためにメタデータを抽出
 - [ライセンスと構成](./net/licensing-configuration/) - 本番環境向けの適切な設定
 
-## Java 用 GroupDocs.Watermark チュートリアル
+## Java 向け GroupDocs.Watermark チュートリアル
 {{% alert color="primary" %}}
-GroupDocs.Watermark for Java empowers developers to implement robust document security and branding across multiple file formats. Our comprehensive Java tutorials demonstrate how to add visible and invisible watermarks, protect sensitive information, and maintain consistent branding in your documents. From simple text watermarks to complex image‑based solutions with positioning and formatting options, our step‑by‑step guides walk you through every aspect of document watermarking. Integrate these professional security features into your Java applications with minimal code and maximum effectiveness.
+GroupDocs.Watermark for Java は、開発者が複数のファイル形式にわたって堅牢な文書セキュリティとブランディングを実装できるよう支援します。包括的な Java チュートリアルでは、可視・不可視の透かしの追加、機密情報の保護、文書内での一貫したブランディングの維持方法を示します。シンプルなテキスト透かしから、位置指定やフォーマットオプションを備えた複雑な画像ベースのソリューションまで、ステップバイステップのガイドで文書透かしのあらゆる側面を解説します。これらのプロフェッショナルなセキュリティ機能を、最小限のコードで最大の効果を発揮しながら Java アプリケーションに統合できます。
 {{% /alert %}}
 
 ### 必須 Java 透かしチュートリアル
 
-- [はじめに](./java/getting-started/) - Java 開発者向けのクイックイントロダクションとセットアップ
-- [ドキュメントの読み込みと保存](./java/document-loading-saving/) - Java における効率的なドキュメント処理
-- [テキスト透かし](./java/text-watermarks/) - カスタムフォーマット付きテキスト透かしの実装
-- [画像透かし](./java/image-watermarks/) - ロゴ透かしとビジュアルブランディング要素の追加
-- [PDF ドキュメント透かし](./java/pdf-document-watermarking/) - PDF 固有の透かしテクニック
-- [Word 処理ドキュメント透かし](./java/word-processing-document-watermarking/) - Word 文書の効果的な保護
-- [プレゼンテーションドキュメント透かし](./java/presentation-document-watermarking/) - PowerPoint プレゼンテーションの保護
-- [スプレッドシートドキュメント透かし](./java/spreadsheet-document-watermarking/) - Excel スプレッドシートのセキュリティ手法
-- [メールドキュメント透かし](./java/email-document-watermarking/) - メールメッセージと添付ファイルの保護
-- [ダイアグラムドキュメント透かし](./java/diagram-document-watermarking/) - Visio とダイアグラムファイルの保護
-- [透かし検索と変更](./java/watermark-search-modification/) - 既存の透かしを発見・更新
-- [透かし除去](./java/watermark-removal/) - プログラムで不要な透かしを削除
-- [高度な機能](./java/advanced-features/) - 強化された保護とセキュリティテクニック
-- [ドキュメント情報](./java/document-information/) - スマート透かしのためのドキュメント分析
+- [はじめに](./java/getting-started/) - Java 開発者向けの簡単な導入とセットアップ
+- [文書の読み込みと保存](./java/document-loading-saving/) - Java における効率的な文書処理
+- [テキスト透かし](./java/text-watermarks/) - カスタムフォーマットでテキスト透かしを実装
+- [画像透かし](./java/image-watermarks/) - ロゴ透かしやビジュアルブランディング要素を追加
+- [PDF 文書透かし](./java/pdf-document-watermarking/) - PDF 固有の透かし手法
+- [Word 文書透かし](./java/word-processing-document-watermarking/) - Word 文書を効果的に保護
+- [プレゼンテーション文書透かし](./java/presentation-document-watermarking/) - PowerPoint プレゼンテーションの保護
+- [スプレッドシート文書透かし](./java/spreadsheet-document-watermarking/) - Excel スプレッドシートのセキュリティ手法
+- [メール文書透かし](./java/email-document-watermarking/) - メール本文と添付ファイルのセキュリティ
+- [図表文書透かし](./java/diagram-document-watermarking/) - Visio と図表ファイルの保護
+- [透かしの検索と変更](./java/watermark-search-modification/) - 既存の透かしを発見し更新
+- [透かしの削除](./java/watermark-removal/) - 不要な透かしをプログラムで削除
+- [高度な機能](./java/advanced-features/) - 強化された保護とセキュリティ技術
+- [文書情報](./java/document-information/) - スマート透かしのために文書を分析
 - [ライセンスと構成](./java/licensing-configuration/) - 本番環境での実装
 
 ## GroupDocs.Watermark を使用するメリット
 
-GroupDocs.Watermark offers numerous advantages for organizations seeking to protect their documents and maintain brand consistency:
+GroupDocs.Watermark は、文書を保護しブランドの一貫性を維持したい組織に多数の利点を提供します。
 
-1. **包括的なフォーマットサポート** – 単一 API で Word、Excel、PowerPoint、PDF、画像などに透かしを適用。  
-2. **複数の透かしタイプ** – テキスト、画像、ロゴ、署名、QR コードを透かしとして追加可能。  
-3. **高度な配置** – 透かしの位置、回転、透明度、サイズを正確に制御。  
-4. **改ざん防止** – 不正な除去に耐えるロックされた透かしを作成。  
-5. **バッチ処理** – 複数ドキュメントへの透かし適用を効率的に実行。  
-6. **透かし管理** – 透かしの検索、変更、除去が可能。  
-7. **クロスプラットフォーム互換性** – .NET と Java の両方で同一 API を提供。  
-8. **充実したドキュメント** – 迅速な実装のための包括的なガイドとコード例。
+1. **包括的な形式サポート** – 単一の API で Word、Excel、PowerPoint、PDF、画像などに透かしを適用  
+2. **複数の透かしタイプ** – テキスト、画像、ロゴ、署名、QR コードを透かしとして追加  
+3. **高度な配置** – 透かしの位置、回転、透明度、サイズを正確に制御  
+4. **改ざん防止** – 不正な削除に耐える locked watermarks を作成  
+5. **バッチ処理** – 複数の文書に透かしを効率的に適用  
+6. **透かし管理** – 既存の透かしを検索、変更、削除  
+7. **クロスプラットフォーム互換性** – .NET と Java の両プラットフォームで同一の API を提供  
+8. **豊富なドキュメント** – 迅速な実装のための包括的なガイドとコード例  
 
-Whether you need to add confidentiality notices to legal documents, brand marketing materials with logos, or protect intellectual property with copyright notices, GroupDocs.Watermark provides all the tools you need to implement professional document security and branding solutions.
+法的文書に機密性通知を追加したり、ロゴ入りのマーケティング資料でブランドを強化したり、著作権表示で知的財産を保護したりする必要がある場合でも、GroupDocs.Watermark はプロフェッショナルな文書セキュリティとブランディングソリューションを実装するためのすべてのツールを提供します。
 
-Start exploring our tutorials today to harness the full power of GroupDocs.Watermark in your applications!
-
-## よくある質問
-
-**Q: GroupDocs.Watermark をクラウドネイティブなマイクロサービスで使用できますか？**  
-A: Yes, the SDK is fully stateless and works in containers, Azure Functions, AWS Lambda, and other serverless environments.
-
-**Q: ライブラリはパスワード保護された PDF をサポートしていますか？**  
-A: Absolutely. You can open a protected PDF by supplying the password to the `Watermarker` constructor, then add or remove watermarks as usual.
-
-**Q: 透かし除去はファイルサイズにどのように影響しますか？**  
-A: Removal strips only the watermark objects; the rest of the file remains unchanged, so size impact is typically negligible (<2 KB per page).
-
-**Q: ドキュメントあたりの透かし数に上限はありますか？**  
-A: Technically no—each page can host multiple watermarks, but for readability we recommend no more than three per page.
-
-**Q: サポートされている .NET と Java のバージョンは何ですか？**  
-A: .NET Framework 4.5+, .NET Core 3.1+, .NET 5/6, and Java 8+ through Java 17 are fully supported.
+ぜひ本日のチュートリアルを探索し、アプリケーションで GroupDocs.Watermark の全力を活用してください！
 
 ---
 
-**最終更新日:** 2026-12-10  
-**テスト環境:** GroupDocs.Watermark 23.10 for .NET と 23.10 for Java  
+**最終更新日:** 2026-09-21  
+**テスト環境:** GroupDocs.Watermark 23.9 for .NET and 23.9 for Java  
 **作者:** GroupDocs

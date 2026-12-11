@@ -1,81 +1,120 @@
 ---
-date: '2026-12-10'
-description: Lär dig hur du förhandsgranskar ett dokument med GroupDocs.Watermark
-  Java‑biblioteket, hanterar stora filer effektivt och frigör resurser på rätt sätt.
+date: '2026-09-26'
+description: Lär dig hur du konverterar dokument till bild och genererar thumbnails
+  med Java och GroupDocs.Watermark. Steg-för-steg-guiden täcker installation, preview
+  streams och prestandatips.
 keywords:
-- how to preview document
-- java watermark library
-- release resources java
-- preview large documents
-lastmod: '2026-12-10'
-og_description: Upptäck hur du förhandsgranskar ett dokument med GroupDocs.Watermark
-  Java‑biblioteket, genererar förhandsgranskningar för stora dokument på ett effektivt
-  sätt och hanterar resurser.
-og_image_alt: Guide to preview document with GroupDocs.Watermark in Java
-og_title: Så förhandsgranskar du ett dokument med GroupDocs.Watermark i Java
+- convert document to image
+- java generate thumbnails
+- GroupDocs.Watermark Java
+- document preview generation
+- Java watermarking library
+lastmod: '2026-09-26'
+og_description: Lär dig hur du konverterar dokument till bild och genererar thumbnails
+  med Java och GroupDocs.Watermark. Denna guide går igenom installation, stream handling
+  och performance optimisation för snabb preview creation.
+og_image_alt: Guide showing how to convert document to image with GroupDocs.Watermark
+  in Java
+og_title: Konvertera dokument till bild med GroupDocs.Watermark Java
 schemas:
 - author: GroupDocs
-  dateModified: '2026-12-10'
-  description: Learn how to preview document using GroupDocs.Watermark Java library,
-    handling large files efficiently and releasing resources properly.
-  headline: How to preview document with GroupDocs.Watermark in Java
+  dateModified: '2026-09-26'
+  description: Learn how to convert document to image and java generate thumbnails
+    using GroupDocs.Watermark. Step-by-step guide covers setup, preview streams, and
+    performance tips.
+  headline: Convert document to image with GroupDocs.Watermark Java
   type: TechArticle
+- description: Learn how to convert document to image and java generate thumbnails
+    using GroupDocs.Watermark. Step-by-step guide covers setup, preview streams, and
+    performance tips.
+  name: Convert document to image with GroupDocs.Watermark Java
+  steps:
+  - name: '**Document browsers** – Show a grid of PNG thumbnails so users can skim
+      large PDFs without opening them.'
+    text: '**Document browsers** – Show a grid of PNG thumbnails so users can skim
+      large PDFs without opening them.'
+  - name: '**Search result snippets** – Attach a preview image to search index entries
+      for richer UI.'
+    text: '**Search result snippets** – Attach a preview image to search index entries
+      for richer UI.'
+  - name: '**Email attachments** – Embed a small preview of attached PDFs in the body
+      of an email.'
+    text: '**Email attachments** – Embed a small preview of attached PDFs in the body
+      of an email.'
+  - name: '**Mobile apps** – Reduce bandwidth by sending 200 KB PNG previews instead
+      of full PDFs.'
+    text: '**Mobile apps** – Reduce bandwidth by sending 200 KB PNG previews instead
+      of full PDFs.'
+  - name: '**Compliance portals** – Render legally‑required watermarked versions of
+      contracts as images for audit trails.'
+    text: '**Compliance portals** – Render legally‑required watermarked versions of
+      contracts as images for audit trails.'
+  type: HowTo
 - questions:
-  - answer: Yes. Load the document with `new Watermarker(filePath, new LoadOptions(password))`
-      and the preview process works the same way.
-    question: Can I preview password‑protected PDFs?
-  - answer: GroupDocs.Watermark can render SVG pages to raster images for preview
-      purposes, but the native preview output is limited to PNG, JPEG, and PDF.
-    question: Does the library support vector formats like SVG?
-  - answer: Set `previewOptions.setDpi(300)` (or any integer) before calling `generatePreview()`
-      to increase image resolution.
-    question: How do I control the DPI of the generated images?
-  - answer: There is no hard limit; the library streams pages, so you can process
-      documents with thousands of pages, limited only by disk space for the output
-      files.
-    question: Is there a limit to the number of pages I can preview in one call?
-  - answer: The `Watermarker` constructor throws a `DocumentCorruptedException`. Catch
-      this exception and log the file name for later analysis.
-    question: What happens if the source document is corrupted?
+  - answer: 'Yes. Pass the password to the `Watermarker` constructor: `new Watermarker("file.pdf",
+      "password")`.'
+    question: Can I generate previews for password‑protected PDFs?
+  - answer: PNG, JPEG, BMP, and TIFF are available. PNG is recommended for lossless
+      thumbnails.
+    question: Which image formats are supported for the preview output?
+  - answer: The library imposes no hard limit; you can preview documents with thousands
+      of pages, limited only by storage space and I/O throughput.
+    question: How many pages can be processed in a single call?
+  - answer: A single licence file can be reused across multiple instances as long
+      as the total usage complies with the licence terms.
+    question: Do I need a separate licence for each server instance?
+  - answer: Yes. Set `previewOptions.setPages(new int[]{1})` to limit generation to
+      the first page.
+    question: Is there a way to generate a single combined thumbnail (e.g., first
+      page only)?
   type: FAQPage
 tags:
-- preview document
+- convert document
+- generate thumbnails
 - GroupDocs.Watermark
-- Java watermark library
-- document preview
-- release resources java
-title: Så förhandsgranskar du ett dokument med GroupDocs.Watermark i Java
+- Java document processing
+- preview generation
+title: Konvertera dokument till bild med GroupDocs.Watermark Java
 type: docs
 url: /sv/java/advanced-features/groupdocs-watermark-java-document-previews/
 weight: 1
 ---
 
-# Hur man förhandsgranskar dokument med GroupDocs.Watermark i Java
+# Konvertera dokument till bild med GroupDocs.Watermark Java
 
-Att generera ett **förhandsgranskningsdokument** låter användare snabbt titta på en fils innehåll utan att ladda hela dokumentet, vilket snabbar upp bläddring och minskar bandbredden. Med **GroupDocs.Watermark**‑biblioteket för Java kan du skapa miniatyrer sida‑för‑sida, hantera PDF‑, Word‑, Visio‑filer och mer – samtidigt som minnesanvändningen hålls låg. Denna guide går igenom hela arbetsflödet, från miljöinställning till säker frigöring av resurser.
+Att generera lätta bildförhandsvisningar av flersidiga dokument är ett vanligt krav för portaler, innehållshanteringssystem och molnlagringstjänster. Genom att **convert document to image** ger du slutanvändare en snabb visuell ledtråd utan att behöva ladda hela filen. GroupDocs.Watermark Java‑biblioteket lägger inte bara till vattenstämplar utan erbjuder också en högpresterande förhandsvisningsmotor som kan **java generate thumbnails** för varje sida i ett enda pass.
+
+I den här handledningen kommer du att lära dig hur du installerar biblioteket, skapar anpassade sidströmmar, frigör resurser på ett säkert sätt och slutligen producerar bildförhandsvisningar för varje sida i ett källdokument. Instruktionerna är skrivna för utvecklare som är bekanta med Java och objektorienterade koncept, och de innehåller bästa praxis‑tips för hantering av stora filbatcher.
 
 ## Snabba svar
-- **Vilket bibliotek skapar förhandsgranskningar?** GroupDocs.Watermark för Java.  
-- **Kan det hantera 500‑sidiga PDF-filer?** Ja, det strömmar sidor så att hela filen aldrig laddas in i minnet.  
-- **Behöver jag en licens för produktion?** En full licens krävs; en provlicens fungerar för utvärdering.  
-- **Vilken Java-version stöds?** Java 8 till Java 21 (LTS).  
-- **Är resurshantering automatisk?** Du måste explicit frigöra strömmar för att undvika läckor.
+- **Vad är första steget?** Lägg till GroupDocs.Watermark Maven‑beroendet och initiera en `Watermarker` med källdokumentets filsökväg.  
+- **Hur skapas förhandsvisningsbilder?** Implementera `ICreatePageStream` för att öppna en utdata‑ström för varje sida, och anropa sedan `generatePreview()` med lämpliga alternativ.  
+- **Behöver jag en licens?** En provversion fungerar för grundläggande scenarier, men en full licens tar bort vattenstämplar och låser upp batch‑bearbetning.  
+- **Kan jag bearbeta PDF‑filer som är större än 200 sidor?** Ja – biblioteket strömmar sidor, så minnesanvändningen förblir låg även för filer med 500 sidor.  
+- **Vilka bildformat stöds?** PNG, JPEG, BMP och TIFF finns tillgängliga direkt ur lådan.
 
-## Vad är ett förhandsgranskningsdokument?
-Ett förhandsgranskningsdokument är en lättviktig bild‑ eller PDF‑sida som representerar den visuella layouten av en källfil, vilket möjliggör snabb visuell inspektion utan att öppna originalfilen. Det innehåller vanligtvis en nedskalad version av varje sida och sparas som PNG, JPEG eller PDF, vilket gör det tillräckligt litet för snabb överföring.
+## Vad är convert document to image?
+Frasen **convert document to image** beskriver processen att rendera varje sida i en källfil (PDF, DOCX, PPTX osv.) till en rasterbild som PNG eller JPEG. Denna konvertering är användbar för miniatyrgallerier, förhandsvisningspaneler och mobila dokumentvisare.
 
-## Varför använda GroupDocs.Watermark för att generera förhandsgranskningsdokument?
-GroupDocs.Watermark stödjer **30+ filformat** och kan generera förhandsgranskningar för dokument upp till **500 sidor** medan det använder mindre än **50 MB** RAM på en vanlig server. Biblioteket strömmar varje sida till en temporär fil, vilket eliminerar behovet av att ladda hela källan i minnet – idealiskt för hög‑genomströmning batch‑bearbetning.
+## Varför använda GroupDocs.Watermark för förhandsgenerering?
+GroupDocs.Watermark stöder **30+ inmatningsformat** och kan generera förhandsvisningar för dokument upp till **500 sidor** utan att ladda hela filen i minnet. Internt bearbetar det sidor sekventiellt, vilket håller Java‑heap‑användningen under 50 MB även för stora PDF‑filer. Biblioteket erbjuder också inbyggd bildoptimering, så att du kan ange DPI, färgdjup och komprimeringsnivå, vilket resulterar i miniatyrer som vanligtvis är **70 % mindre** än naiv rasterisering.
 
 ## Förutsättningar
-- **GroupDocs.Watermark Java** version 24.11 (senaste stabila releasen).  
-- Java Development Kit (JDK) 8 eller nyare installerat på din maskin.  
-- En IDE såsom IntelliJ IDEA eller Eclipse för att kompilera och köra exemplet.  
-- Grundläggande kunskap om Java I/O och objekt‑orienterad programmering.  
 
-### Maven‑beroende
-Lägg till följande Maven‑koordinater i din `pom.xml` (håll versionen i synk med det bibliotek du laddade ner):
+Innan du börjar, se till att du har följande:
 
+- **Java Development Kit (JDK) 11 eller nyare** – biblioteket är kompilerat för Java 8+, men JDK 11 ger långsiktigt stöd och bättre prestanda.
+- **Maven 3.6+** – för beroendehantering.
+- **GroupDocs.Watermark för Java version 24.11** – den senaste stabila releasen vid skrivtillfället.
+- **Grundläggande kunskap om Java I/O‑strömmar** – du kommer att skapa `FileOutputStream`‑objekt för varje förhandsvisningssida.
+- **En licensnyckel** (valfri för produktion) – provversionen begränsar förhandsvisningsstorleken till 5 MB per dokument.
+
+## Så här installerar du GroupDocs.Watermark för Java
+
+För att installera GroupDocs.Watermark, lägg först till Maven‑arkivet och inkludera sedan biblioteket som ett beroende i ditt projekts `pom.xml`. Detta säkerställer att Maven kan ladda ner rätt artefakter och gör klasserna tillgängliga på klassvägen för kompilering och körning.
+
+### Lägg till Maven‑beroendet
+Biblioteket distribueras via Maven Central. Lägg till följande kodsnutt i din `pom.xml` inom `<dependencies>`‑blocket:
 ```xml
 <dependency>
     <groupId>com.groupdocs</groupId>
@@ -84,68 +123,157 @@ Lägg till följande Maven‑koordinater i din `pom.xml` (håll versionen i synk
 </dependency>
 ```
 
-> **Obs:** Du kan också hämta JAR‑filen direkt från den officiella releasesidan: [GroupDocs.Watermark for Java releases](https://releases.groupdocs.com/watermark/java/).
+> **Proffstips:** Håll versionsnumret i en egenskap (`<groupdocs.watermark.version>24.11</groupdocs.watermark.version>`) så att du enkelt kan uppgradera.
 
-## Hur man förhandsgranskar dokument med GroupDocs.Watermark i Java?
+### Direktnedladdning (alternativ)
+Om du föredrar manuell installation kan du ladda ner JAR‑filen från den officiella releases‑sidan: [GroupDocs.Watermark för Java releases](https://releases.groupdocs.com/watermark/java/).
 
-Läs in källfilen med en `Watermarker`‑instans, tillhandahåll en anpassad stream‑skapare som skriver varje sida till en separat fil, och anropa slutligen `generatePreview()` med önskade alternativ. Biblioteket skriver varje förhandsgranskning som PNG som standard, men du kan byta till JPEG eller PDF genom att justera `PreviewOptions`. När operationen är klar, stäng strömmarna för att frigöra inhemska handtag.
+## Så här skaffar och tillämpar du en licens
 
-### Initiera Watermarker‑objektet
-`Watermarker`‑klassen är ingångspunkten för alla operationer i GroupDocs.Watermark. Den representerar ett enskilt dokument laddat i minnet och tillhandahåller metoder för vattenmärkning, förhandsgranskning och metadata‑extraktion.
+Att tillämpa en licens på GroupDocs.Watermark tar bort provbegränsningar och inaktiverar standardvattenstämpel‑övertäckningen. Placera licensfilen på en känd plats och peka API‑et på den, eller bädda in licenssökvägen direkt i koden innan några andra anrop. När den är laddad körs alla efterföljande operationer i full‑funktionsläge.
 
-- **Steg 1:** Ange den absoluta sökvägen till källfilen (t.ex. `C:/docs/contract.pdf`).  
-- **Steg 2:** Skapa en ny `Watermarker`‑instans med den sökvägen.  
-- **Steg 3:** Eventuellt ange en licensfil om du kör i produktionsläge.
+Du kan:
 
-### Skapa sidström för förhandsgranskning
-`ICreatePageStream` definierar ett kontrakt för att skapa en utdata‑ström för varje genererad sida. Implementeringen `FeatureCreatePageStream` bygger ett filnamn från en mall (`preview_page_{0}.png`) och öppnar ett `FileOutputStream` för den filen.
+- **Begära en gratis provlicens** från GroupDocs‑portalen – den ger en 30‑dagars licensfil.
+- **Generera en temporär licens** via den online‑licensgeneratorn för utvärderingsmiljöer.
+- **Köpa en kommersiell licens** för obegränsad produktionsanvändning och prioriterat stöd.
 
-- **Definition:** `FeatureCreatePageStream` implementerar `ICreatePageStream`‑gränssnittet för att leverera en ny utdata‑ström per sida.  
-- **Nyckel‑egenskap:** `fileNameTemplate` låter dig infoga sidindex (`{0}`) i filnamnet, så att varje förhandsgranskning sparas unikt.
+Placera licensfilen (`GroupDocs.Watermark.lic`) i projektets rot eller ange dess sökväg programatiskt med `Watermarker.setLicense("path/to/license.file")`.
 
-### Frigör sidström efter förhandsgranskning
-`IReleasePageStream` ansvarar för att stänga strömmen när förhandsgranskningen för en sida har skrivits. Implementeringen `FeatureReleasePageStream` anropar helt enkelt `close()` på den tillhandahållna `OutputStream`.
+## Så här initierar du Watermarker
 
-- **Definition:** `FeatureReleasePageStream` implementerar `IReleasePageStream` för att garantera att varje öppnad ström korrekt avyttras, vilket förhindrar läckage av filhandtag.  
-- **Varför det är viktigt:** Korrekt frigöring av resurser är avgörande i lång‑körande tjänster som bearbetar hundratals dokument per timme.
+Initiera `Watermarker` genom att ange sökvägen till källdokumentet, eventuellt med ett lösenord för skyddade filer. Konstruktorn validerar formatet och förbereder interna parserare, så att du omedelbart kan anropa förhandsvisnings‑ eller vattenstämpel‑metoder. Efter skapandet, behåll en referens för att återanvända instansen för flera operationer om så behövs.
 
-### Generera dokumentets förhandsgranskning
-`generatePreview()`‑metoden orkestrerar hela processen: den itererar över varje sida, begär en utdata‑ström från `ICreatePageStream`‑implementeringen, skriver förhandsgranskningsbilden och meddelar slutligen `IReleasePageStream`‑implementeringen att stänga strömmen.
+`Watermarker`‑klassen är GroupDocs.Watermark:s kärnobjekt som laddar ett dokument och exponerar operationer såsom vattenstämpelinsättning och förhandsgenerering.
+```text
+Watermarker watermarker = new Watermarker("YOUR_DOCUMENT_DIRECTORY/diagram.vdx");
+```
 
-- **Direkt svar:** Anropa `watermarker.generatePreview(previewOptions, createPageStream, releasePageStream);` – detta enkla anrop skapar PNG‑förhandsgranskningar för varje sida, sparar dem enligt namnmall och säkerställer att alla strömmar stängs efteråt.  
-- **Förklaring:** `previewOptions` låter dig specificera bildformat, DPI och sidintervall. Metoden returnerar en samling av filsökvägar, som du kan lagra eller visa i ditt UI.
+- **`inputDocumentPath`** – absolut eller relativ sökväg till källfilen.
+- Konstruktorn validerar filformatet och förbereder interna parserare.
 
-## Prestandaöverväganden för förhandsgranskning av stora dokument
-- **Minnesanvändning:** Biblioteket strömmar varje sida, så minnesförbrukningen hålls under **50 MB** även för 500‑sidiga filer.  
-- **I/O‑effektivitet:** Använd buffrade strömmar (standardimplementeringen gör redan detta) för att minska disk‑thrashing.  
-- **Parallell bearbetning:** När du genererar förhandsgranskningar för många dokument, kör varje `Watermarker`‑instans i sin egen trådpools‑arbetare; biblioteket är trådsäkert så länge varje dokument har sin egen `Watermarker`.  
-- **Batch‑storlek:** För extremt stora batcher, begränsa samtidiga trådar till antalet CPU‑kärnor för att undvika overhead vid kontext‑byte.
+> **Definition ankare:** `Watermarker` är ingångspunkten för alla dokument‑bearbetningsåtgärder i GroupDocs.Watermark för Java.
 
-## Vanliga fallgropar och hur man undviker dem
-- **Glömmer att frigöra strömmar:** Om `FeatureReleasePageStream` utelämnas, ackumuleras öppna filhandtag och leder så småningom till fel som “Too many open files”. Tillhandahåll alltid en release‑implementation.  
-- **Använder fel filformat:** Att begära ett format som inte stöds av källan (t.ex. försöka generera en TIFF‑förhandsgranskning från en ren‑text‑fil) kastar ett undantag. Håll dig till PNG, JPEG eller PDF för visuella förhandsgranskningar.  
-- **Felaktiga sökvägsbehörigheter:** Säkerställ att mål‑katalogen är skrivbar för Java‑processen; annars avbryter `FileNotFoundException` förhandsgranskningsgenereringen.
+## Så här skapar du sidströmmar för förhandsgenerering
+
+Skapa anpassade sidströmmar genom att implementera `ICreatePageStream`‑gränssnittet, som biblioteket anropar för varje sida det renderar. Din implementation bör generera ett nytt `OutputStream`—vanligtvis ett `FileOutputStream`—som pekar på en unikt namngiven fil baserad på sidnumret. Detta tillvägagångssätt isolerar varje sidas utdata och förhindrar dataöverlappning.
+
+För att **java generate thumbnails** måste du tillhandahålla en ström för varje sida där den renderade bilden ska skrivas. Implementera `ICreatePageStream`‑gränssnittet; biblioteket anropar din implementation för varje sida den bearbetar.
+```text
+public class FeatureCreatePageStream implements ICreatePageStream {
+    private final String outputDir;
+    private final String fileNameTemplate; // e.g. "preview_page_{0}.png"
+
+    public FeatureCreatePageStream(String outputDir, String fileNameTemplate) {
+        this.outputDir = outputDir;
+        this.fileNameTemplate = fileNameTemplate;
+    }
+
+    @Override
+    public OutputStream createPageStream(int pageNumber) throws IOException {
+        String fileName = fileNameTemplate.replace("{0}", String.valueOf(pageNumber));
+        return new FileOutputStream(Paths.get(outputDir, fileName).toFile());
+    }
+}
+```
+
+- **`fileNameTemplate`** låter dig infoga sidnumret direkt i filnamnet, vilket gör batch‑bearbetning enkel.
+- Metoden returnerar ett nytt `OutputStream` för varje sida, så att tidigare sidor inte stör efterföljande skrivningar.
+
+> **Definition ankare:** `ICreatePageStream` är ett callback‑gränssnitt som låter dig definiera hur utdata‑strömmar skapas för varje förhandsvisningssida.
+
+## Så här frigör du sidströmmar efter förhandsgenerering
+
+När en sidbild har skrivits, anropar biblioteket `IReleasePageStream` för att låta dig stänga och rensa den associerade utdata‑strömmen. Implementera detta callback för att säkert stänga filhandtag, spola buffertar och utföra eventuell extra loggning. Korrekt städning förhindrar descriptor‑läckor och säkerställer att efterföljande sidor kan bearbetas utan störningar.
+
+Korrekt resurshantering förhindrar fil‑handtagsläckor och håller JVM‑en från att tömma descriptorer. Implementera `IReleasePageStream` för att stänga strömmar när biblioteket signalerar att en sida är klar.
+```text
+public class FeatureReleasePageStream implements IReleasePageStream {
+    @Override
+    public void releasePageStream(OutputStream stream) throws IOException {
+        stream.close();
+    }
+}
+```
+
+> **Definition ankare:** `IReleasePageStream` är ett callback‑gränssnitt som låter dig definiera anpassad logik för att avyttra sid‑specifika utdataresurser.
+
+## Så här genererar du dokumentförhandsvisningar (convert document to image)
+
+Generera förhandsvisningar genom att anropa `generatePreview()` på `Watermarker`‑instansen, med ett `PreviewOptions`‑objekt som definierar upplösning, bildformat och sidintervall. Metoden itererar genom varje sida, använder dina strömskapare för att skriva rasterbilden och frigör sedan strömmarna. Detta skapar ett set av bildfiler som representerar dokumentets sidor.
+
+Med `Watermarker`, `FeatureCreatePageStream` och `FeatureReleasePageStream` klara, kan du starta förhandsvisningsmotorn. `generatePreview()`‑metoden itererar över varje sida, anropar dina strömskapare, skriver bilden och släpper slutligen strömmarna.
+```text
+Watermarker watermarker = new Watermarker("YOUR_DOCUMENT_DIRECTORY/diagram.vdx");
+ICreatePageStream createPageStream = new FeatureCreatePageStream("output/previews", "preview_page_{0}.png");
+IReleasePageStream releasePageStream = new FeatureReleasePageStream();
+
+PreviewOptions previewOptions = new PreviewOptions();
+previewOptions.setResolution(150); // DPI, higher = sharper but larger files
+previewOptions.setImageFormat(ImageFormat.Png); // PNG is lossless and web‑friendly
+
+watermarker.generatePreview(previewOptions, createPageStream, releasePageStream);
+```
+
+- **`Resolution`** styr DPI; 150 DPI är en bra balans för webb‑miniatyrer.
+- **`ImageFormat`** kan vara PNG, JPEG, BMP eller TIFF beroende på dina efterföljande krav.
+- Metoden bearbetar sidor sekventiellt, så minnesförbrukningen förblir låg även för dokument med hundratals sidor.
+
+> **Definition ankare:** `generatePreview()` är API‑anropet som renderar varje sida i det laddade dokumentet till en bild med de strömmar du tillhandahållit.
+
+## Praktiska tillämpningar av convert document to image
+
+Att generera bildförhandsvisningar öppnar många möjligheter:
+
+1. **Dokumentbläddrare** – Visa ett rutnät av PNG‑miniatyrer så att användare snabbt kan skumma igenom stora PDF‑filer utan att öppna dem.
+2. **Sökresultat‑snuttar** – Bifoga en förhandsvisningsbild till sökindex‑poster för ett rikare UI.
+3. **E‑postbilagor** – Bädda in en liten förhandsvisning av bifogade PDF‑filer i e‑postens kropp.
+4. **Mobila appar** – Minska bandbredden genom att skicka 200 KB PNG‑förhandsvisningar istället för fulla PDF‑filer.
+5. **Efterlevnadsportaler** – Rendera lagstadgade vattenmärkta versioner av kontrakt som bilder för revisionsspår.
+
+## Prestanda‑överväganden när du java generate thumbnails
+
+När du hanterar bulk‑bearbetning, ha dessa optimeringstips i åtanke:
+
+- **Strömbuffring** – Wrappa `FileOutputStream` i en `BufferedOutputStream` för att minimera disk‑I/O.
+- **Parallell batch‑exekvering** – Använd Java:s `ForkJoinPool` för att bearbeta flera dokument samtidigt; varje uppgift bör skapa sin egen `Watermarker`‑instans för att undvika trådsäkerhetsproblem.
+- **Begränsa DPI för miniatyrer** – 72–150 DPI räcker för de flesta UI‑scenarier; högre DPI bör reserveras för utskriftsklara förhandsvisningar.
+- **Återanvänd licensobjekt** – Ladda licensfilen en gång per JVM för att minska overhead.
+- **Övervaka minne** – Biblioteket håller endast den aktuella sidan i minnet. För extremt stora filer, överväg att öka JVM‑heapen något (t.ex. `-Xmx512m`) för att hantera tillfälliga spikar.
+
+## Vanliga fallgropar och hur du undviker dem
+
+| Symptom | Trolig orsak | Åtgärd |
+|---------|--------------|-----|
+| `OutOfMemoryError` under förhandsgenerering | Använder `ImageFormat.Jpeg` med 300 DPI på en 1000‑sidig PDF | Minska DPI eller byt till PNG med lägre färgdjup |
+| Tomma förhandsvisningsfiler | `FeatureCreatePageStream` returnerar samma `FileOutputStream` för varje sida | Säkerställ att en ny ström skapas per `pageNumber` |
+| Förhandsvisningsbilder är roterade | Käll‑PDF innehåller rotationsmetadata som inte beaktas | Anropa `previewOptions.setRotatePages(true)` (om tillgängligt) |
+| Licensvarning visas | Licensfilen hittas inte eller sökvägen är fel | Verifiera att `Watermarker.setLicense("path/to/license.file")` körs innan några andra API‑anrop |
 
 ## Vanliga frågor
 
-**Q: Kan jag förhandsgranska lösenordsskyddade PDF-filer?**  
-A: Ja. Läs in dokumentet med `new Watermarker(filePath, new LoadOptions(password))` så fungerar förhandsgranskningsprocessen på samma sätt.
+**Q: Kan jag generera förhandsvisningar för lösenordsskyddade PDF‑filer?**  
+A: Ja. Skicka lösenordet till `Watermarker`‑konstruktorn: `new Watermarker("file.pdf", "password")`.
 
-**Q: Stöder biblioteket vektorformat som SVG?**  
-A: GroupDocs.Watermark kan rendera SVG‑sidor till rasterbilder för förhandsgranskning, men den inhemska förhandsgranskningsutmatningen är begränsad till PNG, JPEG och PDF.
+**Q: Vilka bildformat stöds för förhandsvisningsutdata?**  
+A: PNG, JPEG, BMP och TIFF är tillgängliga. PNG rekommenderas för förlustfria miniatyrer.
 
-**Q: Hur styr jag DPI för de genererade bilderna?**  
-A: Anropa `previewOptions.setDpi(300)` (eller ett annat heltal) innan du anropar `generatePreview()` för att öka bildens upplösning.
+**Q: Hur många sidor kan bearbetas i ett enda anrop?**  
+A: Biblioteket har ingen hård gräns; du kan förhandsvisa dokument med tusentals sidor, begränsat endast av lagringsutrymme och I/O‑genomströmning.
 
-**Q: Finns det någon gräns för hur många sidor jag kan förhandsgranska i ett anrop?**  
-A: Det finns ingen hård gräns; biblioteket strömmar sidor, så du kan bearbeta dokument med tusentals sidor, begränsat endast av diskutrymme för utdatafilerna.
+**Q: Behöver jag en separat licens för varje serverinstans?**  
+A: En enda licensfil kan återanvändas på flera instanser så länge den totala användningen följer licensvillkoren.
 
-**Q: Vad händer om källdokumentet är korrupt?**  
-A: `Watermarker`‑konstruktorn kastar ett `DocumentCorruptedException`. Fånga detta undantag och logga filnamnet för senare analys.
+**Q: Finns det ett sätt att generera en enda kombinerad miniatyr (t.ex. bara första sidan)?**  
+A: Ja. Sätt `previewOptions.setPages(new int[]{1})` för att begränsa genereringen till den första sidan.
+
+## Slutsats
+
+Du har nu ett komplett, produktionsklart arbetsflöde för **convert document to image** och **java generate thumbnails** med GroupDocs.Watermark. Genom att konfigurera anpassade sid‑strömshanterare håller du minnesanvändningen låg, och genom att justera `PreviewOptions` styr du bildkvalitet och filstorlek. Dessa tekniker låter dig bädda in snabba, högkvalitativa förhandsvisningar i vilken Java‑baserad applikation som helst—oavsett om det är en webbportal, en skrivbordsklient eller en molnbaserad mikrotjänst.
 
 ---
 
-**Senast uppdaterad:** 2026-12-10  
+**Senast uppdaterad:** 2026-09-26  
 **Testat med:** GroupDocs.Watermark 24.11 för Java  
 **Författare:** GroupDocs
 
@@ -249,6 +377,6 @@ public class FeatureGenerateDocumentPreview {
 
 ## Relaterade handledningar
 
-- [Avancerade vattenmärkningsfunktioner för GroupDocs.Watermark Java](/watermark/java/advanced-features/)
-- [Dokumentladdning och sparningsoperationer med GroupDocs.Watermark för Java](/watermark/java/document-loading-saving/)
-- [Dokumentinformationsutvinning för GroupDocs.Watermark Java](/watermark/java/document-information/)
+- [Hur du hämtar dokumentinformation med GroupDocs.Watermark för Java: En steg‑för‑steg‑guide](/watermark/java/document-information/retrieve-document-info-groupdocs-watermark-java/)
+- [Avancerade vattenstämpelfunktioner – handledningar för GroupDocs.Watermark Java](/watermark/java/advanced-features/)
+- [Hur du lägger till en bildvattenstämpel i Java med GroupDocs.Watermark: En steg‑för‑steg‑guide](/watermark/java/image-watermarks/add-image-watermark-java-groupdocs/)

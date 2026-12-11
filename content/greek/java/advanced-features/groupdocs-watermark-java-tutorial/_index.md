@@ -1,151 +1,138 @@
 ---
-date: '2026-12-10'
-description: Μάθετε πώς να προσθέσετε υδατογράφημα κειμένου java με το GroupDocs.Watermark.
-  Ασφαλίστε αρχεία PDF, Word και εικόνες χρησιμοποιώντας τεχνικές υδατογράφησης PDF
-  σε Java.
+date: '2026-09-26'
+description: Μάθετε πώς να προσθέσετε υδατογράφημα κειμένου java χρησιμοποιώντας το
+  GroupDocs.Watermark. Αυτός ο οδηγός παρουσιάζει το setup, τον code και τις best
+  practices για την προστασία εγγράφων και εικόνων.
 keywords:
 - add text watermark java
-- watermark pdf in java
 - GroupDocs.Watermark Java
 - Java document protection
-- image watermark java
-lastmod: '2026-12-10'
-og_description: Προσθέστε υδατογράφημα κειμένου java με το GroupDocs.Watermark. Αυτός
-  ο οδηγός δείχνει πώς να υδατογραφήσετε PDF, Word και εικόνες σε Java, καλύπτοντας
-  τη ρύθμιση, τον κώδικα και τις βέλτιστες πρακτικές.
-og_image_alt: Guide showing Java code for adding text watermarks with GroupDocs.Watermark
-og_title: Πώς να προσθέσετε υδατογράφημα κειμένου java χρησιμοποιώντας το GroupDocs.Watermark
+- watermarking images Java
+lastmod: '2026-09-26'
+og_description: Μάθετε πώς να προσθέσετε υδατογράφημα κειμένου java χρησιμοποιώντας
+  το GroupDocs.Watermark. Ακολουθήστε το step‑by‑step setup, παραδείγματα code, και
+  performance tips για την προστασία των εγγράφων σας.
+og_image_alt: Guide showing Java code to add text watermarks with GroupDocs.Watermark
+og_title: Πώς να προσθέσετε υδατογράφημα κειμένου Java με το GroupDocs.Watermark
 schemas:
 - author: GroupDocs
-  dateModified: '2026-12-10'
-  description: Learn how to add text watermark java with GroupDocs.Watermark. Secure
-    PDFs, Word files, and images using Java watermark pdf in java techniques.
-  headline: How to add text watermark java using GroupDocs.Watermark
+  dateModified: '2026-09-26'
+  description: Learn how to add text watermark java using GroupDocs.Watermark. This
+    guide shows setup, code, and best practices for protecting documents and images.
+  headline: How to add text watermark Java with GroupDocs.Watermark
   type: TechArticle
-- description: Learn how to add text watermark java with GroupDocs.Watermark. Secure
-    PDFs, Word files, and images using Java watermark pdf in java techniques.
-  name: How to add text watermark java using GroupDocs.Watermark
+- description: Learn how to add text watermark java using GroupDocs.Watermark. This
+    guide shows setup, code, and best practices for protecting documents and images.
+  name: How to add text watermark Java with GroupDocs.Watermark
   steps:
-  - name: '**Free trial** – Download the trial package to explore API capabilities
-      without a license key.'
-    text: '**Free trial** – Download the trial package to explore API capabilities
-      without a license key.'
-  - name: '**Temporary license** – Request a 30‑day evaluation license if you need
-      extended testing.'
-    text: '**Temporary license** – Request a 30‑day evaluation license if you need
-      extended testing.'
-  - name: '**Commercial license** – Purchase a production license to remove trial
-      limitations and receive priority support.'
-    text: '**Commercial license** – Purchase a production license to remove trial
-      limitations and receive priority support.'
-  - name: '**Create a TextWatermark** – define the text string and style.'
-    text: '**Create a TextWatermark** – define the text string and style.'
-  - name: '**Configure properties** – set opacity, rotation, color, and placement.'
-    text: '**Configure properties** – set opacity, rotation, color, and placement.'
-  - name: '**Add the watermark** – apply it to the desired pages or the whole document.'
-    text: '**Add the watermark** – apply it to the desired pages or the whole document.'
-  - name: '**Save the output** – write the modified file to disk or a stream.'
-    text: '**Save the output** – write the modified file to disk or a stream.'
-  - name: '**Load your image** – supply a `File` or `InputStream` containing the logo.'
-    text: '**Load your image** – supply a `File` or `InputStream` containing the logo.'
-  - name: '**Create an ImageWatermark** – configure size, rotation, and opacity.'
-    text: '**Create an ImageWatermark** – configure size, rotation, and opacity.'
-  - name: '**Apply to the document** – use the same `add()` method as with text.'
-    text: '**Apply to the document** – use the same `add()` method as with text.'
+  - name: '**Free trial** – Start by downloading a trial version to explore the library''s
+      features.'
+    text: '**Free trial** – Start by downloading a trial version to explore the library''s
+      features.'
+  - name: '**Temporary license** – Obtain a temporary license if you need more extensive
+      access during development.'
+    text: '**Temporary license** – Obtain a temporary license if you need more extensive
+      access during development.'
+  - name: '**Purchase** – For long‑term use, purchase a commercial license from GroupDocs.'
+    text: '**Purchase** – For long‑term use, purchase a commercial license from GroupDocs.'
+  - name: '**Create a text watermark** – Define the watermark content and styling.'
+    text: '**Create a text watermark** – Define the watermark content and styling.'
+  - name: '**Add watermark to document** – Embed the watermark into your document
+      or image.'
+    text: '**Add watermark to document** – Embed the watermark into your document
+      or image.'
+  - name: '**Save changes** – Ensure all changes are saved to reflect the new watermark.'
+    text: '**Save changes** – Ensure all changes are saved to reflect the new watermark.'
+  - name: '**Load your image** – Prepare the image file to be used as a watermark.'
+    text: '**Load your image** – Prepare the image file to be used as a watermark.'
+  - name: '**Configure watermark properties** – Set properties such as position and
+      opacity.'
+    text: '**Configure watermark properties** – Set properties such as position and
+      opacity.'
+  - name: '**Embed watermark** – Add the image watermark to your document.'
+    text: '**Embed watermark** – Add the image watermark to your document.'
+  - name: '**Document protection** – Secure sensitive PDFs with company logos or confidentiality
+      notices before sharing them externally.'
+    text: '**Document protection** – Secure sensitive PDFs with company logos or confidentiality
+      notices before sharing them externally.'
   type: HowTo
 - questions:
-  - answer: Yes, you can call `add()` repeatedly with different `TextWatermark` or
-      `ImageWatermark` instances before saving.
-    question: Can I add multiple watermarks to the same document?
-  - answer: GroupDocs.Watermark focuses on adding watermarks; removal requires either
-      re‑creating the document without the overlay or using a specialized extraction
-      tool.
-    question: Is it possible to remove an existing watermark?
-  - answer: Absolutely. Formats such as XLSX, XLS, and CSV are supported, and watermarks
-      are applied to each printable sheet.
-    question: Does the library support watermarking Excel spreadsheets?
-  - answer: Yes, retrieve `PageInfo` from the `Watermarker` and calculate coordinates
-      dynamically before calling `add()`.
-    question: Can I automate watermark placement based on page size?
+  - answer: Yes, you can add several watermarks—text and/or images—by calling the
+      `add()` method multiple times before saving.
+    question: Can I add multiple watermarks to the same document using GroupDocs.Watermark?
+  - answer: GroupDocs.Watermark primarily focuses on adding watermarks. To remove
+      or extract existing watermarks, you’ll need more advanced techniques or manual
+      editing, depending on the document type.
+    question: Is it possible to remove existing watermarks from a document with GroupDocs.Watermark?
+  - answer: It supports over 30 popular formats, including PDF, DOCX, XLSX, PPTX,
+      PNG, JPEG, and TIFF. Always verify the latest documentation for any newly added
+      formats.
+    question: Does GroupDocs.Watermark support watermarking for all file formats?
+  - answer: Yes, you can programmatically control watermark positioning, size, and
+      styling based on your logic, such as page dimensions or content areas.
+    question: Can I automate watermark placement and styling based on page layout
+      or content?
+  - answer: Absolutely. Use the `setOpacity()` method to adjust transparency levels,
+      enabling semi‑transparent watermarks for subtle protection.
+    question: Is there a way to apply transparent or semi‑transparent watermarks in
+      GroupDocs.Watermark?
   type: FAQPage
 tags:
-- watermark java
-- GroupDocs
-- document security
-- Java SDK
-- digital assets
-title: Πώς να προσθέσετε υδατογράφημα κειμένου java χρησιμοποιώντας το GroupDocs.Watermark
+- add text watermark
+- GroupDocs.Watermark
+- Java watermarking
+title: Πώς να προσθέσετε υδατογράφημα κειμένου Java με το GroupDocs.Watermark
 type: docs
 url: /el/java/advanced-features/groupdocs-watermark-java-tutorial/
 weight: 1
 ---
 
-# Πώς να προσθέσετε υδατογράφημα κειμένου java χρησιμοποιώντας το GroupDocs.Watermark
+# Πώς να προσθέσετε υδατογράφημα κειμένου Java με το GroupDocs.Watermark
+
+Στο σημερινό ταχύτατο ψηφιακό περιβάλλον, **add text watermark java** είναι ένας πρακτικός τρόπος για την προστασία PDF, αρχείων Word, εικόνων και άλλων πόρων από μη εξουσιοδοτημένη επαναχρησιμοποίηση. Αυτό το σεμινάριο σας καθοδηγεί στη εγκατάσταση του GroupDocs.Watermark, τη διαμόρφωσή του και την ενσωμάτωση υδατογραφημάτων κειμένου και εικόνας σε εφαρμογές Java. Στο τέλος, θα καταλάβετε πώς να προσαρμόζετε τη διαφάνεια, τη θέση και το στυλ, και θα έχετε ένα έτοιμο κομμάτι κώδικα που μπορείτε να προσαρμόσετε στα δικά σας έργα.
 
 ## Γρήγορες απαντήσεις
-- **Ποια είναι η πρώτη γραμμή κώδικα για την προσθήκη υδατογραφήματος κειμένου;**  
-  Δημιουργήστε ένα αντικείμενο `TextWatermark`, ορίστε τις ιδιότητές του και καλέστε `add()` στο `Watermarker`.
-- **Ποιο Maven artifact χρειάζομαι;**  
-  `com.groupdocs:groupdocs-watermark` έκδοση 24.11 ή νεότερη.
-- **Μπορώ να βάλω υδατογράφημα σε PDF χωρίς να φορτώσω ολόκληρο το αρχείο στη μνήμη;**  
-  Ναι, η βιβλιοθήκη μεταδίδει (streams) τις σελίδες, επιτρέποντάς σας να επεξεργαστείτε PDF με εκατοντάδες σελίδες αποδοτικά.
-- **Απαιτείται άδεια για χρήση σε παραγωγή;**  
-  Μια εμπορική άδεια είναι υποχρεωτική για παραγωγή· μια δωρεάν δοκιμή λειτουργεί για αξιολόγηση.
-- **Ποια έκδοση Java υποστηρίζεται;**  
-  Java 8 και μεταγενέστερες υποστηρίζονται πλήρως.
+- **Ποιος είναι ο πιο απλός τρόπος για να προσθέσετε υδατογράφημα κειμένου σε Java;** Δημιουργήστε ένα αντικείμενο `TextWatermark`, διαμορφώστε τις ιδιότητές του και καλέστε `add()` στην παρουσία `Watermarker`.  
+- **Ποια εξάρτηση Maven προσθέτει το GroupDocs.Watermark;** Προσθέστε τις καταχωρήσεις `<groupId>com.groupdocs</groupId>` και `<artifactId>groupdocs-watermark</artifactId>` στο `pom.xml`.  
+- **Μπορώ να ελέγξω τη διαφάνεια του υδατογραφήματος;** Ναι, χρησιμοποιήστε `setOpacity(double)` όπου 0 είναι πλήρως διαφανές και 1 πλήρως αδιαφανές.  
+- **Απαιτείται άδεια για παραγωγή;** Απαιτείται εμπορική άδεια για χρήση σε παραγωγή· διατίθεται δωρεάν δοκιμή για αξιολόγηση.  
+- **Ποιοι τύποι αρχείων υποστηρίζονται;** Πάνω από 30 μορφές, συμπεριλαμβανομένων των PDF, DOCX, XLSX, PPTX, PNG, JPEG και TIFF.  
 
-## Τι είναι η προσθήκη υδατογραφήματος κειμένου java;
-`add text watermark java` αναφέρεται στη διαδικασία προγραμματιστικής εισαγωγής μιας κειμενικής επικάλυψης σε ένα έγγραφο ή εικόνα χρησιμοποιώντας κώδικα Java. Το GroupDocs.Watermark παρέχει ένα ευέλικτο API που σας επιτρέπει να ορίσετε γραμματοσειρά, μέγεθος, χρώμα, διαφάνεια και θέση σε λίγες μόνο γραμμές.
+`TextWatermark` αντιπροσωπεύει ένα υδατογράφημα βασισμένο σε κείμενο που μπορεί να εφαρμοστεί σε έγγραφα.  
+`Watermarker` είναι η κύρια κλάση που χρησιμοποιείται για τη φόρτωση ενός εγγράφου και την εφαρμογή υδατογραφημάτων.  
+`setOpacity(double)` ορίζει το επίπεδο διαφάνειας του υδατογραφήματος.
+
+## Τι είναι το add text watermark Java;
+Η προσθήκη υδατογραφήματος κειμένου σε Java σημαίνει την επικάλυψη προσαρμοσμένου κειμένου πάνω σε ένα έγγραφο ή εικόνα κατά την εκτέλεση χρησιμοποιώντας ένα API. Το GroupDocs.Watermark παρέχει μια ευέλικτη διεπαφή Java για την εκτέλεση αυτού του έργου χωρίς εργαλεία τρίτων. Το υδατογράφημα μπορεί να περιλαμβάνει προσαρμοσμένες γραμματοσειρές, χρώματα, περιστροφή και τοποθέτηση, επιτρέποντας στους προγραμματιστές να χορηγούν ή να προστατεύουν το περιεχόμενο προγραμματιστικά σε πολλούς τύπους αρχείων.
 
 ## Γιατί να χρησιμοποιήσετε το GroupDocs.Watermark για Java;
-Το GroupDocs.Watermark υποστηρίζει **πάνω από 50 μορφές εισόδου και εξόδου**—συμπεριλαμβανομένων PDF, DOCX, XLSX, PPTX, PNG, JPEG και TIFF—και μπορεί να επεξεργαστεί έγγραφα έως **500 MB** χωρίς να φορτώνει ολόκληρο το αρχείο στη μνήμη RAM. Η βιβλιοθήκη λειτουργεί σε οποιοδήποτε runtime Java 8+, προσφέρει λειτουργίες ασφαλείς για νήματα (thread‑safe) και περιλαμβάνει ενσωματωμένους ελέγχους συμμόρφωσης PDF/A, καθιστώντας την μια επιλογή έτοιμη για παραγωγή σε αγωγούς υψηλού όγκου εγγράφων.
-
-## Εισαγωγή
-
-Η προστασία των ψηφιακών σας περιουσιακών στοιχείων είναι απαραίτητη είτε είστε πάροχος SaaS, νομικό γραφείο ή ομάδα μάρκετινγκ. Η προσθήκη υδατογραφημάτων όχι μόνο αποτρέπει την τυχαία αντιγραφή, αλλά ενισχύει επίσης την ταυτότητα της μάρκας και τη νομική ιδιοκτησία. Σε αυτόν τον οδηγό θα μάθετε πώς να **προσθέσετε υδατογράφημα κειμένου java** και επίσης πώς να ενσωματώσετε υδατογραφήματα εικόνας για λογότυπα ή σφραγίδες. Στο τέλος του σεμιναρίου θα έχετε ένα επαναχρησιμοποιήσιμο απόσπασμα κώδικα που μπορεί να ενσωματωθεί σε οποιαδήποτε υπηρεσία Java.
+Το GroupDocs.Watermark υποστηρίζει **30+ μορφές εισόδου και εξόδου** και μπορεί να επεξεργαστεί αρχεία έως **500 MB** χωρίς να φορτώνει ολόκληρο το έγγραφο στη μνήμη. Το API του προσθέτει υδατογραφήματα σε λιγότερο από **200 ms** για τυπικά PDF 10 σελίδων σε μια τυπική VM, καθιστώντας το γρήγορο και αποδοτικό σε μνήμη για υπηρεσίες υψηλής απόδοσης.
 
 ## Προαπαιτούμενα
 
-- **GroupDocs.Watermark Library** – έκδοση 24.11 ή νεότερη (η πιο πρόσφατη σταθερή έκδοση συνιστάται για ενημερώσεις ασφαλείας και υποστήριξη νέων μορφών).
-- **Java Development Kit** – Java 8, 11 ή νεότερη εγκατεστημένη στο σύστημά σας.
-- **Build tool** – Το Maven προτιμάται για τη διαχείριση εξαρτήσεων, αλλά το Gradle λειτουργεί επίσης.
-- **IDE** – IntelliJ IDEA, Eclipse ή οποιονδήποτε επεξεργαστή προτιμάτε.
-- **Basic Java knowledge** – πρέπει να μπορείτε να δημιουργήσετε μια απλή μέθοδο `public static void main` και να κατανοήσετε τις αντικειμενοστραφείς έννοιες.
-- **Maven basics** – εξοικείωση με την επεξεργασία αρχείων `pom.xml`.
+Πριν ξεκινήσουμε, βεβαιωθείτε ότι έχετε τα παρακάτω.
+
+### Απαιτούμενες βιβλιοθήκες, εκδόσεις και εξαρτήσεις
+- **GroupDocs.Watermark Library**: Έκδοση 24.11 ή νεότερη  
+- Java SE 8 ή νεότερη (η βιβλιοθήκη είναι συμβατή με Java 11, 17 και νεότερες εκδόσεις)
+
+### Απαιτήσεις ρύθμισης περιβάλλοντος
+- Ένα IDE όπως το IntelliJ IDEA ή το Eclipse για τη συγγραφή και εκτέλεση του κώδικα Java.  
+- Maven εγκατεστημένο στο σύστημά σας για εύκολη διαχείριση εξαρτήσεων.
+
+### Προαπαιτούμενες γνώσεις
+- Βασική κατανόηση των εννοιών προγραμματισμού Java  
+- Εξοικείωση με αρχεία ρυθμίσεων XML, ειδικά για έργα Maven  
+
+Με τα προαπαιτούμενα εκτός του δρόμου, ας ρυθμίσουμε το GroupDocs.Watermark για Java.
 
 ## Ρύθμιση του GroupDocs.Watermark για Java
 
-Για να προσθέσετε το GroupDocs.Watermark στο έργο σας έχετε δύο κοινές επιλογές: Maven ή άμεση λήψη. Επιλέξτε τη μέθοδο που ταιριάζει στην αλυσίδα κατασκευής σας.
+Για να ενσωματώσετε το GroupDocs.Watermark στο έργο σας, μπορείτε να χρησιμοποιήσετε Maven ή να κατεβάσετε τη βιβλιοθήκη απευθείας. Δείτε πώς:
 
 ### Χρήση Maven
 
-Προσθέστε την ακόλουθη εξάρτηση στο `pom.xml`. Αυτό θα κατεβάσει αυτόματα τη βασική βιβλιοθήκη και όλες τις μεταβατικές εξαρτήσεις.
-
-```xml
-<dependency>
-    <groupId>com.groupdocs</groupId>
-    <artifactId>groupdocs-watermark</artifactId>
-    <version>24.11.0</version>
-</dependency>
-```
-
-> **Pro tip:** Διατηρήστε τον αριθμό έκδοσης σε συγχρονισμό με τις επίσημες σημειώσεις έκδοσης για να επωφεληθείτε από διορθώσεις σφαλμάτων ειδικών μορφών.
-
-### Άμεση λήψη
-
-Αν προτιμάτε να μην χρησιμοποιήσετε Maven, μπορείτε να αποκτήσετε το αρχείο JAR από την επίσημη σελίδα κυκλοφορίας:
-
-[GroupDocs.Watermark for Java releases](https://releases.groupdocs.com/watermark/java/)
-
-#### Βήματα απόκτησης άδειας
-
-1. **Free trial** – Κατεβάστε το πακέτο δοκιμής για να εξερευνήσετε τις δυνατότητες του API χωρίς κλειδί άδειας.
-2. **Temporary license** – Ζητήστε μια άδεια αξιολόγησης 30 ημερών εάν χρειάζεστε εκτεταμένη δοκιμή.
-3. **Commercial license** – Αγοράστε μια άδεια παραγωγής για να αφαιρέσετε τους περιορισμούς της δοκιμής και να λάβετε προτεραιότητα στην υποστήριξη.
-
-### Βασική αρχικοποίηση και ρύθμιση
-
-Το πρώτο πράγμα που κάνετε σε οποιοδήποτε πρόγραμμα Java είναι να δημιουργήσετε ένα αντικείμενο `Watermarker` που δείχνει στο αρχείο-στόχο. Παρακάτω είναι το κανονικό πρότυπο αρχικοποίησης:
+Προσθέστε την παρακάτω διαμόρφωση στο αρχείο `pom.xml` σας για να συμπεριλάβετε το GroupDocs.Watermark στο Maven‑project σας:
 
 ```xml
 <repositories>
@@ -165,22 +152,19 @@ weight: 1
 </dependencies>
 ```
 
-> **Note:** Η κλάση `Watermarker` είναι το σημείο εισόδου για όλες τις λειτουργίες υδατογράφησης. Ανιχνεύει αυτόματα τον τύπο του αρχείου και προετοιμάζει ένα εσωτερικό μοντέλο εγγράφου.
+### Άμεση λήψη
 
-## Οδηγός υλοποίησης
+Εναλλακτικά, μπορείτε να κατεβάσετε την πιο πρόσφατη έκδοση από το [GroupDocs.Watermark for Java releases](https://releases.groupdocs.com/watermark/java/).
 
-### Προσθήκη υδατογραφημάτων κειμένου
+#### Βήματα απόκτησης άδειας
 
-**Overview:**  
-Η ενσωμάτωση μιας κειμενικής επικάλυψης είναι ο πιο κοινός τρόπος για να προσαρμόσετε ένα PDF, έγγραφο Word ή εικόνα. Το GroupDocs.Watermark σας επιτρέπει να ελέγχετε κάθε οπτικό στοιχείο, από την οικογένεια γραμματοσειράς μέχρι τη γωνία περιστροφής.  
-Το TextWatermark αντιπροσωπεύει μια κειμενική επικάλυψη που μπορεί να προστεθεί σε ένα έγγραφο.
+1. **Free trial** – Ξεκινήστε κατεβάζοντας μια δοκιμαστική έκδοση για να εξερευνήσετε τις δυνατότητες της βιβλιοθήκης.  
+2. **Temporary license** – Αποκτήστε προσωρινή άδεια εάν χρειάζεστε πιο εκτεταμένη πρόσβαση κατά τη διάρκεια της ανάπτυξης.  
+3. **Purchase** – Για μακροπρόθεσμη χρήση, αγοράστε εμπορική άδεια από το GroupDocs.
 
-#### Βήματα
+### Βασική αρχικοποίηση και ρύθμιση
 
-1. **Create a TextWatermark** – ορίστε τη συμβολοσειρά κειμένου και το στυλ.
-2. **Configure properties** – ορίστε τη διαφάνεια, την περιστροφή, το χρώμα και τη θέση.
-3. **Add the watermark** – εφαρμόστε το στις επιθυμητές σελίδες ή σε ολόκληρο το έγγραφο.
-4. **Save the output** – γράψτε το τροποποιημένο αρχείο στο δίσκο ή σε ροή.
+Δείτε πώς να αρχικοποιήσετε το GroupDocs.Watermark στην εφαρμογή Java σας:
 
 ```java
 import com.groupdocs.watermark.Watermarker;
@@ -198,26 +182,19 @@ public class WatermarkSetup {
 }
 ```
 
-**Parameters & purpose:**  
-- `TextWatermark` – αντιπροσωπεύει την κειμενική επικάλυψη με προσαρμόσιμη γραμματοσειρά, μέγεθος και χρώμα.  
-- `setOpacity()` – ελέγχει τη διαφάνεια· μια τιμή `0.5` δίνει υδατογράφημα 50 % διαφανές.
+Με την ολοκλήρωση της ρύθμισης, ας προχωρήσουμε στην υλοποίηση συγκεκριμένων λειτουργιών υδατογράφησης.
 
-#### Συμβουλές αντιμετώπισης προβλημάτων
-- • Επαληθεύστε ότι η διαδρομή αρχείου που περνάτε στο `Watermarker` υπάρχει και είναι αναγνώσιμη· διαφορετικά θα αντιμετωπίσετε `FileNotFoundException`.
-- • Εάν η επιλεγμένη γραμματοσειρά δεν είναι εγκατεστημένη στον διακομιστή, η βιβλιοθήκη επιστρέφει σε προεπιλεγμένη γραμματοσειρά sans‑serif, κάτι που μπορεί να αλλάξει την οπτική εμφάνιση.
+## Οδηγός υλοποίησης
 
-### Προσθήκη υδατογραφημάτων εικόνας
+### Προσθήκη υδατογραφημάτων κειμένου
 
-**Overview:**  
-Τα υδατογραφήματα εικόνας είναι ιδανικά για λογότυπα, σφραγίδες ή πολύπλογα γραφικά που πρέπει να εμφανίζονται ακριβώς όπως έχουν σχεδιαστεί.  
-Το ImageWatermark ενσωματώνει μια εικόνα που θα τοποθετηθεί ως υδατογράφημα σε ένα έγγραφο.
+**Επισκόπηση:**  
+Η ενσωμάτωση υδατογραφημάτων κειμένου σε έγγραφα είναι μια απλή διαδικασία με το GroupDocs.Watermark. Αυτή η δυνατότητα σας επιτρέπει να προσθέτετε προσαρμοσμένες επικάλυψεις κειμένου για να ασφαλίζετε αποτελεσματικά τα ψηφιακά σας περιουσιακά στοιχεία.
 
 #### Βήματα
-
-1. **Load your image** – παρέχετε ένα `File` ή `InputStream` που περιέχει το λογότυπο.
-2. **Create an ImageWatermark** – ρυθμίστε το μέγεθος, την περιστροφή και τη διαφάνεια.
-3. **Apply to the document** – χρησιμοποιήστε την ίδια μέθοδο `add()` όπως με το κείμενο.
-4. **Persist the changes** – αποθηκεύστε το αρχείο με υδατογράφημα.
+1. **Δημιουργήστε ένα υδατογράφημα κειμένου** – Ορίστε το περιεχόμενο και το στυλ του υδατογραφήματος.  
+2. **Προσθέστε υδατογράφημα στο έγγραφο** – Ενσωματώστε το υδατογράφημα στο έγγραφο ή την εικόνα σας.  
+3. **Αποθηκεύστε τις αλλαγές** – Βεβαιωθείτε ότι όλες οι αλλαγές αποθηκεύονται ώστε να αντικατοπτρίζεται το νέο υδατογράφημα.  
 
 ```java
 import com.groupdocs.watermark.Watermarker;
@@ -249,25 +226,23 @@ public class AddTextWatermark {
 }
 ```
 
-**Parameters & purpose:**  
-- `ImageWatermark` – ενσωματώνει τα δεδομένα της εικόνας και τις οπτικές ρυθμίσεις.  
-- `setOpacity()` – ορίζει πόσο διαυγές θα φαίνεται το λογότυπο· τιμές μεταξύ `0.1` και `0.9` είναι τυπικές.
+**Παράμετροι & σκοπός**  
+- `TextWatermark` είναι η κλάση που αντιπροσωπεύει μια επικάλυψη κειμένου με προσαρμόσιμες ιδιότητες όπως γραμματοσειρά, χρώμα και μέγεθος.  
+- `setOpacity()` ρυθμίζει το πόσο διαφανές ή αδιαφανές εμφανίζεται το υδατογράφημα, δέχοντας τιμές από 0 (πλήρως διαφανές) έως 1 (πλήρως αδιαφανές).  
 
 #### Συμβουλές αντιμετώπισης προβλημάτων
-- • Βεβαιωθείτε ότι το αρχείο εικόνας είναι προσβάσιμο και σε υποστηριζόμενη μορφή (PNG, JPEG, BMP, GIF).
-- • Μεγάλες εικόνες μπορεί να αυξήσουν το χρόνο επεξεργασίας· εξετάστε το ενδεχόμενο αλλαγής μεγέθους τους σε μέγιστο 300 KB πριν την εφαρμογή.
+- Επαληθεύστε ότι η διαδρομή του εγγράφου είναι σωστή για να αποφύγετε σφάλματα *file not found*.  
+- Βεβαιωθείτε ότι η απαιτούμενη γραμματοσειρά (π.χ., Arial) είναι εγκατεστημένη στο σύστημα; διαφορετικά, η βιβλιοθήκη θα χρησιμοποιήσει προεπιλεγμένη γραμματοσειρά.
 
-## Πώς να προσθέσετε υδατογράφημα κειμένου java
+### Προσθήκη υδατογραφημάτων εικόνας
 
-Φορτώστε το έγγραφο-στόχο με `Watermarker`, δημιουργήστε ένα αντικείμενο `TextWatermark`, ρυθμίστε τις οπτικές του ιδιότητες και καλέστε `add()` στο `Watermarker`. Τέλος, καλέστε `save()` για να γράψετε το αρχείο με υδατογράφημα. Ολόκληρη αυτή η ροή εργασίας μπορεί να ολοκληρωθεί σε λιγότερες από δέκα γραμμές κώδικα Java και λειτουργεί για PDF, DOCX, PPTX και μορφές εικόνας.
+**Επισκόπηση:**  
+Τα υδατογραφήματα εικόνας μπορούν να προσθέσουν ένα επιπλέον επίπεδο προστασίας ενσωματώνοντας λογότυπα ή προσαρμοσμένες εικόνες σε έγγραφα. Αυτή η ενότητα σας καθοδηγεί στη διαδικασία προσθήκης υδατογραφημάτων βασισμένων σε εικόνα.
 
-### Βήμα‑βήμα περιήγηση
-
-1. **Instantiate the watermarker** – δείξτε το στο αρχείο προέλευσης.
-2. **Create the text watermark** – καθορίστε τη συμβολοσειρά, τη γραμματοσειρά, το μέγεθος και το χρώμα.
-3. **Adjust opacity and rotation** – χρησιμοποιήστε `setOpacity()` και `setRotationAngle()` για οπτικό αποτέλεσμα.
-4. **Add the watermark** – αποφασίστε αν θα το εφαρμόσετε σε όλες τις σελίδες ή σε υποσύνολο.
-5. **Save the result** – επιλέξτε διαδρομή εξόδου ή ροή.
+#### Βήματα
+1. **Φορτώστε την εικόνα σας** – Προετοιμάστε το αρχείο εικόνας που θα χρησιμοποιηθεί ως υδατογράφημα.  
+2. **Διαμορφώστε τις ιδιότητες του υδατογραφήματος** – Ορίστε ιδιότητες όπως θέση και διαφάνεια.  
+3. **Ενσωματώστε το υδατογράφημα** – Προσθέστε το υδατογράφημα εικόνας στο έγγραφό σας.  
 
 ```java
 import com.groupdocs.watermark.Watermarker;
@@ -297,61 +272,54 @@ public class AddImageWatermark {
 }
 ```
 
-> **Γιατί είναι σημαντικό:** Με κεντρικοποίηση της λογικής υδατογράφησης σε μια επαναχρησιμοποιήσιμη μέθοδο, μπορείτε να την ενσωματώσετε σε εργασίες επεξεργασίας παρτίδων, REST API ή αγωγούς δημιουργίας εγγράφων με ελάχιστη διπλοεγγραφή κώδικα.
+**Παράμετροι & σκοπός**  
+- `ImageWatermark` είναι η κλάση που αντιπροσωπεύει την επικάλυψη εικόνας με επιλογές κλιμάκωσης, περιστροφής και τοποθέτησης.  
+- `setOpacity()` λειτουργεί με τον ίδιο τρόπο όπως στα υδατογραφήματα κειμένου, επιτρέποντάς σας να δημιουργήσετε διακριτή ή έντονη επωνυμία.  
 
-## Πώς να βάλτε υδατογράφημα σε PDF σε Java
+#### Συμβουλές αντιμετώπισης προβλημάτων
+- Επιβεβαιώστε ότι η διαδρομή της εικόνας είναι σωστή και το αρχείο είναι προσβάσιμο από τη διαδικασία Java.  
+- Εάν η εικόνα δεν εμφανίζεται, ελέγξτε τις διαστάσεις της και βεβαιωθείτε ότι η τιμή διαφάνειας δεν είναι ορισμένη σε 0.
 
-Φορτώστε ένα PDF με `Watermarker`, δημιουργήστε είτε ένα `TextWatermark` είτε ένα `ImageWatermark`, ρυθμίστε τις επιλογές εύρους σελίδων και καλέστε `save()` για να παράγετε ένα νέο PDF που διατηρεί το αρχικό περιεχόμενο ενώ εμφανίζει το υδατογράφημα σε κάθε σελίδα. Η βιβλιοθήκη μεταδίδει (streams) τις σελίδες, έτσι ακόμη και ένα PDF 300 σελίδων επεξεργάζεται χωρίς να εξαντλεί τη μνήμη heap.
+## Πρακτικές εφαρμογές
 
-Το PageLoadingMode ελέγχει πώς φορτώνονται οι σελίδες PDF, με τη λειτουργία Stream να φορτώνει τις σελίδες κατά απαίτηση.  
-Το PdfSaveOptions σας επιτρέπει να καθορίσετε παραμέτρους αποθήκευσης PDF όπως το επίπεδο συμμόρφωσης.
+Το GroupDocs.Watermark μπορεί να χρησιμοποιηθεί σε μια ποικιλία πραγματικών σεναρίων:
 
-### Πρακτικές παρατηρήσεις
+1. **Document protection** – Ασφαλίστε ευαίσθητα PDF με λογότυπα εταιρείας ή ειδοποιήσεις εμπιστευτικότητας πριν τα μοιραστείτε εξωτερικά.  
+2. **Image copyrighting** – Ενσωματώστε πληροφορίες πνευματικών δικαιωμάτων σε εικόνες για να αποτρέψετε μη εξουσιοδοτημένη χρήση.  
+3. **Educational material** – Προσθέστε υδατογραφήματα σε ψηφιακά βιβλία ή σημειώσεις διαλέξεων για να αποτρέψετε τη διανομή χωρίς άδεια.  
+4. **Marketing materials** – Προστατέψτε φυλλάδια και παρουσιάσεις ενσωματώνοντας στοιχεία επωνυμίας ως υδατογραφήματα.  
 
-- **Performance:** Για PDF μεγαλύτερα από 100 MB, ενεργοποιήστε `setPageLoadingMode(PageLoadingMode.Stream)` για να διατηρήσετε τη χρήση μνήμης κάτω από 200 MB.
-- **Compliance:** Χρησιμοποιήστε `PdfSaveOptions` για να διασφαλίσετε ότι η έξοδος συμμορφώνεται με PDF/A‑1b εάν απαιτούνται πρότυπα αρχειοθέτησης.
-- **Security:** Μπορείτε να συνδυάσετε την υδατογράφημα με κρυπτογράφηση καλώντας `setPassword()` στις επιλογές αποθήκευσης.
-
-## Συχνά προβλήματα και λύσεις
-
-| Πρόβλημα | Αιτία | Λύση |
-|----------|-------|------|
-| Υδατογράφημα δεν είναι ορατό | Η διαφάνεια είναι πολύ χαμηλή ή το χρώμα ταιριάζει με το φόντο | Αυξήστε τη διαφάνεια σε ≥ 0.4 και επιλέξτε αντίθετο χρώμα |
-| Το κείμενο εμφανίζεται παραμορφωμένο | Η γραμματοσειρά δεν είναι ενσωματωμένη ή λείπει στον διακομιστή | Χρησιμοποιήστε `setFont(new Font("Arial", FontStyle.BOLD, 36))` και ενσωματώστε τη γραμματοσειρά |
-| Σφάλμα έλλειψης μνήμης σε μεγάλα PDF | Η προεπιλεγμένη φόρτωση σελίδων φορτώνει ολόκληρο το έγγραφο | Μεταβείτε σε λειτουργία streaming όπως περιγράφηκε παραπάνω |
-| Η εικόνα υδατογραφήματος είναι τεντωμένη | Οι αρχικές διαστάσεις της εικόνας υπερβαίνουν το μέγεθος της σελίδας | Αλλάξτε το μέγεθος της εικόνας πριν δημιουργήσετε `ImageWatermark` ή ορίστε `setScaleFactor(0.5)` |
+Η ενσωμάτωση με άλλα συστήματα, όπως πλατφόρμες CMS ή λύσεις διαχείρισης εγγράφων, μπορεί να ενισχύσει περαιτέρω τα μέτρα ασφαλείας στα ψηφιακά σας περιουσιακά στοιχεία.
 
 ## Συχνές ερωτήσεις
 
-**Q: Μπορώ να προσθέσω πολλαπλά υδατογραφήματα στο ίδιο έγγραφο;**  
-A: Ναι, μπορείτε να καλέσετε `add()` επανειλημμένα με διαφορετικά `TextWatermark` ή `ImageWatermark` πριν την αποθήκευση.
+**Q: Μπορώ να προσθέσω πολλαπλά υδατογραφήματα στο ίδιο έγγραφο χρησιμοποιώντας το GroupDocs.Watermark;**  
+A: Ναι, μπορείτε να προσθέσετε πολλά υδατογραφήματα—κείμενο και/ή εικόνες—καλώντας τη μέθοδο `add()` πολλές φορές πριν αποθηκεύσετε.
 
-**Q: Είναι δυνατόν να αφαιρέσετε ένα υπάρχον υδατογράφημα;**  
-A: Το GroupDocs.Watermark εστιάζει στην προσθήκη υδατογραφημάτων· η αφαίρεση απαιτεί είτε την επαναδημιουργία του εγγράφου χωρίς την επικάλυψη είτε τη χρήση ενός εξειδικευμένου εργαλείου εξαγωγής.
+**Q: Είναι δυνατόν να αφαιρέσετε υπάρχοντα υδατογραφήματα από ένα έγγραφο με το GroupDocs.Watermark;**  
+A: Το GroupDocs.Watermark εστιάζει κυρίως στην προσθήκη υδατογραφημάτων. Για να αφαιρέσετε ή να εξάγετε υπάρχοντα υδατογραφήματα, θα χρειαστείτε πιο προχωρημένες τεχνικές ή χειροκίνητη επεξεργασία, ανάλογα με τον τύπο του εγγράφου.
 
-**Q: Υποστηρίζει η βιβλιοθήκη υδατογράφημα φύλλων Excel;**  
-A: Απόλυτα. Μορφές όπως XLSX, XLS και CSV υποστηρίζονται, και τα υδατογραφήματα εφαρμόζονται σε κάθε εκτυπώσιμο φύλλο.
+**Q: Υποστηρίζει το GroupDocs.Watermark υδατογράφημα για όλους τους τύπους αρχείων;**  
+A: Υποστηρίζει πάνω από 30 δημοφιλείς μορφές, συμπεριλαμβανομένων των PDF, DOCX, XLSX, PPTX, PNG, JPEG και TIFF. Πάντα να ελέγχετε την πιο πρόσφατη τεκμηρίωση για τυχόν νέες προσθήκες μορφών.
 
-**Q: Πώς να εφαρμόσω υδατογράφημα μόνο σε περιττές σελίδες;**  
-PageOptions καθορίζει τις σελίδες-στόχο για ένα υδατογράφημα.  
-PageNumberSelection ορίζει κριτήρια όπως Odd, Even ή συγκεκριμένους αριθμούς σελίδων.  
-A: Χρησιμοποιήστε `watermarker.add(watermark, new PageOptions(PageNumberSelection.Odd))` για να στοχεύσετε αποκλειστικά τις περιττές σελίδες.
+**Q: Μπορώ να αυτοματοποιήσω την τοποθέτηση και το στυλ του υδατογραφήματος βάσει της διάταξης ή του περιεχομένου της σελίδας;**  
+A: Ναι, μπορείτε προγραμματιστικά να ελέγχετε τη θέση, το μέγεθος και το στυλ του υδατογραφήματος βάσει της λογικής σας, όπως διαστάσεις σελίδας ή περιοχές περιεχομένου.
 
-**Q: Μπορώ να αυτοματοποιήσω την τοποθέτηση υδατογραφήματος βάσει του μεγέθους της σελίδας;**  
-A: Ναι, ανακτήστε `PageInfo` από το `Watermarker` και υπολογίστε τις συντεταγμένες δυναμικά πριν καλέσετε `add()`.
+**Q: Υπάρχει τρόπος να εφαρμόσετε διαφανή ή ημιδιαφανή υδατογραφήματα στο GroupDocs.Watermark;**  
+A: Απόλυτα. Χρησιμοποιήστε τη μέθοδο `setOpacity()` για να ρυθμίσετε τα επίπεδα διαφάνειας, επιτρέποντας ημιδιαφανή υδατογραφήματα για διακριτή προστασία.
 
-## Συμπέρασμα
+## Συμπέρασμα  
 
-Η εξοικείωση με **add text watermark java** μέσω του GroupDocs.Watermark σας εξοπλίζει για την προστασία PDF, αρχείων Word, λογιστικών φύλλων και εικόνων σε μεγάλη κλίμακα. Ακολουθώντας τα βήματα εγκατάστασης, εκμεταλλευόμενοι το ευέλικτο API και εφαρμόζοντας τις παραπάνω συμβουλές απόδοσης, μπορείτε να ενσωματώσετε branding, ειδοποιήσεις εμπιστευτικότητας ή δηλώσεις πνευματικών δικαιωμάτων αξιόπιστα σε όλες τις κύριες μορφές εγγράφων. Ενσωματώστε τα επαναχρησιμοποιήσιμα αποσπάσματα κώδικα στις μικροϋπηρεσίες, εργασίες παρτίδων ή web endpoints για αυτοματοποίηση της προστασίας εγγράφων σε όλη την οργάνωσή σας.
+Η εξοικείωση με το GroupDocs.Watermark σε Java σας δίνει τη δυνατότητα να προστατεύετε και να επωνυμοποιείτε εύκολα τα ψηφιακά σας έγγραφα και εικόνες. Προσαρμόζοντας υδατογραφήματα κειμένου και εικόνας, μπορείτε να ενισχύσετε την ασφάλεια, να αποτρέψετε μη εξουσιοδοτημένη χρήση και να ενισχύσετε την επωνυμία σας απρόσκοπτα μέσα στις εφαρμογές σας.
 
 ---
 
-**Last Updated:** 2026-12-10  
-**Tested With:** GroupDocs.Watermark 24.11 for Java  
-**Author:** GroupDocs
+**Τελευταία ενημέρωση:** 2026-09-26  
+**Δοκιμάστηκε με:** GroupDocs.Watermark 24.11 for Java  
+**Συγγραφέας:** GroupDocs
 
-## Σχετικά Μαθήματα
+## Σχετικά Σεμινάρια
 
-- [Πώς να προσθέσετε υδατογραφήματα κειμένου σε εικόνες χρησιμοποιώντας το GroupDocs.Watermark για Java](/watermark/java/text-watermarks/add-text-watermarks-images-groupdocs-watermark-java/)
-- [Προσθήκη και κλείδωμα υδατογραφημάτων κειμένου σε έγγραφα Word χρησιμοποιώντας Java: Ένας ολοκληρωμένος οδηγός με το GroupDocs.Watermark](/watermark/java/word-processing-document-watermarking/add-lock-text-watermark-word-java-groupdocs/)
-- [Δημιουργία προεπισκοπήσεων εγγράφων χρησιμοποιώντας το GroupDocs.Watermark σε Java - Προχωρημένος οδηγός](/watermark/java/advanced-features/groupdocs-watermark-java-document-previews/)
+- [Οδηγός Υδατογράφησης Java: Ασφάλεια Εγγράφων με το GroupDocs.Watermark API](/watermark/java/getting-started/java-watermark-groupdocs-guide/)
+- [Προηγμένα Σεμινάρια Χαρακτηριστικών Υδατογράφησης για το GroupDocs.Watermark Java](/watermark/java/advanced-features/)
+- [Πώς να Προσθέσετε Υδατογράφημα Κειμένου σε PDF Χρησιμοποιώντας το GroupDocs.Watermark για Java: Οδηγός Βήμα-Βήμα](/watermark/java/pdf-document-watermarking/add-text-watermark-pdf-groupdocs-java/)

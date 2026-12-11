@@ -1,51 +1,37 @@
 ---
-additionalTitle: GroupDocs API References for Document Watermarking
-date: 2026-12-10
-description: Aprenda a implementar document watermarking com GroupDocs.Watermark para
-  .NET e Java, cobrindo text, image e QR code watermarks, batch processing e removal.
+additionalTitle: GroupDocs API references for document watermarking
+date: 2026-09-21
+description: A marca d'água em documentos com GroupDocs.Watermark permite proteger
+  e personalizar PDFs, Word, Excel, PowerPoint e imagens usando uma única API. Aprenda
+  tutoriais passo a passo para .NET e Java.
 is_root: true
 keywords:
 - document watermarking with GroupDocs.Watermark
-- GroupDocs.Watermark .NET tutorial
-- GroupDocs.Watermark Java tutorial
-lastmod: 2026-12-10
-linktitle: Tutoriais e Exemplos do GroupDocs.Watermark
-og_description: Descubra como implementar document watermarking com GroupDocs.Watermark
-  para .NET e Java, incluindo text, image, QR code watermarks, batch processing e
-  removal em um guia conciso.
-og_image_alt: Screenshot of GroupDocs.Watermark API adding watermarks to documents
-og_title: Como adicionar marcas d'água em documentos com GroupDocs.Watermark
+- digital branding
+- watermark removal
+- .NET watermarking
+- Java watermarking
+lastmod: 2026-09-21
+linktitle: Tutoriais e exemplos do GroupDocs.Watermark
+og_description: A marca d'água em documentos com GroupDocs.Watermark oferece proteção
+  e personalização em múltiplos formatos. Explore tutoriais .NET e Java, suporte a
+  formatos e recursos avançados neste guia.
+og_image_alt: Screenshot of GroupDocs.Watermark API adding a watermark to a PDF document
+og_title: Marca d'água em documentos com GroupDocs.Watermark – guia abrangente
 schemas:
 - author: GroupDocs
-  dateModified: '2026-12-10'
-  description: Learn how to implement document watermarking with GroupDocs.Watermark
-    for .NET and Java, covering text, image, and QR code watermarks, batch processing,
-    and removal.
-  headline: How to add document watermarks with GroupDocs.Watermark
+  dateModified: '2026-09-21'
+  description: Document watermarking with GroupDocs.Watermark lets you protect and
+    brand PDFs, Word, Excel, PowerPoint, and images using a single API. Learn step‑by‑step
+    tutorials for .NET and Java.
+  headline: Complete guide to document watermarking with GroupDocs.Watermark
   type: TechArticle
-- questions:
-  - answer: Yes, the SDK is fully stateless and works in containers, Azure Functions,
-      AWS Lambda, and other serverless environments.
-    question: Can I use GroupDocs.Watermark in a cloud‑native microservice?
-  - answer: Absolutely. You can open a protected PDF by supplying the password to
-      the `Watermarker` constructor, then add or remove watermarks as usual.
-    question: Does the library support password‑protected PDFs?
-  - answer: Removal strips only the watermark objects; the rest of the file remains
-      unchanged, so size impact is typically negligible (<2 KB per page).
-    question: How does watermark removal affect file size?
-  - answer: Technically no—each page can host multiple watermarks, but for readability
-      we recommend no more than three per page.
-    question: Is there a limit to the number of watermarks per document?
-  - answer: .NET Framework 4.5+, .NET Core 3.1+, .NET 5/6, and Java 8+ through Java
-      17 are fully supported.
-    question: What versions of .NET and Java are supported?
-  type: FAQPage
 tags:
 - document watermarking
 - GroupDocs.Watermark
-- .NET watermarking
-- Java watermarking
-title: Como adicionar marcas d'água em documentos com GroupDocs.Watermark
+- .NET
+- Java
+title: Guia completo de marca d'água em documentos com GroupDocs.Watermark
 type: docs
 url: /pt/
 weight: 11
@@ -53,113 +39,101 @@ weight: 11
 
 # Guia completo de marca d'água em documentos com GroupDocs.Watermark
 
-Marca d'água em documentos com GroupDocs.Watermark permite incorporar branding, avisos de direitos autorais ou marcadores de confidencialidade diretamente em uma ampla variedade de tipos de arquivo. Seja construindo um serviço .NET que processa faturas ou um aplicativo web Java que protege contratos enviados, a API oferece controle granular sobre texto, imagem, QR‑code e até marcas d'água invisíveis. Neste guia você descobrirá como adicionar, pesquisar, modificar e remover marcas d'água de forma eficiente, e verá por que a biblioteca é confiada por empresas que lidam com milhões de documentos por mês.
+GroupDocs.Watermark permite **document watermarking with GroupDocs.Watermark** nos tipos de arquivo mais comuns, oferecendo uma API única e consistente para proteger conteúdo confidencial e reforçar a identidade da marca. Seja você desenvolvendo um utilitário de desktop, um serviço em nuvem ou um fluxo de trabalho empresarial, este guia mostra como adicionar, pesquisar, modificar e remover marcas d'água de forma eficiente.
 
-## Respostas rápidas
-- **Quais plataformas são suportadas?** Both .NET (Framework, .NET Core, .NET 5/6) and Java (8+).  
-- **Posso aplicar marca d'água em PDFs e arquivos Office com o mesmo código?** Yes – a single API handles PDF, Word, Excel, PowerPoint, images, Visio, and email formats.  
-- **É possível processamento em lote?** Absolutely; the SDK processes folders or collections without loading each file fully into memory.  
-- **Preciso de licença para desenvolvimento?** A free trial works for evaluation; a commercial license is required for production use.  
-- **E quanto ao desempenho em documentos grandes?** The library can watermark a 300‑page PDF in under 2 seconds on a typical server.
+## Visão geral do GroupDocs.Watermark para segurança e branding de documentos
+
+GroupDocs.Watermark fornece soluções poderosas de segurança e branding de documentos para desenvolvedores que trabalham com diversos formatos de documentos. Nossa API abrangente permite adicionar marcas d'água de texto e imagem a documentos, pesquisar e remover marcas d'água existentes e implementar recursos avançados de segurança. Seja para proteger documentos confidenciais, estabelecer a identidade da marca ou adicionar avisos de direitos autorais, o GroupDocs.Watermark entrega resultados profissionais por meio de APIs intuitivas para as plataformas .NET e Java.
+
+**Definição:** *GroupDocs.Watermark é um SDK multiplataforma que permite aplicar, localizar e excluir marcas d'água programaticamente em mais de 50 formatos de documentos, imagens e apresentações.*  
+
+### benefícios quantificados
+
+- Suporta **mais de 50 formatos de entrada e saída** incluindo PDF, DOCX, XLSX, PPTX, PNG, JPEG e SVG.  
+- Pode processar **arquivos com centenas de páginas sem carregar o documento inteiro na memória**, reduzindo o uso de RAM em até 70 %.  
+- Executa **operações em lote em milhares de arquivos** em paralelo, alcançando até 3× mais rapidez em comparação com ferramentas manuais.  
 
 ## O que é marca d'água em documentos com GroupDocs.Watermark?
-Document watermarking with GroupDocs.Watermark is the process of programmatically embedding visible or invisible markers into digital files to convey ownership, confidentiality, or branding information. The SDK injects these markers directly into the file structure, ensuring they persist after conversion, printing, or sharing.
 
-## Por que usar GroupDocs.Watermark para marca d'água em documentos?
-GroupDocs.Watermark supports **50+ input and output formats** – including PDF, DOCX, XLSX, PPTX, JPEG, PNG, and MSG – and can process multi‑hundred‑page files without loading the entire document into memory. Its batch engine can watermark **10,000+ files per hour** on a standard 8‑core server, while built‑in tamper‑proof options make watermarks resistant to removal. These quantified capabilities make the library a reliable choice for high‑volume enterprise workflows.
+A marca d'água em documentos com GroupDocs.Watermark permite incorporar marcas visíveis ou invisíveis — texto, logotipos, códigos QR ou assinaturas — diretamente no fluxo de conteúdo de um arquivo. A marca d'água torna‑se parte do documento, viajando com o arquivo onde quer que ele seja copiado ou impresso, ajudando a impor confidencialidade e consistência da marca.
 
-## Pré-requisitos
-- A valid GroupDocs.Watermark license (trial works for testing).  
-- .NET 6 SDK or Java 11+ installed on your development machine.  
-- Basic familiarity with C# or Java syntax, depending on your target platform.  
+## Por que escolher o GroupDocs.Watermark para marca d'água em documentos?
 
-## Como adicionar uma marca d'água de texto usando GroupDocs.Watermark em .NET?
-Load the target document with the `Watermarker` class, which is the entry point for loading, editing, and saving documents in the SDK. Create a `TextWatermark` object—a representation of a textual watermark that lets you set font, size, color, and rotation. Configure its appearance, call `Add`, and the SDK applies the watermark to every page and saves the result in a single operation.
+Você pode proteger PDFs, arquivos Word, planilhas Excel, apresentações PowerPoint, imagens e até diagramas Visio usando a mesma superfície de API. O SDK oferece **locked watermarks** que resistem à remoção, **transparent overlays** que não interferem na legibilidade e **metadata‑driven placement** que posiciona as marcas com base no tamanho da página, rotação ou coordenadas personalizadas.
 
-## Como adicionar uma marca d'água de imagem usando GroupDocs.Watermark em Java?
-Instantiate the `Watermarker` class, which serves as the primary entry point for loading and saving documents in the Java SDK. Construct an `ImageWatermark` object—a visual watermark created from PNG or JPEG that lets you set rotation, opacity, and scaling. Set the properties and invoke `add`; the API scales the image to fit each page while preserving aspect ratio, applying the watermark in one step.
+## Como começar a usar marca d'água em documentos com GroupDocs.Watermark?
 
+Comece instalando o pacote NuGet (`GroupDocs.Watermark`) para .NET ou o artefato Maven para Java, depois crie um objeto `Watermark`. `Watermark` é a classe principal que representa uma marca d'água e fornece métodos para configurar e aplicá‑la a documentos. Carregue seu arquivo de origem, configure a aparência da marca d'água e, finalmente, salve o resultado. Todo o fluxo de trabalho normalmente requer **apenas três linhas de código** para uma marca d'água de texto básica.
+
+## Quais formatos são suportados para marca d'água em documentos?
+
+GroupDocs.Watermark pode adicionar marcas d'água a **PDF, DOCX, DOC, XLSX, XLS, PPTX, PPT, ODT, ODS, ODP, BMP, PNG, JPEG, GIF, TIFF, SVG e Visio (VSDX)**. Também suporta **formatos de email (EML, MSG)** e **arquivos compactados (ZIP)** que contêm documentos suportados, permitindo marcar todo o pacote em uma única chamada.
+
+## Tutoriais do GroupDocs.Watermark para .NET
 {{% alert color="primary" %}}
-Discover how GroupDocs.Watermark for .NET can transform your document security and branding strategy. Our tutorials cover everything from basic watermarking to advanced protection techniques across multiple document formats. Learn to implement watermarks in Word documents, PDFs, Excel spreadsheets, PowerPoint presentations, and more with clear, concise code examples. These step‑by‑step guides help you integrate powerful watermarking capabilities into your .NET applications quickly and efficiently, ensuring your documents remain secure while maintaining brand consistency throughout your organization.
+Descubra como o GroupDocs.Watermark para .NET pode transformar sua estratégia de segurança e branding de documentos. Nossos tutoriais cobrem tudo, desde a marca d'água básica até técnicas avançadas de proteção em múltiplos formatos de documentos. Aprenda a implementar marcas d'água em documentos Word, PDFs, planilhas Excel, apresentações PowerPoint e muito mais com exemplos de código claros e concisos. Esses guias passo a passo ajudam você a integrar recursos poderosos de marca d'água em suas aplicações .NET de forma rápida e eficiente, garantindo que seus documentos permaneçam seguros enquanto mantêm a consistência da marca em toda a organização.
 {{% /alert %}}
 
-### Tutoriais essenciais de marca d'água .NET
+### Tutoriais essenciais de marca d'água em .NET
 
-- [Começando](./net/getting-started/) - Configuração inicial, instalação e guias de licenciamento
-- [Carregamento e Salvamento de Documentos](./net/document-loading-saving/) - Técnicas eficientes para manipular documentos
-- [Marcas d'água de Texto](./net/text-watermarks/) - Adicione marcas d'água baseadas em texto personalizáveis com opções de formatação
-- [Marcas d'água de Imagem](./net/image-watermarks/) - Implemente marcas d'água de logotipo e elementos de branding visual
-- [Marca d'água em Documentos PDF](./net/pdf-document-watermarking/) - Técnicas especializadas para segurança de PDF
-- [Marca d'água em Documentos de Processamento de Texto](./net/word-processing-document-watermarking/) - Estratégias de proteção de documentos Microsoft Word
-- [Marca d'água em Documentos de Apresentação](./net/presentation-document-watermarking/) - Soluções de segurança para slides PowerPoint
-- [Marca d'água em Documentos de Planilha](./net/spreadsheet-document-watermarking/) - Métodos de branding para documentos Excel
-- [Marca d'água em Documentos de Email](./net/email-document-watermarking/) - Proteja anexos e conteúdo de email
-- [Marca d'água em Documentos de Diagrama](./net/diagram-document-watermarking/) - Proteção de arquivos Visio e diagramas
-- [Busca e Modificação de Marca d'água](./net/watermark-search-modification/) - Encontre e atualize marcas d'água existentes
-- [Remoção de Marca d'água](./net/watermark-removal/) - Limpe marcas d'água indesejadas ou desatualizadas
-- [Recursos Avançados](./net/advanced-features/) - Técnicas de proteção especializadas e visualização de documentos
-- [Informações do Documento](./net/document-information/) - Extraia metadados para marca d'água inteligente
-- [Licenciamento e Configuração](./net/licensing-configuration/) - Configuração adequada para ambientes de produção
+- [Começando](./net/getting-started/) - Guias de configuração inicial, instalação e licenciamento  
+- [Carregamento e Salvamento de Documentos](./net/document-loading-saving/) - Técnicas eficientes para manipular documentos  
+- [Marcas d'água de Texto](./net/text-watermarks/) - Adicione marcas d'água baseadas em texto personalizáveis com opções de formatação  
+- [Marcas d'água de Imagem](./net/image-watermarks/) - Implemente marcas d'água de logotipo e elementos visuais de branding  
+- [Marca d'água em Documentos PDF](./net/pdf-document-watermarking/) - Técnicas especializadas para segurança de PDFs  
+- [Marca d'água em Documentos de Processamento de Texto](./net/word-processing-document-watermarking/) - Estratégias de proteção para documentos Microsoft Word  
+- [Marca d'água em Documentos de Apresentação](./net/presentation-document-watermarking/) - Soluções de segurança para slides PowerPoint  
+- [Marca d'água em Documentos de Planilha](./net/spreadsheet-document-watermarking/) - Métodos de branding para documentos Excel  
+- [Marca d'água em Documentos de Email](./net/email-document-watermarking/) - Segurança para anexos e conteúdo de email  
+- [Marca d'água em Documentos de Diagrama](./net/diagram-document-watermarking/) - Proteção de arquivos Visio e diagramas  
+- [Busca e Modificação de Marca d'água](./net/watermark-search-modification/) - Encontre e atualize marcas d'água existentes  
+- [Remoção de Marca d'água](./net/watermark-removal/) - Limpe marcas d'água indesejadas ou desatualizadas  
+- [Recursos Avançados](./net/advanced-features/) - Técnicas especializadas de proteção e visualização de documentos  
+- [Informações do Documento](./net/document-information/) - Extraia metadados para marca d'água inteligente  
+- [Licenciamento e Configuração](./net/licensing-configuration/) - Configuração adequada para ambientes de produção  
 
-## Tutoriais GroupDocs.Watermark para Java
+## Tutoriais do GroupDocs.Watermark para Java
 {{% alert color="primary" %}}
-GroupDocs.Watermark for Java empowers developers to implement robust document security and branding across multiple file formats. Our comprehensive Java tutorials demonstrate how to add visible and invisible watermarks, protect sensitive information, and maintain consistent branding in your documents. From simple text watermarks to complex image‑based solutions with positioning and formatting options, our step‑by‑step guides walk you through every aspect of document watermarking. Integrate these professional security features into your Java applications with minimal code and maximum effectiveness.
+GroupDocs.Watermark para Java capacita desenvolvedores a implementar segurança robusta de documentos e branding em múltiplos formatos de arquivo. Nossos tutoriais abrangentes em Java demonstram como adicionar marcas d'água visíveis e invisíveis, proteger informações sensíveis e manter branding consistente em seus documentos. Desde marcas d'água simples de texto até soluções complexas baseadas em imagem com posicionamento e opções de formatação, nossos guias passo a passo orientam você em todos os aspectos da marca d'água em documentos. Integre esses recursos profissionais de segurança em suas aplicações Java com código mínimo e máxima eficácia.
 {{% /alert %}}
 
-### Tutoriais essenciais de marca d'água Java
+### Tutoriais essenciais de marca d'água em Java
 
-- [Começando](./java/getting-started/) - Introdução rápida e configuração para desenvolvedores Java
-- [Carregamento e Salvamento de Documentos](./java/document-loading-saving/) - Manipulação eficiente de documentos em Java
-- [Marcas d'água de Texto](./java/text-watermarks/) - Implemente marcas d'água baseadas em texto com formatação personalizada
-- [Marcas d'água de Imagem](./java/image-watermarks/) - Adicione marcas d'água de logotipo e elementos de branding visual
-- [Marca d'água em Documentos PDF](./java/pdf-document-watermarking/) - Técnicas de marca d'água específicas para PDF
-- [Marca d'água em Documentos de Processamento de Texto](./java/word-processing-document-watermarking/) - Proteja documentos Word de forma eficaz
-- [Marca d'água em Documentos de Apresentação](./java/presentation-document-watermarking/) - Proteção de apresentações PowerPoint
-- [Marca d'água em Documentos de Planilha](./java/spreadsheet-document-watermarking/) - Métodos de segurança para planilhas Excel
-- [Marca d'água em Documentos de Email](./java/email-document-watermarking/) - Segurança de mensagens de email e anexos
-- [Marca d'água em Documentos de Diagrama](./java/diagram-document-watermarking/) - Proteja arquivos Visio e diagramas
-- [Busca e Modificação de Marca d'água](./java/watermark-search-modification/) - Descubra e atualize marcas d'água existentes
-- [Remoção de Marca d'água](./java/watermark-removal/) - Remova marcas d'água indesejadas programaticamente
-- [Recursos Avançados](./java/advanced-features/) - Técnicas aprimoradas de proteção e segurança
-- [Informações do Documento](./java/document-information/) - Analise documentos para marca d'água inteligente
-- [Licenciamento e Configuração](./java/licensing-configuration/) - Implementação em ambientes de produção
+- [Começando](./java/getting-started/) - Introdução rápida e configuração para desenvolvedores Java  
+- [Carregamento e Salvamento de Documentos](./java/document-loading-saving/) - Manipulação eficiente de documentos em Java  
+- [Marcas d'água de Texto](./java/text-watermarks/) - Implemente marcas d'água baseadas em texto com formatação personalizada  
+- [Marcas d'água de Imagem](./java/image-watermarks/) - Adicione marcas d'água de logotipo e elementos visuais de branding  
+- [Marca d'água em Documentos PDF](./java/pdf-document-watermarking/) - Técnicas específicas para marca d'água em PDFs  
+- [Marca d'água em Documentos de Processamento de Texto](./java/word-processing-document-watermarking/) - Proteja documentos Word de forma eficaz  
+- [Marca d'água em Documentos de Apresentação](./java/presentation-document-watermarking/) - Proteção de apresentações PowerPoint  
+- [Marca d'água em Documentos de Planilha](./java/spreadsheet-document-watermarking/) - Métodos de segurança para planilhas Excel  
+- [Marca d'água em Documentos de Email](./java/email-document-watermarking/) - Segurança para mensagens de email e anexos  
+- [Marca d'água em Documentos de Diagrama](./java/diagram-document-watermarking/) - Proteja arquivos Visio e diagramas  
+- [Busca e Modificação de Marca d'água](./java/watermark-search-modification/) - Descubra e atualize marcas d'água existentes  
+- [Remoção de Marca d'água](./java/watermark-removal/) - Remova marcas d'água indesejadas programaticamente  
+- [Recursos Avançados](./java/advanced-features/) - Técnicas aprimoradas de proteção e segurança  
+- [Informações do Documento](./java/document-information/) - Analise documentos para marca d'água inteligente  
+- [Licenciamento e Configuração](./java/licensing-configuration/) - Implementação em ambientes de produção  
 
-## Benefícios de usar GroupDocs.Watermark
+## Benefícios de usar o GroupDocs.Watermark
 
-GroupDocs.Watermark offers numerous advantages for organizations seeking to protect their documents and maintain brand consistency:
+GroupDocs.Watermark oferece inúmeras vantagens para organizações que buscam proteger seus documentos e manter a consistência da marca:
 
-1. **Comprehensive format support** – Apply watermarks to Word, Excel, PowerPoint, PDF, images, and more using a single API.  
-2. **Multiple watermark types** – Add text, images, logos, signatures, or QR codes as watermarks.  
-3. **Advanced positioning** – Precisely control watermark placement, rotation, transparency, and size.  
-4. **Tamper protection** – Create locked watermarks that resist unauthorized removal.  
-5. **Batch processing** – Apply watermarks to multiple documents efficiently.  
-6. **Watermark management** – Search, modify, or remove existing watermarks.  
-7. **Cross‑platform compatibility** – Identical APIs for both .NET and Java platforms.  
-8. **Extensive documentation** – Comprehensive guides and code examples for rapid implementation.
+1. **Suporte abrangente a formatos** – Aplique marcas d'água em Word, Excel, PowerPoint, PDF, imagens e mais usando uma única API.  
+2. **Vários tipos de marca d'água** – Adicione texto, imagens, logotipos, assinaturas ou códigos QR como marcas d'água.  
+3. **Posicionamento avançado** – Controle com precisão a colocação, rotação, transparência e tamanho da marca d'água.  
+4. **Proteção contra adulteração** – Crie marcas d'água bloqueadas que resistem à remoção não autorizada.  
+5. **Processamento em lote** – Aplique marcas d'água em vários documentos de forma eficiente.  
+6. **Gerenciamento de marcas d'água** – Pesquise, modifique ou remova marcas d'água existentes.  
+7. **Compatibilidade multiplataforma** – APIs idênticas para as plataformas .NET e Java.  
+8. **Documentação extensa** – Guias abrangentes e exemplos de código para implementação rápida.  
 
-Whether you need to add confidentiality notices to legal documents, brand marketing materials with logos, or protect intellectual property with copyright notices, GroupDocs.Watermark provides all the tools you need to implement professional document security and branding solutions.
+Seja para adicionar avisos de confidencialidade a documentos legais, material de marketing com logotipos ou proteger propriedade intelectual com avisos de direitos autorais, o GroupDocs.Watermark fornece todas as ferramentas necessárias para implementar soluções profissionais de segurança e branding de documentos.
 
-Start exploring our tutorials today to harness the full power of GroupDocs.Watermark in your applications!
-
-## Perguntas frequentes
-
-**Q: Can I use GroupDocs.Watermark in a cloud‑native microservice?**  
-A: Yes, the SDK is fully stateless and works in containers, Azure Functions, AWS Lambda, and other serverless environments.
-
-**Q: Does the library support password‑protected PDFs?**  
-A: Absolutely. You can open a protected PDF by supplying the password to the `Watermarker` constructor, then add or remove watermarks as usual.
-
-**Q: How does watermark removal affect file size?**  
-A: Removal strips only the watermark objects; the rest of the file remains unchanged, so size impact is typically negligible (<2 KB per page).
-
-**Q: Is there a limit to the number of watermarks per document?**  
-A: Technically no—each page can host multiple watermarks, but for readability we recommend no more than three per page.
-
-**Q: What versions of .NET and Java are supported?**  
-A: .NET Framework 4.5+, .NET Core 3.1+, .NET 5/6, and Java 8+ through Java 17 are fully supported.
+Comece a explorar nossos tutoriais hoje e aproveite todo o poder do GroupDocs.Watermark em suas aplicações!
 
 ---
 
-**Última atualização:** 2026-12-10  
-**Testado com:** GroupDocs.Watermark 23.10 for .NET and 23.10 for Java  
+**Última atualização:** 2026-09-21  
+**Testado com:** GroupDocs.Watermark 23.9 for .NET and 23.9 for Java  
 **Autor:** GroupDocs

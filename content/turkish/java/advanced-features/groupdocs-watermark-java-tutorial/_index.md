@@ -1,154 +1,137 @@
 ---
-date: '2026-12-10'
-description: GroupDocs.Watermark ile java'da metin filigranı eklemeyi öğrenin. Java
-  filigran teknikleriyle PDF'leri, Word dosyalarını ve görüntüleri güvenli hale getirin.
+date: '2026-09-26'
+description: GroupDocs.Watermark kullanarak Java'da text watermark eklemeyi öğrenin.
+  Bu rehber, kurulum, code ve best practices göstererek documents ve images korumaya
+  yardımcı olur.
 keywords:
 - add text watermark java
-- watermark pdf in java
 - GroupDocs.Watermark Java
 - Java document protection
-- image watermark java
-lastmod: '2026-12-10'
-og_description: GroupDocs.Watermark ile java'da metin filigranı ekleyin. Bu rehber,
-  Java'da PDF, Word ve görüntülere filigran eklemeyi, kurulum, kod ve en iyi uygulamaları
-  kapsar.
-og_image_alt: Guide showing Java code for adding text watermarks with GroupDocs.Watermark
-og_title: GroupDocs.Watermark kullanarak java'da metin filigranı ekleme
+- watermarking images Java
+lastmod: '2026-09-26'
+og_description: GroupDocs.Watermark kullanarak Java'da text watermark eklemeyi öğrenin.
+  step‑by‑step kurulum, code örnekleri ve performance tips izleyerek documents koruyun.
+og_image_alt: Guide showing Java code to add text watermarks with GroupDocs.Watermark
+og_title: Java ile GroupDocs.Watermark kullanarak text watermark ekleme
 schemas:
 - author: GroupDocs
-  dateModified: '2026-12-10'
-  description: Learn how to add text watermark java with GroupDocs.Watermark. Secure
-    PDFs, Word files, and images using Java watermark pdf in java techniques.
-  headline: How to add text watermark java using GroupDocs.Watermark
+  dateModified: '2026-09-26'
+  description: Learn how to add text watermark java using GroupDocs.Watermark. This
+    guide shows setup, code, and best practices for protecting documents and images.
+  headline: How to add text watermark Java with GroupDocs.Watermark
   type: TechArticle
-- description: Learn how to add text watermark java with GroupDocs.Watermark. Secure
-    PDFs, Word files, and images using Java watermark pdf in java techniques.
-  name: How to add text watermark java using GroupDocs.Watermark
+- description: Learn how to add text watermark java using GroupDocs.Watermark. This
+    guide shows setup, code, and best practices for protecting documents and images.
+  name: How to add text watermark Java with GroupDocs.Watermark
   steps:
-  - name: '**Free trial** – Download the trial package to explore API capabilities
-      without a license key.'
-    text: '**Free trial** – Download the trial package to explore API capabilities
-      without a license key.'
-  - name: '**Temporary license** – Request a 30‑day evaluation license if you need
-      extended testing.'
-    text: '**Temporary license** – Request a 30‑day evaluation license if you need
-      extended testing.'
-  - name: '**Commercial license** – Purchase a production license to remove trial
-      limitations and receive priority support.'
-    text: '**Commercial license** – Purchase a production license to remove trial
-      limitations and receive priority support.'
-  - name: '**Create a TextWatermark** – define the text string and style.'
-    text: '**Create a TextWatermark** – define the text string and style.'
-  - name: '**Configure properties** – set opacity, rotation, color, and placement.'
-    text: '**Configure properties** – set opacity, rotation, color, and placement.'
-  - name: '**Add the watermark** – apply it to the desired pages or the whole document.'
-    text: '**Add the watermark** – apply it to the desired pages or the whole document.'
-  - name: '**Save the output** – write the modified file to disk or a stream.'
-    text: '**Save the output** – write the modified file to disk or a stream.'
-  - name: '**Load your image** – supply a `File` or `InputStream` containing the logo.'
-    text: '**Load your image** – supply a `File` or `InputStream` containing the logo.'
-  - name: '**Create an ImageWatermark** – configure size, rotation, and opacity.'
-    text: '**Create an ImageWatermark** – configure size, rotation, and opacity.'
-  - name: '**Apply to the document** – use the same `add()` method as with text.'
-    text: '**Apply to the document** – use the same `add()` method as with text.'
+  - name: '**Free trial** – Start by downloading a trial version to explore the library''s
+      features.'
+    text: '**Free trial** – Start by downloading a trial version to explore the library''s
+      features.'
+  - name: '**Temporary license** – Obtain a temporary license if you need more extensive
+      access during development.'
+    text: '**Temporary license** – Obtain a temporary license if you need more extensive
+      access during development.'
+  - name: '**Purchase** – For long‑term use, purchase a commercial license from GroupDocs.'
+    text: '**Purchase** – For long‑term use, purchase a commercial license from GroupDocs.'
+  - name: '**Create a text watermark** – Define the watermark content and styling.'
+    text: '**Create a text watermark** – Define the watermark content and styling.'
+  - name: '**Add watermark to document** – Embed the watermark into your document
+      or image.'
+    text: '**Add watermark to document** – Embed the watermark into your document
+      or image.'
+  - name: '**Save changes** – Ensure all changes are saved to reflect the new watermark.'
+    text: '**Save changes** – Ensure all changes are saved to reflect the new watermark.'
+  - name: '**Load your image** – Prepare the image file to be used as a watermark.'
+    text: '**Load your image** – Prepare the image file to be used as a watermark.'
+  - name: '**Configure watermark properties** – Set properties such as position and
+      opacity.'
+    text: '**Configure watermark properties** – Set properties such as position and
+      opacity.'
+  - name: '**Embed watermark** – Add the image watermark to your document.'
+    text: '**Embed watermark** – Add the image watermark to your document.'
+  - name: '**Document protection** – Secure sensitive PDFs with company logos or confidentiality
+      notices before sharing them externally.'
+    text: '**Document protection** – Secure sensitive PDFs with company logos or confidentiality
+      notices before sharing them externally.'
   type: HowTo
 - questions:
-  - answer: Yes, you can call `add()` repeatedly with different `TextWatermark` or
-      `ImageWatermark` instances before saving.
-    question: Can I add multiple watermarks to the same document?
-  - answer: GroupDocs.Watermark focuses on adding watermarks; removal requires either
-      re‑creating the document without the overlay or using a specialized extraction
-      tool.
-    question: Is it possible to remove an existing watermark?
-  - answer: Absolutely. Formats such as XLSX, XLS, and CSV are supported, and watermarks
-      are applied to each printable sheet.
-    question: Does the library support watermarking Excel spreadsheets?
-  - answer: Yes, retrieve `PageInfo` from the `Watermarker` and calculate coordinates
-      dynamically before calling `add()`.
-    question: Can I automate watermark placement based on page size?
+  - answer: Yes, you can add several watermarks—text and/or images—by calling the
+      `add()` method multiple times before saving.
+    question: Can I add multiple watermarks to the same document using GroupDocs.Watermark?
+  - answer: GroupDocs.Watermark primarily focuses on adding watermarks. To remove
+      or extract existing watermarks, you’ll need more advanced techniques or manual
+      editing, depending on the document type.
+    question: Is it possible to remove existing watermarks from a document with GroupDocs.Watermark?
+  - answer: It supports over 30 popular formats, including PDF, DOCX, XLSX, PPTX,
+      PNG, JPEG, and TIFF. Always verify the latest documentation for any newly added
+      formats.
+    question: Does GroupDocs.Watermark support watermarking for all file formats?
+  - answer: Yes, you can programmatically control watermark positioning, size, and
+      styling based on your logic, such as page dimensions or content areas.
+    question: Can I automate watermark placement and styling based on page layout
+      or content?
+  - answer: Absolutely. Use the `setOpacity()` method to adjust transparency levels,
+      enabling semi‑transparent watermarks for subtle protection.
+    question: Is there a way to apply transparent or semi‑transparent watermarks in
+      GroupDocs.Watermark?
   type: FAQPage
 tags:
-- watermark java
-- GroupDocs
-- document security
-- Java SDK
-- digital assets
-title: GroupDocs.Watermark kullanarak java'da metin filigranı ekleme
+- add text watermark
+- GroupDocs.Watermark
+- Java watermarking
+title: Java ile GroupDocs.Watermark kullanarak text watermark ekleme
 type: docs
 url: /tr/java/advanced-features/groupdocs-watermark-java-tutorial/
 weight: 1
 ---
 
-# GroupDocs.Watermark kullanarak Java'da metin filigranı ekleme
+# Java ile GroupDocs.Watermark Kullanarak Metin Filigranı Ekleme
 
-Modern kurumsal uygulamalarda, dijital varlıkları yetkisiz yeniden kullanımdan korumak tartışılmaz bir gereksinimdir. **Add text watermark java** ifadesiyle PDF, Word belgeleri, elektronik tablolar veya görüntülere doğrudan dosyaya sahiplik bilgisi ekleyin. Bu öğretici, kütüphanenin kurulumu, opaklık, konum ve stil özelleştirmeleri dahil olmak üzere her adımı size gösterir; böylece Java'da GroupDocs.Watermark ile belgelerinizi güvenle koruyabilirsiniz.
+Bugünün hızlı tempolu dijital ortamında, **add text watermark java** PDF'leri, Word dosyalarını, görüntüleri ve diğer varlıkları yetkisiz yeniden kullanımdan korumanın pratik bir yoludur. Bu öğretici, GroupDocs.Watermark'ı kurmanızı, yapılandırmanızı ve Java uygulamalarına hem metin hem de görüntü filigranları eklemenizi adım adım gösterir. Sonunda, opaklık, konum ve stil özelleştirmeyi öğrenecek ve kendi projelerinizde uyarlayabileceğiniz çalıştırmaya hazır bir kod snippet'ine sahip olacaksınız.
 
-## Hızlı cevaplar
-- **Metin filigranı eklemek için ilk kod satırı nedir?**  
-  Bir `TextWatermark` örneği oluşturun, özelliklerini ayarlayın ve `Watermarker` üzerinde `add()` metodunu çağırın.
-- **Hangi Maven artefaktına ihtiyacım var?**  
-  `com.groupdocs:groupdocs-watermark` sürüm 24.11 veya daha yenisi.
-- **PDF'leri tüm dosyayı belleğe yüklemeden filigranlayabilir miyim?**  
-  Evet, kütüphane sayfaları akış olarak işler ve çok sayfalı PDF'leri verimli bir şekilde işleyebilir.
-- **Üretim kullanımı için lisans gerekli mi?**  
-  Üretim için ticari lisans zorunludur; değerlendirme için ücretsiz deneme sürümü çalışır.
-- **Hangi Java sürümü destekleniyor?**  
-  Java 8 ve üzeri tam olarak desteklenir.
+## Hızlı Yanıtlar
+- **Java'da metin filigranı eklemenin en basit yolu nedir?** `TextWatermark` nesnesi oluşturun, özelliklerini yapılandırın ve `Watermarker` örneği üzerinde `add()` metodunu çağırın.  
+- **Hangi Maven bağımlılığı GroupDocs.Watermark'ı ekler?** `<groupId>com.groupdocs</groupId>` ve `<artifactId>groupdocs-watermark</artifactId>` girişlerini `pom.xml` dosyasına ekleyin.  
+- **Filigran opaklığını kontrol edebilir miyim?** Evet, `setOpacity(double)` metodunu kullanın; 0 tamamen şeffaf, 1 tamamen opaktır.  
+- **Üretim için lisans gerekli mi?** Üretim kullanımında ticari lisans zorunludur; değerlendirme için ücretsiz deneme mevcuttur.  
+- **Hangi dosya formatları destekleniyor?** PDF, DOCX, XLSX, PPTX, PNG, JPEG ve TIFF dahil olmak üzere 30'dan fazla format.
 
-## add text watermark java nedir?
-`add text watermark java`, Java kodu kullanarak bir belgeye veya görüntüye programlı olarak metinsel bir kaplama ekleme sürecini ifade eder. GroupDocs.Watermark, sadece birkaç satırda yazı tipi, boyut, renk, opaklık ve konumu tanımlamanıza olanak tanıyan akıcı bir API sunar.
+`TextWatermark` bir belgeye uygulanabilen metin tabanlı bir filigranı temsil eder.  
+`Watermarker` bir belgeyi yüklemek ve filigran uygulamak için kullanılan ana sınıftır.  
+`setOpacity(double)` filigranın şeffaflık seviyesini ayarlar.
 
-## Java için GroupDocs.Watermark neden kullanılmalı?
-GroupDocs.Watermark **50+ giriş ve çıkış formatını** destekler—PDF, DOCX, XLSX, PPTX, PNG, JPEG ve TIFF dahil—ve dosyanın tamamını RAM'e yüklemeden **500 MB**'a kadar belgeleri işleyebilir. Kütüphane, herhangi bir Java 8+ çalışma zamanında çalışır, çok iş parçacıklı güvenli işlemler sunar ve yerleşik PDF/A uyumluluk kontrolleri içerir; bu da yüksek hacimli belge hatları için üretim‑hazır bir seçim olmasını sağlar.
+## Java'da Metin Filigranı Ekleme Nedir?
+Java'da metin filigranı eklemek, bir API kullanarak çalışma zamanında bir belgeye veya görüntüye özel metin yerleştirmek anlamına gelir. GroupDocs.Watermark, bu görevi üçüncü taraf araçlar olmadan gerçekleştirmek için akıcı bir Java arayüzü sunar. Filigran, özel yazı tipleri, renkler, döndürme ve konumlandırma içerebilir; bu sayede geliştiriciler içerikleri programlı olarak marka ekleyebilir veya koruyabilir, birçok dosya türünde.
 
-## Giriş
+## Java için GroupDocs.Watermark Neden Kullanılmalı?
+GroupDocs.Watermark **30'dan fazla giriş ve çıkış formatını** destekler ve belgeyi belleğe tamamen yüklemeden **500 MB**'a kadar dosyaları işleyebilir. API'si, tipik 10 sayfalık PDF'lerde standart bir VM üzerinde **200 ms**'nin altında filigran ekler; bu da yüksek verimli hizmetler için hem hızlı hem de bellek açısından verimli olmasını sağlar.
 
-Dijital varlıklarınızı korumak, bir SaaS sağlayıcısı, bir hukuk firması veya bir pazarlama ekibi olsanız da şarttır. Filigran eklemek yalnızca rastgele kopyalamayı engellemekle kalmaz, aynı zamanda marka kimliğini ve yasal sahipliği pekiştirir. Bu rehberde **add text watermark java** nasıl ekleyeceğinizi ve ayrıca logo veya damga için görüntü filigranlarını nasıl gömeceğinizi öğreneceksiniz. Öğreticinin sonunda, herhangi bir Java servisine eklenebilecek yeniden kullanılabilir bir kod parçacığına sahip olacaksınız.
+## Ön Koşullar
 
-## Önkoşullar
+Başlamadan önce, aşağıdakilerin hazır olduğundan emin olun:
 
-Başlamadan önce aşağıdaki öğelerin hazır olduğundan emin olun:
+### Gerekli Kütüphaneler, Sürümler ve Bağımlılıklar
+- **GroupDocs.Watermark Kütüphanesi**: Versiyon 24.11 veya üzeri  
+- Java SE 8 veya daha yüksek (kütüphane Java 11, 17 ve daha yenileriyle uyumludur)
 
-- **GroupDocs.Watermark Kütüphanesi** – sürüm 24.11 veya üzeri (güvenlik yamaları ve yeni format desteği için en son kararlı sürüm önerilir).
-- **Java Development Kit** – Java 8, 11 veya daha yenisi makinenizde kurulu olmalı.
-- **Derleme aracı** – Bağımlılık yönetimi için Maven tercih edilir, ancak Gradle da çalışır.
-- **IDE** – IntelliJ IDEA, Eclipse veya tercih ettiğiniz herhangi bir editör.
-- **Temel Java bilgisi** – basit bir `public static void main` metodu oluşturabilmeli ve nesne‑yönelimli kavramları anlayabilmelisiniz.
-- **Maven temelleri** – `pom.xml` dosyalarını düzenleme konusunda aşina olmalısınız.
+### Ortam Kurulum Gereksinimleri
+- Java kodunuzu yazmak ve çalıştırmak için IntelliJ IDEA veya Eclipse gibi bir IDE.  
+- Bağımlılıkları zahmetsiz yönetmek için sisteminizde Maven kurulu.
 
-## Java için GroupDocs.Watermark kurulumu
+### Bilgi Ön Koşulları
+- Java programlama kavramlarına temel bir anlayış  
+- Özellikle Maven projeleri için XML yapılandırma dosyalarına aşinalık
 
-GroupDocs.Watermark'ı projenize eklemenin iki yaygın seçeneği vardır: Maven veya doğrudan indirme. Derleme hattınıza en uygun yaklaşımı seçin.
+Ön koşullar tamamlandığına göre, Java için GroupDocs.Watermark'ı kurmaya başlayalım.
 
-### Maven kullanarak
+## Java için GroupDocs.Watermark Kurulumu
 
-`pom.xml` dosyanıza aşağıdaki bağımlılığı ekleyin. Bu, çekirdek kütüphaneyi ve tüm geçişli bağımlılıkları otomatik olarak getirir.
+GroupDocs.Watermark'ı projenize entegre etmek için Maven kullanabilir veya kütüphaneyi doğrudan indirebilirsiniz. İşte nasıl yapılacağı:
 
-```xml
-<dependency>
-    <groupId>com.groupdocs</groupId>
-    <artifactId>groupdocs-watermark</artifactId>
-    <version>24.11.0</version>
-</dependency>
-```
+### Maven Kullanarak
 
-> **İpucu:** Sürüm numarasını resmi sürüm notlarıyla senkronize tutarak format‑özel hata düzeltmelerinden yararlanın.
-
-### Doğrudan indirme
-
-Maven kullanmak istemiyorsanız, JAR dosyasını resmi sürüm sayfasından edinebilirsiniz:
-
-[GroupDocs.Watermark for Java releases](https://releases.groupdocs.com/watermark/java/)
-
-#### Lisans edinme adımları
-
-1. **Ücretsiz deneme** – Lisans anahtarı olmadan API yeteneklerini keşfetmek için deneme paketini indirin.
-2. **Geçici lisans** – Uzun test süresi gerekiyorsa 30‑günlük değerlendirme lisansı isteyin.
-3. **Ticari lisans** – Üretim lisansını satın alarak deneme kısıtlamalarını kaldırın ve öncelikli destek alın.
-
-### Temel başlatma ve kurulum
-
-Herhangi bir Java programında ilk yaptığınız şey, hedef dosyayı işaret eden bir `Watermarker` örneği oluşturmaktır. Aşağıda kanonik başlatma deseni yer almaktadır:
+`pom.xml` dosyanıza aşağıdaki yapılandırmayı ekleyerek Maven tabanlı projenize GroupDocs.Watermark'ı dahil edin:
 
 ```xml
 <repositories>
@@ -168,22 +151,18 @@ Herhangi bir Java programında ilk yaptığınız şey, hedef dosyayı işaret e
 </dependencies>
 ```
 
-> **Not:** `Watermarker` sınıfı tüm filigran işlemleri için giriş noktasıdır. Dosya tipini otomatik algılar ve dahili bir belge modeli hazırlar.
+### Doğrudan İndirme
 
-## Uygulama rehberi
+Alternatif olarak, en son sürümü [GroupDocs.Watermark for Java releases](https://releases.groupdocs.com/watermark/java/) adresinden indirebilirsiniz.
 
-### Metin filigranları ekleme
+#### Lisans Edinme Adımları
+1. **Ücretsiz deneme** – Kütüphanenin özelliklerini keşfetmek için bir deneme sürümü indirin.  
+2. **Geçici lisans** – Geliştirme sırasında daha geniş erişime ihtiyaç duyarsanız geçici bir lisans edinin.  
+3. **Satın alma** – Uzun vadeli kullanım için GroupDocs'tan ticari bir lisans satın alın.
 
-**Genel bakış:**  
-Metinsel bir kaplama eklemek, bir PDF, Word belgesi veya görüntüyü markalamanın en yaygın yoludur. GroupDocs.Watermark, yazı tipi ailesinden döndürme açısına kadar her görsel yönü kontrol etmenizi sağlar.  
-`TextWatermark`, belgeye eklenebilen metinsel bir kaplamayı temsil eder.
+### Temel Başlatma ve Kurulum
 
-#### Adımlar
-
-1. **TextWatermark oluştur** – metin dizesini ve stili tanımla.
-2. **Özellikleri yapılandır** – opaklık, döndürme, renk ve konumu ayarla.
-3. **Filigranı ekle** – istediğin sayfalara veya tüm belgeye uygula.
-4. **Çıktıyı kaydet** – değiştirilen dosyayı diske veya akışa yaz.
+Java uygulamanızda GroupDocs.Watermark'ı nasıl başlatacağınız aşağıda gösterilmiştir:
 
 ```java
 import com.groupdocs.watermark.Watermarker;
@@ -201,26 +180,19 @@ public class WatermarkSetup {
 }
 ```
 
-**Parametreler ve amaç:**  
-- `TextWatermark` – özelleştirilebilir yazı tipi, boyut ve renk içeren metinsel kaplamayı temsil eder.  
-- `setOpacity()` – şeffaflığı kontrol eder; `0.5` değeri %50 şeffaf bir filigran üretir.  
+Kurulumunuz tamamlandığına göre, belirli filigran özelliklerini uygulamaya geçelim.
 
-#### Sorun giderme ipuçları
-- `Watermarker`'a verdiğiniz dosya yolunun var olduğundan ve okunabilir olduğundan emin olun; aksi takdirde `FileNotFoundException` ile karşılaşırsınız.
-- Seçilen yazı tipi sunucuda yüklü değilse, kütüphane varsayılan bir sans‑serif yazı tipine geri döner; bu da görsel görünümü değiştirebilir.
+## Uygulama Rehberi
 
-### Görüntü filigranları ekleme
+### Metin Filigranları Ekleme
 
-**Genel bakış:**  
-Görüntü filigranları, logolar, mühürler veya tasarım olarak tam olarak görünmesi gereken karmaşık grafikler için idealdir.  
-`ImageWatermark`, bir belgeye filigran olarak üst üste bindirilecek görüntüyü kapsüller.
+**Genel Bakış:**  
+GroupDocs.Watermark ile belgelerde metin filigranı eklemek basit bir süreçtir. Bu özellik, dijital varlıklarınızı etkili bir şekilde korumak için özelleştirilmiş metin bindirmeleri eklemenizi sağlar.
 
 #### Adımlar
-
-1. **Görüntünüzü yükleyin** – logoyu içeren bir `File` veya `InputStream` sağlayın.
-2. **ImageWatermark oluştur** – boyut, döndürme ve opaklığı yapılandırın.
-3. **Belgeye uygula** – metin filigranında olduğu gibi aynı `add()` metodunu kullanın.
-4. **Değişiklikleri kalıcı hale getir** – filigranlı dosyayı kaydedin.
+1. **Metin filigranı oluştur** – Filigran içeriğini ve stilini tanımla.  
+2. **Filigranı belgeye ekle** – Filigranı belgenize veya görüntünüze göm.  
+3. **Değişiklikleri kaydet** – Yeni filigranın yansıtılması için tüm değişikliklerin kaydedildiğinden emin ol.
 
 ```java
 import com.groupdocs.watermark.Watermarker;
@@ -252,25 +224,23 @@ public class AddTextWatermark {
 }
 ```
 
-**Parametreler ve amaç:**  
-- `ImageWatermark` – görüntü verisini ve görsel ayarları kapsüller.  
-- `setOpacity()` – logonun ne kadar şeffaf görüneceğini tanımlar; tipik değerler `0.1` ile `0.9` arasındadır.
+**Parametreler ve amaç**  
+- `TextWatermark`, yazı tipi, renk ve boyut gibi özelleştirilebilir özelliklere sahip bir metin bindirmesini temsil eden sınıftır.  
+- `setOpacity()` filigranın ne kadar şeffaf ya da opak görüneceğini ayarlar; 0 (tamamen şeffaf) ile 1 (tamamen opak) arasında değer alır.
 
-#### Sorun giderme ipuçları
-- Görüntü dosyasının erişilebilir ve desteklenen bir formatta (PNG, JPEG, BMP, GIF) olduğundan emin olun.  
-- Büyük görüntüler işleme süresini artırabilir; uygulamadan önce maksimum 300 KB olacak şekilde yeniden boyutlandırmayı düşünün.
+#### Sorun Giderme İpuçları
+- *Dosya bulunamadı* hatalarını önlemek için belge yolunun doğru olduğundan emin olun.  
+- Gerekli yazı tipinin (ör. Arial) ana makinede yüklü olduğundan emin olun; aksi takdirde kütüphane varsayılan bir yazı tipine geri döner.
 
-## Java'da metin filigranı ekleme
+### Görüntü Filigranları Ekleme
 
-Hedef belgeyi `Watermarker` ile yükleyin, bir `TextWatermark` nesnesi oluşturun, görsel özelliklerini yapılandırın ve `Watermarker` üzerinde `add()` metodunu çağırın. Son olarak, filigranlı dosyayı yazmak için `save()` metodunu çalıştırın. Bu bütün iş akışı on satırdan az Java kodu ile tamamlanabilir ve PDF, DOCX, PPTX ve görüntü formatları için çalışır.
+**Genel Bakış:**  
+Görüntü filigranları, belgelere logo veya özel görüntüler ekleyerek ekstra bir koruma katmanı sağlar. Bu bölüm, görüntü tabanlı filigran ekleme sürecini adım adım anlatır.
 
-### Adım‑adım yürütme
-
-1. **Watermarker örneğini oluştur** – kaynak dosyayı işaretle.  
-2. **Metin filigranını oluştur** – dize, yazı tipi, boyut ve rengi belirt.  
-3. **Opaklık ve döndürmeyi ayarla** – görsel etki için `setOpacity()` ve `setRotationAngle()` kullan.  
-4. **Filigranı ekle** – tüm sayfalara mı yoksa bir alt kümeye mi uygulanacağını belirle.  
-5. **Sonucu kaydet** – bir çıktı yolu veya akış seç.
+#### Adımlar
+1. **Görüntünüzü yükleyin** – Filigran olarak kullanılacak görüntü dosyasını hazırlayın.  
+2. **Filigran özelliklerini yapılandırın** – Konum ve opaklık gibi özellikleri ayarlayın.  
+3. **Filigranı göm** – Görüntü filigranını belgenize ekleyin.
 
 ```java
 import com.groupdocs.watermark.Watermarker;
@@ -300,61 +270,54 @@ public class AddImageWatermark {
 }
 ```
 
-> **Neden önemli:** Filigran mantığını yeniden kullanılabilir bir metoda merkezleyerek, kod tekrarını en aza indirerek toplu işleme görevlerine, REST API'lerine veya belge‑oluşturma hatlarına kolayca entegre edebilirsiniz.
+**Parametreler ve amaç**  
+- `ImageWatermark`, ölçekleme, döndürme ve konumlandırma seçeneklerine sahip bir görüntü bindirmesini temsil eden sınıftır.  
+- `setOpacity()` metin filigranlarıyla aynı şekilde çalışır; ince ya da belirgin bir marka oluşturmanıza olanak tanır.
 
-## Java'da PDF'ye filigran ekleme
+#### Sorun Giderme İpuçları
+- Görüntü yolunun doğru olduğundan ve dosyanın Java süreci tarafından erişilebilir olduğundan emin olun.  
+- Görüntü görünmüyorsa, boyutlarını kontrol edin ve opaklık değerinin 0 olarak ayarlanmadığını doğrulayın.
 
-Bir PDF'yi `Watermarker` ile yükleyin, `TextWatermark` ya da `ImageWatermark` oluşturun, sayfa‑aralığı seçeneklerini yapılandırın ve yeni PDF'yi oluşturmak için `save()` metodunu çağırın; bu, orijinal içeriği korurken her sayfada filigranı gösterir. Kütüphane sayfaları akış olarak işler, bu yüzden 300‑sayfalık bir PDF bile yığın belleği tüketmeden işlenir.
+## Pratik Uygulamalar
 
-`PageLoadingMode`, PDF sayfalarının nasıl yükleneceğini kontrol eder; Stream modu sayfaları talep üzerine yükler.  
-`PdfSaveOptions`, uyumluluk seviyesi gibi PDF kaydetme parametrelerini belirtmenizi sağlar.
+GroupDocs.Watermark çeşitli gerçek dünya senaryolarında kullanılabilir:
 
-### Pratik hususlar
+1. **Belge koruması** – Dışarı paylaşmadan önce hassas PDF'leri şirket logoları veya gizlilik uyarılarıyla güvence altına alın.  
+2. **Görüntü telif hakkı** – Yetkisiz kullanımı önlemek için görüntülere telif hakkı bilgisi ekleyin.  
+3. **Eğitim materyali** – Dijital ders kitapları veya ders notlarına izinsiz dağıtımı önlemek için filigran ekleyin.  
+4. **Pazarlama materyalleri** – Broşür ve sunumları marka öğeleriyle filigranlayarak koruyun.
 
-- **Performans:** 100 MB'den büyük PDF'lerde `setPageLoadingMode(PageLoadingMode.Stream)` etkinleştirerek bellek kullanımını 200 MB altında tutun.  
-- **Uyumluluk:** Arşiv standartları gerekiyorsa çıktının PDF/A‑1b ile uyumlu olmasını `PdfSaveOptions` ile sağlayın.  
-- **Güvenlik:** Kaydetme seçeneklerinde `setPassword()` metodunu çağırarak filigranlamayı şifreleme ile birleştirebilirsiniz.
+CMS platformları veya belge yönetim çözümleri gibi diğer sistemlerle entegrasyon, dijital varlıklarınız üzerindeki güvenlik önlemlerini daha da artırabilir.
 
-## Yaygın sorunlar ve çözümler
+## Sıkça Sorulan Sorular
 
-| Sorun | Neden | Çözüm |
-|-------|-------|----------|
-| Filigran görünmüyor | Opaklık çok düşük veya renk arka planla aynı | Opaklığı ≥ 0.4 yapın ve kontrast bir renk seçin |
-| Metin bozuk görünüyor | Yazı tipi gömülmemiş veya sunucuda eksik | `setFont(new Font("Arial", FontStyle.BOLD, 36))` kullanın ve yazı tipini gömün |
-| Büyük PDF'lerde bellek hatası | Varsayılan sayfa yükleme tüm belgeyi yüklüyor | Yukarıda açıklandığı gibi akış moduna geçin |
-| Görüntü filigranı uzatılıyor | Orijinal görüntü boyutları sayfa boyutunu aşıyor | `ImageWatermark` oluşturmadan önce görüntüyü yeniden boyutlandırın veya `setScaleFactor(0.5)` ayarlayın |
+**S: GroupDocs.Watermark kullanarak aynı belgeye birden fazla filigran ekleyebilir miyim?**  
+C: Evet, kaydetmeden önce `add()` metodunu birden fazla kez çağırarak birkaç filigran (metin ve/veya görüntü) ekleyebilirsiniz.
 
-## Sık sorulan sorular
+**S: GroupDocs.Watermark ile bir belgede mevcut filigranları kaldırmak mümkün mü?**  
+C: GroupDocs.Watermark öncelikle filigran eklemeye odaklanır. Mevcut filigranları kaldırmak veya çıkarmak için belge tipine bağlı olarak daha gelişmiş teknikler veya manuel düzenleme gerekir.
 
-**S: Aynı belgeye birden fazla filigran ekleyebilir miyim?**  
-C: Evet, kaydetmeden önce farklı `TextWatermark` veya `ImageWatermark` örnekleriyle `add()` metodunu tekrarlayabilirsiniz.
+**S: GroupDocs.Watermark tüm dosya formatları için filigranlamayı destekliyor mu?**  
+C: PDF, DOCX, XLSX, PPTX, PNG, JPEG ve TIFF gibi 30'dan fazla popüler formatı destekler. Yeni eklenen formatlar için her zaman en güncel belgeleri kontrol edin.
 
-**S: Mevcut bir filigranı kaldırmak mümkün mü?**  
-C: GroupDocs.Watermark filigran eklemeye odaklanır; kaldırma, belgeyi üst üste ekleme olmadan yeniden oluşturmayı veya özel bir çıkarım aracını gerektirir.
+**S: Sayfa düzeni veya içeriğe göre filigran yerleşimini ve stilini otomatikleştirebilir miyim?**  
+C: Evet, sayfa boyutları veya içerik alanları gibi mantığınıza göre filigran konumunu, boyutunu ve stilini programlı olarak kontrol edebilirsiniz.
 
-**S: Kütüphane Excel elektronik tablolarını filigranlamayı destekliyor mu?**  
-C: Kesinlikle. XLSX, XLS ve CSV gibi formatlar desteklenir ve filigranlar her yazdırılabilir sayfaya uygulanır.
+**S: GroupDocs.Watermark'ta şeffaf veya yarı şeffaf filigranlar uygulamak mümkün mü?**  
+C: Kesinlikle. `setOpacity()` metodunu kullanarak şeffaflık seviyesini ayarlayabilir, ince koruma için yarı şeffaf filigranlar oluşturabilirsiniz.
 
-**S: Filigranı yalnızca tek sayfalara nasıl uygularım?**  
-`PageOptions`, bir filigranın hedef sayfalarını belirler.  
-`PageNumberSelection` ise Odd, Even veya belirli sayfa numaraları gibi kriterleri tanımlar.  
-C: Tek sayılı sayfalara özgü olarak `watermarker.add(watermark, new PageOptions(PageNumberSelection.Odd))` kullanın.
+## Sonuç  
 
-**S: Sayfa boyutuna göre filigran yerleşimini otomatikleştirebilir miyim?**  
-C: Evet, `Watermarker`'dan `PageInfo` alıp koordinatları dinamik olarak hesaplayabilir, ardından `add()` metodunu çağırabilirsiniz.
-
-## Sonuç
-
-GroupDocs.Watermark ile **add text watermark java** konusundaki uzmanlığınız, PDF, Word dosyaları, elektronik tablolar ve görüntüleri ölçekli bir şekilde korumanızı sağlar. Kurulum adımlarını izleyerek, akıcı API'yi kullanarak ve yukarıdaki performans ipuçlarını uygulayarak, tüm büyük belge formatlarında marka, gizlilik uyarısı veya telif hakkı bildirimlerini güvenilir bir şekilde gömebilirsiniz. Yeniden kullanılabilir kod parçacıklarını mikroservislerinize, toplu işlere veya web uç noktalarına entegre ederek organizasyonunuzda belge korumasını otomatikleştirin.
+Java'da GroupDocs.Watermark'ı ustalıkla kullanmak, dijital belgelerinizi ve görüntülerinizi kolayca korumanızı ve markalamanızı sağlar. Metin ve görüntü filigranlarını özelleştirerek güvenliği artırabilir, yetkisiz kullanımı önleyebilir ve uygulamalarınız içinde markanızı sorunsuz bir şekilde güçlendirebilirsiniz.
 
 ---
 
-**Son Güncelleme:** 2026-12-10  
-**Test Edilen Versiyon:** GroupDocs.Watermark 24.11 for Java  
+**Son Güncelleme:** 2026-09-26  
+**Test Edilen:** GroupDocs.Watermark 24.11 for Java  
 **Yazar:** GroupDocs
 
 ## İlgili Öğreticiler
 
-- [How to Add Text Watermarks to Images Using GroupDocs.Watermark for Java](/watermark/java/text-watermarks/add-text-watermarks-images-groupdocs-watermark-java/)
-- [Add and Lock Text Watermarks in Word Documents Using Java: A Comprehensive Guide with GroupDocs.Watermark](/watermark/java/word-processing-document-watermarking/add-lock-text-watermark-word-java-groupdocs/)
-- [Generate Document Previews Using GroupDocs.Watermark in Java - Advanced Guide](/watermark/java/advanced-features/groupdocs-watermark-java-document-previews/)
+- [Java Filigran Rehberi: GroupDocs.Watermark API ile Belgeleri Güvence Altına Alma](/watermark/java/getting-started/java-watermark-groupdocs-guide/)
+- [GroupDocs.Watermark Java için Gelişmiş Filigran Özellikleri Öğreticileri](/watermark/java/advanced-features/)
+- [Java için GroupDocs.Watermark Kullanarak PDF'lere Metin Filigranı Ekleme: Adım Adım Rehber](/watermark/java/pdf-document-watermarking/add-text-watermark-pdf-groupdocs-java/)

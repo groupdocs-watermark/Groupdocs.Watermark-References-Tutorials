@@ -1,215 +1,254 @@
 ---
-date: 2026-12-10
-description: Pelajari cara menambahkan watermark java menggunakan GroupDocs.Watermark
-  untuk Java. Jelajahi watermark teks dan gambar, memuat dokumen, serta menangani
-  file yang dilindungi kata sandi dengan contoh yang jelas.
+date: 2026-10-01
+description: Pelajari cara menambahkan watermark java ke PDF, Word, Excel, PowerPoint,
+  dan format lainnya menggunakan GroupDocs.Watermark untuk Java. Termasuk tutorial
+  langkah demi langkah, potongan kode, dan tips praktik terbaik.
 is_root: true
 keywords:
 - add watermark java
-- load document java
-- password protected watermark
+- protect pdf java
 - GroupDocs.Watermark Java
 - document security Java
-lastmod: 2026-12-10
+- Java watermarking tutorial
+lastmod: 2026-10-01
 linktitle: Tutorial GroupDocs.Watermark untuk Java
-og_description: Tambahkan watermark java menggunakan GroupDocs.Watermark untuk Java.
-  Temukan cara memuat dokumen, menerapkan watermark teks atau gambar, dan melindungi
-  file yang dilindungi kata sandi dalam hitungan menit.
-og_image_alt: Screenshot of GroupDocs.Watermark Java API adding a watermark to a PDF
-og_title: Menambahkan watermark java dengan GroupDocs.Watermark – tutorial lengkap
+og_description: Temukan cara menambahkan watermark java ke PDF, Word, Excel, dan PowerPoint
+  menggunakan GroupDocs.Watermark. Tutorial langkah demi langkah, contoh kode, dan
+  tips untuk melindungi file PDF java.
+og_image_alt: Screenshot of GroupDocs.Watermark Java API adding a text watermark to
+  a PDF
+og_title: Cara menambahkan watermark java dengan GroupDocs.Watermark – panduan
 schemas:
 - author: GroupDocs
-  dateModified: '2026-12-10'
-  description: Learn how to add watermark java using GroupDocs.Watermark for Java.
-    Explore text and image watermarking, loading documents, and handling password‑protected
-    files with clear examples.
-  headline: Add watermark java with GroupDocs.Watermark – full tutorial
+  dateModified: '2026-10-01'
+  description: Learn how to add watermark java to PDFs, Word, Excel, PowerPoint and
+    other formats using GroupDocs.Watermark for Java. Includes step‑by‑step tutorials,
+    code snippets, and best‑practice tips.
+  headline: How to add watermark java with GroupDocs.Watermark – complete guide
   type: TechArticle
-- description: Learn how to add watermark java using GroupDocs.Watermark for Java.
-    Explore text and image watermarking, loading documents, and handling password‑protected
-    files with clear examples.
-  name: Add watermark java with GroupDocs.Watermark – full tutorial
+- description: Learn how to add watermark java to PDFs, Word, Excel, PowerPoint and
+    other formats using GroupDocs.Watermark for Java. Includes step‑by‑step tutorials,
+    code snippets, and best‑practice tips.
+  name: How to add watermark java with GroupDocs.Watermark – complete guide
   steps:
-  - name: '**Cross‑format watermarking** – Apply consistent watermarks across **50+**
-      formats including PDF, DOCX, XLSX, PPTX, and common image types.'
-    text: '**Cross‑format watermarking** – Apply consistent watermarks across **50+**
-      formats including PDF, DOCX, XLSX, PPTX, and common image types.'
-  - name: '**Flexible watermark options** – Add text watermarks with custom fonts
-      or image watermarks with adjustable opacity and rotation.'
-    text: '**Flexible watermark options** – Add text watermarks with custom fonts
-      or image watermarks with adjustable opacity and rotation.'
-  - name: '**Format‑specific features** – Utilize specialized APIs for each document
-      type, such as PDF annotation layers, Word header/footer sections, and Excel
-      worksheet backgrounds.'
-    text: '**Format‑specific features** – Utilize specialized APIs for each document
-      type, such as PDF annotation layers, Word header/footer sections, and Excel
-      worksheet backgrounds.'
-  - name: '**Watermark protection** – Create tamper‑resistant watermarks that survive
-      editing and conversion attempts.'
-    text: '**Watermark protection** – Create tamper‑resistant watermarks that survive
-      editing and conversion attempts.'
-  - name: '**Search & management** – Programmatically find, modify, or delete existing
-      watermarks with a single call.'
-    text: '**Search & management** – Programmatically find, modify, or delete existing
-      watermarks with a single call.'
-  - name: '**High performance** – Process multi‑hundred‑page documents using streaming
-      APIs that keep memory usage under 100 MB.'
-    text: '**High performance** – Process multi‑hundred‑page documents using streaming
-      APIs that keep memory usage under 100 MB.'
-  - name: '**Pure Java solution** – No native binaries or external dependencies; works
-      on any JVM‑compatible platform.'
-    text: '**Pure Java solution** – No native binaries or external dependencies; works
-      on any JVM‑compatible platform.'
+  - name: '**Add the Maven dependency**'
+    text: '**Add the Maven dependency**'
+  - name: '**Configure the license**'
+    text: '**Configure the license**'
+  - name: '**Create a document instance**'
+    text: '**Create a document instance**'
+  - name: '**Define a text watermark**'
+    text: '**Define a text watermark**'
+  - name: '**Apply and save**'
+    text: '**Apply and save**'
   type: HowTo
 - questions:
-  - answer: Yes, you can embed hidden text or metadata that survives format conversion
-      and is detectable via the API.
-    question: Does GroupDocs.Watermark support invisible watermarks?
-  - answer: Absolutely. Iterate over the files, create a `Watermarker` for each, apply
-      the same watermark, and call `save` – the library is thread‑safe for parallel
-      execution.
-    question: Is it possible to batch‑process a folder of documents?
-  - answer: Use the `setHorizontalAlignment`, `setVerticalAlignment`, and `setRotationAngle`
-      methods on the `ImageWatermark` object to fine‑tune placement.
-    question: How do I control the position of an image watermark?
-  - answer: Yes. Set the `setLocked(true)` property; the watermark becomes part of
-      the document’s immutable content layer.
-    question: Can I lock a watermark so it cannot be removed?
-  - answer: The library requires Java 8 or newer and works on all major JVM distributions,
-      including OpenJDK and Oracle JDK.
-    question: What Java versions are compatible?
+  - answer: Yes. Create separate `Watermark` objects for each type and call `apply`
+      sequentially on the same `Document`.
+    question: Can I add both text and image watermarks to the same page?
+  - answer: Absolutely. You can load documents from `InputStream` objects, which lets
+      you process files larger than available RAM without performance degradation.
+    question: Does the library support streaming large files?
+  - answer: After applying a locked watermark, attempt removal with `WatermarkSearch`
+      – the API will return a status indicating the watermark cannot be deleted.
+    question: How do I verify that a watermark is truly locked?
+  - answer: No hard limit, but each additional watermark adds processing overhead;
+      batch operations are recommended for high‑volume scenarios.
+    question: Is there a limit to the number of watermarks per document?
+  - answer: GroupDocs.Watermark for Java runs on Java 8 and newer, including Java
+      11, 17, and 21 LTS releases.
+    question: Which Java versions are supported?
   type: FAQPage
 tags:
 - watermark java
 - GroupDocs.Watermark
 - Java document processing
-title: Menambahkan watermark java dengan GroupDocs.Watermark – tutorial lengkap
+- PDF protection Java
+title: Cara menambahkan watermark java dengan GroupDocs.Watermark – panduan lengkap
 type: docs
 url: /id/java/
 weight: 10
 ---
 
-# Tambahkan watermark java dengan GroupDocs.Watermark – tutorial lengkap
+# Panduan lengkap GroupDocs.Watermark untuk Java – tutorial & contoh
 
-Dalam panduan komprehensif ini Anda akan belajar **cara menambahkan watermark java** ke berbagai jenis dokumen menggunakan pustaka GroupDocs.Watermark untuk Java. Baik Anda perlu memberi merek pada PDF, melindungi file Word yang rahasia, atau menyematkan tanda tidak terlihat pada spreadsheet Excel, langkah‑langkah di bawah ini menunjukkan secara tepat cara mencapai watermark profesional sambil menjaga kode Anda tetap bersih dan dapat dipelihara.
+## Pengenalan keamanan dokumen & branding dengan Java
 
-## Jawaban Cepat
-- **Apa titik masuk untuk watermarking?** `Watermarker` adalah kelas inti yang memuat dokumen dan menerapkan watermark.  
-- **Format apa yang didukung?** Over 50 format input dan output, termasuk PDF, DOCX, XLSX, PPTX, dan tipe gambar umum.  
-- **Bisakah saya menambahkan watermark pada file yang dilindungi password?** Ya – berikan password ke konstruktor `Watermarker` atau metode `load`.  
-- **Apakah saya memerlukan library terpisah untuk setiap format?** Tidak, API yang sama bekerja di semua format yang didukung.  
-- **Runtime apa yang dibutuhkan?** Java 8 atau lebih tinggi; library tidak memiliki dependensi native.
+Dalam panduan ini Anda akan belajar **how to add watermark java** ke berbagai jenis dokumen—PDF, Word, Excel, PowerPoint, gambar, dan lainnya—menggunakan pustaka GroupDocs.Watermark Java. Watermarking memungkinkan Anda melindungi informasi rahasia, memperkuat identitas merek, dan menyematkan pemberitahuan hak cipta langsung ke dalam file. Baik Anda memerlukan label teks yang terlihat, overlay gambar yang halus, atau tanda tangan digital yang tidak terlihat, contoh di bawah ini menunjukkan cara menerapkan perlindungan kelas profesional dengan kode minimal.
 
+## Jawaban cepat
+- **Apa langkah pertama?** Install the GroupDocs.Watermark Maven package and configure your license file.  
+- **Format apa yang didukung?** Over 70 input and output formats, including PDF, DOCX, XLSX, PPTX, PNG, and JPEG.  
+- **Bisakah saya menambahkan watermark pada PDF yang dilindungi kata sandi?** Yes—pass the password when loading the document.  
+- **Apakah ada cara membuat watermark tahan gangguan?** Use the library’s watermark‑locking feature to prevent removal.  
+- **Apakah saya memerlukan lisensi komersial untuk produksi?** A valid GroupDocs.Watermark license is required for non‑trial deployments.
+
+## Apa itu watermarking di Java?
+Watermarking adalah proses menyisipkan tanda yang terlihat atau tidak terlihat ke dalam dokumen untuk menyampaikan kepemilikan, kerahasiaan, atau branding. Di Java, GroupDocs.Watermark menyediakan API yang fluida yang memungkinkan Anda menambahkan teks, gambar, atau tanda tangan digital ke tipe file yang didukung dengan kontrol presisi atas posisi, opasitas, dan rotasi.
+
+## Mengapa menggunakan GroupDocs.Watermark untuk Java?
+GroupDocs.Watermark mendukung **70+ file formats** dan dapat memproses dokumen ber‑ratus‑ratus halaman tanpa memuat seluruh file ke memori, memberikan watermarking ber‑kinerja tinggi bahkan pada server yang sederhana. Pustaka ini murni Java, **tidak memiliki dependensi eksternal**, dan menyertakan fitur perlindungan bawaan seperti penguncian watermark, watermark tak terlihat, dan utilitas pemrosesan batch.
+
+## Cara menambahkan watermark java ke dokumen
+Muat dokumen Anda, buat objek watermark, dan terapkan dalam tiga baris kode yang singkat. Prosesnya melibatkan inisialisasi instance `Watermark`, mengonfigurasi opsi visualnya, dan memanggil metode `apply` pada objek `Document`. Paragraf jawaban langsung ini menunjukkan pola inti sebelum penjelasan tambahan.
+
+```java
+Watermark watermark = new Watermark("Confidential");
+watermark.addText("Confidential", new TextOptions());
+watermark.apply(new Document("sample.pdf"));
+```
+
+Kelas `Watermark` adalah titik masuk untuk semua operasi watermark di GroupDocs.Watermark untuk Java. Setelah menginstansiasinya, Anda mengonfigurasi tampilan visual dengan `TextOptions` atau `ImageOptions`, lalu memanggil `apply` pada objek `Document` yang mewakili file yang ingin Anda lindungi. API secara otomatis menangani keanehan spesifik format, sehingga kode yang sama bekerja untuk PDF, DOCX, XLSX, PPTX, dan file gambar.
+
+### Panduan langkah‑demi‑langkah
+
+1. **Tambahkan dependensi Maven**  
+   Include the following coordinates in your `pom.xml` (replace `x.y.z` with the latest version):
+   ```xml
+   <dependency>
+       <groupId>com.groupdocs</groupId>
+       <artifactId>groupdocs-watermark</artifactId>
+       <version>23.12</version>
+   </dependency>
+   ```
+
+2. **Konfigurasikan lisensi**  
+   Place your `license.json` file in the resources folder and load it at runtime:
+   ```java
+   License license = new License();
+   license.setLicense("path/to/license.json");
+   ```
+
+3. **Buat instance dokumen**  
+   ```java
+   Document doc = new Document("input.pdf"); // works with streams, too
+   ```
+
+4. **Tentukan watermark teks**  
+   ```java
+   TextOptions options = new TextOptions();
+   options.setFontFamily("Arial");
+   options.setFontSize(36);
+   options.setColor(Color.RED);
+   options.setOpacity(0.3);
+   options.setRotationAngle(-45);
+   Watermark watermark = new Watermark("CONFIDENTIAL", options);
+   ```
+
+5. **Terapkan dan simpan**  
+   ```java
+   watermark.apply(doc);
+   doc.save("output.pdf");
+   ```
+
+Langkah‑langkah ini mencakup skenario paling umum: menambahkan label teks diagonal semi‑transparan ke PDF. Ganti `TextOptions` dengan `ImageOptions` untuk menyematkan logo atau gambar sebagai gantinya.
+
+## Cara melindungi file pdf java dengan watermark
+Load the protected PDF using its password, create a `Watermark` with the desired appearance, enable the locking feature, and then apply it to the document before saving the result—all in a single, straightforward method call. This ensures the watermark cannot be removed by standard tools and the PDF remains fully functional.
+
+```java
+Document doc = new Document("secured.pdf", "ownerPassword");
+Watermark watermark = new Watermark("Top Secret");
+watermark.setLocked(true); // makes removal extremely difficult
+watermark.apply(doc);
+doc.save("secured_watermarked.pdf");
+```
+
+The `Document` constructor accepts an optional password argument, allowing you to work with encrypted PDFs without manual decryption. Setting `setLocked(true)` instructs the engine to embed the watermark in a way that standard removal tools cannot delete it, effectively **protect pdf java** files against tampering.
+
+## Kasus penggunaan umum dan praktik terbaik
+
+| Kasus penggunaan | Pendekatan yang direkomendasikan | Mengapa penting |
+|------------------|----------------------------------|-----------------|
+| Branding laporan korporat | Gunakan watermark gambar dengan logo perusahaan, opasitas 20 %, ditempatkan di header/footer | Menjamin visibilitas merek tanpa mengaburkan konten |
+| Kontrak hukum rahasia | Terapkan watermark teks besar diagonal dan kunci | Membuat pengungkapan tidak sengaja jelas dan menghalangi distribusi tidak sah |
+| Pemrosesan batch faktur | Gabungkan API dengan Java streams untuk mengiterasi folder PDF | Mengurangi upaya manual dan memastikan perlindungan konsisten pada ribuan file |
+| Watermarking gambar yang dipindai | Konversi gambar ke PDF terlebih dahulu, lalu tambahkan watermark digital yang tidak terlihat | Memungkinkan verifikasi keaslian di kemudian hari tanpa memengaruhi kualitas visual |
+
+## Fitur lanjutan yang dapat Anda jelajahi
+
+- **Invisible digital watermarks** – sematkan pengidentifikasi unik yang dapat diekstrak nanti untuk pelacakan forensik.  
+- **Watermark search & modification** – temukan watermark yang ada, ubah teks atau gambar mereka, dan terapkan kembali secara programatik.  
+- **Watermark removal** – hapus watermark yang cocok dengan kriteria tertentu secara aman sambil mempertahankan konten asli.  
+- **Document preview generation** – buat gambar thumbnail halaman ber‑watermark untuk pratinjau UI cepat.  
+
+## Pertanyaan yang sering diajukan
+
+**Q: Bisakah saya menambahkan watermark teks dan gambar ke halaman yang sama?**  
+A: Ya. Buat objek `Watermark` terpisah untuk setiap tipe dan panggil `apply` secara berurutan pada `Document` yang sama.
+
+**Q: Apakah pustaka mendukung streaming file besar?**  
+A: Tentu saja. Anda dapat memuat dokumen dari objek `InputStream`, yang memungkinkan Anda memproses file yang lebih besar dari RAM yang tersedia tanpa penurunan kinerja.
+
+**Q: Bagaimana cara memverifikasi bahwa watermark benar‑benar terkunci?**  
+A: Setelah menerapkan watermark terkunci, coba hapus dengan `WatermarkSearch` – API akan mengembalikan status yang menunjukkan watermark tidak dapat dihapus.
+
+**Q: Apakah ada batas jumlah watermark per dokumen?**  
+A: Tidak ada batas keras, tetapi setiap watermark tambahan menambah beban pemrosesan; operasi batch disarankan untuk skenario volume tinggi.
+
+**Q: Versi Java apa yang didukung?**  
+A: GroupDocs.Watermark untuk Java berjalan pada Java 8 dan yang lebih baru, termasuk rilis Java 11, 17, dan 21 LTS.
+
+## Kesimpulan
+
+Anda kini memiliki dasar yang kuat untuk **adding watermark java** ke hampir semua tipe dokumen menggunakan GroupDocs.Watermark. Mulailah dengan contoh watermark teks sederhana, lalu jelajahi overlay gambar, tanda tangan tak terlihat, dan perlindungan terkunci untuk memenuhi kebutuhan keamanan dan branding organisasi Anda. Untuk pendalaman lebih lanjut, ikuti tautan tutorial di bawah, masing‑masing memperluas format atau skenario lanjutan tertentu.
+
+### Tutorial GroupDocs.Watermark untuk Java
 {{% alert color="primary" %}}
-Tutorial Java komprehensif kami mencakup segala hal mulai dari konsep dasar watermarking hingga teknik perlindungan dokumen lanjutan. Pelajari cara menambahkan watermark yang terlihat dan tidak terlihat, melindungi informasi sensitif, dan mempertahankan branding yang konsisten dalam dokumen Anda. Dari watermark teks sederhana hingga solusi berbasis gambar yang kompleks dengan penempatan dan pemformatan yang tepat, panduan ini membawa Anda melalui setiap aspek watermarking dokumen dalam aplikasi Java. Ikuti contoh detail kami untuk mengimplementasikan fitur keamanan dokumen profesional dengan kode minimal dan efektivitas maksimal.
+Tutorial Java kami yang komprehensif mencakup segala hal mulai dari konsep dasar watermarking hingga teknik perlindungan dokumen lanjutan. Pelajari cara menambahkan watermark yang terlihat dan tak terlihat, melindungi informasi sensitif, dan mempertahankan branding konsisten dalam dokumen Anda. Dari watermark teks sederhana hingga solusi berbasis gambar yang kompleks dengan penempatan dan pemformatan presisi, panduan ini membawa Anda melalui setiap aspek watermarking dokumen dalam aplikasi Java. Ikuti contoh detail kami untuk mengimplementasikan fitur keamanan dokumen profesional dengan kode minimal dan efektivitas maksimal.
 {{% /alert %}}
 
-## Tutorial GroupDocs.Watermark untuk Java
 ### [Memulai](./getting-started/)
 Mulailah perjalanan Anda dengan tutorial GroupDocs.Watermark untuk Java yang memandu Anda melalui instalasi, konfigurasi lisensi, dan pembuatan watermark dokumen pertama Anda. Kuasai dasar‑dasarnya dengan cepat melalui panduan langkah‑demi‑langkah kami.
 
 ### [Memuat & Menyimpan Dokumen](./document-loading-saving/)
-Pelajari operasi memuat dan menyimpan dokumen secara komprehensif dengan GroupDocs.Watermark untuk Java. Tangani file dari disk, aliran, dan dokumen yang dilindungi password dengan mudah melalui contoh kode praktis.
+Pelajari operasi memuat dan menyimpan dokumen secara komprehensif dengan GroupDocs.Watermark untuk Java. Tangani file dari disk, stream, dan dokumen yang dilindungi kata sandi dengan mudah melalui contoh kode praktis.
 
 ### [Watermark Teks](./text-watermarks/)
-Kuasai pembuatan watermark teks dengan GroupDocs.Watermark untuk Java. Tutorial detail kami menunjukkan cara menambahkan watermark teks dengan font khusus, pemformatan, dan penempatan untuk melindungi dokumen Anda secara efektif.
+Kuasi pembuatan watermark teks dengan GroupDocs.Watermark untuk Java. Tutorial detail kami menunjukkan cara menambahkan watermark teks dengan font khusus, pemformatan, dan penempatan untuk melindungi dokumen Anda secara efektif.
 
 ### [Watermark Gambar](./image-watermarks/)
-Implementasikan watermark gambar yang menarik secara visual dalam dokumen Anda dengan GroupDocs.Watermark untuk Java. Pelajari cara menambahkan watermark gambar dari file atau aliran, membuat pola berulang, dan menerapkan efek transparansi.
+Implementasikan watermark gambar yang menarik secara visual dalam dokumen Anda dengan GroupDocs.Watermark untuk Java. Pelajari cara menambahkan watermark gambar dari file atau stream, membuat pola ubin, dan menerapkan efek transparansi.
 
 ### [Watermark Dokumen PDF](./pdf-document-watermarking/)
-Temukan solusi watermark PDF yang kuat dengan GroupDocs.Watermark untuk Java. Tambahkan watermark ke anotasi, artefak, dan XObject sambil mempertahankan struktur dan fungsionalitas dokumen.
+Temukan solusi watermarking PDF yang kuat dengan GroupDocs.Watermark untuk Java. Tambahkan watermark ke anotasi, artefak, dan XObject sambil mempertahankan struktur dan fungsionalitas dokumen.
 
 ### [Watermark Dokumen Pengolah Kata](./word-processing-document-watermarking/)
-Buat dokumen Word dengan watermark profesional menggunakan GroupDocs.Watermark untuk Java. Implementasikan watermark khusus bagian, watermark terkunci yang tahan manipulasi, serta watermark pada header dan footer.
+Buat dokumen Word yang diproteksi secara profesional dengan GroupDocs.Watermark untuk Java. Implementasikan watermark khusus bagian, watermark terkunci yang tahan gangguan, serta watermark header dan footer.
 
 ### [Watermark Dokumen Presentasi](./presentation-document-watermarking/)
-Tingkatkan presentasi PowerPoint dengan watermark profesional menggunakan GroupDocs.Watermark untuk Java. Terapkan watermark pada slide tertentu, implementasikan watermark gambar latar belakang, dan buat watermark yang tahan manipulasi.
+Tingkatkan presentasi PowerPoint dengan watermark profesional menggunakan GroupDocs.Watermark untuk Java. Terapkan watermark ke slide tertentu, implementasikan watermark gambar latar belakang, dan buat watermark tahan gangguan.
 
 ### [Watermark Dokumen Spreadsheet](./spreadsheet-document-watermarking/)
-Kuasai teknik watermark Excel dengan GroupDocs.Watermark untuk Java. Tambahkan watermark pada lembar kerja tertentu, implementasikan watermark header dan footer, serta buat watermark latar belakang dengan penempatan yang tepat.
+Kuasi teknik watermark Excel dengan GroupDocs.Watermark untuk Java. Tambahkan watermark ke lembar kerja tertentu, implementasikan watermark header dan footer, serta buat watermark latar belakang dengan penempatan presisi.
 
 ### [Watermark Dokumen Email](./email-document-watermarking/)
 Implementasikan keamanan dan branding dalam pesan email menggunakan GroupDocs.Watermark untuk Java. Ekstrak dan beri watermark lampiran email, tambahkan gambar tersemat, dan perbarui konten pesan dengan tutorial komprehensif kami.
 
 ### [Watermark Dokumen Diagram](./diagram-document-watermarking/)
-Berikan watermark secara efektif pada dokumen diagram dengan GroupDocs.Watermark untuk Java. Tambahkan watermark pada halaman tertentu, implementasikan watermark latar belakang, dan bekerja dengan bentuk sambil mempertahankan struktur visual diagram.
+Watermark dokumen diagram secara efektif dengan GroupDocs.Watermark untuk Java. Tambahkan watermark ke halaman tertentu, implementasikan watermark latar belakang, dan bekerja dengan bentuk sambil mempertahankan struktur visual diagram.
 
 ### [Pencarian & Modifikasi Watermark](./watermark-search-modification/)
-Temukan cara mencari dan memodifikasi watermark yang ada menggunakan GroupDocs.Watermark untuk Java. Temukan watermark teks dan gambar, modifikasi watermark yang ditemukan, dan implementasikan strategi pencarian lanjutan.
+Temukan cara mencari dan memodifikasi watermark yang ada menggunakan GroupDocs.Watermark untuk Java. Temukan watermark teks dan gambar, modifikasi watermark yang ditemukan, dan terapkan strategi pencarian lanjutan.
 
 ### [Penghapusan Watermark](./watermark-removal/)
-Kuasai teknik penghapusan watermark dengan GroupDocs.Watermark untuk Java. Hapus watermark berdasarkan konten, format, atau kriteria lain untuk mempertahankan tampilan dokumen dan menghilangkan elemen branding yang tidak diinginkan.
+Kuasi teknik penghapusan watermark dengan GroupDocs.Watermark untuk Java. Hapus watermark berdasarkan konten, pemformatan, atau kriteria lain untuk mempertahankan tampilan dokumen dan menghilangkan elemen branding yang tidak diinginkan.
 
 ### [Fitur Lanjutan](./advanced-features/)
-Jelajahi teknik watermark khusus dengan GroupDocs.Watermark untuk Java, termasuk perlindungan dokumen, penguncian watermark, teknik karakter tidak terbaca, dan pembuatan pratinjau dokumen.
+Jelajahi teknik watermarking khusus dengan GroupDocs.Watermark untuk Java, termasuk perlindungan dokumen, penguncian watermark, teknik karakter tidak terbaca, dan pembuatan pratinjau dokumen.
 
 ### [Informasi Dokumen](./document-information/)
 Analisis dokumen menggunakan GroupDocs.Watermark untuk Java untuk mengekstrak metadata, mengidentifikasi elemen struktur, dan menentukan properti dokumen untuk keputusan penempatan watermark yang cerdas.
 
 ### [Lisensi & Konfigurasi](./licensing-configuration/)
-Pelajari lisensi dan konfigurasi yang tepat untuk GroupDocs.Watermark untuk Java. Siapkan file lisensi, implementasikan lisensi berbasis meter, dan pahami format file yang didukung untuk membangun aplikasi dengan lisensi yang benar.
+Pelajari lisensi dan konfigurasi yang tepat untuk GroupDocs.Watermark untuk Java. Siapkan file lisensi, terapkan lisensi berbasis meter, dan pahami format file yang didukung untuk membangun aplikasi yang berlisensi dengan benar.
 
-## Manfaat Utama GroupDocs.Watermark untuk Java
-
-Menerapkan GroupDocs.Watermark dalam aplikasi Java Anda memberikan banyak keuntungan:
-
-1. **Watermark lintas format** – Terapkan watermark yang konsisten di lebih dari **50** format termasuk PDF, DOCX, XLSX, PPTX, dan tipe gambar umum.  
-2. **Opsi watermark fleksibel** – Tambahkan watermark teks dengan font khusus atau watermark gambar dengan opasitas dan rotasi yang dapat disesuaikan.  
-3. **Fitur khusus format** – Manfaatkan API khusus untuk setiap tipe dokumen, seperti lapisan anotasi PDF, bagian header/footer Word, dan latar belakang lembar kerja Excel.  
-4. **Perlindungan watermark** – Buat watermark yang tahan manipulasi dan tetap ada setelah penyuntingan serta upaya konversi.  
-5. **Pencarian & manajemen** – Secara programatik temukan, modifikasi, atau hapus watermark yang ada dengan satu panggilan.  
-6. **Kinerja tinggi** – Proses dokumen ratusan halaman menggunakan API streaming yang menjaga penggunaan memori di bawah 100 MB.  
-7. **Solusi murni Java** – Tanpa binary native atau dependensi eksternal; bekerja pada platform kompatibel JVM apa pun.
-
-Manfaat terukur ini menjadikan GroupDocs.Watermark solusi ideal bagi pengembang Java yang ingin mengimplementasikan keamanan dokumen yang kuat dan branding dalam aplikasi mereka.
-
-## Apa itu add watermark java?
-**Add watermark java** mengacu pada proses menyisipkan tanda yang terlihat atau tidak terlihat ke dalam dokumen secara programatis menggunakan kode Java. Dengan GroupDocs.Watermark, Anda dapat menyematkan teks, gambar, atau grafik khusus ke dalam PDF, file Office, dan banyak format lainnya untuk menegaskan kepemilikan atau menyampaikan status rahasia.
-
-## Cara menambahkan watermark java ke dokumen?
-Kelas `Watermarker` adalah titik masuk utama untuk memuat dokumen dan menerapkan watermark.  
-`TextWatermark` mewakili watermark teks, sementara `ImageWatermark` mewakili watermark berbasis gambar.  
-Muat file target dengan kelas `Watermarker`, buat objek `TextWatermark` atau `ImageWatermark`, konfigurasikan tampilannya, lalu panggil `add` diikuti dengan `save`. Alur tiga langkah ini memungkinkan Anda memberi watermark pada file yang didukung dalam waktu kurang dari satu menit penulisan kode, bahkan ketika dokumen sumber dilindungi password.
-
-### Cara memuat dokumen java?
-Berikan jalur file (atau aliran input) dan, jika diperlukan, password ke konstruktor `Watermarker`. Library secara otomatis mendeteksi format, sehingga Anda tidak memerlukan loader terpisah untuk PDF, Word, atau Excel.
-
-### Bisakah Anda menambahkan watermark ke dokumen yang dilindungi password?
-Ya. Berikan password dokumen sebagai argumen kedua ke `Watermarker`. API mendekripsi file di memori, menerapkan watermark, dan mengenkripsinya kembali saat Anda memanggil `save`, mempertahankan pengaturan perlindungan asli.
-
-## Kesulitan Umum dan Tips Pemecahan Masalah
-
-- **Password salah** – Jika password yang diberikan salah, library melempar `InvalidPasswordException`. Selalu tangkap pengecualian ini dan minta pengguna memasukkan password yang benar.  
-- **Tekanan memori pada file besar** – Gunakan overload `Watermarker` yang menerima `InputStream` untuk mengaktifkan mode streaming, yang menjaga penggunaan RAM tetap rendah.  
-- **Visibilitas watermark** – Sesuaikan opasitas (rentang 0–1) dan rotasi untuk memastikan watermark terlihat namun tidak mengaburkan konten penting.  
-- **Keunikan khusus format** – Untuk dokumen Word, letakkan watermark di header/footer untuk memastikan muncul di setiap halaman; untuk PDF, lebih baik menambahkan ke aliran konten halaman agar tidak dihapus oleh optimizer PDF.
-
-## Pertanyaan yang Sering Diajukan
-
-**Q: Apakah GroupDocs.Watermark mendukung watermark tidak terlihat?**  
-A: Ya, Anda dapat menyematkan teks tersembunyi atau metadata yang tetap ada setelah konversi format dan dapat dideteksi melalui API.
-
-**Q: Apakah memungkinkan memproses batch folder dokumen?**  
-A: Tentu saja. Iterasi file, buat `Watermarker` untuk masing‑masing, terapkan watermark yang sama, dan panggil `save` – library aman untuk thread sehingga dapat dijalankan secara paralel.
-
-**Q: Bagaimana cara mengontrol posisi watermark gambar?**  
-A: Gunakan metode `setHorizontalAlignment`, `setVerticalAlignment`, dan `setRotationAngle` pada objek `ImageWatermark` untuk menyesuaikan penempatan secara detail.
-
-**Q: Bisakah saya mengunci watermark sehingga tidak dapat dihapus?**  
-A: Ya. Atur properti `setLocked(true)`; watermark menjadi bagian dari lapisan konten dokumen yang tidak dapat diubah.
-
-**Q: Versi Java apa yang kompatibel?**  
-A: Library memerlukan Java 8 atau lebih baru dan bekerja pada semua distribusi JVM utama, termasuk OpenJDK dan Oracle JDK.
-
----
-
-**Terakhir Diperbarui:** 2026-12-10  
-**Diuji Dengan:** GroupDocs.Watermark for Java 23.11  
+**Terakhir diperbarui:** 2026-10-01  
+**Diuji dengan:** GroupDocs.Watermark 23.12 for Java  
 **Penulis:** GroupDocs
 
 ## Tutorial Terkait
 
-- [Cara Memuat Dokumen yang Dilindungi Password di Java Menggunakan GroupDocs.Watermark](/watermark/java/document-loading-saving/groupdocs-watermark-java-password-protected-documents/)
-- [Tambahkan Watermark Gambar ke Dokumen Java Menggunakan Library GroupDocs.Watermark](/watermark/java/image-watermarks/add-image-watermarks-groupdocs-java/)
-- [Cara Menambahkan Watermark Teks dan Gambar ke Halaman PDF Tertentu Menggunakan GroupDocs.Watermark untuk Java](/watermark/java/pdf-document-watermarking/add-watermarks-pdf-pages-groupdocs-java/)
+- [Cara Menambahkan Watermark Teks ke PDF Menggunakan GroupDocs.Watermark untuk Java: Panduan Langkah demi Langkah](/watermark/java/pdf-document-watermarking/add-text-watermark-pdf-groupdocs-java/)
+- [Cara Menambahkan Watermark Gambar di Java menggunakan GroupDocs.Watermark: Panduan Langkah demi Langkah](/watermark/java/image-watermarks/add-image-watermark-java-groupdocs/)
+- [Menambahkan Watermark ke Slide PowerPoint Menggunakan GroupDocs.Watermark untuk Java: Panduan Langkah demi Langkah](/watermark/java/presentation-document-watermarking/add-watermarks-powerpoint-groupdocs-java/)

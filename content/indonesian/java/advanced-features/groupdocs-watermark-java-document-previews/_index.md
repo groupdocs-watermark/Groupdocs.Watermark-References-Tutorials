@@ -1,81 +1,121 @@
 ---
-date: '2026-12-10'
-description: Pelajari cara menampilkan pratinjau dokumen menggunakan pustaka GroupDocs.Watermark
-  Java, menangani file besar secara efisien, dan melepaskan sumber daya dengan tepat.
+date: '2026-09-26'
+description: Pelajari cara mengonversi dokumen ke gambar dan menghasilkan thumbnail
+  dengan Java menggunakan GroupDocs.Watermark. Panduan langkah demi langkah mencakup
+  setup, preview streams, dan performance tips.
 keywords:
-- how to preview document
-- java watermark library
-- release resources java
-- preview large documents
-lastmod: '2026-12-10'
-og_description: Temukan cara menampilkan pratinjau dokumen menggunakan pustaka GroupDocs.Watermark
-  Java, menghasilkan pratinjau secara efisien untuk dokumen besar, dan mengelola sumber
-  daya.
-og_image_alt: Guide to preview document with GroupDocs.Watermark in Java
-og_title: Cara menampilkan pratinjau dokumen dengan GroupDocs.Watermark di Java
+- convert document to image
+- java generate thumbnails
+- GroupDocs.Watermark Java
+- document preview generation
+- Java watermarking library
+lastmod: '2026-09-26'
+og_description: Pelajari cara mengonversi dokumen ke gambar dan menghasilkan thumbnail
+  dengan Java menggunakan GroupDocs.Watermark. Panduan ini memandu Anda melalui installation,
+  stream handling, dan performance optimisation untuk fast preview creation.
+og_image_alt: Guide showing how to convert document to image with GroupDocs.Watermark
+  in Java
+og_title: Konversi dokumen ke gambar dengan GroupDocs.Watermark Java
 schemas:
 - author: GroupDocs
-  dateModified: '2026-12-10'
-  description: Learn how to preview document using GroupDocs.Watermark Java library,
-    handling large files efficiently and releasing resources properly.
-  headline: How to preview document with GroupDocs.Watermark in Java
+  dateModified: '2026-09-26'
+  description: Learn how to convert document to image and java generate thumbnails
+    using GroupDocs.Watermark. Step-by-step guide covers setup, preview streams, and
+    performance tips.
+  headline: Convert document to image with GroupDocs.Watermark Java
   type: TechArticle
+- description: Learn how to convert document to image and java generate thumbnails
+    using GroupDocs.Watermark. Step-by-step guide covers setup, preview streams, and
+    performance tips.
+  name: Convert document to image with GroupDocs.Watermark Java
+  steps:
+  - name: '**Document browsers** – Show a grid of PNG thumbnails so users can skim
+      large PDFs without opening them.'
+    text: '**Document browsers** – Show a grid of PNG thumbnails so users can skim
+      large PDFs without opening them.'
+  - name: '**Search result snippets** – Attach a preview image to search index entries
+      for richer UI.'
+    text: '**Search result snippets** – Attach a preview image to search index entries
+      for richer UI.'
+  - name: '**Email attachments** – Embed a small preview of attached PDFs in the body
+      of an email.'
+    text: '**Email attachments** – Embed a small preview of attached PDFs in the body
+      of an email.'
+  - name: '**Mobile apps** – Reduce bandwidth by sending 200 KB PNG previews instead
+      of full PDFs.'
+    text: '**Mobile apps** – Reduce bandwidth by sending 200 KB PNG previews instead
+      of full PDFs.'
+  - name: '**Compliance portals** – Render legally‑required watermarked versions of
+      contracts as images for audit trails.'
+    text: '**Compliance portals** – Render legally‑required watermarked versions of
+      contracts as images for audit trails.'
+  type: HowTo
 - questions:
-  - answer: Yes. Load the document with `new Watermarker(filePath, new LoadOptions(password))`
-      and the preview process works the same way.
-    question: Can I preview password‑protected PDFs?
-  - answer: GroupDocs.Watermark can render SVG pages to raster images for preview
-      purposes, but the native preview output is limited to PNG, JPEG, and PDF.
-    question: Does the library support vector formats like SVG?
-  - answer: Set `previewOptions.setDpi(300)` (or any integer) before calling `generatePreview()`
-      to increase image resolution.
-    question: How do I control the DPI of the generated images?
-  - answer: There is no hard limit; the library streams pages, so you can process
-      documents with thousands of pages, limited only by disk space for the output
-      files.
-    question: Is there a limit to the number of pages I can preview in one call?
-  - answer: The `Watermarker` constructor throws a `DocumentCorruptedException`. Catch
-      this exception and log the file name for later analysis.
-    question: What happens if the source document is corrupted?
+  - answer: 'Yes. Pass the password to the `Watermarker` constructor: `new Watermarker("file.pdf",
+      "password")`.'
+    question: Can I generate previews for password‑protected PDFs?
+  - answer: PNG, JPEG, BMP, and TIFF are available. PNG is recommended for lossless
+      thumbnails.
+    question: Which image formats are supported for the preview output?
+  - answer: The library imposes no hard limit; you can preview documents with thousands
+      of pages, limited only by storage space and I/O throughput.
+    question: How many pages can be processed in a single call?
+  - answer: A single licence file can be reused across multiple instances as long
+      as the total usage complies with the licence terms.
+    question: Do I need a separate licence for each server instance?
+  - answer: Yes. Set `previewOptions.setPages(new int[]{1})` to limit generation to
+      the first page.
+    question: Is there a way to generate a single combined thumbnail (e.g., first
+      page only)?
   type: FAQPage
 tags:
-- preview document
+- convert document
+- generate thumbnails
 - GroupDocs.Watermark
-- Java watermark library
-- document preview
-- release resources java
-title: Cara menampilkan pratinjau dokumen dengan GroupDocs.Watermark di Java
+- Java document processing
+- preview generation
+title: Konversi dokumen ke gambar dengan GroupDocs.Watermark Java
 type: docs
 url: /id/java/advanced-features/groupdocs-watermark-java-document-previews/
 weight: 1
 ---
 
-# Cara menampilkan pratinjau dokumen dengan GroupDocs.Watermark di Java
+# Mengonversi dokumen ke gambar dengan GroupDocs.Watermark Java
 
-Generating a **preview document** lets users glance at a file’s contents without loading the full document, which speeds up browsing and reduces bandwidth. With the **GroupDocs.Watermark** Java library you can create page‑by‑page thumbnails, handle PDFs, Word files, Visio diagrams, and more—all while keeping memory usage low. This guide walks you through the complete workflow, from environment setup to releasing resources safely.
+Membuat pratinjau gambar ringan dari dokumen multi‑halaman adalah kebutuhan umum untuk portal, sistem manajemen konten, dan layanan penyimpanan cloud. Dengan **convert document to image** Anda memberikan pengguna akhir petunjuk visual cepat tanpa beban memuat file lengkap. Pustaka GroupDocs.Watermark Java tidak hanya menambahkan watermark tetapi juga menyediakan mesin pratinjau berperforma tinggi yang dapat **java generate thumbnails** untuk setiap halaman dalam satu kali proses.
+
+Dalam tutorial ini Anda akan belajar cara menyiapkan pustaka, membuat aliran halaman khusus, melepaskan sumber daya dengan aman, dan akhirnya menghasilkan pratinjau gambar untuk setiap halaman dokumen sumber. Instruksi ditulis untuk pengembang yang familiar dengan Java dan konsep berorientasi objek, serta mencakup tip praktik terbaik untuk menangani batch file besar.
 
 ## Jawaban cepat
-- **Perpustakaan apa yang membuat pratinjau?** GroupDocs.Watermark untuk Java.  
-- **Apakah dapat menangani PDF 500 halaman?** Ya, ia melakukan streaming halaman sehingga seluruh file tidak pernah dimuat ke memori.  
-- **Apakah saya memerlukan lisensi untuk produksi?** Lisensi penuh diperlukan; versi percobaan dapat digunakan untuk evaluasi.  
-- **Versi Java mana yang didukung?** Java 8 sampai Java 21 (LTS).  
-- **Apakah pembersihan sumber daya otomatis?** Anda harus secara eksplisit melepaskan stream untuk menghindari kebocoran.
+- **Apa langkah pertama?** Tambahkan dependensi Maven GroupDocs.Watermark dan inisialisasi `Watermarker` dengan path file sumber.  
+- **Bagaimana gambar pratinjau dibuat?** Implementasikan `ICreatePageStream` untuk membuka output stream untuk setiap halaman, kemudian panggil `generatePreview()` dengan opsi yang sesuai.  
+- **Apakah saya memerlukan lisensi?** Versi percobaan berfungsi untuk skenario dasar, tetapi lisensi penuh menghapus watermark dan membuka pemrosesan batch.  
+- **Bisakah saya memproses PDF lebih besar dari 200 halaman?** Ya – pustaka men‑stream halaman, sehingga penggunaan memori tetap rendah bahkan untuk file 500 halaman.  
+- **Format gambar apa yang didukung?** PNG, JPEG, BMP, dan TIFF tersedia secara langsung.
 
-## Apa itu dokumen pratinjau?
-A preview document is a lightweight image or PDF page that represents the visual layout of a source file, enabling fast visual inspection without opening the original file. It usually contains a scaled‑down version of each page and is saved as PNG, JPEG, or PDF, making it small enough for quick transmission.
+## Apa itu convert document to image?
+Frasa **convert document to image** menggambarkan proses merender setiap halaman file sumber (PDF, DOCX, PPTX, dll.) menjadi gambar raster seperti PNG atau JPEG. Konversi ini berguna untuk galeri thumbnail, panel pratinjau, dan penampil dokumen yang ramah seluler.
 
-## Mengapa menggunakan GroupDocs.Watermark untuk pembuatan dokumen pratinjau?
-GroupDocs.Watermark supports **30+ file formats** and can generate previews for documents up to **500 pages** while using less than **50 MB** of RAM on a typical server. The library streams each page to a temporary file, eliminating the need to load the entire source into memory, which is ideal for high‑throughput batch processing.
+## Mengapa menggunakan GroupDocs.Watermark untuk pembuatan pratinjau?
+GroupDocs.Watermark mendukung **lebih dari 30 format input** dan dapat menghasilkan pratinjau untuk dokumen hingga **500 halaman** tanpa memuat seluruh file ke memori. Secara internal ia memproses halaman secara berurutan, yang menjaga penggunaan heap Java di bawah 50 MB bahkan untuk PDF besar. Pustaka juga menawarkan optimasi gambar bawaan, memungkinkan Anda menentukan DPI, kedalaman warna, dan tingkat kompresi, yang menghasilkan thumbnail biasanya **70 % lebih kecil** dibandingkan rasterisasi sederhana.
 
 ## Prasyarat
-- **GroupDocs.Watermark Java** versi 24.11 (rilisan stabil terbaru).  
-- Java Development Kit (JDK) 8 atau lebih baru terpasang di mesin Anda.  
-- IDE seperti IntelliJ IDEA atau Eclipse untuk mengompilasi dan menjalankan contoh.  
-- Pengetahuan dasar tentang Java I/O dan pemrograman berorientasi objek.  
 
-### Dependensi Maven
-Tambahkan koordinat Maven berikut ke `pom.xml` Anda (jaga agar versi tetap sinkron dengan perpustakaan yang Anda unduh):
+Sebelum Anda memulai, pastikan Anda memiliki hal‑hal berikut:
 
+- **Java Development Kit (JDK) 11 atau lebih baru** – pustaka dikompilasi untuk Java 8+, tetapi JDK 11 memberikan dukungan jangka panjang dan kinerja yang lebih baik.
+- **Maven 3.6+** – untuk manajemen dependensi.
+- **GroupDocs.Watermark for Java versi 24.11** – rilis stabil terbaru pada saat penulisan.
+- **Pengetahuan dasar tentang Java I/O streams** – Anda akan membuat objek `FileOutputStream` untuk setiap halaman pratinjau.
+- **Kunci lisensi** (opsional untuk produksi) – versi percobaan membatasi ukuran pratinjau hingga 5 MB per dokumen.
+
+## Cara menyiapkan GroupDocs.Watermark untuk Java
+
+Untuk menyiapkan GroupDocs.Watermark, pertama tambahkan repositori Maven dan kemudian sertakan pustaka sebagai dependensi di `pom.xml` proyek Anda. Ini memastikan Maven dapat mengunduh artefak yang tepat dan membuat kelas tersedia di classpath untuk kompilasi dan runtime.
+
+### Tambahkan dependensi Maven
+
+Pustaka didistribusikan melalui Maven Central. Tambahkan potongan kode berikut ke `pom.xml` Anda di dalam blok `<dependencies>`:
 ```xml
 <dependency>
     <groupId>com.groupdocs</groupId>
@@ -84,69 +124,159 @@ Tambahkan koordinat Maven berikut ke `pom.xml` Anda (jaga agar versi tetap sinkr
 </dependency>
 ```
 
-> **Catatan:** Anda juga dapat memperoleh JAR langsung dari halaman rilis resmi: [GroupDocs.Watermark for Java releases](https://releases.groupdocs.com/watermark/java/).
+> **Tip pro:** Simpan nomor versi dalam properti (`<groupdocs.watermark.version>24.11</groupdocs.watermark.version>`) sehingga Anda dapat memperbarui dengan mudah.
 
-## Cara menampilkan pratinjau dokumen menggunakan GroupDocs.Watermark di Java?
+### Unduhan langsung (alternatif)
 
-Load the source file with a `Watermarker` instance, provide a custom stream creator that writes each page to a separate file, and finally call `generatePreview()` with the desired options. The library writes each preview as a PNG by default, but you can switch to JPEG or PDF by adjusting the `PreviewOptions`. After the operation finishes, close the streams to free native handles.
+Jika Anda lebih suka instalasi manual, Anda dapat mengunduh JAR dari halaman rilis resmi: [GroupDocs.Watermark for Java releases](https://releases.groupdocs.com/watermark/java/).
 
-### Inisialisasi objek Watermarker
-The `Watermarker` class is the entry point for all operations in GroupDocs.Watermark. It represents a single document loaded into memory and provides methods for watermarking, preview generation, and metadata extraction.
+## Cara memperoleh dan menerapkan lisensi
 
-- **Langkah 1:** Berikan jalur absolut ke file sumber (misalnya `C:/docs/contract.pdf`).  
-- **Langkah 2:** Buat instance `Watermarker` baru menggunakan jalur tersebut.  
-- **Langkah 3:** Opsional, atur file lisensi jika Anda menjalankan dalam mode produksi.
+Menerapkan lisensi ke GroupDocs.Watermark menghapus batasan percobaan dan menonaktifkan overlay watermark default. Tempatkan file lisensi di lokasi yang diketahui dan arahkan API ke sana, atau sematkan path lisensi langsung dalam kode sebelum panggilan lain. Setelah dimuat, semua operasi selanjutnya berjalan dalam mode fitur penuh.
 
-### Buat stream halaman untuk pembuatan pratinjau
-`ICreatePageStream` defines a contract for creating an output stream for each generated page. The `FeatureCreatePageStream` implementation builds a file name from a template (`preview_page_{0}.png`) and opens a `FileOutputStream` for that file.
+Anda dapat:
 
-- **Definisi:** `FeatureCreatePageStream` mengimplementasikan antarmuka `ICreatePageStream` untuk menyediakan stream output baru per halaman.  
-- **Properti kunci:** `fileNameTemplate` memungkinkan Anda menyisipkan indeks halaman (`{0}`) ke dalam nama file, memastikan setiap pratinjau disimpan secara unik.
+- **Minta percobaan gratis** dari portal GroupDocs – menyediakan file lisensi 30‑hari.
+- **Buat lisensi sementara** melalui generator lisensi online untuk lingkungan evaluasi.
+- **Beli lisensi komersial** untuk penggunaan produksi tak terbatas dan dukungan prioritas.
 
-### Lepaskan stream halaman setelah pembuatan pratinjau
-`IReleasePageStream` is responsible for closing the stream once the preview for a page has been written. The `FeatureReleasePageStream` implementation simply calls `close()` on the provided `OutputStream`.
+Tempatkan file lisensi (`GroupDocs.Watermark.lic`) di root proyek Anda atau tentukan path‑nya secara programatis dengan `Watermarker.setLicense("path/to/license.file")`.
 
-- **Definisi:** `FeatureReleasePageStream` mengimplementasikan `IReleasePageStream` untuk menjamin setiap stream yang dibuka dibuang dengan benar, mencegah kebocoran handle file.  
-- **Mengapa penting:** Membebaskan sumber daya dengan benar sangat penting dalam layanan yang berjalan lama dan memproses ratusan dokumen per jam.
+## Cara menginisialisasi Watermarker
 
-### Hasilkan pratinjau dokumen
-The `generatePreview()` method orchestrates the whole process: it iterates through each page, asks the `ICreatePageStream` implementation for an output stream, writes the preview image, and finally notifies the `IReleasePageStream` implementation to close the stream.
+Inisialisasi `Watermarker` dengan memberikan path ke dokumen sumber, opsional menyertakan password untuk file yang dilindungi. Konstruktor memvalidasi format dan menyiapkan parser internal, memungkinkan Anda langsung memanggil metode preview atau watermark. Setelah dibuat, simpan referensi untuk menggunakan kembali instance tersebut untuk beberapa operasi jika diperlukan.
 
-- **Jawaban langsung:** Panggil `watermarker.generatePreview(previewOptions, createPageStream, releasePageStream);` – baris tunggal ini membuat pratinjau PNG untuk setiap halaman, menyimpannya menggunakan templat penamaan, dan memastikan semua stream ditutup setelahnya.  
-- **Penjelasan:** `previewOptions` memungkinkan Anda menentukan format gambar, DPI, dan rentang halaman. Metode ini mengembalikan koleksi jalur file, yang dapat Anda simpan atau tampilkan di UI Anda.
+Kelas `Watermarker` adalah objek inti GroupDocs.Watermark yang memuat dokumen dan mengekspos operasi seperti penyisipan watermark dan pembuatan pratinjau.
+```text
+Watermarker watermarker = new Watermarker("YOUR_DOCUMENT_DIRECTORY/diagram.vdx");
+```
 
-## Pertimbangan kinerja untuk pratinjau dokumen besar
-- **Penggunaan memori:** Perpustakaan melakukan streaming setiap halaman, sehingga konsumsi memori tetap di bawah **50 MB** bahkan untuk file 500 halaman.  
-- **Efisiensi I/O:** Gunakan stream berbuffer (implementasi default sudah melakukannya) untuk mengurangi beban disk.  
-- **Pemrosesan paralel:** Saat menghasilkan pratinjau untuk banyak dokumen, jalankan setiap instance `Watermarker` di pekerja thread pool masing‑masing; perpustakaan ini aman untuk thread selama setiap dokumen memiliki `Watermarker` sendiri.  
-- **Ukuran batch:** Untuk batch yang sangat besar, batasi thread bersamaan sesuai jumlah core CPU untuk menghindari overhead pergantian konteks.
+- **`inputDocumentPath`** – path absolut atau relatif ke file sumber.
+- Konstruktor memvalidasi format file dan menyiapkan parser internal.
 
-## Kesalahan umum dan cara menghindarinya
-- **Lupa melepaskan stream:** Jika `FeatureReleasePageStream` diabaikan, handle file terbuka menumpuk, akhirnya menyebabkan error “Too many open files”. Selalu sediakan implementasi pelepasan.  
-- **Menggunakan format file yang salah:** Meminta format yang tidak didukung oleh sumber (misalnya mencoba menghasilkan pratinjau TIFF dari file teks biasa) akan melemparkan pengecualian. Gunakan PNG, JPEG, atau PDF untuk pratinjau visual.  
-- **Izin jalur yang salah:** Pastikan direktori output dapat ditulisi oleh proses Java; jika tidak, `FileNotFoundException` akan menghentikan pembuatan pratinjau.
+> **Definisi anchor:** `Watermarker` adalah titik masuk untuk semua aksi pemrosesan dokumen di GroupDocs.Watermark untuk Java.
+
+## Cara membuat aliran halaman untuk pembuatan pratinjau
+
+Buat aliran halaman khusus dengan mengimplementasikan antarmuka `ICreatePageStream`, yang dipanggil pustaka untuk setiap halaman yang dirender. Implementasi Anda harus menghasilkan `OutputStream` baru—biasanya `FileOutputStream`—yang mengarah ke file dengan nama unik berdasarkan nomor halaman. Pendekatan ini memisahkan output setiap halaman dan mencegah tumpang tindih data.
+
+Untuk **java generate thumbnails**, Anda harus menyediakan aliran untuk setiap halaman tempat gambar yang dirender akan ditulis. Implementasikan antarmuka `ICreatePageStream`; pustaka memanggil implementasi Anda untuk setiap halaman yang diproses.
+```text
+public class FeatureCreatePageStream implements ICreatePageStream {
+    private final String outputDir;
+    private final String fileNameTemplate; // e.g. "preview_page_{0}.png"
+
+    public FeatureCreatePageStream(String outputDir, String fileNameTemplate) {
+        this.outputDir = outputDir;
+        this.fileNameTemplate = fileNameTemplate;
+    }
+
+    @Override
+    public OutputStream createPageStream(int pageNumber) throws IOException {
+        String fileName = fileNameTemplate.replace("{0}", String.valueOf(pageNumber));
+        return new FileOutputStream(Paths.get(outputDir, fileName).toFile());
+    }
+}
+```
+
+- **`fileNameTemplate`** memungkinkan Anda menyisipkan nomor halaman langsung ke nama file, memudahkan pemrosesan batch.
+- Metode mengembalikan `OutputStream` baru untuk setiap halaman, memastikan halaman sebelumnya tidak mengganggu penulisan selanjutnya.
+
+> **Definisi anchor:** `ICreatePageStream` adalah antarmuka callback yang memungkinkan Anda menentukan cara pembuatan output stream untuk setiap halaman pratinjau.
+
+## Cara melepaskan aliran halaman setelah pembuatan pratinjau
+
+Setelah gambar halaman ditulis, pustaka memanggil `IReleasePageStream` untuk memungkinkan Anda menutup dan membersihkan output stream terkait. Implementasikan callback ini untuk melepaskan handle file dengan aman, mengosongkan buffer, dan melakukan logging tambahan bila diperlukan. Pembersihan yang tepat menghindari kebocoran descriptor dan memastikan halaman berikutnya dapat diproses tanpa gangguan.
+
+Pembersihan sumber daya yang tepat mencegah kebocoran handle file dan menjaga JVM tidak kehabisan descriptor. Implementasikan `IReleasePageStream` untuk menutup stream setelah pustaka memberi sinyal bahwa halaman selesai.
+```text
+public class FeatureReleasePageStream implements IReleasePageStream {
+    @Override
+    public void releasePageStream(OutputStream stream) throws IOException {
+        stream.close();
+    }
+}
+```
+
+> **Definisi anchor:** `IReleasePageStream` adalah antarmuka callback yang memungkinkan Anda mendefinisikan logika khusus untuk membuang sumber daya output spesifik halaman.
+
+## Cara menghasilkan pratinjau dokumen (convert document to image)
+
+Hasilkan pratinjau dengan memanggil `generatePreview()` pada instance `Watermarker`, menyediakan objek `PreviewOptions` yang menentukan resolusi, format gambar, dan rentang halaman. Metode ini mengiterasi setiap halaman, menggunakan pembuat aliran Anda untuk menulis gambar raster, lalu melepaskan aliran. Proses ini menghasilkan sekumpulan file gambar yang mewakili halaman dokumen.
+
+Dengan `Watermarker`, `FeatureCreatePageStream`, dan `FeatureReleasePageStream` siap, Anda dapat memanggil mesin pratinjau. Metode `generatePreview()` mengiterasi setiap halaman, memanggil pembuat aliran Anda, menulis gambar, dan akhirnya melepaskan aliran.
+```text
+Watermarker watermarker = new Watermarker("YOUR_DOCUMENT_DIRECTORY/diagram.vdx");
+ICreatePageStream createPageStream = new FeatureCreatePageStream("output/previews", "preview_page_{0}.png");
+IReleasePageStream releasePageStream = new FeatureReleasePageStream();
+
+PreviewOptions previewOptions = new PreviewOptions();
+previewOptions.setResolution(150); // DPI, higher = sharper but larger files
+previewOptions.setImageFormat(ImageFormat.Png); // PNG is lossless and web‑friendly
+
+watermarker.generatePreview(previewOptions, createPageStream, releasePageStream);
+```
+
+- **`Resolution`** mengontrol DPI; 150 DPI adalah keseimbangan yang baik untuk thumbnail web.
+- **`ImageFormat`** dapat berupa PNG, JPEG, BMP, atau TIFF tergantung pada kebutuhan downstream Anda.
+- Metode memproses halaman secara berurutan, sehingga konsumsi memori tetap rendah bahkan untuk dokumen dengan ratusan halaman.
+
+> **Definisi anchor:** `generatePreview()` adalah panggilan API yang merender setiap halaman dokumen yang dimuat menjadi gambar menggunakan aliran yang Anda sediakan.
+
+## Aplikasi praktis dari convert document to image
+
+Membuat pratinjau gambar membuka banyak kemungkinan:
+
+1. **Penjelajah dokumen** – Tampilkan grid thumbnail PNG sehingga pengguna dapat menelusuri PDF besar tanpa membukanya.
+2. **Cuplikan hasil pencarian** – Lampirkan gambar pratinjau ke entri indeks pencarian untuk UI yang lebih kaya.
+3. **Lampiran email** – Sisipkan pratinjau kecil PDF terlampir di badan email.
+4. **Aplikasi seluler** – Kurangi bandwidth dengan mengirim pratinjau PNG 200 KB alih‑alih PDF lengkap.
+5. **Portal kepatuhan** – Render versi kontrak berwatermark yang diwajibkan secara hukum sebagai gambar untuk jejak audit.
+
+## Pertimbangan kinerja saat Anda java generate thumbnails
+
+Saat Anda menangani pemrosesan massal, ingatlah tip optimasi berikut:
+
+- **Buffering aliran** – Bungkus `FileOutputStream` dalam `BufferedOutputStream` untuk meminimalkan I/O disk.
+- **Eksekusi batch paralel** – Gunakan `ForkJoinPool` Java untuk memproses beberapa dokumen secara bersamaan; setiap tugas harus membuat instance `Watermarker` sendiri untuk menghindari masalah keamanan thread.
+- **Batasi DPI untuk thumbnail** – 72–150 DPI cukup untuk kebanyakan skenario UI; DPI lebih tinggi harus disiapkan untuk pratinjau siap cetak.
+- **Gunakan kembali objek lisensi** – Memuat file lisensi sekali per JVM mengurangi overhead.
+- **Pantau memori** – Pustaka hanya menyimpan halaman saat ini di memori. Untuk file yang sangat besar, pertimbangkan meningkatkan heap JVM secara moderat (mis., `-Xmx512m`) untuk mengakomodasi lonjakan sesekali.
+
+## Jebakan umum dan cara menghindarinya
+
+| Gejala | Penyebab kemungkinan | Solusi |
+|--------|----------------------|--------|
+| `OutOfMemoryError` selama pembuatan pratinjau | Menggunakan `ImageFormat.Jpeg` dengan 300 DPI pada PDF 1000‑halaman | Kurangi DPI atau beralih ke PNG dengan kedalaman warna lebih rendah |
+| File pratinjau kosong | `FeatureCreatePageStream` mengembalikan `FileOutputStream` yang sama untuk setiap halaman | Pastikan aliran baru dibuat per `pageNumber` |
+| Gambar pratinjau terrotasi | PDF sumber berisi metadata rotasi yang tidak dipatuhi | Panggil `previewOptions.setRotatePages(true)` (jika tersedia) |
+| Peringatan lisensi muncul | File lisensi tidak ditemukan atau path tidak benar | Verifikasi `Watermarker.setLicense("path/to/license.file")` dijalankan sebelum panggilan API lainnya |
 
 ## Pertanyaan yang sering diajukan
 
-**T: Bisakah saya menampilkan pratinjau PDF yang dilindungi kata sandi?**  
-**J:** Ya. Muat dokumen dengan `new Watermarker(filePath, new LoadOptions(password))` dan proses pratinjau berjalan sama.
+**T: Bisakah saya menghasilkan pratinjau untuk PDF yang dilindungi password?**  
+J: Ya. Berikan password ke konstruktor `Watermarker`: `new Watermarker("file.pdf", "password")`.
 
-**T: Apakah perpustakaan mendukung format vektor seperti SVG?**  
-**J:** GroupDocs.Watermark dapat merender halaman SVG ke gambar raster untuk tujuan pratinjau, tetapi output pratinjau native terbatas pada PNG, JPEG, dan PDF.
+**T: Format gambar apa yang didukung untuk output pratinjau?**  
+J: PNG, JPEG, BMP, dan TIFF tersedia. PNG direkomendasikan untuk thumbnail lossless.
 
-**T: Bagaimana cara mengontrol DPI gambar yang dihasilkan?**  
-**J:** Atur `previewOptions.setDpi(300)` (atau integer apa pun) sebelum memanggil `generatePreview()` untuk meningkatkan resolusi gambar.
+**T: Berapa banyak halaman yang dapat diproses dalam satu panggilan?**  
+J: Pustaka tidak memberlakukan batas keras; Anda dapat mempratinjau dokumen dengan ribuan halaman, terbatas hanya oleh ruang penyimpanan dan throughput I/O.
 
-**T: Apakah ada batas jumlah halaman yang dapat saya pratinjau dalam satu panggilan?**  
-**J:** Tidak ada batas keras; perpustakaan melakukan streaming halaman, sehingga Anda dapat memproses dokumen dengan ribuan halaman, terbatas hanya oleh ruang disk untuk file output.
+**T: Apakah saya memerlukan lisensi terpisah untuk setiap instance server?**  
+J: Satu file lisensi dapat digunakan kembali di beberapa instance selama total penggunaan mematuhi ketentuan lisensi.
 
-**T: Apa yang terjadi jika dokumen sumber rusak?**  
-**J:** Konstruktor `Watermarker` melempar `DocumentCorruptedException`. Tangkap pengecualian ini dan catat nama file untuk analisis selanjutnya.
+**T: Apakah ada cara untuk menghasilkan satu thumbnail gabungan (mis., hanya halaman pertama)?**  
+J: Ya. Atur `previewOptions.setPages(new int[]{1})` untuk membatasi pembuatan ke halaman pertama.
+
+## Kesimpulan
+
+Anda kini memiliki alur kerja lengkap dan siap produksi untuk **convert document to image** dan **java generate thumbnails** menggunakan GroupDocs.Watermark. Dengan mengonfigurasi penangan aliran halaman khusus, Anda menjaga penggunaan memori tetap rendah, dan dengan menyesuaikan `PreviewOptions` Anda mengontrol kualitas gambar serta ukuran file. Teknik ini memungkinkan Anda menyematkan pratinjau cepat dan berkualitas tinggi ke dalam aplikasi berbasis Java apa pun—baik portal web, klien desktop, atau layanan mikro berbasis cloud.
 
 ---
 
-**Terakhir diperbarui:** 2026-12-10  
-**Diuji dengan:** GroupDocs.Watermark 24.11 untuk Java  
+**Terakhir Diperbarui:** 2026-09-26  
+**Diuji Dengan:** GroupDocs.Watermark 24.11 untuk Java  
 **Penulis:** GroupDocs
 
 ```xml
@@ -249,6 +379,6 @@ public class FeatureGenerateDocumentPreview {
 
 ## Tutorial Terkait
 
+- [Cara Mengambil Informasi Dokumen Menggunakan GroupDocs.Watermark untuk Java: Panduan Langkah demi Langkah](/watermark/java/document-information/retrieve-document-info-groupdocs-watermark-java/)
 - [Tutorial Fitur Watermark Tingkat Lanjut untuk GroupDocs.Watermark Java](/watermark/java/advanced-features/)
-- [Operasi Memuat dan Menyimpan Dokumen dengan GroupDocs.Watermark untuk Java](/watermark/java/document-loading-saving/)
-- [Tutorial Ekstraksi Informasi Dokumen untuk GroupDocs.Watermark Java](/watermark/java/document-information/)
+- [Cara Menambahkan Watermark Gambar di Java menggunakan GroupDocs.Watermark: Panduan Langkah demi Langkah](/watermark/java/image-watermarks/add-image-watermark-java-groupdocs/)

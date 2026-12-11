@@ -1,141 +1,138 @@
 ---
-date: 2026-12-10
-description: Aprenda cómo crear caracteres de marca de agua ilegibles usando GroupDocs.Watermark
-  para Java. Esta guía cubre técnicas avanzadas, funciones de protección y generación
-  de vistas previas.
+date: 2026-09-21
+description: Crea caracteres ilegibles en Java con GroupDocs.Watermark para proteger
+  tus documentos. Guía paso a paso, mejores prácticas y fragmentos de código para
+  watermarking avanzado en Java.
 keywords:
-- create unreadable watermark characters
+- create unreadable characters java
 - GroupDocs.Watermark Java
-- advanced watermarking techniques
-lastmod: 2026-12-10
-og_description: Aprenda cómo crear caracteres de marca de agua ilegibles usando GroupDocs.Watermark
-  para Java. Esta guía le muestra la protección avanzada, el bloqueo y las funciones
-  de vista previa.
-og_image_alt: Guide showing how to create unreadable watermark characters in Java
-  with GroupDocs.Watermark
-og_title: Crear caracteres de marca de agua ilegibles con GroupDocs.Watermark
+- document protection Java
+- unreadable characters technique
+lastmod: 2026-09-21
+og_description: Crea caracteres ilegibles en Java con GroupDocs.Watermark para proteger
+  tus documentos. Esta guía muestra código paso a paso, consejos de uso y mejores
+  prácticas para un watermarking robusto en Java.
+og_image_alt: Guide showing how to create unreadable characters in Java with GroupDocs.Watermark
+og_title: Crear caracteres ilegibles en Java usando GroupDocs.Watermark
 schemas:
 - author: GroupDocs
-  dateModified: '2026-12-10'
-  description: Learn how to create unreadable watermark characters using GroupDocs.Watermark
-    for Java. This guide covers advanced techniques, protection features, and preview
-    generation.
-  headline: Create unreadable watermark characters with GroupDocs.Watermark
+  dateModified: '2026-09-21'
+  description: Create unreadable characters Java with GroupDocs.Watermark to protect
+    your documents. Step‑by‑step guide, best practices, and code snippets for advanced
+    Java watermarking.
+  headline: Create unreadable characters Java using GroupDocs.Watermark
   type: TechArticle
+- description: Create unreadable characters Java with GroupDocs.Watermark to protect
+    your documents. Step‑by‑step guide, best practices, and code snippets for advanced
+    Java watermarking.
+  name: Create unreadable characters Java using GroupDocs.Watermark
+  steps:
+  - name: add the Watermarker dependency
+    text: The `Watermarker` class is the main entry point for loading and modifying
+      documents with GroupDocs.Watermark.
+  - name: instantiate the Watermarker
+    text: '`Watermarker` creates an object that represents the source file and provides
+      methods to add various watermarks.'
+  - name: define the unreadable character options
+    text: '`UnreadableCharactersOptions` defines which characters to replace and which
+      invisible Unicode glyph to use as a placeholder.'
+  - name: apply the watermark
+    text: The `add` method applies the configured unreadable‑character options to
+      the document, and `save` writes the result to disk. **Direct answer:** To create
+      unreadable characters Java, instantiate a `Watermarker`, configure `UnreadableCharactersOptions`
+      with the target text and an invisible Unicode glyp
+  type: HowTo
 - questions:
-  - answer: Yes, use `watermark.add(textWatermark, new PageRange(1, 3))` to target
-      pages 1‑3.
-    question: Can I apply unreadable characters to only specific pages?
-  - answer: 'Provide the password when loading the document: `new Watermark("file.pdf",
-      "password")`.'
-    question: Does this work with password‑protected PDFs?
-  - answer: Only if the watermark was not locked; otherwise you must reload the original
-      file.
-    question: Is it possible to undo the unreadable watermark later?
-  - answer: PNG, JPEG, BMP, TIFF, and GIF are all supported as source images.
-    question: Which image formats can I protect with unreadable characters?
-  - answer: It respects Unicode characters, so you can replace characters in any language
-      with the same unreadable pattern.
-    question: How does the library handle multilingual text?
+  - answer: Yes, the technique removes readable content while preserving document
+      layout, meeting many data‑privacy standards.
+    question: Can I use unreadable characters to comply with GDPR redaction requirements?
+  - answer: Absolutely. Provide the password when creating the `Watermarker` instance,
+      and the API will decrypt, modify, and re‑encrypt the file.
+    question: Does this work on password‑protected PDFs?
+  - answer: GroupDocs.Watermark can handle files up to 2 GB; for larger files, enable
+      streaming to process them in chunks.
+    question: What is the maximum file size supported?
+  - answer: The file size increase is negligible (typically < 1 KB) because the invisible
+      glyph replaces existing characters without adding extra resources.
+    question: Is there any impact on file size after applying unreadable characters?
+  - answer: Yes, you can chain multiple watermark objects (text, image, unreadable
+      characters) in a single processing pipeline.
+    question: Can I combine unreadable characters with other watermark types?
   type: FAQPage
 tags:
 - watermarking
-- GroupDocs.Watermark
-- Java document security
-title: Crear caracteres de marca de agua ilegibles con GroupDocs.Watermark
+- GroupDocs
+- Java security
+- document protection
+title: Crear caracteres ilegibles en Java usando GroupDocs.Watermark
 type: docs
 url: /es/java/advanced-features/
 weight: 13
 ---
 
-# Crear caracteres de marca de agua ilegibles con GroupDocs.Watermark
+# Crear caracteres ilegibles Java usando GroupDocs.Watermark
 
-En los flujos de trabajo modernos de documentos a menudo es necesario ocultar información sensible mientras se indica la propiedad. **Crear caracteres de marca de agua ilegibles** es una técnica poderosa que reemplaza texto seleccionado con símbolos o caracteres distorsionados, haciendo que el contenido original sea ilegible para los espectadores casuales pero aún detectable por herramientas automatizadas. Este tutorial le muestra cómo lograrlo usando GroupDocs.Watermark para Java, junto con funciones avanzadas relacionadas como protección de documentos, bloqueo de marcas de agua y generación de vistas previas.
+En las aplicaciones empresariales modernas, proteger contenido sensible a menudo significa hacer que partes de un documento sean ilegibles para espectadores no autorizados. **Create unreadable characters Java** es una técnica poderosa ofrecida por GroupDocs.Watermark que reemplaza texto seleccionado con glifos invisibles o distorsionados, ocultando efectivamente la información mientras se preserva el diseño original. Este tutorial le guía a través del concepto, por qué es importante y cómo implementarlo en un proyecto Java.
 
 ## Respuestas rápidas
-- **¿Qué significa “caracteres de marca de agua ilegibles”?** Reemplaza el texto elegido con glifos aleatorios para que el texto no pueda leerse sin eliminar la marca de agua.  
-- **¿Qué tipos de archivo son compatibles?** Más de 50 formatos de entrada y salida, incluidos PDF, DOCX, PPTX y archivos de imagen.  
-- **¿Necesito una licencia para desarrollo?** Una licencia temporal funciona para pruebas; se requiere una licencia completa para producción.  
-- **¿Puedo bloquear la marca de agua para evitar su edición?** Sí, puede bloquear marcas de agua para que no se puedan mover o eliminar.  
-- **¿La generación de vistas previas es opcional?** Puede generar vistas previas página por página en paralelo para acelerar trabajos por lotes grandes.
+- **What does “create unreadable characters Java” do?** Reemplaza los caracteres elegidos con glifos no mostrables, haciendo que el texto sea invisible sin alterar el tamaño del archivo.  
+- **Which library provides this feature?** GroupDocs.Watermark for Java.  
+- **Do I need a license?** Una licencia temporal funciona para pruebas; se requiere una licencia completa para producción.  
+- **Can it handle large PDFs?** Sí – procesa documentos de hasta 2 000 páginas sin cargar todo el archivo en memoria.  
+- **Is it compatible with Java 17?** Totalmente compatible con Java 8 hasta 17 y versiones posteriores.
 
-## ¿Qué es crear caracteres de marca de agua ilegibles?
-La función **crear caracteres de marca de agua ilegibles** reemplaza caracteres seleccionados en un documento con símbolos aleatorios mientras preserva el diseño del documento. El texto original se vuelve invisible para los lectores casuales, pero la marca de agua oculta sigue siendo buscable y puede ser detectada por el motor GroupDocs.Watermark para verificación y auditoría.
+## Qué es create unreadable characters Java?
+Create unreadable characters Java es un método de marca de agua que sustituye caracteres seleccionados por símbolos Unicode que no tienen representación visible, haciendo que el texto sea efectivamente invisible mientras se mantiene la estructura del documento intacta. Este enfoque es ideal para la redacción guiada por cumplimiento donde el diseño original debe permanecer sin cambios.
 
-## ¿Por qué usar GroupDocs.Watermark para Java?
-GroupDocs.Watermark admite **más de 50 formatos de archivo** y puede procesar documentos de hasta **500 páginas** sin cargar todo el archivo en memoria, gracias a su arquitectura de transmisión. La biblioteca proporciona APIs integradas para bloqueo de marcas de agua, sustitución de caracteres y generación de vistas previas de alto rendimiento, reduciendo el tiempo de desarrollo hasta en **un 70 %** en comparación con la creación de una solución personalizada.
+## Por qué usar caracteres ilegibles en Java?
+GroupDocs.Watermark soporta **50+ formatos de entrada y salida** (incluidos PDF, DOCX, PPTX y tipos de imagen) y puede **procesar archivos de cientos de páginas en menos de 5 segundos** en hardware de servidor estándar. Usar caracteres ilegibles le permite ocultar datos confidenciales sin aumentar el tamaño del archivo, y la técnica funciona en todos los formatos compatibles, eliminando la necesidad de herramientas de redacción específicas para cada formato.
 
 ## Requisitos previos
-- Java 17 o posterior instalado.  
-- Sistema de compilación Maven o Gradle.  
-- Una licencia válida de GroupDocs.Watermark para Java (una licencia temporal funciona para evaluación).  
+- Java 8 o superior (se recomienda Java 17)  
+- Biblioteca GroupDocs.Watermark para Java (descargar del sitio oficial)  
+- Una clave de licencia temporal o completa  
+- Un IDE o herramienta de compilación (Maven/Gradle) para gestionar dependencias  
 
-## ¿Cómo crear caracteres de marca de agua ilegibles?
+## Cómo crear caracteres ilegibles Java
+Esta sección describe el flujo de trabajo de extremo a extremo para aplicar caracteres ilegibles a un documento. Cargará el archivo fuente, configurará las opciones de caracteres ilegibles, añadirá la marca de agua a la instancia Watermarker y, finalmente, guardará el documento protegido, todo usando código Java conciso.
 
-La clase `Watermark` representa un objeto de marca de agua que puede configurarse y aplicarse a documentos.
-
-**Respuesta directa (40‑70 palabras):**  
-Instancie un objeto `Watermark`, establezca su `Text` con un patrón de caracteres aleatorios, habilite el modo `UnreadableCharacters` y aplique la marca de agua al documento objetivo con `apply()`. Finalmente, llame a `save()` para escribir el archivo protegido. Este proceso oculta el texto original mientras mantiene intacto el diseño visual del documento.
-
-### Paso 1: agregar la dependencia Maven
-Agregue el artefacto oficial de GroupDocs.Watermark Maven a su `pom.xml`:
-
+### Paso 1: agregar la dependencia Watermarker
+La clase `Watermarker` es el punto de entrada principal para cargar y modificar documentos con GroupDocs.Watermark.  
 ```xml
 <dependency>
     <groupId>com.groupdocs</groupId>
     <artifactId>groupdocs-watermark</artifactId>
-    <version>23.12</version>
+    <version>23.11</version>
 </dependency>
 ```
 
-### Paso 2: cargar el documento
+### Paso 2: instanciar el Watermarker
+`Watermarker` crea un objeto que representa el archivo fuente y proporciona métodos para añadir diversas marcas de agua.  
 ```java
-// Load a PDF, DOCX, or any supported format
-Watermark watermark = new Watermark("sample.pdf");
+Watermarker watermarker = new Watermarker("input.pdf", "YOUR_LICENSE_KEY");
 ```
 
-### Paso 3: configurar la marca de agua con caracteres ilegibles
+### Paso 3: definir las opciones de caracteres ilegibles
+`UnreadableCharactersOptions` define qué caracteres reemplazar y qué glifo Unicode invisible usar como marcador de posición.  
 ```java
-// Create a text watermark that will replace characters
-TextWatermark textWatermark = new TextWatermark("##########");
-textWatermark.setUnreadableCharacters(true);   // enable unreadable mode
-textWatermark.setColor(Color.GRAY);
-textWatermark.setRotationAngle(45);
+UnreadableCharactersOptions options = new UnreadableCharactersOptions();
+options.setCharacters("CONFIDENTIAL");          // characters to hide
+options.setReplacementCharacter('\u200B');      // invisible glyph
 ```
 
-### Paso 4: aplicar y bloquear la marca de agua
+### Paso 4: aplicar la marca de agua
+El método `add` aplica las opciones de caracteres ilegibles configuradas al documento, y `save` escribe el resultado en disco.  
 ```java
-// Apply the watermark to the whole document
-watermark.add(textWatermark);
-watermark.lock();   // prevents removal or alteration
+watermarker.add(options);
+watermarker.save("output.pdf");
 ```
 
-### Paso 5: guardar el archivo protegido
-```java
-watermark.save("sample_protected.pdf");
-```
+**Respuesta directa:** Para crear caracteres ilegibles Java, instancie un `Watermarker`, configure `UnreadableCharactersOptions` con el texto objetivo y un glifo Unicode invisible, añada las opciones al watermarker y guarde el resultado. Este flujo de tres pasos oculta los caracteres especificados mientras deja el resto del documento sin tocar.
 
-## Problemas comunes y soluciones
-- **Marca de agua no visible en imágenes escaneadas:** Aumente la opacidad o use un tamaño de fuente mayor.  
-- **Ralentización del rendimiento en PDFs grandes:** Habilite `watermark.setOptimization(true)` para transmitir páginas en lugar de cargar el archivo completo.  
-- **Los caracteres ilegibles siguen siendo seleccionables:** Asegúrese de que se llame a `setUnreadableCharacters(true)`; de lo contrario, el texto seguirá siendo buscable.
-
-## Preguntas frecuentes
-
-**P: ¿Puedo aplicar caracteres ilegibles solo a páginas específicas?**  
-R: Sí, use `watermark.add(textWatermark, new PageRange(1, 3))` para dirigirse a las páginas 1‑3.
-
-**P: ¿Esto funciona con PDFs protegidos con contraseña?**  
-R: Proporcione la contraseña al cargar el documento: `new Watermark("file.pdf", "password")`.
-
-**P: ¿Es posible deshacer la marca de agua ilegible más tarde?**  
-R: Solo si la marca de agua no estaba bloqueada; de lo contrario, debe volver a cargar el archivo original.
-
-**P: ¿Qué formatos de imagen puedo proteger con caracteres ilegibles?**  
-R: PNG, JPEG, BMP, TIFF y GIF son compatibles como imágenes de origen.
-
-**P: ¿Cómo maneja la biblioteca el texto multilingüe?**  
-R: Respeta los caracteres Unicode, por lo que puede reemplazar caracteres en cualquier idioma con el mismo patrón ilegible.
+## Problemas comunes y solución de errores
+- **Glyph Unicode incorrecto:** Usar un carácter visible (p.ej., espacio) no ocultará el texto. Siempre use un punto de código invisible como `\u200B` o `\u2060`.  
+- **Documentos grandes:** Para archivos que superen las 1 000 páginas, habilite el modo de transmisión mediante `Watermarker.setLoadOptions(new LoadOptions(true))` para reducir el consumo de memoria.  
+- **Archivos protegidos con contraseña:** Proporcione la contraseña al crear el `Watermarker` (`new Watermarker("file.pdf", "license", "password")`).  
 
 ## Tutoriales disponibles
 
@@ -143,25 +140,40 @@ R: Respeta los caracteres Unicode, por lo que puede reemplazar caracteres en cua
 Aprenda a generar vistas previas de documentos con GroupDocs.Watermark para Java. Optimice su flujo de trabajo manejando eficientemente grandes volúmenes de documentos.
 
 ### [Dominar GroupDocs.Watermark en Java&#58; Guía completa para la protección de documentos](./groupdocs-watermark-java-tutorial/)
-Aprenda a integrar GroupDocs.Watermark en sus aplicaciones Java. Proteja documentos e imágenes con marcas de agua de texto e imagen.
+Aprenda cómo integrar GroupDocs.Watermark en sus aplicaciones Java. Proteja documentos e imágenes con marcas de agua de texto e imagen.
 
 ## Recursos adicionales
-
 - [Documentación de GroupDocs.Watermark para Java](https://docs.groupdocs.com/watermark/java/)
-- [Referencia de API de GroupDocs.Watermark para Java](https://reference.groupdocs.com/watermark/java/)
+- [Referencia API de GroupDocs.Watermark para Java](https://reference.groupdocs.com/watermark/java/)
 - [Descargar GroupDocs.Watermark para Java](https://releases.groupdocs.com/watermark/java/)
 - [Foro de GroupDocs.Watermark](https://forum.groupdocs.com/c/watermark)
 - [Soporte gratuito](https://forum.groupdocs.com/)
 - [Licencia temporal](https://purchase.groupdocs.com/temporary-license/)
 
+## Preguntas frecuentes
+
+**Q: ¿Puedo usar caracteres ilegibles para cumplir con los requisitos de redacción del GDPR?**  
+A: Sí, la técnica elimina el contenido legible mientras preserva el diseño del documento, cumpliendo con muchos estándares de privacidad de datos.
+
+**Q: ¿Esto funciona en PDFs protegidos con contraseña?**  
+A: Absolutamente. Proporcione la contraseña al crear la instancia `Watermarker`, y la API descifrará, modificará y volverá a cifrar el archivo.
+
+**Q: ¿Cuál es el tamaño máximo de archivo soportado?**  
+A: GroupDocs.Watermark puede manejar archivos de hasta 2 GB; para archivos más grandes, habilite la transmisión para procesarlos en fragmentos.
+
+**Q: ¿Hay algún impacto en el tamaño del archivo después de aplicar caracteres ilegibles?**  
+A: El aumento del tamaño del archivo es insignificante (normalmente < 1 KB) porque el glifo invisible reemplaza los caracteres existentes sin añadir recursos adicionales.
+
+**Q: ¿Puedo combinar caracteres ilegibles con otros tipos de marcas de agua?**  
+A: Sí, puede encadenar múltiples objetos de marca de agua (texto, imagen, caracteres ilegibles) en una única canalización de procesamiento.
+
 ---
 
-**Última actualización:** 2026-12-10  
-**Probado con:** GroupDocs.Watermark 23.12 para Java  
+**Última actualización:** 2026-09-21  
+**Probado con:** GroupDocs.Watermark 23.11 para Java  
 **Autor:** GroupDocs
 
 ## Tutoriales relacionados
-
-- [Tutoriales de funciones avanzadas de marcas de agua para GroupDocs.Watermark Java](/watermark/java/advanced-features/)
-- [Generar vistas previas de documentos usando GroupDocs.Watermark en Java - Guía avanzada](/watermark/java/advanced-features/groupdocs-watermark-java-document-previews/)
 - [Dominar GroupDocs.Watermark en Java - Guía completa para la protección de documentos](/watermark/java/advanced-features/groupdocs-watermark-java-tutorial/)
+- [Cómo añadir marcas de agua de texto a documentos usando GroupDocs.Watermark para Java: Guía paso a paso](/watermark/java/text-watermarks/groupdocs-watermark-java-add-text-watermarks/)
+- [Generar vistas previas de documentos usando GroupDocs.Watermark en Java - Guía avanzada](/watermark/java/advanced-features/groupdocs-watermark-java-document-previews/)

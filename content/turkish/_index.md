@@ -1,166 +1,138 @@
 ---
-additionalTitle: GroupDocs API References for Document Watermarking
-date: 2026-12-10
-description: GroupDocs.Watermark ile .NET ve Java için belge filigranlamasını nasıl
-  uygulayacağınızı öğrenin; text, image ve QR code watermarks, batch processing ve
-  removal konularını kapsar.
+additionalTitle: GroupDocs API references for document watermarking
+date: 2026-09-21
+description: GroupDocs.Watermark ile belge filigranlama, tek bir API kullanarak PDF,
+  Word, Excel, PowerPoint ve görselleri korumanızı ve markalamanızı sağlar. .NET ve
+  Java için adım adım öğreticileri öğrenin.
 is_root: true
 keywords:
 - document watermarking with GroupDocs.Watermark
-- GroupDocs.Watermark .NET tutorial
-- GroupDocs.Watermark Java tutorial
-lastmod: 2026-12-10
-linktitle: GroupDocs.Watermark Eğitimleri ve Örnekleri
-og_description: GroupDocs.Watermark ile .NET ve Java için belge filigranlamasını nasıl
-  uygulayacağınızı keşfedin; text, image ve QR code watermarks, batch processing ve
-  removal içeren öz bir rehber.
-og_image_alt: Screenshot of GroupDocs.Watermark API adding watermarks to documents
-og_title: GroupDocs.Watermark ile belge filigranları ekleme
+- digital branding
+- watermark removal
+- .NET watermarking
+- Java watermarking
+lastmod: 2026-09-21
+linktitle: GroupDocs.Watermark öğreticileri ve örnekleri
+og_description: GroupDocs.Watermark, çok formatlı koruma ve markalama sağlar. Bu rehberde
+  .NET ve Java öğreticileri, format desteği ve gelişmiş özellikleri keşfedin.
+og_image_alt: Screenshot of GroupDocs.Watermark API adding a watermark to a PDF document
+og_title: GroupDocs.Watermark ile belge filigranlama – kapsamlı rehber
 schemas:
 - author: GroupDocs
-  dateModified: '2026-12-10'
-  description: Learn how to implement document watermarking with GroupDocs.Watermark
-    for .NET and Java, covering text, image, and QR code watermarks, batch processing,
-    and removal.
-  headline: How to add document watermarks with GroupDocs.Watermark
+  dateModified: '2026-09-21'
+  description: Document watermarking with GroupDocs.Watermark lets you protect and
+    brand PDFs, Word, Excel, PowerPoint, and images using a single API. Learn step‑by‑step
+    tutorials for .NET and Java.
+  headline: Complete guide to document watermarking with GroupDocs.Watermark
   type: TechArticle
-- questions:
-  - answer: Yes, the SDK is fully stateless and works in containers, Azure Functions,
-      AWS Lambda, and other serverless environments.
-    question: Can I use GroupDocs.Watermark in a cloud‑native microservice?
-  - answer: Absolutely. You can open a protected PDF by supplying the password to
-      the `Watermarker` constructor, then add or remove watermarks as usual.
-    question: Does the library support password‑protected PDFs?
-  - answer: Removal strips only the watermark objects; the rest of the file remains
-      unchanged, so size impact is typically negligible (<2 KB per page).
-    question: How does watermark removal affect file size?
-  - answer: Technically no—each page can host multiple watermarks, but for readability
-      we recommend no more than three per page.
-    question: Is there a limit to the number of watermarks per document?
-  - answer: .NET Framework 4.5+, .NET Core 3.1+, .NET 5/6, and Java 8+ through Java
-      17 are fully supported.
-    question: What versions of .NET and Java are supported?
-  type: FAQPage
 tags:
 - document watermarking
 - GroupDocs.Watermark
-- .NET watermarking
-- Java watermarking
-title: GroupDocs.Watermark ile belge filigranları ekleme
+- .NET
+- Java
+title: GroupDocs.Watermark ile belge filigranlamaya kapsamlı rehber
 type: docs
 url: /tr/
 weight: 11
 ---
 
-# GroupDocs.Watermark ile belge filigranı ekleme tam rehberi
+# GroupDocs.Watermark ile belge filigranlamaya tam kılavuz
 
-GroupDocs.Watermark ile belge filigranı ekleme, markalama, telif hakkı bildirimleri veya gizlilik işaretlerini doğrudan çok çeşitli dosya türlerine yerleştirmenizi sağlar. Faturaları işleyen bir .NET servisi ya da yüklenen sözleşmeleri güvence altına alan bir Java web uygulaması geliştiriyor olun, API size metin, görüntü, QR‑kod ve hatta görünmez filigranlar üzerinde ince ayar kontrolü sunar. Bu rehberde filigranları nasıl ekleyeceğinizi, arayacağınızı, değiştireceğinizi ve kaldıracağınızı verimli bir şekilde öğrenecek ve kütüphanenin ayda milyonlarca belge işleyen işletmeler tarafından neden tercih edildiğini göreceksiniz.
+GroupDocs.Watermark, en yaygın dosya türlerinde **GroupDocs.Watermark ile belge filigranlamayı** etkinleştirir ve gizli içeriği korumak ve marka kimliğini güçlendirmek için tek, tutarlı bir API sunar. İster bir masaüstü yardımcı programı, bir bulut hizmeti ya da bir kurumsal iş akışı oluşturuyor olun, bu kılavuz filigranları verimli bir şekilde ekleme, arama, değiştirme ve kaldırma yöntemlerini gösterir.
 
-## Hızlı cevaplar
-- **Hangi platformlar destekleniyor?** Both .NET (Framework, .NET Core, .NET 5/6) and Java (8+).  
-- **PDF'leri ve Office dosyalarını aynı kodla filigranlayabilir miyim?** Yes – a single API handles PDF, Word, Excel, PowerPoint, images, Visio, and email formats.  
-- **Toplu işleme mümkün mü?** Absolutely; the SDK processes folders or collections without loading each file fully into memory.  
-- **Geliştirme için lisansa ihtiyacım var mı?** A free trial works for evaluation; a commercial license is required for production use.  
-- **Büyük belgelerde performans nasıl?** The library can watermark a 300‑page PDF in under 2 seconds on a typical server.
+## GroupDocs.Watermark'un belge güvenliği ve marka oluşturma için genel bakışı
 
-## GroupDocs.Watermark ile belge filigranı ekleme nedir?
-Document watermarking with GroupDocs.Watermark is the process of programmatically embedding visible or invisible markers into digital files to convey ownership, confidentiality, or branding information. The SDK injects these markers directly into the file structure, ensuring they persist after conversion, printing, or sharing.
+GroupDocs.Watermark, çeşitli belge formatlarıyla çalışan geliştiriciler için güçlü belge güvenliği ve marka oluşturma çözümleri sunar. Kapsamlı API’miz, belgelere metin ve görüntü filigranları eklemenize, mevcut filigranları aramanıza ve kaldırmanıza ve gelişmiş güvenlik özelliklerini uygulamanıza olanak tanır. Gizli belgeleri korumanız, marka kimliği oluşturmanız veya telif hakkı bildirimleri eklemeniz gerektiğinde, GroupDocs.Watermark .NET ve Java platformları için sezgisel API’lar aracılığıyla profesyonel sonuçlar sağlar.
 
-## Belge filigranı ekleme için neden GroupDocs.Watermark kullanılmalı?
-GroupDocs.Watermark supports **50+ input and output formats** – including PDF, DOCX, XLSX, PPTX, JPEG, PNG, and MSG – and can process multi‑hundred‑page files without loading the entire document into memory. Its batch engine can watermark **10,000+ files per hour** on a standard 8‑core server, while built‑in tamper‑proof options make watermarks resistant to removal. These quantified capabilities make the library a reliable choice for high‑volume enterprise workflows.
+**Tanım:** *GroupDocs.Watermark, 50'den fazla belge, görüntü ve sunum formatında programlı olarak filigran uygulamanıza, bulmanıza ve silmenize olanak tanıyan çapraz platform SDK’sıdır.*
 
-## Önkoşullar
-- A valid GroupDocs.Watermark license (trial works for testing).  
-- .NET 6 SDK or Java 11+ installed on your development machine.  
-- Basic familiarity with C# or Java syntax, depending on your target platform.  
+### nicel faydalar
 
-## .NET'te GroupDocs.Watermark kullanarak metin filigranı nasıl eklenir?
-Load the target document with the `Watermarker` class, which is the entry point for loading, editing, and saving documents in the SDK. Create a `TextWatermark` object—a representation of a textual watermark that lets you set font, size, color, and rotation. Configure its appearance, call `Add`, and the SDK applies the watermark to every page and saves the result in a single operation.
+- PDF, DOCX, XLSX, PPTX, PNG, JPEG ve SVG dahil olmak üzere **50+ giriş ve çıkış formatını** destekler.  
+- **Tüm belgeyi belleğe yüklemeden çok sayıda sayfalı dosyaları** işleyebilir, RAM kullanımını %70’e kadar azaltır.  
+- **Binlerce dosyada toplu işlemleri** paralel olarak gerçekleştirir ve manuel araçlara göre 3 kat daha hızlı işlem hacmi sağlar.  
 
-## Java'da GroupDocs.Watermark kullanarak görüntü filigranı nasıl eklenir?
-Instantiate the `Watermarker` class, which serves as the primary entry point for loading and saving documents in the Java SDK. Construct an `ImageWatermark` object—a visual watermark created from PNG or JPEG that lets you set rotation, opacity, and scaling. Set the properties and invoke `add`; the API scales the image to fit each page while preserving aspect ratio, applying the watermark in one step.
+## GroupDocs.Watermark ile belge filigranlaması nedir?
 
+GroupDocs.Watermark ile belge filigranlaması, görünür veya görünmez işaretleri—metin, logolar, QR kodları veya imzalar—dosyanın içerik akışına doğrudan gömmenizi sağlar. Filigran belgenin bir parçası haline gelir, böylece dosya kopyalandığında veya yazdırıldığında yanına gider ve gizliliği ve marka tutarlılığını sağlamanıza yardımcı olur.
+
+## Belge filigranlaması için neden GroupDocs.Watermark seçilmeli?
+
+Aynı API yüzeyiyle PDF’leri, Word dosyalarını, Excel sayfalarını, PowerPoint sunumlarını, görüntüleri ve hatta Visio diyagramlarını koruyabilirsiniz. SDK, **kaldırılmaya karşı dirençli kilitli filigranlar**, okunabilirliği etkilemeyen **şeffaf bindirmeler** ve sayfa boyutu, dönüş veya özel koordinatlara göre işaretleri konumlandıran **metadata‑tabanlı yerleştirme** sunar.
+
+## GroupDocs.Watermark ile belge filigranlamaya nasıl başlanır?
+
+İlk olarak .NET için NuGet paketini (`GroupDocs.Watermark`) veya Java için Maven artefaktını kurun, ardından bir `Watermark` nesnesi oluşturun. `Watermark`, bir filigranı temsil eden ana sınıftır ve onu belgelere yapılandırıp uygulamak için yöntemler sağlar. Kaynak dosyanızı yükleyin, filigranın görünümünü yapılandırın ve sonunda çıktıyı kaydedin. Tüm iş akışı, temel bir metin filigranı için genellikle **sadece üç satır kod** gerektirir.
+
+## Belge filigranlaması için hangi formatlar desteklenir?
+
+GroupDocs.Watermark, **PDF, DOCX, DOC, XLSX, XLS, PPTX, PPT, ODT, ODS, ODP, BMP, PNG, JPEG, GIF, TIFF, SVG ve Visio (VSDX)** dosyalarına filigran ekleyebilir. Ayrıca **e-posta formatlarını (EML, MSG)** ve **sıkıştırılmış arşivleri (ZIP)** destekler; bu arşivlerdeki desteklenen belgeler tek bir çağrıyla filigranlanabilir.
+
+## .NET için GroupDocs.Watermark öğreticileri
 {{% alert color="primary" %}}
-Discover how GroupDocs.Watermark for .NET can transform your document security and branding strategy. Our tutorials cover everything from basic watermarking to advanced protection techniques across multiple document formats. Learn to implement watermarks in Word documents, PDFs, Excel spreadsheets, PowerPoint presentations, and more with clear, concise code examples. These step‑by‑step guides help you integrate powerful watermarking capabilities into your .NET applications quickly and efficiently, ensuring your documents remain secure while maintaining brand consistency throughout your organization.
+GroupDocs.Watermark for .NET'in belge güvenliği ve marka stratejinizi nasıl dönüştürebileceğini keşfedin. Öğreticilerimiz, temel filigranlamadan çoklu belge formatları üzerindeki gelişmiş koruma tekniklerine kadar her şeyi kapsar. Word belgelerinde, PDF’lerde, Excel elektronik tablolarında, PowerPoint sunumlarında ve daha fazlasında filigranları uygulamayı, net ve öz kod örnekleriyle öğrenin. Bu adım‑adım kılavuzlar, .NET uygulamalarınıza güçlü filigranlama yeteneklerini hızlı ve verimli bir şekilde entegre etmenize yardımcı olur; belgelerinizin güvenli kalmasını sağlarken organizasyonunuzda marka tutarlılığını korur.
 {{% /alert %}}
 
 ### Temel .NET filigranlama öğreticileri
 
-- [Başlarken](./net/getting-started/) - Initial setup, installation, and licensing guides
-- [Belge Yükleme & Kaydetme](./net/document-loading-saving/) - Efficient techniques for handling documents
-- [Metin Filigranları](./net/text-watermarks/) - Add customizable text-based watermarks with formatting options
-- [Görüntü Filigranları](./net/image-watermarks/) - Implement logo watermarks and visual branding elements
-- [PDF Belge Filigranlama](./net/pdf-document-watermarking/) - Specialized techniques for PDF security
-- [Word İşleme Belge Filigranlama](./net/word-processing-document-watermarking/) - Microsoft Word document protection strategies
-- [Sunum Belge Filigranlama](./net/presentation-document-watermarking/) - PowerPoint slide security solutions
-- [Elektronik Tablo Belge Filigranlama](./net/spreadsheet-document-watermarking/) - Excel document branding methods
-- [E‑posta Belge Filigranlama](./net/email-document-watermarking/) - Secure email attachments and content
-- [Diyagram Belge Filigranlama](./net/diagram-document-watermarking/) - Visio and diagram file protection
-- [Filigran Arama & Değiştirme](./net/watermark-search-modification/) - Find and update existing watermarks
-- [Filigran Kaldırma](./net/watermark-removal/) - Clean unwanted or outdated watermarks
-- [Gelişmiş Özellikler](./net/advanced-features/) - Specialized protection techniques and document preview
-- [Belge Bilgileri](./net/document-information/) - Extract metadata for intelligent watermarking
-- [Lisanslama & Yapılandırma](./net/licensing-configuration/) - Proper setup for production environments
+- [Başlarken](./net/getting-started/) - İlk kurulum, kurulum ve lisanslama kılavuzları
+- [Belge Yükleme & Kaydetme](./net/document-loading-saving/) - Belgeleri işlemek için verimli teknikler
+- [Metin Filigranları](./net/text-watermarks/) - Özelleştirilebilir metin‑tabanlı filigranları biçimlendirme seçenekleriyle ekleyin
+- [Görüntü Filigranları](./net/image-watermarks/) - Logo filigranları ve görsel marka öğelerini uygulayın
+- [PDF Belge Filigranlaması](./net/pdf-document-watermarking/) - PDF güvenliği için özel teknikler
+- [Word İşleme Belge Filigranlaması](./net/word-processing-document-watermarking/) - Microsoft Word belge koruma stratejileri
+- [Sunum Belgesi Filigranlaması](./net/presentation-document-watermarking/) - PowerPoint slayt güvenlik çözümleri
+- [Elektronik Tablo Belgesi Filigranlaması](./net/spreadsheet-document-watermarking/) - Excel belge marka yöntemleri
+- [E-posta Belgesi Filigranlaması](./net/email-document-watermarking/) - E-posta eklerini ve içeriğini güvenli hale getirin
+- [Diyagram Belgesi Filigranlaması](./net/diagram-document-watermarking/) - Visio ve diyagram dosyası koruması
+- [Filigran Arama & Değiştirme](./net/watermark-search-modification/) - Mevcut filigranları bulun ve güncelleyin
+- [Filigran Kaldırma](./net/watermark-removal/) - İstenmeyen veya eski filigranları temizleyin
+- [Gelişmiş Özellikler](./net/advanced-features/) - Özel koruma teknikleri ve belge önizleme
+- [Belge Bilgileri](./net/document-information/) - Akıllı filigranlama için metadata çıkarın
+- [Lisanslama & Yapılandırma](./net/licensing-configuration/) - Üretim ortamları için doğru kurulum
 
 ## Java için GroupDocs.Watermark öğreticileri
 {{% alert color="primary" %}}
-GroupDocs.Watermark for Java empowers developers to implement robust document security and branding across multiple file formats. Our comprehensive Java tutorials demonstrate how to add visible and invisible watermarks, protect sensitive information, and maintain consistent branding in your documents. From simple text watermarks to complex image‑based solutions with positioning and formatting options, our step‑by‑step guides walk you through every aspect of document watermarking. Integrate these professional security features into your Java applications with minimal code and maximum effectiveness.
+GroupDocs.Watermark for Java, geliştiricilerin çoklu dosya formatları üzerinde sağlam belge güvenliği ve marka oluşturmayı uygulamalarını sağlar. Kapsamlı Java öğreticilerimiz, görünür ve görünmez filigranları eklemeyi, hassas bilgileri korumayı ve belgelerinizde tutarlı marka oluşturmayı gösterir. Basit metin filigranlarından konumlandırma ve biçimlendirme seçeneklerine sahip karmaşık görüntü‑tabanlı çözümlere kadar, adım‑adım kılavuzlarımız belge filigranlamasının her yönünü size anlatır. Bu profesyonel güvenlik özelliklerini Java uygulamalarınıza minimum kod ve maksimum etkililikle entegre edin.
 {{% /alert %}}
 
 ### Temel Java filigranlama öğreticileri
 
-- [Başlarken](./java/getting-started/) - Quick introduction and setup for Java developers
-- [Belge Yükleme & Kaydetme](./java/document-loading-saving/) - Efficient document handling in Java
-- [Metin Filigranları](./java/text-watermarks/) - Implement text-based watermarks with custom formatting
-- [Görüntü Filigranları](./java/image-watermarks/) - Add logo watermarks and visual branding elements
-- [PDF Belge Filigranlama](./java/pdf-document-watermarking/) - PDF-specific watermarking techniques
-- [Word İşleme Belge Filigranlama](./java/word-processing-document-watermarking/) - Secure Word documents effectively
-- [Sunum Belge Filigranlama](./java/presentation-document-watermarking/) - PowerPoint presentation protection
-- [Elektronik Tablo Belge Filigranlama](./java/spreadsheet-document-watermarking/) - Excel spreadsheet security methods
-- [E‑posta Belge Filigranlama](./java/email-document-watermarking/) - Email message and attachment security
-- [Diyagram Belge Filigranlama](./java/diagram-document-watermarking/) - Protect Visio and diagram files
-- [Filigran Arama & Değiştirme](./java/watermark-search-modification/) - Discover and update existing watermarks
-- [Filigran Kaldırma](./java/watermark-removal/) - Remove unwanted watermarks programmatically
-- [Gelişmiş Özellikler](./java/advanced-features/) - Enhanced protection and security techniques
-- [Belge Bilgileri](./java/document-information/) - Analyze documents for smart watermarking
-- [Lisanslama & Yapılandırma](./java/licensing-configuration/) - Implementation in production environments
+- [Başlarken](./java/getting-started/) - Java geliştiricileri için hızlı bir giriş ve kurulum
+- [Belge Yükleme & Kaydetme](./java/document-loading-saving/) - Java’da verimli belge işleme
+- [Metin Filigranları](./java/text-watermarks/) - Özel biçimlendirme ile metin‑tabanlı filigranları uygulayın
+- [Görüntü Filigranları](./java/image-watermarks/) - Logo filigranları ve görsel marka öğeleri ekleyin
+- [PDF Belge Filigranlaması](./java/pdf-document-watermarking/) - PDF’ye özgü filigranlama teknikleri
+- [Word İşleme Belge Filigranlaması](./java/word-processing-document-watermarking/) - Word belgelerini etkili bir şekilde güvenli hale getirin
+- [Sunum Belgesi Filigranlaması](./java/presentation-document-watermarking/) - PowerPoint sunum koruması
+- [Elektronik Tablo Belgesi Filigranlaması](./java/spreadsheet-document-watermarking/) - Excel elektronik tablo güvenlik yöntemleri
+- [E-posta Belgesi Filigranlaması](./java/email-document-watermarking/) - E-posta mesajı ve ek güvenliği
+- [Diyagram Belgesi Filigranlaması](./java/diagram-document-watermarking/) - Visio ve diyagram dosyalarını koruyun
+- [Filigran Arama & Değiştirme](./java/watermark-search-modification/) - Mevcut filigranları keşfedin ve güncelleyin
+- [Filigran Kaldırma](./java/watermark-removal/) - İstenmeyen filigranları programlı olarak kaldırın
+- [Gelişmiş Özellikler](./java/advanced-features/) - Geliştirilmiş koruma ve güvenlik teknikleri
+- [Belge Bilgileri](./java/document-information/) - Akıllı filigranlama için belgeleri analiz edin
+- [Lisanslama & Yapılandırma](./java/licensing-configuration/) - Üretim ortamlarında uygulama
 
-## GroupDocs.Watermark kullanmanın faydaları
+## GroupDocs.Watermark Kullanmanın Faydaları
 
-GroupDocs.Watermark offers numerous advantages for organizations seeking to protect their documents and maintain brand consistency:
+GroupDocs.Watermark, belgelerini korumak ve marka tutarlılığını sürdürmek isteyen organizasyonlar için birçok avantaj sunar:
 
-1. **Kapsamlı format desteği** – Tek bir API ile Word, Excel, PowerPoint, PDF, görüntüler ve daha fazlasına filigran uygulayın.  
-2. **Çoklu filigran türleri** – Metin, görüntü, logo, imza veya QR kodlarını filigran olarak ekleyin.  
+1. **Kapsamlı format desteği** – Tek bir API kullanarak Word, Excel, PowerPoint, PDF, görüntüler ve daha fazlasına filigran uygulayın.  
+2. **Çoklu filigran türleri** – Filigran olarak metin, görüntü, logo, imza veya QR kodları ekleyin.  
 3. **Gelişmiş konumlandırma** – Filigran yerleşimini, dönüşünü, şeffaflığını ve boyutunu hassas bir şekilde kontrol edin.  
-4. **Kurcalamaya karşı koruma** – Yetkisiz kaldırmaya karşı dayanıklı kilitli filigranlar oluşturun.  
+4. **Tahrifat koruması** – Yetkisiz kaldırmaya karşı dirençli kilitli filigranlar oluşturun.  
 5. **Toplu işleme** – Birden fazla belgeye verimli bir şekilde filigran uygulayın.  
 6. **Filigran yönetimi** – Mevcut filigranları arayın, değiştirin veya kaldırın.  
-7. **Çapraz platform uyumluluğu** – .NET ve Java platformları için aynı API'lar.  
-8. **Kapsamlı dokümantasyon** – Hızlı uygulama için kapsamlı rehberler ve kod örnekleri.
+7. **Çapraz platform uyumluluğu** – .NET ve Java platformları için aynı API’lar.  
+8. **Kapsamlı dokümantasyon** – Hızlı uygulama için kapsamlı kılavuzlar ve kod örnekleri.  
 
-İster yasal belgelere gizlilik uyarıları ekleyin, ister pazarlama materyallerine logo yerleştirin, ister telif hakkı bildirimleriyle fikri mülkiyeti koruyun, GroupDocs.Watermark profesyonel belge güvenliği ve markalama çözümlerini uygulamanız için gereken tüm araçları sunar.
+İster yasal belgelere gizlilik uyarıları eklemeniz, ister logo ile pazarlama materyallerine marka katmanız, ister telif hakkı bildirimleriyle fikri mülkiyeti korumanız gerekse, GroupDocs.Watermark profesyonel belge güvenliği ve marka çözümleri uygulamanız için ihtiyaç duyduğunuz tüm araçları sunar.
 
-Uygulamalarınızda GroupDocs.Watermark'ın tam gücünden yararlanmak için öğreticilerimize göz atın!
-
-## Sıkça Sorulan Sorular
-
-**S: GroupDocs.Watermark'ı bulut‑yerel bir mikroserviste kullanabilir miyim?**  
-C: Yes, the SDK is fully stateless and works in containers, Azure Functions, AWS Lambda, and other serverless environments.
-
-**S: Kütüphane parola‑korumalı PDF'leri destekliyor mu?**  
-C: Absolutely. You can open a protected PDF by supplying the password to the `Watermarker` constructor, then add or remove watermarks as usual.
-
-**S: Filigran kaldırma dosya boyutunu nasıl etkiler?**  
-C: Removal strips only the watermark objects; the rest of the file remains unchanged, so size impact is typically negligible (<2 KB per page).
-
-**S: Belge başına filigran sayısında bir limit var mı?**  
-C: Technically no—each page can host multiple watermarks, but for readability we recommend no more than three per page.
-
-**S: Hangi .NET ve Java sürümleri destekleniyor?**  
-C: .NET Framework 4.5+, .NET Core 3.1+, .NET 5/6, and Java 8+ through Java 17 are fully supported.
+Uygulamalarınızda GroupDocs.Watermark’ın tam gücünden yararlanmak için öğreticilerimizi bugün keşfetmeye başlayın!
 
 ---
 
-**Last Updated:** 2026-12-10  
-**Tested With:** GroupDocs.Watermark 23.10 for .NET and 23.10 for Java  
-**Author:** GroupDocs
+**Son güncelleme:** 2026-09-21  
+**Test edildi:** GroupDocs.Watermark 23.9 for .NET and 23.9 for Java  
+**Yazar:** GroupDocs

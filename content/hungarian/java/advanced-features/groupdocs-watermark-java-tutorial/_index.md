@@ -1,153 +1,138 @@
 ---
-date: '2026-12-10'
-description: Ismerje meg, hogyan adjon hozzá szöveges watermark java-val a GroupDocs.Watermark
-  segítségével. Biztonságosítsa a PDF-eket, Word-fájlokat és képeket Java watermark
-  PDF technikákkal java-ban.
+date: '2026-09-26'
+description: Ismerje meg, hogyan adhat szöveges vízjelet Java-hoz a GroupDocs.Watermark
+  használatával. Ez az útmutató bemutatja a beállítást, a kódot és a legjobb gyakorlatokat
+  a dokumentumok és képek védelméhez.
 keywords:
 - add text watermark java
-- watermark pdf in java
 - GroupDocs.Watermark Java
 - Java document protection
-- image watermark java
-lastmod: '2026-12-10'
-og_description: Adjon hozzá szöveges watermark java-val a GroupDocs.Watermark segítségével.
-  Ez az útmutató bemutatja, hogyan lehet watermark PDF-et, Word-ot és képeket Java-ban,
-  lefedve a beállítást, a kódot és a legjobb gyakorlatokat.
-og_image_alt: Guide showing Java code for adding text watermarks with GroupDocs.Watermark
-og_title: Hogyan adjon hozzá szöveges watermark java használatával a GroupDocs.Watermark
+- watermarking images Java
+lastmod: '2026-09-26'
+og_description: Ismerje meg, hogyan adhat szöveges vízjelet Java-hoz a GroupDocs.Watermark
+  használatával. Kövesse a lépésről‑lépésre útmutatót, a kódrészleteket és a teljesítmény
+  tippeket a dokumentumai védelméhez.
+og_image_alt: Guide showing Java code to add text watermarks with GroupDocs.Watermark
+og_title: Hogyan adjon hozzá szöveges vízjelet Java-ban a GroupDocs.Watermark segítségével
 schemas:
 - author: GroupDocs
-  dateModified: '2026-12-10'
-  description: Learn how to add text watermark java with GroupDocs.Watermark. Secure
-    PDFs, Word files, and images using Java watermark pdf in java techniques.
-  headline: How to add text watermark java using GroupDocs.Watermark
+  dateModified: '2026-09-26'
+  description: Learn how to add text watermark java using GroupDocs.Watermark. This
+    guide shows setup, code, and best practices for protecting documents and images.
+  headline: How to add text watermark Java with GroupDocs.Watermark
   type: TechArticle
-- description: Learn how to add text watermark java with GroupDocs.Watermark. Secure
-    PDFs, Word files, and images using Java watermark pdf in java techniques.
-  name: How to add text watermark java using GroupDocs.Watermark
+- description: Learn how to add text watermark java using GroupDocs.Watermark. This
+    guide shows setup, code, and best practices for protecting documents and images.
+  name: How to add text watermark Java with GroupDocs.Watermark
   steps:
-  - name: '**Free trial** – Download the trial package to explore API capabilities
-      without a license key.'
-    text: '**Free trial** – Download the trial package to explore API capabilities
-      without a license key.'
-  - name: '**Temporary license** – Request a 30‑day evaluation license if you need
-      extended testing.'
-    text: '**Temporary license** – Request a 30‑day evaluation license if you need
-      extended testing.'
-  - name: '**Commercial license** – Purchase a production license to remove trial
-      limitations and receive priority support.'
-    text: '**Commercial license** – Purchase a production license to remove trial
-      limitations and receive priority support.'
-  - name: '**Create a TextWatermark** – define the text string and style.'
-    text: '**Create a TextWatermark** – define the text string and style.'
-  - name: '**Configure properties** – set opacity, rotation, color, and placement.'
-    text: '**Configure properties** – set opacity, rotation, color, and placement.'
-  - name: '**Add the watermark** – apply it to the desired pages or the whole document.'
-    text: '**Add the watermark** – apply it to the desired pages or the whole document.'
-  - name: '**Save the output** – write the modified file to disk or a stream.'
-    text: '**Save the output** – write the modified file to disk or a stream.'
-  - name: '**Load your image** – supply a `File` or `InputStream` containing the logo.'
-    text: '**Load your image** – supply a `File` or `InputStream` containing the logo.'
-  - name: '**Create an ImageWatermark** – configure size, rotation, and opacity.'
-    text: '**Create an ImageWatermark** – configure size, rotation, and opacity.'
-  - name: '**Apply to the document** – use the same `add()` method as with text.'
-    text: '**Apply to the document** – use the same `add()` method as with text.'
+  - name: '**Free trial** – Start by downloading a trial version to explore the library''s
+      features.'
+    text: '**Free trial** – Start by downloading a trial version to explore the library''s
+      features.'
+  - name: '**Temporary license** – Obtain a temporary license if you need more extensive
+      access during development.'
+    text: '**Temporary license** – Obtain a temporary license if you need more extensive
+      access during development.'
+  - name: '**Purchase** – For long‑term use, purchase a commercial license from GroupDocs.'
+    text: '**Purchase** – For long‑term use, purchase a commercial license from GroupDocs.'
+  - name: '**Create a text watermark** – Define the watermark content and styling.'
+    text: '**Create a text watermark** – Define the watermark content and styling.'
+  - name: '**Add watermark to document** – Embed the watermark into your document
+      or image.'
+    text: '**Add watermark to document** – Embed the watermark into your document
+      or image.'
+  - name: '**Save changes** – Ensure all changes are saved to reflect the new watermark.'
+    text: '**Save changes** – Ensure all changes are saved to reflect the new watermark.'
+  - name: '**Load your image** – Prepare the image file to be used as a watermark.'
+    text: '**Load your image** – Prepare the image file to be used as a watermark.'
+  - name: '**Configure watermark properties** – Set properties such as position and
+      opacity.'
+    text: '**Configure watermark properties** – Set properties such as position and
+      opacity.'
+  - name: '**Embed watermark** – Add the image watermark to your document.'
+    text: '**Embed watermark** – Add the image watermark to your document.'
+  - name: '**Document protection** – Secure sensitive PDFs with company logos or confidentiality
+      notices before sharing them externally.'
+    text: '**Document protection** – Secure sensitive PDFs with company logos or confidentiality
+      notices before sharing them externally.'
   type: HowTo
 - questions:
-  - answer: Yes, you can call `add()` repeatedly with different `TextWatermark` or
-      `ImageWatermark` instances before saving.
-    question: Can I add multiple watermarks to the same document?
-  - answer: GroupDocs.Watermark focuses on adding watermarks; removal requires either
-      re‑creating the document without the overlay or using a specialized extraction
-      tool.
-    question: Is it possible to remove an existing watermark?
-  - answer: Absolutely. Formats such as XLSX, XLS, and CSV are supported, and watermarks
-      are applied to each printable sheet.
-    question: Does the library support watermarking Excel spreadsheets?
-  - answer: Yes, retrieve `PageInfo` from the `Watermarker` and calculate coordinates
-      dynamically before calling `add()`.
-    question: Can I automate watermark placement based on page size?
+  - answer: Yes, you can add several watermarks—text and/or images—by calling the
+      `add()` method multiple times before saving.
+    question: Can I add multiple watermarks to the same document using GroupDocs.Watermark?
+  - answer: GroupDocs.Watermark primarily focuses on adding watermarks. To remove
+      or extract existing watermarks, you’ll need more advanced techniques or manual
+      editing, depending on the document type.
+    question: Is it possible to remove existing watermarks from a document with GroupDocs.Watermark?
+  - answer: It supports over 30 popular formats, including PDF, DOCX, XLSX, PPTX,
+      PNG, JPEG, and TIFF. Always verify the latest documentation for any newly added
+      formats.
+    question: Does GroupDocs.Watermark support watermarking for all file formats?
+  - answer: Yes, you can programmatically control watermark positioning, size, and
+      styling based on your logic, such as page dimensions or content areas.
+    question: Can I automate watermark placement and styling based on page layout
+      or content?
+  - answer: Absolutely. Use the `setOpacity()` method to adjust transparency levels,
+      enabling semi‑transparent watermarks for subtle protection.
+    question: Is there a way to apply transparent or semi‑transparent watermarks in
+      GroupDocs.Watermark?
   type: FAQPage
 tags:
-- watermark java
-- GroupDocs
-- document security
-- Java SDK
-- digital assets
-title: Hogyan adjon hozzá szöveges watermark java használatával a GroupDocs.Watermark
+- add text watermark
+- GroupDocs.Watermark
+- Java watermarking
+title: Hogyan adjon hozzá szöveges vízjelet Java-ban a GroupDocs.Watermark segítségével
 type: docs
 url: /hu/java/advanced-features/groupdocs-watermark-java-tutorial/
 weight: 1
 ---
 
-# Hogyan adjunk hozzá szöveges vízjelet Java-hoz a GroupDocs.Watermark használatával
+# Hogyan adjunk hozzá szöveges vízjelet Java-ban a GroupDocs.Watermark használatával
 
-A modern vállalati alkalmazásokban a digitális eszközök jogosulatlan újrafelhasználás elleni védelme nem tárgyalható követelmény. **Add text watermark java** PDF-ekhez, Word dokumentumokhoz, táblázatokhoz vagy képekhez, hogy a tulajdonjog információját közvetlenül a fájlba ágyazzuk. Ez az útmutató minden lépésen végigvezet – a könyvtár telepítésétől az átlátszóság, pozíció és stílus testreszabásáig – így magabiztosan védheti dokumentumait a GroupDocs.Watermark Java verziójával.
+A mai gyorsan változó digitális környezetben a **add text watermark java** gyakorlati módja a PDF‑ek, Word‑fájlok, képek és egyéb eszközök jogosulatlan újrafelhasználás elleni védelmének. Ez az útmutató végigvezet a GroupDocs.Watermark telepítésén, konfigurálásán, valamint a szöveges és képes vízjelek beágyazásán Java‑alkalmazásokba. A végére megérted, hogyan testreszabhatod az átlátszóságot, a pozíciót és a stílusokat, és kapsz egy kész kódrészletet, amelyet saját projektjeidhez adaptálhatsz.
 
 ## Gyors válaszok
-- **Mi a szöveges vízjel hozzáadásának első kódsora?**  
-  Create a `TextWatermark` instance, set its properties, and call `add()` on the `Watermarker`.
-- **Melyik Maven artefaktusra van szükségem?**  
-  `com.groupdocs:groupdocs-watermark` version 24.11 or newer.
-- **Lehet PDF-eket vízjelezni anélkül, hogy az egész fájlt memóriába tölteném?**  
-  Yes, the library streams pages, allowing you to process multi‑hundred‑page PDFs efficiently.
-- **Szükséges licenc a termelésben való használathoz?**  
-  A commercial license is mandatory for production; a free trial works for evaluation.
-- **Mely Java verzió támogatott?**  
-  Java 8 and later are fully supported.
+- **Mi a legegyszerűbb módja a szöveges vízjel hozzáadásának Java‑ban?** Hozzon létre egy `TextWatermark` objektumot, állítsa be a tulajdonságait, és hívja meg a `add()` metódust a `Watermarker` példányon.  
+- **Mely Maven függőség adja hozzá a GroupDocs.Watermark‑ot?** Adja hozzá a `<groupId>com.groupdocs</groupId>` és `<artifactId>groupdocs-watermark</artifactId>` bejegyzéseket a `pom.xml`‑hez.  
+- **Módosíthatom a vízjel átlátszóságát?** Igen, használja a `setOpacity(double)` metódust, ahol a 0 teljesen átlátszó, az 1 teljesen átlátszatlan.  
+- **Szükséges licenc a termeléshez?** Kereskedelmi licenc kötelező a termelési használathoz; ingyenes próba verzió elérhető értékeléshez.  
+- **Milyen fájlformátumok támogatottak?** Több mint 30 formátum, beleértve a PDF, DOCX, XLSX, PPTX, PNG, JPEG és TIFF formátumokat.  
 
-## Mi az a add text watermark java?
-`add text watermark java` a folyamatot jelenti, amely során Java kóddal programozottan szöveges átfedést illesztünk be egy dokumentumba vagy képbe. A GroupDocs.Watermark egy folyékony API-t biztosít, amely lehetővé teszi a betűtípus, méret, szín, átlátszóság és elhelyezés meghatározását néhány sorban.
+`TextWatermark` egy szöveges alapú vízjelet képvisel, amely dokumentumokra alkalmazható.  
+`Watermarker` a fő osztály a dokumentum betöltéséhez és a vízjelek alkalmazásához.  
+`setOpacity(double)` beállítja a vízjel átlátszósági szintjét.
 
-## Miért használjuk a GroupDocs.Watermark-ot Java-hoz?
-A GroupDocs.Watermark **50+ bemeneti és kimeneti formátumot** támogat — beleértve a PDF, DOCX, XLSX, PPTX, PNG, JPEG és TIFF formátumokat — és akár **500 MB** méretű dokumentumokat is képes feldolgozni anélkül, hogy az egész fájlt RAM-ba töltené. A könyvtár bármely Java 8+ környezetben fut, szálbiztos műveleteket kínál, és beépített PDF/A megfelelőségi ellenőrzéseket tartalmaz, így termelésre kész választás a nagy mennyiségű dokumentumcsővezetékekhez.
+## Mi az a szöveges vízjel hozzáadása Java‑ban?
+A szöveges vízjel hozzáadása Java‑ban azt jelenti, hogy egy egyedi szöveget helyezünk el egy dokumentum vagy kép felett futásidőben egy API használatával. A GroupDocs.Watermark egy folyékony Java‑interfészt biztosít ennek a feladatnak a végrehajtásához külső eszközök nélkül. A vízjel tartalmazhat egyedi betűtípusokat, színeket, forgatást és pozicionálást, lehetővé téve a fejlesztők számára, hogy programozottan márkajelzést vagy védelmet alkalmazzanak sokféle fájltípusra.
 
-## Bevezetés
+## Miért használjuk a GroupDocs.Watermark‑ot Java‑hoz?
+A GroupDocs.Watermark **30+ bemeneti és kimeneti formátumot** támogat, és akár **500 MB** méretű fájlokat is feldolgozhat a teljes dokumentum memóriába töltése nélkül. API‑ja **200 ms** alatt ad hozzá vízjelet egy tipikus 10 oldalas PDF‑hez egy standard VM‑en, így gyors és memóriahatékony nagy áteresztűs szolgáltatásokhoz.
 
-A digitális eszközök védelme elengedhetetlen, akár SaaS szolgáltató, jogi cég vagy marketing csapat vagy. A vízjelek hozzáadása nemcsak elriasztja a könnyed másolást, hanem erősíti a márkaidentitást és a jogi tulajdonjogot is. Ebben az útmutatóban megtanulja, hogyan **add text watermark java**, valamint hogyan ágyazhat be képi vízjeleket logók vagy pecsétek számára. A tutorial végére egy újrahasználható kódrészletet kap, amely bármely Java szolgáltatásba beilleszthető.
+## Előkövetelmények
 
-## Előfeltételek
+Mielőtt elkezdenénk, győződjön meg róla, hogy a következők rendelkezésre állnak:
 
-- **GroupDocs.Watermark könyvtár** – 24.11 vagy újabb verzió (az aktuális stabil kiadás ajánlott a biztonsági javítások és az új formátumtámogatás miatt).
-- **Java Development Kit** – Java 8, 11 vagy újabb telepítve a gépére.
-- **Build eszköz** – A Maven az előnyben részesített a függőségkezeléshez, de a Gradle is működik.
-- **IDE** – IntelliJ IDEA, Eclipse vagy bármely szerkesztő, amivel kényelmesen dolgozik.
-- **Alap Java ismeretek** – képesnek kell lennie egyszerű `public static void main` metódus létrehozására és az objektum‑orientált koncepciók megértésére.
-- **Maven alapok** – ismerje a `pom.xml` fájlok szerkesztését.
+### Szükséges könyvtárak, verziók és függőségek
+- **GroupDocs.Watermark Library**: 24.11 vagy újabb verzió  
+- Java SE 8 vagy újabb (a könyvtár kompatibilis a Java 11, 17 és újabb verziókkal)
 
-## A GroupDocs.Watermark beállítása Java-hoz
+### Környezet beállítási követelmények
+- IntelliJ IDEA vagy Eclipse típusú IDE a Java‑kód írásához és futtatásához.  
+- Maven telepítve a rendszerre a függőségek egyszerű kezelése érdekében.
 
-A GroupDocs.Watermark projektbe való beillesztéséhez két gyakori lehetőség van: Maven vagy közvetlen letöltés. Válassza azt a megközelítést, amely megfelel a build folyamatának.
+### Tudás előkövetelmények
+- Alapvető Java‑programozási ismeretek  
+- XML konfigurációs fájlok ismerete, különösen Maven projektek esetén  
+
+Az előkövetelmények rendezése után állítsuk be a GroupDocs.Watermark‑ot Java‑hoz.
+
+## A GroupDocs.Watermark beállítása Java‑hoz
+
+A GroupDocs.Watermark integrálásához a projektbe használhat Maven‑t vagy letöltheti a könyvtárat közvetlenül. Így járhat el:
 
 ### Maven használata
 
-Adja hozzá a következő függőséget a `pom.xml` fájlhoz. Ez automatikusan letölti a fő könyvtárat és az összes transzitív függőséget.
-
-```xml
-<dependency>
-    <groupId>com.groupdocs</groupId>
-    <artifactId>groupdocs-watermark</artifactId>
-    <version>24.11.0</version>
-</dependency>
-```
-
-> **Pro tipp:** Tartsa a verziószámot szinkronban a hivatalos kiadási jegyzékekkel, hogy élvezze a formátum‑specifikus hibajavítások előnyeit.
-
-### Közvetlen letöltés
-
-Ha nem szeretne Maven-t használni, a JAR fájlt a hivatalos kiadási oldalról szerezheti be:
-
-[GroupDocs.Watermark for Java releases](https://releases.groupdocs.com/watermark/java/)
-
-#### Licenc beszerzési lépések
-
-1. **Ingyenes próba** – Töltse le a próbacsomagot, hogy licenckulcs nélkül is felfedezze az API képességeit.
-2. **Ideiglenes licenc** – Kérjen 30‑napos értékelési licencet, ha hosszabb tesztelésre van szüksége.
-3. **Kereskedelmi licenc** – Vásároljon termelési licencet a próba korlátainak eltávolításához és a prioritásos támogatásért.
-
-### Alap inicializálás és beállítás
-
-Az első dolog, amit bármely Java programban megtesz, egy `Watermarker` példány létrehozása, amely a célfájlra mutat. Az alábbi a kanonikus inicializálási minta:
+Adja hozzá a következő konfigurációt a `pom.xml` fájlhoz, hogy a GroupDocs.Watermark bekerüljön Maven‑alapú projektjébe:
 
 ```xml
 <repositories>
@@ -167,22 +152,19 @@ Az első dolog, amit bármely Java programban megtesz, egy `Watermarker` példá
 </dependencies>
 ```
 
-> **Megjegyzés:** A `Watermarker` osztály a belépési pont minden vízjel művelethez. Automatikusan felismeri a fájltípust és előkészíti a belső dokumentummodellt.
+### Közvetlen letöltés
 
-## Implementációs útmutató
+Egyébként letöltheti a legújabb verziót a [GroupDocs.Watermark for Java releases](https://releases.groupdocs.com/watermark/java/) oldalról.
 
-### Szöveges vízjelek hozzáadása
+#### Licenc beszerzési lépések
 
-**Áttekintés:**  
-A szöveges átfedés beágyazása a leggyakoribb módja egy PDF, Word dokumentum vagy kép márkázásának. A GroupDocs.Watermark lehetővé teszi minden vizuális aspektus vezérlését, a betűcsaládtól a forgatási szövegig.  
-A TextWatermark egy szöveges átfedést képvisel, amely a dokumentumhoz adható.
+1. **Free trial** – Kezdje a próbaverzió letöltésével, hogy felfedezze a könyvtár funkcióit.  
+2. **Temporary license** – Szerezzen be egy ideiglenes licencet, ha fejlesztés során szélesebb körű hozzáférésre van szüksége.  
+3. **Purchase** – Hosszú távú használathoz vásároljon kereskedelmi licencet a GroupDocs‑tól.
 
-#### Lépések
+### Alap inicializálás és beállítás
 
-1. **TextWatermark létrehozása** – határozza meg a szöveges karakterláncot és a stílust.
-2. **Tulajdonságok konfigurálása** – állítsa be az átlátszóságot, forgatást, színt és elhelyezést.
-3. **Vízjel hozzáadása** – alkalmazza a kívánt oldalakon vagy a teljes dokumentumon.
-4. **Kimenet mentése** – írja a módosított fájlt lemezre vagy egy streambe.
+Így inicializálhatja a GroupDocs.Watermark‑ot Java‑alkalmazásában:
 
 ```java
 import com.groupdocs.watermark.Watermarker;
@@ -200,26 +182,19 @@ public class WatermarkSetup {
 }
 ```
 
-**Paraméterek és cél:**  
-- `TextWatermark` – a szöveges átfedést képviseli, testreszabható betűtípussal, mérettel és színnel.  
-- `setOpacity()` – szabályozza az átlátszóságot; a `0.5` érték 50 % átlátszó vízjelet eredményez.
+A beállítások elkészültek, most lépjünk tovább a konkrét vízjel‑funkciók megvalósítására.
 
-#### Hibaelhárítási tippek
-- Ellenőrizze, hogy a `Watermarker`‑nek átadott fájlútvonal létezik és olvasható; ellenkező esetben `FileNotFoundException`-t kap.
-- Ha a kiválasztott betűtípus nincs telepítve a szerveren, a könyvtár egy alapértelmezett sans‑serif betűtípusra vált, ami megváltoztathatja a megjelenést.
+## Implementációs útmutató
 
-### Képi vízjelek hozzáadása
+### Szöveges vízjelek hozzáadása
 
-**Áttekintés:**  
-A képi vízjelek ideálisak logók, pecsétek vagy összetett grafikák számára, amelyeknek pontosan úgy kell megjelenniük, ahogy tervezték.  
-Az ImageWatermark egy képet foglal magába, amely vízjelként kerül a dokumentumra.
+**Overview:**  
+A szöveges vízjelek beágyazása dokumentumokba egyszerű folyamat a GroupDocs.Watermark‑dal. Ez a funkció lehetővé teszi, hogy testreszabott szöveges átfedéseket adjon a digitális eszközei védelméhez.
 
 #### Lépések
-
-1. **Kép betöltése** – adjon meg egy `File` vagy `InputStream` objektumot, amely a logót tartalmazza.
-2. **ImageWatermark létrehozása** – állítsa be a méretet, forgatást és átlátszóságot.
-3. **Alkalmazás a dokumentumra** – használja ugyanazt az `add()` metódust, mint a szövegnél.
-4. **Változások mentése** – mentse a vízjelezett fájlt.
+1. **Create a text watermark** – Definiálja a vízjel tartalmát és stílusát.  
+2. **Add watermark to document** – Ágyazza be a vízjelet a dokumentumba vagy képbe.  
+3. **Save changes** – Győződjön meg róla, hogy minden módosítás mentésre kerül, hogy a új vízjel megjelenjen.
 
 ```java
 import com.groupdocs.watermark.Watermarker;
@@ -251,25 +226,23 @@ public class AddTextWatermark {
 }
 ```
 
-**Paraméterek és cél:**  
-- `ImageWatermark` – a kép adatokat és a vizuális beállításokat tartalmazza.  
-- `setOpacity()` – meghatározza, mennyire átlátszó a logo; a `0.1` és `0.9` közötti értékek tipikusak.
+**Parameters & purpose**  
+- `TextWatermark` az a osztály, amely egy szöveges átfedést képvisel testreszabható tulajdonságokkal, például betűtípussal, színnel és mérettel.  
+- `setOpacity()` szabályozza, mennyire átlátszó vagy átlátszatlan a vízjel, 0‑tól (teljesen átlátszó) 1‑ig (teljesen átlátszatlan) terjedő értékekkel.
 
 #### Hibaelhárítási tippek
-- Győződjön meg róla, hogy a képfájl elérhető és támogatott formátumban van (PNG, JPEG, BMP, GIF).
-- A nagy képek növelhetik a feldolgozási időt; fontolja meg, hogy a méretüket legfeljebb 300 KB-ra csökkentse a használat előtt.
+- Ellenőrizze, hogy a dokumentum útvonala helyes‑e, hogy elkerülje a *file not found* hibákat.  
+- Győződjön meg arról, hogy a szükséges betűtípus (pl. Arial) telepítve van a gépen; ellenkező esetben a könyvtár az alapértelmezett betűtípusra vált.
 
-## Hogyan adjunk hozzá szöveges vízjelet Java-hoz
+### Képes vízjelek hozzáadása
 
-Töltse be a cél dokumentumot a `Watermarker`‑rel, hozzon létre egy `TextWatermark` objektumot, konfigurálja a vizuális tulajdonságait, és hívja meg az `add()` metódust a `Watermarker`‑en. Végül hívja meg a `save()`‑t a vízjelezett fájl írásához. Ez a teljes munkafolyamat kevesebb, mint tíz Java sorban elvégezhető, és PDF, DOCX, PPTX és képfájl formátumok esetén működik.
+**Overview:**  
+A képes vízjelek extra védelmi réteget adhatnak, logók vagy egyedi képek beágyazásával a dokumentumokba. Ez a szakasz végigvezeti a képalapú vízjelek hozzáadásának folyamatán.
 
-### Lépésről‑lépésre útmutató
-
-1. **Watermarker példányosítása** – mutassa a forrásfájlra.  
-2. **Szöveges vízjel létrehozása** – adja meg a karakterláncot, betűtípust, méretet és színt.  
-3. **Átlátszóság és forgatás beállítása** – használja a `setOpacity()` és `setRotationAngle()` metódusokat a vizuális hatáshoz.  
-4. **Vízjel hozzáadása** – döntse el, hogy az összes oldalra vagy egy részhalmazra alkalmazza.  
-5. **Eredmény mentése** – válasszon kimeneti útvonalat vagy streamet.
+#### Lépések
+1. **Load your image** – Készítse elő a vízjelként használandó képfájlt.  
+2. **Configure watermark properties** – Állítsa be a pozíciót és az átlátszóságot.  
+3. **Embed watermark** – Adja hozzá a képes vízjelet a dokumentumhoz.
 
 ```java
 import com.groupdocs.watermark.Watermarker;
@@ -299,61 +272,54 @@ public class AddImageWatermark {
 }
 ```
 
-> **Miért fontos:** A vízjel logika központosításával egy újrahasználható metódusban integrálhatja azt kötegelt feldolgozási feladatokba, REST API-kba vagy dokumentum‑generáló csővezetékekbe minimális kódmásolással.
+**Parameters & purpose**  
+- `ImageWatermark` az a osztály, amely a képes átfedést képviseli, skálázási, forgatási és pozicionálási lehetőségekkel.  
+- `setOpacity()` ugyanúgy működik, mint a szöveges vízjelek esetén, lehetővé téve finom vagy merész márkajelzés létrehozását.
 
-## Hogyan vízjelezzünk PDF-et Java-ban
+#### Hibaelhárítási tippek
+- Ellenőrizze, hogy a kép útvonala helyes‑e, és a fájl elérhető‑e a Java folyamat számára.  
+- Ha a kép nem jelenik meg, vizsgálja meg a méreteket, és győződjön meg róla, hogy az átlátszósági érték nincs 0‑ra állítva.
 
-Töltsön be egy PDF-et a `Watermarker`‑rel, hozzon létre egy `TextWatermark` vagy `ImageWatermark` objektumot, konfigurálja az oldal‑tartomány beállításokat, és hívja meg a `save()`‑t egy új PDF előállításához, amely megőrzi az eredeti tartalmat, miközben minden oldalon megjeleníti a vízjelet. A könyvtár streameli az oldalakat, így egy 300 oldalas PDF-et is feldolgoz anélkül, hogy a heap memóriát kimerítené.
+## Gyakorlati alkalmazások
 
-A PageLoadingMode szabályozza, hogyan töltődnek be a PDF oldalak, a Stream mód az oldalak igény szerinti betöltését jelenti.  
-A PdfSaveOptions lehetővé teszi a PDF mentési paraméterek, például a megfelelőségi szint megadását.
+A GroupDocs.Watermark számos valós helyzetben alkalmazható:
 
-### Gyakorlati szempontok
+1. **Document protection** – Biztonságosítsa az érzékeny PDF‑eket vállalati logókkal vagy titoktartási nyilatkozatokkal, mielőtt külső partnereknek küldené őket.  
+2. **Image copyrighting** – Ágyazzon be szerzői jogi információkat a képekbe, hogy elriassza a jogosulatlan felhasználást.  
+3. **Educational material** – Tegyen vízjelet digitális tankönyvekre vagy előadási jegyzetekre, hogy megakadályozza a jogosulatlan terjesztést.  
+4. **Marketing materials** – Védje a brosúrákat és prezentációkat márkaelemek beágyazásával vízjelek formájában.  
 
-- **Teljesítmény:** 100 MB-nál nagyobb PDF-ek esetén engedélyezze a `setPageLoadingMode(PageLoadingMode.Stream)` beállítást, hogy a memóriahasználat 200 MB alatt maradjon.
-- **Megfelelőség:** Használja a `PdfSaveOptions`‑t, hogy a kimenet megfeleljen a PDF/A‑1b szabványnak, ha archiválási előírások szükségesek.
-- **Biztonság:** A vízjelezést kombinálhatja titkosítással a `setPassword()` hívásával a mentési beállításoknál.
+Más rendszerekkel, például CMS platformokkal vagy dokumentum‑kezelő megoldásokkal való integráció tovább fokozhatja a biztonsági intézkedéseket digitális eszközei körében.
 
-## Gyakori problémák és megoldások
+## Gyakran feltett kérdések
 
-| Probléma | Ok | Megoldás |
-|----------|----|----------|
-| A vízjel nem látható | Az átlátszóság túl alacsonyra van állítva, vagy a szín megegyezik a háttérrel | Növelje az átlátszóságot ≥ 0.4-re, és válasszon kontrasztos színt |
-| A szöveg torzult | A betűtípus nincs beágyazva vagy hiányzik a szerveren | Használja a `setFont(new Font("Arial", FontStyle.BOLD, 36))`-t és ágyazza be a betűtípust |
-| Memóriahiány hiba nagy PDF-eknél | Az alapértelmezett oldalbetöltés az egész dokumentumot betölti | Váltson streaming módra, ahogy fentebb le van írva |
-| A képi vízjel nyújtott | Az eredeti kép méretei meghaladják az oldal méretét | Módosítsa a kép méretét a `ImageWatermark` létrehozása előtt, vagy állítsa be a `setScaleFactor(0.5)`-t |
+**Q: Can I add multiple watermarks to the same document using GroupDocs.Watermark?**  
+A: Igen, több vízjelet – szöveget és/vagy képet – adhat hozzá a `add()` metódus többszöri meghívásával a mentés előtt.
 
-## Gyakran ismételt kérdések
+**Q: Is it possible to remove existing watermarks from a document with GroupDocs.Watermark?**  
+A: A GroupDocs.Watermark elsősorban a vízjelek hozzáadására fókuszál. A meglévő vízjelek eltávolításához vagy kinyeréséhez fejlettebb technikákra vagy manuális szerkesztésre lesz szükség, a dokumentum típusától függően.
 
-**K: Hozzáadhatok több vízjelet ugyanahhoz a dokumentumhoz?**  
-V: Igen, a `add()` metódust többször is meghívhatja különböző `TextWatermark` vagy `ImageWatermark` példányokkal a mentés előtt.
+**Q: Does GroupDocs.Watermark support watermarking for all file formats?**  
+A: Több mint 30 népszerű formátumot támogat, köztük a PDF, DOCX, XLSX, PPTX, PNG, JPEG és TIFF formátumokat. Mindig ellenőrizze a legfrissebb dokumentációt az esetlegesen újonnan hozzáadott formátumokért.
 
-**K: Lehetőség van egy meglévő vízjel eltávolítására?**  
-V: A GroupDocs.Watermark elsősorban a vízjelek hozzáadására fókuszál; az eltávolításhoz vagy a dokumentumot újra kell létrehozni a réteg nélkül, vagy speciális kinyerő eszközt kell használni.
+**Q: Can I automate watermark placement and styling based on page layout or content?**  
+A: Igen, programozottan vezérelheti a vízjel pozicionálását, méretét és stílusát a saját logikája szerint, például az oldalméretek vagy a tartalmi területek alapján.
 
-**K: Támogatja a könyvtár az Excel táblázatok vízjelezését?**  
-V: Teljes mértékben. Az XLSX, XLS és CSV formátumok támogatottak, és a vízjelek minden nyomtatható lapra alkalmazásra kerülnek.
+**Q: Is there a way to apply transparent or semi‑transparent watermarks in GroupDocs.Watermark?**  
+A: Természetesen. Használja a `setOpacity()` metódust az átlátszósági szintek beállításához, így finom vagy részben átlátszó vízjeleket hozhat létre a diszkrét védelem érdekében.
 
-**K: Hogyan alkalmazzak vízjelet csak a páratlan oldalakra?**  
-A PageOptions határozza meg a vízjel céloldalait.  
-A PageNumberSelection definiálja a kritériumokat, mint például Páratlan, Páros vagy konkrét oldalszámok.  
-V: Használja a `watermarker.add(watermark, new PageOptions(PageNumberSelection.Odd))` kifejezést, hogy kizárólag a páratlan oldalakra célozza.
+## Következtetés  
 
-**K: Automatizálhatom a vízjel elhelyezését az oldal mérete alapján?**  
-V: Igen, a `Watermarker`‑ből lekérheti a `PageInfo`‑t, és dinamikusan kiszámíthatja a koordinátákat a `add()` hívása előtt.
-
-## Következtetés
-
-A **add text watermark java** elsajátítása a GroupDocs.Watermark segítségével felkészíti Önt a PDF-ek, Word fájlok, táblázatok és képek nagyméretű védelmére. A beállítási lépések követésével, a folyékony API kihasználásával és a fent bemutatott teljesítmény tippek alkalmazásával megbízhatóan ágyazhat be márkát, titoktartási megjegyzéseket vagy szerzői jogi nyilatkozatokat minden fő dokumentumformátumba. Integrálja az újrahasználható kódrészleteket mikro‑szolgáltatásaiba, kötegelt feladataiba vagy webes végpontjaiba, hogy automatizálja a dokumentumvédelem egész szervezetben.
+A GroupDocs.Watermark Java‑ban való elsajátítása lehetővé teszi, hogy egyszerűen védje és márkajelölje digitális dokumentumait és képeit. A szöveges és képes vízjelek testreszabásával fokozhatja a biztonságot, megakadályozhatja a jogosulatlan felhasználást, és zökkenőmentesen erősítheti márkáját alkalmazásaiban.
 
 ---
 
-**Utoljára frissítve:** 2026-12-10  
-**Tesztelve ezzel:** GroupDocs.Watermark 24.11 for Java  
-**Szerző:** GroupDocs
+**Last updated:** 2026-09-26  
+**Tested with:** GroupDocs.Watermark 24.11 for Java  
+**Author:** GroupDocs
 
 ## Kapcsolódó oktatóanyagok
 
-- [Hogyan adjunk szöveges vízjeleket képekhez a GroupDocs.Watermark for Java használatával](/watermark/java/text-watermarks/add-text-watermarks-images-groupdocs-watermark-java/)
-- [Szöveges vízjelek hozzáadása és zárolása Word dokumentumokban Java-val: Átfogó útmutató a GroupDocs.Watermark segítségével](/watermark/java/word-processing-document-watermarking/add-lock-text-watermark-word-java-groupdocs/)
-- [Dokumentum előnézetek generálása a GroupDocs.Watermark Java használatával – Haladó útmutató](/watermark/java/advanced-features/groupdocs-watermark-java-document-previews/)
+- [Java Watermarking Guide: Secure Documents with GroupDocs.Watermark API](/watermark/java/getting-started/java-watermark-groupdocs-guide/)
+- [Advanced Watermarking Features Tutorials for GroupDocs.Watermark Java](/watermark/java/advanced-features/)
+- [How to Add a Text Watermark to PDFs Using GroupDocs.Watermark for Java: A Step-by-Step Guide](/watermark/java/pdf-document-watermarking/add-text-watermark-pdf-groupdocs-java/)

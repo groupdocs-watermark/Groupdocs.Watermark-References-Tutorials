@@ -1,80 +1,119 @@
 ---
-date: '2026-12-10'
-description: تعلم كيفية معاينة المستند باستخدام مكتبة GroupDocs.Watermark Java، ومعالجة
-  الملفات الكبيرة بكفاءة وإطلاق الموارد بشكل صحيح.
+date: '2026-09-26'
+description: تعرف على كيفية تحويل المستند إلى صورة وإنشاء صور مصغرة باستخدام GroupDocs.Watermark
+  Java. يغطي الدليل خطوة بخطوة الإعداد، تدفقات المعاينة، ونصائح الأداء.
 keywords:
-- how to preview document
-- java watermark library
-- release resources java
-- preview large documents
-lastmod: '2026-12-10'
-og_description: اكتشف كيفية معاينة المستند باستخدام مكتبة GroupDocs.Watermark Java،
-  وإنشاء معاينات بكفاءة للمستندات الكبيرة وإدارة الموارد.
-og_image_alt: Guide to preview document with GroupDocs.Watermark in Java
-og_title: كيفية معاينة المستند باستخدام GroupDocs.Watermark في Java
+- convert document to image
+- java generate thumbnails
+- GroupDocs.Watermark Java
+- document preview generation
+- Java watermarking library
+lastmod: '2026-09-26'
+og_description: تعرف على كيفية تحويل المستند إلى صورة وإنشاء صور مصغرة باستخدام GroupDocs.Watermark
+  Java. يشرح هذا الدليل عملية التثبيت، معالجة التدفقات، وتحسين الأداء لإنشاء معاينات
+  سريعة.
+og_image_alt: Guide showing how to convert document to image with GroupDocs.Watermark
+  in Java
+og_title: تحويل المستند إلى صورة باستخدام GroupDocs.Watermark Java
 schemas:
 - author: GroupDocs
-  dateModified: '2026-12-10'
-  description: Learn how to preview document using GroupDocs.Watermark Java library,
-    handling large files efficiently and releasing resources properly.
-  headline: How to preview document with GroupDocs.Watermark in Java
+  dateModified: '2026-09-26'
+  description: Learn how to convert document to image and java generate thumbnails
+    using GroupDocs.Watermark. Step-by-step guide covers setup, preview streams, and
+    performance tips.
+  headline: Convert document to image with GroupDocs.Watermark Java
   type: TechArticle
+- description: Learn how to convert document to image and java generate thumbnails
+    using GroupDocs.Watermark. Step-by-step guide covers setup, preview streams, and
+    performance tips.
+  name: Convert document to image with GroupDocs.Watermark Java
+  steps:
+  - name: '**Document browsers** – Show a grid of PNG thumbnails so users can skim
+      large PDFs without opening them.'
+    text: '**Document browsers** – Show a grid of PNG thumbnails so users can skim
+      large PDFs without opening them.'
+  - name: '**Search result snippets** – Attach a preview image to search index entries
+      for richer UI.'
+    text: '**Search result snippets** – Attach a preview image to search index entries
+      for richer UI.'
+  - name: '**Email attachments** – Embed a small preview of attached PDFs in the body
+      of an email.'
+    text: '**Email attachments** – Embed a small preview of attached PDFs in the body
+      of an email.'
+  - name: '**Mobile apps** – Reduce bandwidth by sending 200 KB PNG previews instead
+      of full PDFs.'
+    text: '**Mobile apps** – Reduce bandwidth by sending 200 KB PNG previews instead
+      of full PDFs.'
+  - name: '**Compliance portals** – Render legally‑required watermarked versions of
+      contracts as images for audit trails.'
+    text: '**Compliance portals** – Render legally‑required watermarked versions of
+      contracts as images for audit trails.'
+  type: HowTo
 - questions:
-  - answer: Yes. Load the document with `new Watermarker(filePath, new LoadOptions(password))`
-      and the preview process works the same way.
-    question: Can I preview password‑protected PDFs?
-  - answer: GroupDocs.Watermark can render SVG pages to raster images for preview
-      purposes, but the native preview output is limited to PNG, JPEG, and PDF.
-    question: Does the library support vector formats like SVG?
-  - answer: Set `previewOptions.setDpi(300)` (or any integer) before calling `generatePreview()`
-      to increase image resolution.
-    question: How do I control the DPI of the generated images?
-  - answer: There is no hard limit; the library streams pages, so you can process
-      documents with thousands of pages, limited only by disk space for the output
-      files.
-    question: Is there a limit to the number of pages I can preview in one call?
-  - answer: The `Watermarker` constructor throws a `DocumentCorruptedException`. Catch
-      this exception and log the file name for later analysis.
-    question: What happens if the source document is corrupted?
+  - answer: 'Yes. Pass the password to the `Watermarker` constructor: `new Watermarker("file.pdf",
+      "password")`.'
+    question: Can I generate previews for password‑protected PDFs?
+  - answer: PNG, JPEG, BMP, and TIFF are available. PNG is recommended for lossless
+      thumbnails.
+    question: Which image formats are supported for the preview output?
+  - answer: The library imposes no hard limit; you can preview documents with thousands
+      of pages, limited only by storage space and I/O throughput.
+    question: How many pages can be processed in a single call?
+  - answer: A single licence file can be reused across multiple instances as long
+      as the total usage complies with the licence terms.
+    question: Do I need a separate licence for each server instance?
+  - answer: Yes. Set `previewOptions.setPages(new int[]{1})` to limit generation to
+      the first page.
+    question: Is there a way to generate a single combined thumbnail (e.g., first
+      page only)?
   type: FAQPage
 tags:
-- preview document
+- convert document
+- generate thumbnails
 - GroupDocs.Watermark
-- Java watermark library
-- document preview
-- release resources java
-title: كيفية معاينة المستند باستخدام GroupDocs.Watermark في Java
+- Java document processing
+- preview generation
+title: تحويل المستند إلى صورة باستخدام GroupDocs.Watermark Java
 type: docs
 url: /ar/java/advanced-features/groupdocs-watermark-java-document-previews/
 weight: 1
 ---
 
-# كيفية معاينة المستند باستخدام GroupDocs.Watermark في Java
+# تحويل المستند إلى صورة باستخدام GroupDocs.Watermark Java
 
-إنشاء **preview document** يسمح للمستخدمين بإلقاء نظرة سريعة على محتوى الملف دون تحميل المستند بالكامل، مما يسرّع التصفح ويقلل استهلاك النطاق الترددي. باستخدام مكتبة **GroupDocs.Watermark** للـ Java يمكنك إنشاء صور مصغرة صفحةً بصفحة، ومعالجة ملفات PDF، وملفات Word، ومخططات Visio، وأكثر—كل ذلك مع الحفاظ على استهلاك الذاكرة منخفضًا. يُرشدك هذا الدليل خلال سير العمل الكامل، من إعداد البيئة إلى تحرير الموارد بأمان.
+إنشاء معاينات صور خفيفة الوزن للمستندات متعددة الصفحات هو مطلب شائع للبوابات، أنظمة إدارة المحتوى، وخدمات التخزين السحابي. من خلال **convert document to image** تمنح المستخدمين النهائيين إشارة بصرية سريعة دون عبء تحميل الملف الكامل. مكتبة GroupDocs.Watermark Java لا تضيف العلامات المائية فقط بل توفر أيضًا محرك معاينة عالي الأداء يمكنه **java generate thumbnails** لكل صفحة في تمريرة واحدة.
+
+في هذا البرنامج التعليمي ستتعلم كيفية إعداد المكتبة، إنشاء تدفقات صفحات مخصصة، تحرير الموارد بأمان، وأخيرًا إنتاج معاينات صور لكل صفحة من المستند المصدر. التعليمات مكتوبة للمطورين المألوفين بـ Java ومفاهيم البرمجة الكائنية، وتشمل نصائح أفضل الممارسات للتعامل مع دفعات كبيرة من الملفات.
 
 ## إجابات سريعة
-- **ما المكتبة التي تُنشئ معاينات؟** GroupDocs.Watermark للـ Java.  
-- **هل يمكنه معالجة ملفات PDF مكوّنة من 500 صفحة؟** نعم، فهو يبث الصفحات بحيث لا يتم تحميل الملف بالكامل في الذاكرة.  
-- **هل أحتاج إلى ترخيص للإنتاج؟** يلزم الحصول على ترخيص كامل؛ النسخة التجريبية تعمل للتقييم.  
-- **ما نسخة Java المدعومة؟** Java 8 إلى Java 21 (LTS).  
-- **هل يتم تنظيف الموارد تلقائيًا؟** يجب عليك تحرير التدفقات صراحةً لتجنب التسريبات.
+- **ما هي الخطوة الأولى؟** أضف تبعية GroupDocs.Watermark Maven وقم بتهيئة `Watermarker` باستخدام مسار ملف المصدر.  
+- **كيف يتم إنشاء صور المعاينة؟** نفّذ `ICreatePageStream` لفتح تدفق إخراج لكل صفحة، ثم استدعِ `generatePreview()` مع الخيارات المناسبة.  
+- **هل أحتاج إلى ترخيص؟** النسخة التجريبية تعمل للسيناريوهات الأساسية، لكن الترخيص الكامل يزيل العلامات المائية ويفتح معالجة الدُفعات.  
+- **هل يمكنني معالجة ملفات PDF أكبر من 200 صفحة؟** نعم – المكتبة تبث الصفحات، لذا يبقى استهلاك الذاكرة منخفضًا حتى لملفات من 500 صفحة.  
+- **ما صيغ الصور المدعومة؟** PNG، JPEG، BMP، وTIFF متوفرة مباشرة.
 
-## ما هو preview document؟
-preview document هو صورة خفيفة الوزن أو صفحة PDF تمثل التخطيط البصري للملف الأصلي، مما يتيح فحصًا بصريًا سريعًا دون فتح الملف الأصلي. عادةً ما يحتوي على نسخة مصغرة من كل صفحة ويتم حفظه كـ PNG أو JPEG أو PDF، مما يجعله صغيرًا بما يكفي للإرسال السريع.
+## ما هو تحويل المستند إلى صورة؟
+تصف عبارة **convert document to image** عملية تحويل كل صفحة من ملف المصدر (PDF، DOCX، PPTX، إلخ) إلى صورة نقطية مثل PNG أو JPEG. هذا التحويل مفيد لمعارض الصور المصغرة، نوافذ المعاينة، وعارضات المستندات المتوافقة مع الهواتف المحمولة.
 
-## لماذا تستخدم GroupDocs.Watermark لتوليد preview document؟
-يدعم GroupDocs.Watermark **أكثر من 30 تنسيق ملف** ويمكنه توليد معاينات للمستندات حتى **500 صفحة** مع استهلاك أقل من **50 ميغابايت** من الذاكرة على خادم عادي. تقوم المكتبة ببث كل صفحة إلى ملف مؤقت، مما يلغي الحاجة إلى تحميل المصدر بالكامل في الذاكرة، وهو ما يناسب معالجة الدُفعات ذات الإنتاجية العالية.
+## لماذا تستخدم GroupDocs.Watermark لتوليد المعاينات؟
+يدعم GroupDocs.Watermark **أكثر من 30 تنسيقًا مدخلًا** ويمكنه توليد معاينات للمستندات حتى **500 صفحة** دون تحميل الملف بالكامل إلى الذاكرة. داخليًا يعالج الصفحات بشكل متسلسل، مما يبقي استهلاك Java heap تحت 50 ميغابايت حتى لملفات PDF الكبيرة. المكتبة تقدم أيضًا تحسينًا مدمجًا للصور، مما يسمح لك بتحديد DPI، عمق اللون، ومستوى الضغط، مما ينتج صورًا مصغرة أصغر عادةً **70 %** من عملية التحويل البسيطة.
 
 ## المتطلبات المسبقة
-- **GroupDocs.Watermark Java** الإصدار 24.11 (أحدث إصدار مستقر).  
-- مجموعة تطوير Java (JDK) 8 أو أحدث مثبتة على جهازك.  
-- بيئة تطوير متكاملة مثل IntelliJ IDEA أو Eclipse لتجميع وتشغيل العينة.  
-- معرفة أساسية بـ Java I/O والبرمجة الكائنية.  
 
-### اعتماد Maven
-أضف إحداثيات Maven التالية إلى ملف `pom.xml` الخاص بك (حافظ على توافق الإصدار مع المكتبة التي قمت بتحميلها):
+قبل البدء، تأكد من وجود ما يلي:
 
+- **Java Development Kit (JDK) 11 أو أحدث** – المكتبة مُجمعة لـ Java 8+، لكن JDK 11 يوفر دعمًا طويل الأمد وأداءً أفضل.
+- **Maven 3.6+** – لإدارة التبعيات.
+- **GroupDocs.Watermark للـ Java الإصدار 24.11** – أحدث إصدار ثابت وقت كتابة هذا الدليل.
+- **معرفة أساسية بتدفقات I/O في Java** – ستقوم بإنشاء كائنات `FileOutputStream` لكل صفحة معاينة.
+- **مفتاح ترخيص** (اختياري للإنتاج) – النسخة التجريبية تقيد حجم المعاينة بـ 5 ميغابايت لكل مستند.
+
+## كيفية إعداد GroupDocs.Watermark للـ Java
+
+لإعداد GroupDocs.Watermark، أضف أولاً مستودع Maven ثم تضمّن المكتبة كتبعيات في ملف `pom.xml` الخاص بمشروعك. يضمن ذلك أن Maven يستطيع تحميل القطع الصحيحة ويجعل الفئات متاحة على مسار الفئة للتجميع وقت التشغيل.
+
+### إضافة تبعية Maven
+المكتبة موزعة عبر Maven Central. أضف المقتطف التالي إلى ملف `pom.xml` داخل كتلة `<dependencies>`:
 ```xml
 <dependency>
     <groupId>com.groupdocs</groupId>
@@ -83,66 +122,155 @@ preview document هو صورة خفيفة الوزن أو صفحة PDF تمثل 
 </dependency>
 ```
 
-> **ملاحظة:** يمكنك أيضًا الحصول على ملف JAR مباشرةً من صفحة الإصدار الرسمية: [إصدارات GroupDocs.Watermark للـ Java](https://releases.groupdocs.com/watermark/java/).
+> **نصيحة احترافية:** احتفظ برقم الإصدار في خاصية (`<groupdocs.watermark.version>24.11</groupdocs.watermark.version>`) لتتمكن من الترقية بسهولة.
 
-## كيفية معاينة المستند باستخدام GroupDocs.Watermark في Java؟
+### التحميل المباشر (بديل)
+إذا كنت تفضّل التثبيت اليدوي، يمكنك تنزيل ملف JAR من صفحة الإصدارات الرسمية: [إصدارات GroupDocs.Watermark للـ Java](https://releases.groupdocs.com/watermark/java/).
 
-حمّل الملف المصدر باستخدام كائن `Watermarker`، وقدم منشئ تدفق مخصص يكتب كل صفحة إلى ملف منفصل، وأخيرًا استدعِ `generatePreview()` مع الخيارات المطلوبة. تقوم المكتبة بكتابة كل معاينة كملف PNG بشكل افتراضي، لكن يمكنك التحويل إلى JPEG أو PDF عن طريق تعديل `PreviewOptions`. بعد انتهاء العملية، أغلق التدفقات لتحرير المقابض الأصلية.
+## كيفية الحصول على ترخيص وتطبيقه
 
-### تهيئة كائن Watermarker
-فئة `Watermarker` هي نقطة الدخول لجميع العمليات في GroupDocs.Watermark. تمثل مستندًا واحدًا محملاً في الذاكرة وتوفر طرقًا لإضافة العلامات المائية، وتوليد المعاينات، واستخراج البيانات الوصفية.
+تطبيق ترخيص على GroupDocs.Watermark يزيل قيود النسخة التجريبية ويعطل طبقة العلامة المائية الافتراضية. ضع ملف الترخيص في موقع معروف وأشر إلى API إليه، أو أدخل مسار الترخيص مباشرة في الشيفرة قبل أي استدعاءات أخرى. بمجرد تحميله، جميع العمليات اللاحقة تعمل في وضع كامل الميزات.
 
-- **الخطوة 1:** قدم المسار المطلق للملف المصدر (مثال: `C:/docs/contract.pdf`).  
-- **الخطوة 2:** أنشئ كائن `Watermarker` جديد باستخدام ذلك المسار.  
-- **الخطوة 3:** اختياريًا عيّن ملف الترخيص إذا كنت تعمل في وضع الإنتاج.
+يمكنك:
 
-### إنشاء تدفق صفحة لتوليد المعاينة
-`ICreatePageStream` يحدد عقدًا لإنشاء تدفق إخراج لكل صفحة مُولدة. تنفيذ `FeatureCreatePageStream` يُنشئ اسم ملف من قالب (`preview_page_{0}.png`) ويفتح `FileOutputStream` لهذا الملف.
+- **طلب نسخة تجريبية مجانية** من بوابة GroupDocs – توفر ملف ترخيص لمدة 30 يومًا.
+- **إنشاء ترخيص مؤقت** عبر مولّد الترخيص عبر الإنترنت لبيئات التقييم.
+- **شراء ترخيص تجاري** لاستخدام غير محدود في الإنتاج ودعم أولوية.
 
-- **التعريف:** `FeatureCreatePageStream` يُنفّذ واجهة `ICreatePageStream` لتوفير تدفق إخراج جديد لكل صفحة.  
-- **الخاصية الأساسية:** `fileNameTemplate` يسمح لك بإدراج فهرس الصفحة (`{0}`) في اسم الملف، مما يضمن حفظ كل معاينة بشكل فريد.
+ضع ملف الترخيص (`GroupDocs.Watermark.lic`) في جذر مشروعك أو حدّد مساره برمجيًا باستخدام `Watermarker.setLicense("path/to/license.file")`.
 
-### تحرير تدفق الصفحة بعد إنشاء المعاينة
-`IReleasePageStream` مسؤول عن إغلاق التدفق بمجرد كتابة المعاينة لصفحة معينة. تنفيذ `FeatureReleasePageStream` ببساطة يستدعي `close()` على `OutputStream` المقدم.
+## كيفية تهيئة Watermarker
 
-- **التعريف:** `FeatureReleasePageStream` يُنفّذ `IReleasePageStream` لضمان إغلاق كل تدفق مفتوح بشكل صحيح، مما يمنع تسرب مقبض الملف.  
-- **أهمية ذلك:** تحرير الموارد بشكل صحيح أمر حاسم في الخدمات طويلة التشغيل التي تعالج مئات المستندات في الساعة.
+قم بتهيئة `Watermarker` بتوفير مسار المستند المصدر، مع إمكانية تضمين كلمة مرور للملفات المحمية. يتحقق المُنشئ من الصيغة ويُعد المحللات الداخلية، مما يتيح لك استدعاء طرق المعاينة أو العلامة المائية فورًا. بعد الإنشاء، احتفظ بمرجع لإعادة استخدام المثيل لعمليات متعددة إذا لزم الأمر.
 
-### توليد معاينة المستند
-طريقة `generatePreview()` تنسق العملية بأكملها: فهي تتنقل عبر كل صفحة، وتطلب من تنفيذ `ICreatePageStream` تدفق إخراج، وتكتب صورة المعاينة، وأخيرًا تُخبر تنفيذ `IReleasePageStream` لإغلاق التدفق.
+فئة `Watermarker` هي الكائن الأساسي في GroupDocs.Watermark الذي يحمل المستند ويكشف عن عمليات مثل إدراج العلامة المائية وتوليد المعاينات.
+```text
+Watermarker watermarker = new Watermarker("YOUR_DOCUMENT_DIRECTORY/diagram.vdx");
+```
 
-- **الإجابة المباشرة:** استدعِ `watermarker.generatePreview(previewOptions, createPageStream, releasePageStream);` – هذا السطر الواحد يُنشئ معاينات PNG لكل صفحة، ويحفظها باستخدام قالب التسمية، ويضمن إغلاق جميع التدفقات بعد ذلك.  
-- **التوضيح:** `previewOptions` يتيح لك تحديد تنسيق الصورة، DPI، ونطاق الصفحات. تُعيد الطريقة مجموعة من مسارات الملفات، التي يمكنك تخزينها أو عرضها في واجهة المستخدم الخاصة بك.
+- **`inputDocumentPath`** – مسار الملف المصدر مطلق أو نسبي.
+- المُنشئ يتحقق من صيغة الملف ويُعد المحللات الداخلية.
 
-## اعتبارات الأداء عند معاينة مستندات كبيرة
-- **استهلاك الذاكرة:** المكتبة تبث كل صفحة، لذا يبقى استهلاك الذاكرة أقل من **50 ميغابايت** حتى للملفات التي تحتوي على 500 صفحة.  
-- **كفاءة الإدخال/الإخراج:** استخدم التدفقات المخبّأة (التنفيذ الافتراضي يفعل ذلك بالفعل) لتقليل الضغط على القرص.  
-- **المعالجة المتوازية:** عند توليد معاينات للعديد من المستندات، شغّل كل مثيل `Watermarker` في عامل مجموعة خيوط منفصل؛ المكتبة آمنة للخطوط طالما أن كل مستند يمتلك `Watermarker` خاصًا به.  
-- **حجم الدفعة:** للدفعات الكبيرة جدًا، حدّ عدد الخيوط المتزامنة إلى عدد نوى المعالج لتجنب عبء تبديل السياق.
+> **مرساة التعريف:** `Watermarker` هو نقطة الدخول لجميع عمليات معالجة المستند في GroupDocs.Watermark للـ Java.
+
+## كيفية إنشاء تدفقات الصفحات لتوليد المعاينات
+
+أنشئ تدفقات صفحات مخصصة بتنفيذ واجهة `ICreatePageStream`، التي تستدعيها المكتبة لكل صفحة تقوم برسمها. يجب أن تُعيد تنفيذك `OutputStream` جديد—عادةً `FileOutputStream`—يشير إلى ملف مسمى بشكل فريد بناءً على رقم الصفحة. يضمن هذا العزل أن كل صفحة تُكتب في ملفها الخاص دون تداخل البيانات.
+
+لـ **java generate thumbnails**، عليك توفير تدفق لكل صفحة تُكتب فيها الصورة المرسومة. نفّذ واجهة `ICreatePageStream`؛ المكتبة تستدعي تنفيذك لكل صفحة تُعالجها.
+```text
+public class FeatureCreatePageStream implements ICreatePageStream {
+    private final String outputDir;
+    private final String fileNameTemplate; // e.g. "preview_page_{0}.png"
+
+    public FeatureCreatePageStream(String outputDir, String fileNameTemplate) {
+        this.outputDir = outputDir;
+        this.fileNameTemplate = fileNameTemplate;
+    }
+
+    @Override
+    public OutputStream createPageStream(int pageNumber) throws IOException {
+        String fileName = fileNameTemplate.replace("{0}", String.valueOf(pageNumber));
+        return new FileOutputStream(Paths.get(outputDir, fileName).toFile());
+    }
+}
+```
+
+- **`fileNameTemplate`** يتيح لك دمج رقم الصفحة مباشرة في اسم الملف، مما يبسط معالجة الدُفعات.
+- تُعيد الطريقة `OutputStream` جديد لكل صفحة، مما يضمن عدم تداخل الصفحات السابقة مع الكتابات اللاحقة.
+
+> **مرساة التعريف:** `ICreatePageStream` هي واجهة رد نداء تسمح لك بتحديد كيفية إنشاء تدفقات الإخراج لكل صفحة معاينة.
+
+## كيفية تحرير تدفقات الصفحات بعد توليد المعاينة
+
+بعد كتابة صورة الصفحة، تستدعي المكتبة `IReleasePageStream` لتتيح لك إغلاق وتنظيف تدفق الإخراج المرتبط. نفّذ هذا الرد نداء لإغلاق مقابض الملفات، تفريغ المخازن المؤقتة، وإجراء أي تسجيل إضافي. التنظيف السليم يمنع تسرب المقابض ويضمن إمكانية معالجة الصفحات اللاحقة دون تداخل.
+
+التنظيف السليم للموارد يمنع تسرب مقابض الملفات ويحافظ على عدم استنفاد JVM للمقابض. نفّذ `IReleasePageStream` لإغلاق التدفقات بمجرد أن تُشير المكتبة إلى انتهاء الصفحة.
+```text
+public class FeatureReleasePageStream implements IReleasePageStream {
+    @Override
+    public void releasePageStream(OutputStream stream) throws IOException {
+        stream.close();
+    }
+}
+```
+
+> **مرساة التعريف:** `IReleasePageStream` هي واجهة رد نداء تسمح لك بتعريف منطق مخصص لتفريغ موارد الإخراج الخاصة بكل صفحة.
+
+## كيفية توليد معاينات المستند (تحويل المستند إلى صورة)
+
+ولّد المعاينات باستدعاء `generatePreview()` على كائن `Watermarker`، مع تمرير كائن `PreviewOptions` يحدد الدقة، صيغة الصورة، ونطاق الصفحات. تتنقل الطريقة عبر كل صفحة، تستخدم منشئي التدفقات لكتابة الصورة النقطية، ثم تُحرّر التدفقات. تُنتج هذه العملية مجموعة من ملفات الصور التي تمثل صفحات المستند.
+
+مع جاهزية `Watermarker`، `FeatureCreatePageStream`، و`FeatureReleasePageStream`، يمكنك استدعاء محرك المعاينة. طريقة `generatePreview()` تتنقل عبر كل صفحة، تستدعي منشئي التدفقات، تكتب الصورة، وأخيرًا تُحرّر التدفقات.
+```text
+Watermarker watermarker = new Watermarker("YOUR_DOCUMENT_DIRECTORY/diagram.vdx");
+ICreatePageStream createPageStream = new FeatureCreatePageStream("output/previews", "preview_page_{0}.png");
+IReleasePageStream releasePageStream = new FeatureReleasePageStream();
+
+PreviewOptions previewOptions = new PreviewOptions();
+previewOptions.setResolution(150); // DPI, higher = sharper but larger files
+previewOptions.setImageFormat(ImageFormat.Png); // PNG is lossless and web‑friendly
+
+watermarker.generatePreview(previewOptions, createPageStream, releasePageStream);
+```
+
+- **`Resolution`** يتحكم في DPI؛ 150 DPI يُعد توازنًا جيدًا لمعظم صور المعاينة على الويب.
+- **`ImageFormat`** يمكن أن يكون PNG أو JPEG أو BMP أو TIFF حسب متطلباتك اللاحقة.
+- تعالج الطريقة الصفحات بشكل متسلسل، لذا يبقى استهلاك الذاكرة منخفضًا حتى للمستندات التي تحتوي على مئات الصفحات.
+
+> **مرساة التعريف:** `generatePreview()` هي استدعاء API يرسم كل صفحة من المستند المحمّل إلى صورة باستخدام التدفقات التي وفرتها.
+
+## تطبيقات عملية لتحويل المستند إلى صورة
+
+1. **متصفحات المستندات** – عرض شبكة من صور PNG المصغرة حتى يتمكن المستخدمون من استعراض ملفات PDF الكبيرة دون فتحها.
+2. **مقتطفات نتائج البحث** – إرفاق صورة معاينة مع مداخل فهرس البحث لتجربة مستخدم أغنى.
+3. **مرفقات البريد الإلكتروني** – تضمين معاينة صغيرة لملفات PDF المرفقة داخل نص البريد.
+4. **تطبيقات الهواتف المحمولة** – تقليل استهلاك النطاق الترددي بإرسال معاينات PNG بحجم 200 KB بدلاً من ملفات PDF كاملة.
+5. **بوابات الامتثال** – تحويل النسخ المائية القانونية للعقود إلى صور لتتبع عمليات التدقيق.
+
+## اعتبارات الأداء عند **java generate thumbnails**
+
+عند التعامل مع معالجة دفعات كبيرة، ضع في اعتبارك النصائح التالية:
+
+- **تخزين مؤقت للتدفق** – غلف `FileOutputStream` بـ `BufferedOutputStream` لتقليل عمليات I/O على القرص.
+- **تنفيذ دفعات متوازية** – استخدم `ForkJoinPool` في Java لمعالجة مستندات متعددة في وقت واحد؛ يجب أن تنشئ كل مهمة مثيل `Watermarker` خاص بها لتجنب مشاكل السلامة في الخيوط.
+- **تقليل DPI للمعاينات** – 72–150 DPI يكفي لمعظم واجهات المستخدم؛ يُحفظ DPI الأعلى للمعاينات المخصصة للطباعة.
+- **إعادة استخدام كائنات الترخيص** – تحميل ملف الترخيص مرة واحدة لكل JVM يقلل من الحمل.
+- **مراقبة الذاكرة** – المكتبة تحتفظ بالصفحة الحالية فقط في الذاكرة. للملفات الضخمة جدًا، فكر بزيادة حجم heap JVM بشكل معتدل (مثلاً `-Xmx512m`) لاستيعاب الارتفاعات المؤقتة.
 
 ## المشكلات الشائعة وكيفية تجنبها
-- **نسيان تحرير التدفقات:** إذا تم حذف `FeatureReleasePageStream`، سيتراكم عدد مقابض الملفات المفتوحة، مما يؤدي في النهاية إلى أخطاء “Too many open files”. يجب دائمًا توفير تنفيذ للإفراج.  
-- **استخدام تنسيق ملف غير صحيح:** طلب تنسيق غير مدعوم من المصدر (مثل محاولة توليد معاينة TIFF من ملف نص عادي) سيتسبب في استثناء. التزم بـ PNG أو JPEG أو PDF للمعاينات البصرية.  
-- **أذونات المسار غير الصحيحة:** تأكد من أن دليل الإخراج قابل للكتابة من قبل عملية Java؛ وإلا سيتسبب `FileNotFoundException` في إيقاف توليد المعاينة.
+
+| العَرَض | السبب المحتمل | الحل |
+|---------|--------------|-----|
+| `OutOfMemoryError` أثناء توليد المعاينة | استخدام `ImageFormat.Jpeg` بدقة 300 DPI على ملف PDF مكوّن من 1000 صفحة | تقليل DPI أو التحويل إلى PNG بعمق لون أقل |
+| ملفات معاينة فارغة | `FeatureCreatePageStream` يُعيد نفس `FileOutputStream` لكل صفحة | تأكد من إنشاء تدفق جديد لكل `pageNumber` |
+| صور المعاينة مائلة | ملف PDF المصدر يحتوي على بيانات تدوير لا يتم احترامها | استدعِ `previewOptions.setRotatePages(true)` (إن كان متاحًا) |
+| ظهور تحذير الترخيص | ملف الترخيص غير موجود أو المسار غير صحيح | تحقق من أن `Watermarker.setLicense("path/to/license.file")` يتم تشغيله قبل أي استدعاءات API أخرى |
 
 ## الأسئلة المتكررة
 
-**س: هل يمكنني معاينة ملفات PDF المحمية بكلمة مرور؟**  
-ج: نعم. حمّل المستند باستخدام `new Watermarker(filePath, new LoadOptions(password))` وستعمل عملية المعاينة بنفس الطريقة.
+**س: هل يمكنني توليد معاينات لملفات PDF محمية بكلمة مرور؟**  
+ج: نعم. مرّر كلمة المرور إلى مُنشئ `Watermarker`: `new Watermarker("file.pdf", "password")`.
 
-**س: هل تدعم المكتبة تنسيقات المتجه مثل SVG؟**  
-ج: يمكن لـ GroupDocs.Watermark تحويل صفحات SVG إلى صور نقطية لأغراض المعاينة، لكن ناتج المعاينة الأصلي يقتصر على PNG و JPEG و PDF.
+**س: ما صيغ الصور المدعومة لإخراج المعاينة؟**  
+ج: PNG، JPEG، BMP، وTIFF متوفرة. يُفضَّل PNG للمعاينات غير الضائعة.
 
-**س: كيف يمكنني التحكم في DPI للصور المُولدة؟**  
-ج: عيّن `previewOptions.setDpi(300)` (أو أي عدد صحيح) قبل استدعاء `generatePreview()` لزيادة دقة الصورة.
+**س: كم عدد الصفحات التي يمكن معالجتها في استدعاء واحد؟**  
+ج: لا تفرض المكتبة حدًا ثابتًا؛ يمكنك معاينة مستندات تحتوي على آلاف الصفحات، مقيدة فقط بمساحة التخزين ومعدل I/O.
 
-**س: هل هناك حد لعدد الصفحات التي يمكن معاينتها في استدعاء واحد؟**  
-ج: لا يوجد حد ثابت؛ المكتبة تبث الصفحات، لذا يمكنك معالجة مستندات تحتوي على آلاف الصفحات، والحد الوحيد هو مساحة القرص المتاحة للملفات الناتجة.
+**س: هل أحتاج إلى ترخيص منفصل لكل نسخة خادم؟**  
+ج: يمكن إعادة استخدام ملف ترخيص واحد عبر عدة نسخ طالما أن الاستخدام الكلي يتوافق مع شروط الترخيص.
 
-**س: ماذا يحدث إذا كان المستند المصدر تالفًا؟**  
-ج: يُطلق مُنشئ `Watermarker` استثناء `DocumentCorruptedException`. عليك التقاط هذا الاستثناء وتسجيل اسم الملف للتحليل لاحقًا.
+**س: هل هناك طريقة لتوليد صورة مصغرة موحدة (مثلاً الصفحة الأولى فقط)؟**  
+ج: نعم. عيّن `previewOptions.setPages(new int[]{1})` لتقصر التوليد على الصفحة الأولى.
 
-**آخر تحديث:** 2026-12-10  
+## الخلاصة
+
+أصبح لديك الآن سير عمل كامل وجاهز للإنتاج لتحويل المستند إلى صورة وتوليد **java generate thumbnails** باستخدام GroupDocs.Watermark. من خلال تكوين معالجات تدفق الصفحات المخصصة، تحافظ على استهلاك الذاكرة منخفضًا، ومن خلال ضبط `PreviewOptions` تتحكم في جودة الصورة وحجم الملف. تتيح لك هذه التقنيات دمج معاينات سريعة وعالية الجودة في أي تطبيق Java—سواء كان بوابة ويب، عميل سطح مكتب، أو خدمة سحابية مصغرة.
+
+---
+
+**آخر تحديث:** 2026-09-26  
 **تم الاختبار مع:** GroupDocs.Watermark 24.11 للـ Java  
 **المؤلف:** GroupDocs
 
@@ -244,8 +372,8 @@ public class FeatureGenerateDocumentPreview {
 }
 ```
 
-## الدروس ذات الصلة
+## دروس ذات صلة
 
+- [كيفية استرجاع معلومات المستند باستخدام GroupDocs.Watermark للـ Java: دليل خطوة بخطوة](/watermark/java/document-information/retrieve-document-info-groupdocs-watermark-java/)
 - [دروس ميزات العلامة المائية المتقدمة لـ GroupDocs.Watermark Java](/watermark/java/advanced-features/)
-- [دروس تحميل وحفظ المستندات مع GroupDocs.Watermark للـ Java](/watermark/java/document-loading-saving/)
-- [دروس استخراج معلومات المستند لـ GroupDocs.Watermark Java](/watermark/java/document-information/)
+- [كيفية إضافة علامة مائية صورة في Java باستخدام GroupDocs.Watermark: دليل خطوة بخطوة](/watermark/java/image-watermarks/add-image-watermark-java-groupdocs/)

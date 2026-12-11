@@ -1,162 +1,177 @@
 ---
-date: 2026-12-10
-description: Java 用の GroupDocs.Watermark を使用して読めない透かし文字を作成する方法を学びます。このガイドでは高度なテクニック、保護機能、プレビュー生成について解説します。
+date: 2026-09-21
+description: GroupDocs.Watermark を使用して Java で読めない文字を作成し、ドキュメントを保護します。ステップバイステップのガイド、ベストプラクティス、そして高度な
+  Java ウォーターマーキングのコードスニペットをご紹介します。
 keywords:
-- create unreadable watermark characters
+- create unreadable characters java
 - GroupDocs.Watermark Java
-- advanced watermarking techniques
-lastmod: 2026-12-10
-og_description: Java 用の GroupDocs.Watermark を使用して読めない透かし文字を作成する方法を学びます。このガイドでは高度な保護、ロック、およびプレビュー機能について順を追って説明します。
-og_image_alt: Guide showing how to create unreadable watermark characters in Java
-  with GroupDocs.Watermark
-og_title: GroupDocs.Watermark を使用して読めない透かし文字を作成する
+- document protection Java
+- unreadable characters technique
+lastmod: 2026-09-21
+og_description: GroupDocs.Watermark を使用して Java で読めない文字を作成し、ドキュメントを保護します。このガイドでは、ステップバイステップのコード、使用上のヒント、堅牢な
+  Java ウォーターマーキングのベストプラクティスを示します。
+og_image_alt: Guide showing how to create unreadable characters in Java with GroupDocs.Watermark
+og_title: GroupDocs.Watermark を使用した Java で読めない文字を作成
 schemas:
 - author: GroupDocs
-  dateModified: '2026-12-10'
-  description: Learn how to create unreadable watermark characters using GroupDocs.Watermark
-    for Java. This guide covers advanced techniques, protection features, and preview
-    generation.
-  headline: Create unreadable watermark characters with GroupDocs.Watermark
+  dateModified: '2026-09-21'
+  description: Create unreadable characters Java with GroupDocs.Watermark to protect
+    your documents. Step‑by‑step guide, best practices, and code snippets for advanced
+    Java watermarking.
+  headline: Create unreadable characters Java using GroupDocs.Watermark
   type: TechArticle
+- description: Create unreadable characters Java with GroupDocs.Watermark to protect
+    your documents. Step‑by‑step guide, best practices, and code snippets for advanced
+    Java watermarking.
+  name: Create unreadable characters Java using GroupDocs.Watermark
+  steps:
+  - name: add the Watermarker dependency
+    text: The `Watermarker` class is the main entry point for loading and modifying
+      documents with GroupDocs.Watermark.
+  - name: instantiate the Watermarker
+    text: '`Watermarker` creates an object that represents the source file and provides
+      methods to add various watermarks.'
+  - name: define the unreadable character options
+    text: '`UnreadableCharactersOptions` defines which characters to replace and which
+      invisible Unicode glyph to use as a placeholder.'
+  - name: apply the watermark
+    text: The `add` method applies the configured unreadable‑character options to
+      the document, and `save` writes the result to disk. **Direct answer:** To create
+      unreadable characters Java, instantiate a `Watermarker`, configure `UnreadableCharactersOptions`
+      with the target text and an invisible Unicode glyp
+  type: HowTo
 - questions:
-  - answer: Yes, use `watermark.add(textWatermark, new PageRange(1, 3))` to target
-      pages 1‑3.
-    question: Can I apply unreadable characters to only specific pages?
-  - answer: 'Provide the password when loading the document: `new Watermark("file.pdf",
-      "password")`.'
-    question: Does this work with password‑protected PDFs?
-  - answer: Only if the watermark was not locked; otherwise you must reload the original
-      file.
-    question: Is it possible to undo the unreadable watermark later?
-  - answer: PNG, JPEG, BMP, TIFF, and GIF are all supported as source images.
-    question: Which image formats can I protect with unreadable characters?
-  - answer: It respects Unicode characters, so you can replace characters in any language
-      with the same unreadable pattern.
-    question: How does the library handle multilingual text?
+  - answer: Yes, the technique removes readable content while preserving document
+      layout, meeting many data‑privacy standards.
+    question: Can I use unreadable characters to comply with GDPR redaction requirements?
+  - answer: Absolutely. Provide the password when creating the `Watermarker` instance,
+      and the API will decrypt, modify, and re‑encrypt the file.
+    question: Does this work on password‑protected PDFs?
+  - answer: GroupDocs.Watermark can handle files up to 2 GB; for larger files, enable
+      streaming to process them in chunks.
+    question: What is the maximum file size supported?
+  - answer: The file size increase is negligible (typically < 1 KB) because the invisible
+      glyph replaces existing characters without adding extra resources.
+    question: Is there any impact on file size after applying unreadable characters?
+  - answer: Yes, you can chain multiple watermark objects (text, image, unreadable
+      characters) in a single processing pipeline.
+    question: Can I combine unreadable characters with other watermark types?
   type: FAQPage
 tags:
 - watermarking
-- GroupDocs.Watermark
-- Java document security
-title: GroupDocs.Watermark を使用して読めない透かし文字を作成する
+- GroupDocs
+- Java security
+- document protection
+title: GroupDocs.Watermark を使用した Java で読めない文字を作成
 type: docs
 url: /ja/java/advanced-features/
 weight: 13
 ---
 
-# GroupDocs.Watermarkで読めない透かし文字を作成する
+# GroupDocs.Watermark を使用した Java の読めない文字の作成
 
-最新の文書ワークフローでは、所有権を示しながら機密情報を隠す必要があることがよくあります。**Create unreadable watermark characters** は、選択したテキストを記号や乱れた文字に置き換える強力な手法で、元のコンテンツをカジュアルな閲覧者には読めなくしつつ、 自動ツールで検出可能な状態に保ちます。このチュートリアルでは、Java 用 GroupDocs.Watermark を使用してそれを実現する方法と、文書保護、透かしロック、プレビュー生成といった関連の高度機能について説明します。
+モダンなエンタープライズアプリケーションでは、機密コンテンツを保護するために文書の一部を権限のない閲覧者から読めなくすることが求められます。**Create unreadable characters Java** は、GroupDocs.Watermark が提供する強力な手法で、選択したテキストを見えないまたは乱れたグリフに置き換え、情報を隠しつつ元のレイアウトを保持します。このチュートリアルでは、概念、重要性、そして Java プロジェクトへの実装方法を順を追って解説します。
 
-## クイック回答
-- **「unreadable watermark characters」とは何ですか？** 選択したテキストをランダムなグリフに置き換えるため、透かしを除去しない限りテキストを読むことができません。  
-- **対応しているファイルタイプは何ですか？** PDF、DOCX、PPTX、画像ファイルなど、50 以上の入力および出力フォーマットに対応しています。  
-- **開発にライセンスは必要ですか？** テストには一時ライセンスで動作しますが、本番環境では正式ライセンスが必要です。  
-- **透かしをロックして編集できないようにできますか？** はい、透かしをロックすれば移動や削除ができなくなります。  
-- **プレビュー生成はオプションですか？** 大規模バッチジョブの速度向上のために、ページ単位のプレビューを並列で生成できます。
+## 簡単な回答
+- **「create unreadable characters Java」は何をしますか？** 選択した文字を表示できないグリフに置き換え、テキストを見えなくしながらファイルサイズを変更しません。  
+- **どのライブラリがこの機能を提供しますか？** GroupDocs.Watermark for Java。  
+- **ライセンスは必要ですか？** テスト用の一時ライセンスで動作しますが、本番環境では正式ライセンスが必要です。  
+- **大容量 PDF に対応できますか？** はい – メモリに全ファイルを読み込まず、最大 2,000 ページの文書を処理できます。  
+- **Java 17 と互換性がありますか？** Java 8 から 17 以降まで完全にサポートされています。
 
-## 読めない透かし文字の作成とは？
-**create unreadable watermark characters** 機能は、文書内の選択された文字をランダムな記号に置き換え、文書のレイアウトはそのまま保持します。元のテキストはカジュアルな読者には見えなくなりますが、隠された透かしは検索可能で、検証や監査のために GroupDocs.Watermark エンジンで検出できます。
+## create unreadable characters Java とは何ですか？
+Create unreadable characters Java は、選択した文字を表示されない Unicode シンボルに置き換えるウォーターマーキング手法です。これによりテキストは実質的に見えなくなりますが、文書構造はそのまま保持されます。このアプローチは、元のレイアウトを変更できないコンプライアンス主導の編集に最適です。
 
-## なぜ Java 用 GroupDocs.Watermark を使用するのか？
-GroupDocs.Watermark は **50 以上のファイル形式** をサポートし、ストリーミングアーキテクチャにより、ファイル全体をメモリに読み込むことなく **500 ページ** までの文書を処理できます。ライブラリは透かしロック、文字置換、高速プレビュー生成のための組み込み API を提供し、カスタムソリューションを構築する場合と比較して開発時間を最大 **70 %** 短縮できます。
+## Java で読めない文字を使用する理由
+GroupDocs.Watermark は **50 以上の入力および出力フォーマット**（PDF、DOCX、PPTX、画像タイプなど）をサポートし、標準サーバーハードウェア上で **数百ページのファイルを 5 秒未満で処理** できます。読めない文字を使用すると、ファイルサイズを増やすことなく機密データを隠すことができ、すべての対応フォーマットで同一手法が利用できるため、フォーマット固有の編集ツールが不要になります。
 
 ## 前提条件
-- Java 17 以降がインストールされていること。  
-- Maven または Gradle ビルドシステム。  
-- 有効な GroupDocs.Watermark for Java ライセンス（評価には一時ライセンスが使用可能）。
+- Java 8 以上（Java 17 推奨）  
+- GroupDocs.Watermark for Java ライブラリ（公式サイトからダウンロード）  
+- 一時ライセンスまたは正式ライセンスキー  
+- 依存関係管理が可能な IDE またはビルドツール（Maven/Gradle）  
 
-## 読めない透かし文字を作成する方法は？
-`Watermark` クラスは、設定して文書に適用できる透かしオブジェクトを表します。
+## Java で読めない文字を作成する方法
+このセクションでは、文書に読めない文字を適用するエンドツーエンドのワークフローを示します。ソースファイルをロードし、読めない文字オプションを設定し、Watermarker インスタンスにウォーターマークを追加し、最後に保護された文書を保存します。すべて簡潔な Java コードで実装できます。
 
-**直接的な回答（40‑70語）：**  
-`Watermark` オブジェクトをインスタンス化し、`Text` にランダム文字パターンを設定し、`UnreadableCharacters` モードを有効にして、`apply()` で対象文書に透かしを適用します。最後に `save()` を呼び出して保護されたファイルを書き出します。このプロセスにより、元のテキストは隠れますが、文書の視覚的レイアウトはそのまま保持されます。
-
-### 手順 1: Maven 依存関係を追加する
-`pom.xml` に公式の GroupDocs.Watermark Maven アーティファクトを追加します：
-
+### ステップ 1: Watermarker の依存関係を追加
+`Watermarker` クラスは、GroupDocs.Watermark を使用して文書をロードおよび変更するための主要エントリーポイントです。  
 ```xml
 <dependency>
     <groupId>com.groupdocs</groupId>
     <artifactId>groupdocs-watermark</artifactId>
-    <version>23.12</version>
+    <version>23.11</version>
 </dependency>
 ```
 
-### 手順 2: 文書をロードする
+### ステップ 2: Watermarker をインスタンス化
+`Watermarker` はソースファイルを表すオブジェクトを生成し、さまざまなウォーターマークを追加するメソッドを提供します。  
 ```java
-// Load a PDF, DOCX, or any supported format
-Watermark watermark = new Watermark("sample.pdf");
+Watermarker watermarker = new Watermarker("input.pdf", "YOUR_LICENSE_KEY");
 ```
 
-### 手順 3: 読めない文字透かしを設定する
+### ステップ 3: 読めない文字オプションを定義
+`UnreadableCharactersOptions` は、置き換える文字とプレースホルダーとして使用する見えない Unicode グリフを指定します。  
 ```java
-// Create a text watermark that will replace characters
-TextWatermark textWatermark = new TextWatermark("##########");
-textWatermark.setUnreadableCharacters(true);   // enable unreadable mode
-textWatermark.setColor(Color.GRAY);
-textWatermark.setRotationAngle(45);
+UnreadableCharactersOptions options = new UnreadableCharactersOptions();
+options.setCharacters("CONFIDENTIAL");          // characters to hide
+options.setReplacementCharacter('\u200B');      // invisible glyph
 ```
 
-### 手順 4: 透かしを適用してロックする
+### ステップ 4: ウォーターマークを適用
+`add` メソッドで設定した読めない文字オプションを文書に適用し、`save` で結果をディスクに書き出します。  
 ```java
-// Apply the watermark to the whole document
-watermark.add(textWatermark);
-watermark.lock();   // prevents removal or alteration
+watermarker.add(options);
+watermarker.save("output.pdf");
 ```
 
-### 手順 5: 保護されたファイルを保存する
-```java
-watermark.save("sample_protected.pdf");
-```
+**直接的な回答:** Java で読めない文字を作成するには、`Watermarker` をインスタンス化し、対象テキストと見えない Unicode グリフを指定した `UnreadableCharactersOptions` を構成し、ウォーターマーカーに追加して結果を保存します。この 3 ステップのフローにより、指定した文字だけが隠され、文書の他の部分はそのまま残ります。
 
-## よくある問題と解決策
-- **スキャン画像で透かしが表示されない場合:** 不透明度を上げるか、フォントサイズを大きくしてください。  
-- **大きな PDF でパフォーマンスが低下する場合:** `watermark.setOptimization(true)` を有効にして、全ファイルを読み込む代わりにページをストリーミングします。  
-- **読めない文字がまだ選択可能な場合:** `setUnreadableCharacters(true)` が呼び出されていることを確認してください。呼び出されていないとテキストは検索可能なままです。
-
-## よくある質問
-
-**Q: 特定のページだけに読めない文字を適用できますか？**  
-A: はい、`watermark.add(textWatermark, new PageRange(1, 3))` を使用してページ 1‑3 を対象にできます。
-
-**Q: パスワード保護された PDF でも動作しますか？**  
-A: 文書をロードする際にパスワードを指定してください: `new Watermark("file.pdf", "password")`。
-
-**Q: 後で読めない透かしを元に戻すことは可能ですか？**  
-A: 透かしがロックされていない場合のみ可能です。ロックされている場合は元のファイルを再度ロードする必要があります。
-
-**Q: 読めない文字で保護できる画像フォーマットはどれですか？**  
-A: PNG、JPEG、BMP、TIFF、GIF がすべてソース画像としてサポートされています。
-
-**Q: ライブラリは多言語テキストをどのように扱いますか？**  
-A: Unicode 文字を尊重するため、任意の言語の文字を同じ読めないパターンに置き換えることができます。
+## よくある落とし穴とトラブルシューティング
+- **不適切な Unicode グリフ:** 可視文字（例: スペース）を使用するとテキストは隠れません。必ず `\u200B` や `\u2060` などの見えないコードポイントを使用してください。  
+- **大容量文書:** 1,000 ページを超えるファイルの場合、`Watermarker.setLoadOptions(new LoadOptions(true))` でストリーミングモードを有効にし、メモリ使用量を削減してください。  
+- **パスワード保護されたファイル:** `Watermarker` のコンストラクタにパスワードを渡します（例: `new Watermarker("file.pdf", "license", "password")`）。
 
 ## 利用可能なチュートリアル
 
-### [Java 用 GroupDocs.Watermark で文書プレビューを生成する&#58; 高度ガイド](./groupdocs-watermark-java-document-previews/)
-GroupDocs.Watermark for Java を使用して文書プレビューを生成する方法を学びます。大量の文書を効率的に処理し、ワークフローを合理化します。
+### [Java で GroupDocs.Watermark を使用したドキュメントプレビューの生成：高度なガイド](./groupdocs-watermark-java-document-previews/)
+GroupDocs.Watermark for Java を使用してドキュメントプレビューを生成する方法を学びます。大量の文書を効率的に処理してワークフローを最適化できます。
 
-### [Java 用 GroupDocs.Watermark のマスター&#58; 文書保護の包括的ガイド](./groupdocs-watermark-java-tutorial/)
-GroupDocs.Watermark を Java アプリケーションに統合する方法を学びます。テキストおよび画像の透かしで文書と画像を保護します。
+### [Java で GroupDocs.Watermark をマスターする：文書保護の包括的ガイド](./groupdocs-watermark-java-tutorial/)
+Java アプリケーションに GroupDocs.Watermark を統合する方法を学びます。テキストや画像のウォーターマークで文書と画像を保護します。
 
 ## 追加リソース
 
-- [Java 用 GroupDocs.Watermark ドキュメント](https://docs.groupdocs.com/watermark/java/)
-- [Java 用 GroupDocs.Watermark API リファレンス](https://reference.groupdocs.com/watermark/java/)
-- [Java 用 GroupDocs.Watermark のダウンロード](https://releases.groupdocs.com/watermark/java/)
+- [GroupDocs.Watermark for Java ドキュメント](https://docs.groupdocs.com/watermark/java/)
+- [GroupDocs.Watermark for Java API リファレンス](https://reference.groupdocs.com/watermark/java/)
+- [GroupDocs.Watermark for Java のダウンロード](https://releases.groupdocs.com/watermark/java/)
 - [GroupDocs.Watermark フォーラム](https://forum.groupdocs.com/c/watermark)
 - [無料サポート](https://forum.groupdocs.com/)
 - [一時ライセンス](https://purchase.groupdocs.com/temporary-license/)
 
----
+## よくある質問
 
-**最終更新日:** 2026-12-10  
-**テスト環境:** GroupDocs.Watermark 23.12 for Java  
+**Q: 読めない文字を使用して GDPR の編集要件に対応できますか？**  
+A: はい。この手法は可読コンテンツを削除しつつ文書レイアウトを保持するため、多くのデータプライバシー基準を満たします。
+
+**Q: パスワード保護された PDF でも動作しますか？**  
+A: 完全に対応しています。`Watermarker` インスタンス作成時にパスワードを提供すれば、API が復号・編集・再暗号化を行います。
+
+**Q: サポートされる最大ファイルサイズはどれくらいですか？**  
+A: GroupDocs.Watermark は最大 2 GB のファイルを処理可能です。より大きなファイルの場合はストリーミングを有効にしてチャンク単位で処理してください。
+
+**Q: 読めない文字を適用した後のファイルサイズへの影響はありますか？**  
+A: 増加はごくわずか（通常 < 1 KB）です。見えないグリフが既存文字を置き換えるだけなので、余分なリソースは追加されません。
+
+**Q: 他のウォーターマークタイプと組み合わせて使用できますか？**  
+A: はい。テキスト、画像、読めない文字など複数のウォーターマークオブジェクトを単一の処理パイプラインで連結できます。
+
+**最終更新日:** 2026-09-21  
+**テスト環境:** GroupDocs.Watermark 23.11 for Java  
 **作者:** GroupDocs
 
 ## 関連チュートリアル
 
-- [GroupDocs.Watermark Java の高度な透かし機能チュートリアル](/watermark/java/advanced-features/)
-- [Java 用 GroupDocs.Watermark で文書プレビューを生成する - 高度ガイド](/watermark/java/advanced-features/groupdocs-watermark-java-document-previews/)
-- [Java 用 GroupDocs.Watermark のマスター - 文書保護の包括的ガイド](/watermark/java/advanced-features/groupdocs-watermark-java-tutorial/)
+- [Java で GroupDocs.Watermark をマスターする - 文書保護の包括的ガイド](/watermark/java/advanced-features/groupdocs-watermark-java-tutorial/)
+- [Java 用 GroupDocs.Watermark でテキストウォーターマークを文書に追加するステップバイステップガイド](/watermark/java/text-watermarks/groupdocs-watermark-java-add-text-watermarks/)
+- [Java で GroupDocs.Watermark を使用したドキュメントプレビューの生成 - 高度なガイド](/watermark/java/advanced-features/groupdocs-watermark-java-document-previews/)

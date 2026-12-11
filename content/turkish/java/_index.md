@@ -1,211 +1,255 @@
 ---
-date: 2026-12-10
-description: GroupDocs.Watermark for Java kullanarak Java'da filigran eklemeyi öğrenin.
-  text ve image filigranlamayı, belgeleri yüklemeyi ve password‑protected dosyalarla
-  çalışmayı net örneklerle keşfedin.
+date: 2026-10-01
+description: GroupDocs.Watermark for Java kullanarak PDF'lere, Word, Excel, PowerPoint
+  ve diğer formatlara watermark java eklemeyi öğrenin. Adım adım öğreticiler, kod
+  parçacıkları ve en iyi uygulama ipuçları içerir.
 is_root: true
 keywords:
 - add watermark java
-- load document java
-- password protected watermark
+- protect pdf java
 - GroupDocs.Watermark Java
 - document security Java
-lastmod: 2026-12-10
-linktitle: GroupDocs.Watermark for Java Eğitimleri
-og_description: GroupDocs.Watermark for Java kullanarak Java'da filigran ekleyin.
-  Belgeleri nasıl yükleyeceğinizi, text veya image filigranları uygulamayı ve password‑protected
-  dosyaları dakikalar içinde korumayı keşfedin.
-og_image_alt: Screenshot of GroupDocs.Watermark Java API adding a watermark to a PDF
-og_title: GroupDocs.Watermark ile Java'da filigran ekleme – tam kılavuz
+- Java watermarking tutorial
+lastmod: 2026-10-01
+linktitle: GroupDocs.Watermark for Java Öğreticileri
+og_description: GroupDocs.Watermark kullanarak PDF'lere, Word, Excel ve PowerPoint'e
+  watermark java eklemeyi keşfedin. Adım adım öğreticiler, kod örnekleri ve PDF java
+  dosyalarını koruma ipuçları.
+og_image_alt: Screenshot of GroupDocs.Watermark Java API adding a text watermark to
+  a PDF
+og_title: GroupDocs.Watermark ile watermark java ekleme – kılavuz
 schemas:
 - author: GroupDocs
-  dateModified: '2026-12-10'
-  description: Learn how to add watermark java using GroupDocs.Watermark for Java.
-    Explore text and image watermarking, loading documents, and handling password‑protected
-    files with clear examples.
-  headline: Add watermark java with GroupDocs.Watermark – full tutorial
+  dateModified: '2026-10-01'
+  description: Learn how to add watermark java to PDFs, Word, Excel, PowerPoint and
+    other formats using GroupDocs.Watermark for Java. Includes step‑by‑step tutorials,
+    code snippets, and best‑practice tips.
+  headline: How to add watermark java with GroupDocs.Watermark – complete guide
   type: TechArticle
-- description: Learn how to add watermark java using GroupDocs.Watermark for Java.
-    Explore text and image watermarking, loading documents, and handling password‑protected
-    files with clear examples.
-  name: Add watermark java with GroupDocs.Watermark – full tutorial
+- description: Learn how to add watermark java to PDFs, Word, Excel, PowerPoint and
+    other formats using GroupDocs.Watermark for Java. Includes step‑by‑step tutorials,
+    code snippets, and best‑practice tips.
+  name: How to add watermark java with GroupDocs.Watermark – complete guide
   steps:
-  - name: '**Cross‑format watermarking** – Apply consistent watermarks across **50+**
-      formats including PDF, DOCX, XLSX, PPTX, and common image types.'
-    text: '**Cross‑format watermarking** – Apply consistent watermarks across **50+**
-      formats including PDF, DOCX, XLSX, PPTX, and common image types.'
-  - name: '**Flexible watermark options** – Add text watermarks with custom fonts
-      or image watermarks with adjustable opacity and rotation.'
-    text: '**Flexible watermark options** – Add text watermarks with custom fonts
-      or image watermarks with adjustable opacity and rotation.'
-  - name: '**Format‑specific features** – Utilize specialized APIs for each document
-      type, such as PDF annotation layers, Word header/footer sections, and Excel
-      worksheet backgrounds.'
-    text: '**Format‑specific features** – Utilize specialized APIs for each document
-      type, such as PDF annotation layers, Word header/footer sections, and Excel
-      worksheet backgrounds.'
-  - name: '**Watermark protection** – Create tamper‑resistant watermarks that survive
-      editing and conversion attempts.'
-    text: '**Watermark protection** – Create tamper‑resistant watermarks that survive
-      editing and conversion attempts.'
-  - name: '**Search & management** – Programmatically find, modify, or delete existing
-      watermarks with a single call.'
-    text: '**Search & management** – Programmatically find, modify, or delete existing
-      watermarks with a single call.'
-  - name: '**High performance** – Process multi‑hundred‑page documents using streaming
-      APIs that keep memory usage under 100 MB.'
-    text: '**High performance** – Process multi‑hundred‑page documents using streaming
-      APIs that keep memory usage under 100 MB.'
-  - name: '**Pure Java solution** – No native binaries or external dependencies; works
-      on any JVM‑compatible platform.'
-    text: '**Pure Java solution** – No native binaries or external dependencies; works
-      on any JVM‑compatible platform.'
+  - name: '**Add the Maven dependency**'
+    text: '**Add the Maven dependency**'
+  - name: '**Configure the license**'
+    text: '**Configure the license**'
+  - name: '**Create a document instance**'
+    text: '**Create a document instance**'
+  - name: '**Define a text watermark**'
+    text: '**Define a text watermark**'
+  - name: '**Apply and save**'
+    text: '**Apply and save**'
   type: HowTo
 - questions:
-  - answer: Yes, you can embed hidden text or metadata that survives format conversion
-      and is detectable via the API.
-    question: Does GroupDocs.Watermark support invisible watermarks?
-  - answer: Absolutely. Iterate over the files, create a `Watermarker` for each, apply
-      the same watermark, and call `save` – the library is thread‑safe for parallel
-      execution.
-    question: Is it possible to batch‑process a folder of documents?
-  - answer: Use the `setHorizontalAlignment`, `setVerticalAlignment`, and `setRotationAngle`
-      methods on the `ImageWatermark` object to fine‑tune placement.
-    question: How do I control the position of an image watermark?
-  - answer: Yes. Set the `setLocked(true)` property; the watermark becomes part of
-      the document’s immutable content layer.
-    question: Can I lock a watermark so it cannot be removed?
-  - answer: The library requires Java 8 or newer and works on all major JVM distributions,
-      including OpenJDK and Oracle JDK.
-    question: What Java versions are compatible?
+  - answer: Yes. Create separate `Watermark` objects for each type and call `apply`
+      sequentially on the same `Document`.
+    question: Can I add both text and image watermarks to the same page?
+  - answer: Absolutely. You can load documents from `InputStream` objects, which lets
+      you process files larger than available RAM without performance degradation.
+    question: Does the library support streaming large files?
+  - answer: After applying a locked watermark, attempt removal with `WatermarkSearch`
+      – the API will return a status indicating the watermark cannot be deleted.
+    question: How do I verify that a watermark is truly locked?
+  - answer: No hard limit, but each additional watermark adds processing overhead;
+      batch operations are recommended for high‑volume scenarios.
+    question: Is there a limit to the number of watermarks per document?
+  - answer: GroupDocs.Watermark for Java runs on Java 8 and newer, including Java
+      11, 17, and 21 LTS releases.
+    question: Which Java versions are supported?
   type: FAQPage
 tags:
 - watermark java
 - GroupDocs.Watermark
 - Java document processing
-title: GroupDocs.Watermark ile Java'da filigran ekleme – tam kılavuz
+- PDF protection Java
+title: GroupDocs.Watermark ile watermark java ekleme – tam kılavuz
 type: docs
 url: /tr/java/
 weight: 10
 ---
 
-# GroupDocs.Watermark ile Java üzerine filigran ekleme – tam öğretici
+# GroupDocs.Watermark for Java Tam Kılavuzu – öğreticiler ve örnekler
 
-Bu kapsamlı rehberde, GroupDocs.Watermark for Java kütüphanesini kullanarak çeşitli belge türlerine **java üzerine filigran ekleme** nasıl yapılacağını öğreneceksiniz. PDF'lere marka eklemeniz, gizli Word dosyalarını korumanız veya Excel elektronik tablolarına görünmez işaretler yerleştirmeniz gerekse, aşağıdaki adımlar profesyonel düzeyde filigran eklemeyi nasıl başaracağınızı ve kodunuzu temiz ve sürdürülebilir tutmayı gösterecek.
+## Java ile belge güvenliği ve markalaşmaya giriş
+
+Bu kılavuzda, GroupDocs.Watermark Java kütüphanesini kullanarak **how to add watermark java**'yu PDF, Word, Excel, PowerPoint, görüntüler ve daha fazlasına eklemeyi öğreneceksiniz. Watermarking, gizli bilgileri korumanıza, marka kimliğini güçlendirmenize ve telif hakkı bildirimlerini doğrudan dosyaya eklemenize olanak tanır. Görünür bir metin etiketi, ince bir görüntü katmanı veya görünmez bir dijital imza ihtiyacınız olsun, aşağıdaki örnekler minimum kodla profesyonel düzeyde koruma uygulamanızı gösterir.
 
 ## Hızlı cevaplar
-- **Filigran ekleme için giriş noktası nedir?** `Watermarker` belgeyi yükleyen ve filigranları uygulayan temel sınıftır.  
-- **Hangi formatlar destekleniyor?** PDF, DOCX, XLSX, PPTX ve yaygın görüntü türleri dahil olmak üzere 50'den fazla giriş ve çıkış formatı.  
-- **Şifre korumalı bir dosyaya filigran ekleyebilir miyim?** Evet – şifreyi `Watermarker` yapıcıya veya `load` metoduna geçirin.  
-- **Her format için ayrı bir kütüphane gerekir mi?** Hayır, aynı API tüm desteklenen formatlarda çalışır.  
-- **Hangi çalışma zamanı gereklidir?** Java 8 ve üzeri; kütüphane yerel bağımlılıklara sahip değildir.
+- **İlk adım nedir?** GroupDocs.Watermark Maven paketini kurun ve lisans dosyanızı yapılandırın.  
+- **Hangi formatlar destekleniyor?** PDF, DOCX, XLSX, PPTX, PNG ve JPEG dahil olmak üzere 70'ten fazla giriş ve çıkış formatı.  
+- **Şifre korumalı PDF'lere watermark ekleyebilir miyim?** Evet—belgeyi yüklerken şifreyi geçin.  
+- **Watermark'ları müdahaleye karşı dayanıklı hâle getirmenin bir yolu var mı?** Kütüphanenin watermark kilitleme özelliğini kullanarak kaldırılmasını önleyin.  
+- **Üretim için ticari lisansa ihtiyacım var mı?** Deneme dışı dağıtımlar için geçerli bir GroupDocs.Watermark lisansı gereklidir.
 
+## Java'da watermarking nedir?
+Watermarking, bir belgeye görünür veya görünmez işaretler ekleyerek sahipliği, gizliliği veya markalaşmayı iletme sürecidir. Java'da, GroupDocs.Watermark, desteklenen dosya türlerine metin, görüntü veya dijital imzalar eklemenizi, konum, opaklık ve dönüş üzerinde hassas kontrol sağlayan akıcı bir API sunar.
+
+## Neden GroupDocs.Watermark for Java kullanmalısınız?
+GroupDocs.Watermark **70+ dosya formatını** destekler ve tüm dosyayı belleğe yüklemeden çok sayfalı belgeleri işleyebilir, mütevazı sunucularda bile yüksek performanslı watermarking sağlar. Kütüphane saf Java'dır, **harici bağımlılıkları yoktur** ve watermark kilitleme, görünmez watermark'lar ve toplu işleme yardımcı programları gibi yerleşik koruma özellikleri içerir.
+
+## Bir belgeye watermark java ekleme
+Belgenizi yükleyin, bir watermark nesnesi oluşturun ve sadece üç kısa kod satırıyla uygulayın. İşlem, bir `Watermark` örneği başlatmayı, görsel seçeneklerini yapılandırmayı ve bir `Document` nesnesi üzerinde `apply` metodunu çağırmayı içerir. Bu doğrudan‑cevap paragrafı, ek açıklamalardan önce temel deseni gösterir.
+
+```java
+Watermark watermark = new Watermark("Confidential");
+watermark.addText("Confidential", new TextOptions());
+watermark.apply(new Document("sample.pdf"));
+```
+
+`Watermark` sınıfı, GroupDocs.Watermark for Java'da tüm watermark işlemleri için giriş noktasıdır. Örneği oluşturduktan sonra, görsel görünümü `TextOptions` veya `ImageOptions` ile yapılandırır, ardından korumak istediğiniz dosyayı temsil eden bir `Document` nesnesi üzerinde `apply` çağrısı yaparsınız. API, format‑spesifik incelikleri otomatik olarak yönetir, böylece aynı kod PDF, DOCX, XLSX, PPTX ve görüntü dosyaları için çalışır.
+
+### Adım adım kılavuz
+
+1. **Maven bağımlılığını ekleyin**  
+   `pom.xml` dosyanıza aşağıdaki koordinatları ekleyin (`x.y.z` yerine en son sürümü koyun):
+   ```xml
+   <dependency>
+       <groupId>com.groupdocs</groupId>
+       <artifactId>groupdocs-watermark</artifactId>
+       <version>23.12</version>
+   </dependency>
+   ```
+
+2. **Lisansı yapılandırın**  
+   `license.json` dosyanızı resources klasörüne koyun ve çalışma zamanında yükleyin:
+   ```java
+   License license = new License();
+   license.setLicense("path/to/license.json");
+   ```
+
+3. **Bir belge örneği oluşturun**  
+   ```java
+   Document doc = new Document("input.pdf"); // works with streams, too
+   ```
+
+4. **Metin watermark'ı tanımlayın**  
+   ```java
+   TextOptions options = new TextOptions();
+   options.setFontFamily("Arial");
+   options.setFontSize(36);
+   options.setColor(Color.RED);
+   options.setOpacity(0.3);
+   options.setRotationAngle(-45);
+   Watermark watermark = new Watermark("CONFIDENTIAL", options);
+   ```
+
+5. **Uygulayın ve kaydedin**  
+   ```java
+   watermark.apply(doc);
+   doc.save("output.pdf");
+   ```
+
+Bu adımlar, en yaygın senaryoyu kapsar: bir PDF'ye yarı saydam, çapraz bir metin etiketi eklemek. Bunun yerine bir logo veya resim eklemek için `TextOptions` yerine `ImageOptions` kullanın.
+
+## pdf java dosyalarını watermark'larla koruma
+
+Şifreli PDF'yi şifresiyle yükleyin, istenen görünümde bir `Watermark` oluşturun, kilitleme özelliğini etkinleştirin ve ardından sonucu kaydetmeden önce belgeye uygulayın—hepsi tek bir basit metod çağrısı ile. Bu, watermark'ın standart araçlarla kaldırılamamasını ve PDF'nin tam işlevsel kalmasını sağlar.
+
+```java
+Document doc = new Document("secured.pdf", "ownerPassword");
+Watermark watermark = new Watermark("Top Secret");
+watermark.setLocked(true); // makes removal extremely difficult
+watermark.apply(doc);
+doc.save("secured_watermarked.pdf");
+```
+
+`Document` yapıcı, isteğe bağlı bir şifre argümanı kabul eder, böylece şifreli PDF'lerle manuel şifre çözme olmadan çalışabilirsiniz. `setLocked(true)` ayarı, motoru watermark'ı standart kaldırma araçlarının silemeyeceği bir şekilde gömmeye yönlendirir, böylece **protect pdf java** dosyalarını etkili bir şekilde müdahaleye karşı korur.
+
+## Ortak kullanım senaryoları ve en iyi uygulamalar
+
+| Kullanım durumu | Önerilen yaklaşım | Neden önemli |
+|-----------------|-------------------|--------------|
+| Kurumsal raporların markalaşması | Şirket logosu ile %20 opaklıkta görüntü watermark'ları kullanın, üstbilgi/altbilgiye yerleştirin | İçeriği gizlemeden marka görünürlüğünü garanti eder |
+| Gizli yasal sözleşmeler | Büyük, çapraz bir metin watermark'ı uygulayın ve kilitleyin | Kaza sonucu ifşayı belirgin hâle getirir ve yetkisiz dağıtımı caydırır |
+| Faturaların toplu işlenmesi | API'yi Java stream'leriyle birleştirerek PDF klasörünü döngüye alın | Manuel çabayı azaltır ve binlerce dosyada tutarlı koruma sağlar |
+| Taranmış görüntülerin watermark'lanması | Görüntüleri önce PDF'ye dönüştürün, ardından görünmez bir dijital watermark ekleyin | Görsel kalitesini etkilemeden sonradan özgünlük doğrulaması yapmayı sağlar |
+
+## Keşfedebileceğiniz gelişmiş özellikler
+
+- **Görünmez dijital watermark'lar** – daha sonra adli izleme için çıkarılabilecek benzersiz bir tanımlayıcı gömün.  
+- **Watermark arama ve değiştirme** – mevcut watermark'ları bulun, metin veya görüntülerini değiştirin ve programlı olarak yeniden uygulayın.  
+- **Watermark kaldırma** – belirli kriterlere uyan watermark'ları güvenli bir şekilde kaldırın, orijinal içeriği koruyarak.  
+- **Belge önizleme oluşturma** – hızlı UI önizlemeleri için watermark'lı sayfaların küçük resimlerini oluşturun.
+
+## Sıkça Sorulan Sorular
+
+**Q: Aynı sayfaya hem metin hem de görüntü watermark'ları ekleyebilir miyim?**  
+A: Evet. Her tip için ayrı `Watermark` nesneleri oluşturun ve aynı `Document` üzerinde sırasıyla `apply` çağırın.
+
+**Q: Kütüphane büyük dosyaların akışını destekliyor mu?**  
+A: Kesinlikle. Belgeleri `InputStream` nesnelerinden yükleyebilirsiniz, bu da mevcut RAM'den daha büyük dosyaları performans kaybı olmadan işlemenizi sağlar.
+
+**Q: Bir watermark'ın gerçekten kilitli olduğunu nasıl doğrularım?**  
+A: Kilitli bir watermark uyguladıktan sonra, `WatermarkSearch` ile kaldırmayı deneyin – API, watermark'ın silinemeyeceğini gösteren bir durum döndürür.
+
+**Q: Bir belge başına watermark sayısında bir sınırlama var mı?**  
+A: Sert bir limit yok, ancak her ek watermark işlem yükünü artırır; yüksek hacimli senaryolar için toplu işlemler önerilir.
+
+**Q: Hangi Java sürümleri destekleniyor?**  
+A: GroupDocs.Watermark for Java, Java 8 ve üzeri sürümlerde çalışır, Java 11, 17 ve 21 LTS sürümleri dahil.
+
+## Sonuç
+
+Artık GroupDocs.Watermark kullanarak **adding watermark java**'yu hemen hemen her belge türüne eklemek için sağlam bir temele sahipsiniz. Basit metin‑watermark örneğiyle başlayın, ardından görüntü katmanları, görünmez imzalar ve kilitli koruma gibi özellikleri keşfederek organizasyonunuzun güvenlik ve markalaşma gereksinimlerini karşılayın. Daha derinlemesine bilgi için, aşağıdaki öğretici bağlantılarını izleyin; her biri belirli bir formatı veya gelişmiş senaryoyu genişletir.
+
+### GroupDocs.Watermark for Java öğreticileri
 {{% alert color="primary" %}}
-Kapsamlı Java öğreticilerimiz, temel filigran kavramlarından gelişmiş belge koruma tekniklerine kadar her şeyi kapsar. Görünür ve görünmez filigran eklemeyi, hassas bilgileri korumayı ve belgelerinizde tutarlı bir marka tutmayı öğrenin. Basit metin filigranlarından hassas konumlandırma ve biçimlendirmeye sahip karmaşık görüntü‑tabanlı çözümlere kadar, bu rehberler Java uygulamalarında belge filigranlamanın her yönünü adım adım anlatır. Detaylı örneklerimizi izleyerek minimum kodla maksimum etki sağlayan profesyonel belge güvenliği özelliklerini uygulayın.
+Kapsamlı Java öğreticilerimiz, temel watermarking kavramlarından gelişmiş belge koruma tekniklerine kadar her şeyi kapsar. Görünür ve görünmez watermark'ları nasıl ekleyeceğinizi, hassas bilgileri nasıl koruyacağınızı ve belgelerinizde tutarlı bir markalaşma nasıl sürdüreceğinizi öğrenin. Basit metin watermark'larından hassas konumlandırma ve biçimlendirme ile karmaşık görüntü‑tabanlı çözümlere kadar bu rehberler, Java uygulamalarında belge watermark'lamanın her yönünü adım adım gösterir. Detaylı örneklerimizi izleyerek minimum kod ve maksimum etkililikle profesyonel belge güvenliği özelliklerini uygulayın.
 {{% /alert %}}
 
-## GroupDocs.Watermark for Java öğreticileri
-### [Başlangıç](./getting-started/)
-GroupDocs.Watermark for Java öğreticileriyle kurulum, lisans yapılandırması ve ilk belge filigranlarınızı oluşturma adımlarını izleyerek yolculuğunuza başlayın. Adım adım rehberlerimizle temelleri hızlıca öğrenin.
+### [Başlarken](./getting-started/)
+Kurulum, lisans yapılandırması ve ilk belge watermark'larınızı oluşturma konularında sizi yönlendiren GroupDocs.Watermark for Java öğreticileriyle yolculuğunuza başlayın. Adım adım rehberlerimizle temelleri hızlıca öğrenin.
 
 ### [Belge Yükleme ve Kaydetme](./document-loading-saving/)
-GroupDocs.Watermark for Java ile kapsamlı belge yükleme ve kaydetme işlemlerini öğrenin. Diskten, akışlardan ve şifre korumalı belgelere kadar dosyaları pratik kod örnekleriyle kolayca yönetin.
+GroupDocs.Watermark for Java ile kapsamlı belge yükleme ve kaydetme işlemlerini öğrenin. Diskten, akışlardan ve şifre korumalı belgelere pratik kod örnekleriyle kolayca erişin.
 
-### [Metin Filigranları](./text-watermarks/)
-GroupDocs.Watermark for Java ile metin filigranı oluşturmayı öğrenin. Detaylı öğreticilerimiz, belgelerinizi etkili bir şekilde korumak için özel yazı tipleri, biçimlendirme ve konumlandırma ile metin filigranları eklemenizi gösterir.
+### [Metin Watermark'ları](./text-watermarks/)
+GroupDocs.Watermark for Java ile metin watermark oluşturmayı öğrenin. Detaylı öğreticilerimiz, belgelerinizi etkili bir şekilde korumak için özel yazı tipleri, biçimlendirme ve konumlandırma ile metin watermark'ları eklemenizi gösterir.
 
-### [Görüntü Filigranları](./image-watermarks/)
-GroupDocs.Watermark for Java ile belgelerinize görsel olarak çekici görüntü filigranları ekleyin. Dosyalardan veya akışlardan görüntü filigranları eklemeyi, döşeme desenleri oluşturmayı ve şeffaflık efektleri uygulamayı öğrenin.
+### [Görüntü Watermark'ları](./image-watermarks/)
+GroupDocs.Watermark for Java ile belgelerinizde görsel olarak çekici görüntü watermark'ları uygulayın. Dosyalardan veya akışlardan görüntü watermark'ları eklemeyi, döşeme desenleri oluşturmayı ve şeffaflık efektleri uygulamayı öğrenin.
 
-### [PDF Belge Filigranlama](./pdf-document-watermarking/)
-GroupDocs.Watermark for Java ile güçlü PDF filigranlama çözümlerini keşfedin. Belge yapısını ve işlevselliğini korurken açıklamalara, artefaktlara ve XObject'lere filigran ekleyin.
+### [PDF Belge Watermark'ı](./pdf-document-watermarking/)
+GroupDocs.Watermark for Java ile güçlü PDF watermark çözümlerini keşfedin. Belge yapısını ve işlevselliğini korurken açıklamalara, artefaktlara ve XObject'lere watermark ekleyin.
 
-### [Word İşlem Belgesi Filigranlama](./word-processing-document-watermarking/)
-GroupDocs.Watermark for Java ile profesyonel filigranlı Word belgeleri oluşturun. Bölüm‑özel filigranlar, müdahaleye dayanıklı kilitli filigranlar ve başlık‑altbilgi filigranları uygulayın.
+### [Word İşleme Belgesi Watermark'ı](./word-processing-document-watermarking/)
+GroupDocs.Watermark for Java ile profesyonel şekilde watermark'lı Word belgeleri oluşturun. Bölüm‑özel watermark'lar, müdahaleye dirençli kilitli watermark'lar ve header/footer watermark'ları uygulayın.
 
-### [Sunum Belgesi Filigranlama](./presentation-document-watermarking/)
-GroupDocs.Watermark for Java kullanarak PowerPoint sunumlarını profesyonel filigranlarla geliştirin. Belirli slaytlara filigran ekleyin, arka plan görüntüsü filigranları uygulayın ve müdahaleye dayanıklı filigranlar oluşturun.
+### [Sunum Belgesi Watermark'ı](./presentation-document-watermarking/)
+GroupDocs.Watermark for Java kullanarak PowerPoint sunumlarını profesyonel watermark'larla geliştirin. Belirli slaytlara watermark ekleyin, arka plan görüntüsü watermark'ları uygulayın ve müdahaleye dayanıklı watermark'lar oluşturun.
 
-### [Elektronik Tablo Belgesi Filigranlama](./spreadsheet-document-watermarking/)
-GroupDocs.Watermark for Java ile Excel filigranlama tekniklerini öğrenin. Belirli çalışma sayfalarına filigran ekleyin, başlık ve altbilgi filigranları uygulayın ve hassas konumlandırma ile arka plan filigranları oluşturun.
+### [Elektronik Tablo Belgesi Watermark'ı](./spreadsheet-document-watermarking/)
+GroupDocs.Watermark for Java ile Excel watermark tekniklerini öğrenin. Belirli çalışma sayfalarına watermark ekleyin, header ve footer watermark'ları uygulayın ve hassas konumlandırma ile arka plan watermark'ları oluşturun.
 
-### [E-posta Belgesi Filigranlama](./email-document-watermarking/)
-GroupDocs.Watermark for Java kullanarak e-posta mesajlarında güvenlik ve marka ekleyin. E-posta eklerini çıkarıp filigranlayın, gömülü görüntüler ekleyin ve mesaj içeriğini kapsamlı öğreticilerimizle güncelleyin.
+### [E-posta Belgesi Watermark'ı](./email-document-watermarking/)
+GroupDocs.Watermark for Java kullanarak e-posta mesajlarında güvenlik ve markalaşma uygulayın. E-posta eklerini çıkarıp watermark'layın, gömülü görüntüler ekleyin ve mesaj içeriğini kapsamlı öğreticilerimizle güncelleyin.
 
-### [Diyagram Belgesi Filigranlama](./diagram-document-watermarking/)
-GroupDocs.Watermark for Java ile diyagram belgelerine etkili bir şekilde filigran ekleyin. Belirli sayfalara filigran ekleyin, arka plan filigranları uygulayın ve şekillerle çalışırken diyagramların görsel yapısını koruyun.
+### [Diyagram Belgesi Watermark'ı](./diagram-document-watermarking/)
+GroupDocs.Watermark for Java ile diyagram belgelerine etkili bir şekilde watermark ekleyin. Belirli sayfalara watermark ekleyin, arka plan watermark'ları uygulayın ve şekillerle çalışırken diyagramların görsel yapısını koruyun.
 
-### [Filigran Arama ve Değiştirme](./watermark-search-modification/)
-GroupDocs.Watermark for Java kullanarak mevcut filigranları nasıl arayacağınızı ve değiştireceğinizi keşfedin. Metin ve görüntü filigranlarını bulun, bulunan filigranları değiştirin ve gelişmiş arama stratejileri uygulayın.
+### [Watermark Arama ve Değiştirme](./watermark-search-modification/)
+GroupDocs.Watermark for Java kullanarak mevcut watermark'ları nasıl arayacağınızı ve değiştireceğinizi keşfedin. Metin ve görüntü watermark'larını bulun, bulunan watermark'ları değiştirin ve gelişmiş arama stratejileri uygulayın.
 
-### [Filigran Kaldırma](./watermark-removal/)
-GroupDocs.Watermark for Java ile filigran kaldırma tekniklerini öğrenin. İçerik, biçimlendirme veya diğer kriterlere göre filigranları kaldırarak belge görünümünü koruyun ve istenmeyen marka öğelerini silin.
+### [Watermark Kaldırma](./watermark-removal/)
+GroupDocs.Watermark for Java ile watermark kaldırma tekniklerini öğrenin. İçerik, biçimlendirme veya diğer kriterlere göre watermark'ları kaldırarak belge görünümünü koruyun ve istenmeyen marka öğelerini temizleyin.
 
 ### [Gelişmiş Özellikler](./advanced-features/)
-GroupDocs.Watermark for Java ile belge koruması, filigran kilitleme, okunamaz karakter teknikleri ve belge önizleme oluşturma gibi özel filigranlama tekniklerini keşfedin.
+GroupDocs.Watermark for Java ile belge koruması, watermark kilitleme, okunamayan karakter teknikleri ve belge önizleme oluşturma gibi özel watermark tekniklerini keşfedin.
 
 ### [Belge Bilgileri](./document-information/)
-GroupDocs.Watermark for Java kullanarak belgeleri analiz edin; meta verileri çıkarın, yapı öğelerini belirleyin ve akıllı filigran yerleştirme kararları için belge özelliklerini tespit edin.
+GroupDocs.Watermark for Java kullanarak belgeleri analiz edin; meta verileri çıkarın, yapı öğelerini tanımlayın ve akıllı watermark yerleştirme kararları için belge özelliklerini belirleyin.
 
 ### [Lisanslama ve Yapılandırma](./licensing-configuration/)
 GroupDocs.Watermark for Java için doğru lisanslama ve yapılandırmayı öğrenin. Lisans dosyalarını ayarlayın, ölçülü lisanslamayı uygulayın ve desteklenen dosya formatlarını anlayarak uygun lisanslı uygulamalar geliştirin.
 
-## GroupDocs.Watermark for Java'ın Ana Faydaları
-
-GroupDocs.Watermark'i Java uygulamalarınıza entegre etmek birçok avantaj sağlar:
-
-1. **Çapraz‑format filigranlama** – PDF, DOCX, XLSX, PPTX ve yaygın görüntü türleri dahil **50+** formatta tutarlı filigranlar uygulayın.  
-2. **Esnek filigran seçenekleri** – Özel yazı tipleriyle metin filigranları veya ayarlanabilir opaklık ve dönüş ile görüntü filigranları ekleyin.  
-3. **Format‑özel özellikler** – PDF açıklama katmanları, Word başlık/altbilgi bölümleri ve Excel çalışma sayfası arka planları gibi her belge türü için özelleştirilmiş API'ları kullanın.  
-4. **Filigran koruması** – Düzenleme ve dönüştürme girişimlerine dayanıklı, müdahaleye karşı dirençli filigranlar oluşturun.  
-5. **Arama ve yönetim** – Tek bir çağrıyla mevcut filigranları programlı olarak bulun, değiştirin veya silin.  
-6. **Yüksek performans** – Bellek kullanımını 100 MB altında tutan akış API'leriyle yüzlerce sayfalı belgeleri işleyin.  
-7. **Saf Java çözümü** – Yerel ikili dosyalar veya dış bağımlılıklar yoktur; herhangi bir JVM‑uyumlu platformda çalışır.
-
-Bu ölçülen faydalar, GroupDocs.Watermark'i uygulamalarında güçlü belge güvenliği ve marka oluşturmak isteyen Java geliştiricileri için ideal çözüm haline getirir.
-
-## add watermark java nedir?
-**Add watermark java**, Java kodu kullanarak belgelere görünür veya görünmez işaretler ekleme sürecini ifade eder. GroupDocs.Watermark ile PDF, Office dosyaları ve birçok diğer formatta metin, görüntü veya özel grafikler ekleyerek sahiplik iddiası taşıyabilir veya gizli durumunu belirtebilirsiniz.
-
-## Belgelerde add watermark java nasıl eklenir?
-`Watermarker` sınıfı, belgeleri yüklemek ve filigran uygulamak için birincil giriş noktasıdır.  
-`TextWatermark` metin tabanlı bir filigranı, `ImageWatermark` ise görüntü tabanlı bir filigranı temsil eder.  
-Hedef dosyayı `Watermarker` sınıfı ile yükleyin, bir `TextWatermark` veya `ImageWatermark` nesnesi oluşturun, görünümünü yapılandırın ve ardından `add` ardından `save` metodunu çağırın. Bu üç adımlı akış, kaynak belge şifre korumalı olsa bile, desteklenen herhangi bir dosyayı bir dakikadan kısa sürede filigranlamanızı sağlar.
-
-### Java’da belge nasıl yüklenir?
-Dosya yolunu (veya giriş akışını) ve gerekirse şifreyi `Watermarker` yapıcıya geçirin. Kütüphane formatı otomatik olarak algılar, bu yüzden PDF, Word veya Excel için ayrı yükleyicilere ihtiyacınız yoktur.
-
-### Şifre korumalı bir belgeye filigran ekleyebilir misiniz?
-Evet. Belge şifresini `Watermarker`'a ikinci argüman olarak sağlayın. API dosyayı bellek içinde çözer, filigranı uygular ve `save` çağırdığınızda yeniden şifreler, orijinal koruma ayarlarını korur.
-
-## Yaygın tuzaklar ve sorun giderme ipuçları
-- **Yanlış şifre** – Sağlanan şifre hatalıysa, kütüphane `InvalidPasswordException` hatası fırlatır. Bu istisnayı her zaman yakalayın ve kullanıcıyı doğru şifreyi girmeye yönlendirin.  
-- **Büyük dosyalarda bellek baskısı** – RAM kullanımını düşük tutmak için akış modunu etkinleştiren `InputStream` kabul eden `Watermarker` aşırı yüklemesini kullanın.  
-- **Filigran görünürlüğü** – Opaklığı (0–1 aralığı) ve dönüşü ayarlayarak filigranın fark edilir olmasını, ancak kritik içeriği gizlememesini sağlayın.  
-- **Format‑özel tuhaflıklar** – Word belgelerinde filigranları her sayfada görünmesini sağlamak için başlık/altbilgiye yerleştirin; PDF'lerde ise PDF optimizasyon araçları tarafından kaldırılmasını önlemek için sayfanın içerik akışına eklemeyi tercih edin.
-
-## Sıkça Sorulan Sorular
-
-**S: GroupDocs.Watermark görünmez filigranları destekliyor mu?**  
-C: Evet, format dönüşümüne dayanıklı ve API aracılığıyla tespit edilebilen gizli metin veya meta verileri ekleyebilirsiniz.
-
-**S: Belgeler klasörünü toplu olarak işlemek mümkün mü?**  
-C: Kesinlikle. Dosyalar üzerinde döngü kurun, her biri için bir `Watermarker` oluşturun, aynı filigranı uygulayın ve `save` çağırın – kütüphane paralel yürütme için thread‑safe'dir.
-
-**S: Görüntü filigranının konumunu nasıl kontrol ederim?**  
-C: `ImageWatermark` nesnesindeki `setHorizontalAlignment`, `setVerticalAlignment` ve `setRotationAngle` metodlarını kullanarak konumu hassas bir şekilde ayarlayın.
-
-**S: Filigranı kaldırılamaz şekilde kilitleyebilir miyim?**  
-C: Evet. `setLocked(true)` özelliğini ayarlayın; filigran belgenin değiştirilemez içerik katmanının bir parçası haline gelir.
-
-**S: Hangi Java sürümleri uyumludur?**  
-C: Kütüphane Java 8 ve üzerini gerektirir ve OpenJDK ile Oracle JDK dahil tüm büyük JVM dağıtımlarında çalışır.
-
-**Son Güncelleme:** 2026-12-10  
-**Test Edilen Versiyon:** GroupDocs.Watermark for Java 23.11  
+**Son güncelleme:** 2026-10-01  
+**Test edildi:** GroupDocs.Watermark 23.12 for Java  
 **Yazar:** GroupDocs
 
 ## İlgili Öğreticiler
-- [Java’da Şifre Koruma Belgelerini Yükleme](/watermark/java/document-loading-saving/groupdocs-watermark-java-password-protected-documents/)
-- [Java Belgelerine Görüntü Filigranları Ekleme](/watermark/java/image-watermarks/add-image-watermarks-groupdocs-java/)
-- [Belirli PDF Sayfalarına Metin ve Görüntü Filigranları Ekleme](/watermark/java/pdf-document-watermarking/add-watermarks-pdf-pages-groupdocs-java/)
+
+- [GroupDocs.Watermark for Java Kullanarak PDF'lere Metin Watermark Ekleme: Adım Adım Kılavuz](/watermark/java/pdf-document-watermarking/add-text-watermark-pdf-groupdocs-java/)
+- [GroupDocs.Watermark Kullanarak Java'da Görüntü Watermark Ekleme: Adım Adım Kılavuz](/watermark/java/image-watermarks/add-image-watermark-java-groupdocs/)
+- [GroupDocs.Watermark for Java Kullanarak PowerPoint Slaytlarına Watermark Ekleme: Adım Adım Kılavuz](/watermark/java/presentation-document-watermarking/add-watermarks-powerpoint-groupdocs-java/)

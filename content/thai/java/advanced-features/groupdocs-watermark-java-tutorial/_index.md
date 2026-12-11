@@ -1,144 +1,136 @@
 ---
-date: '2026-12-10'
-description: เรียนรู้วิธีเพิ่มลายน้ำข้อความใน Java ด้วย GroupDocs.Watermark. ปกป้องไฟล์
-  PDF, Word และรูปภาพโดยใช้เทคนิคลายน้ำ PDF ใน Java
+date: '2026-09-26'
+description: เรียนรู้วิธีเพิ่มข้อความลายน้ำ Java ด้วย GroupDocs.Watermark คู่มือนี้แสดงการตั้งค่า,
+  code, และ best practices สำหรับการปกป้อง documents และ images
 keywords:
 - add text watermark java
-- watermark pdf in java
 - GroupDocs.Watermark Java
 - Java document protection
-- image watermark java
-lastmod: '2026-12-10'
-og_description: เพิ่มลายน้ำข้อความใน Java ด้วย GroupDocs.Watermark. คู่มือนี้แสดงวิธีใส่ลายน้ำใน
-  PDF, Word และรูปภาพด้วย Java, รวมถึงการตั้งค่า, โค้ด, และแนวปฏิบัติที่ดีที่สุด
-og_image_alt: Guide showing Java code for adding text watermarks with GroupDocs.Watermark
-og_title: วิธีเพิ่มลายน้ำข้อความใน Java ด้วย GroupDocs.Watermark
+- watermarking images Java
+lastmod: '2026-09-26'
+og_description: เรียนรู้วิธีเพิ่มข้อความลายน้ำ Java ด้วย GroupDocs.Watermark ทำตามขั้นตอนการตั้งค่าแบบ
+  step‑by‑step, ตัวอย่าง code, และ performance tips สำหรับการปกป้องเอกสารของคุณ
+og_image_alt: Guide showing Java code to add text watermarks with GroupDocs.Watermark
+og_title: วิธีเพิ่มข้อความลายน้ำ Java ด้วย GroupDocs.Watermark
 schemas:
 - author: GroupDocs
-  dateModified: '2026-12-10'
-  description: Learn how to add text watermark java with GroupDocs.Watermark. Secure
-    PDFs, Word files, and images using Java watermark pdf in java techniques.
-  headline: How to add text watermark java using GroupDocs.Watermark
+  dateModified: '2026-09-26'
+  description: Learn how to add text watermark java using GroupDocs.Watermark. This
+    guide shows setup, code, and best practices for protecting documents and images.
+  headline: How to add text watermark Java with GroupDocs.Watermark
   type: TechArticle
-- description: Learn how to add text watermark java with GroupDocs.Watermark. Secure
-    PDFs, Word files, and images using Java watermark pdf in java techniques.
-  name: How to add text watermark java using GroupDocs.Watermark
+- description: Learn how to add text watermark java using GroupDocs.Watermark. This
+    guide shows setup, code, and best practices for protecting documents and images.
+  name: How to add text watermark Java with GroupDocs.Watermark
   steps:
-  - name: '**Free trial** – Download the trial package to explore API capabilities
-      without a license key.'
-    text: '**Free trial** – Download the trial package to explore API capabilities
-      without a license key.'
-  - name: '**Temporary license** – Request a 30‑day evaluation license if you need
-      extended testing.'
-    text: '**Temporary license** – Request a 30‑day evaluation license if you need
-      extended testing.'
-  - name: '**Commercial license** – Purchase a production license to remove trial
-      limitations and receive priority support.'
-    text: '**Commercial license** – Purchase a production license to remove trial
-      limitations and receive priority support.'
-  - name: '**Create a TextWatermark** – define the text string and style.'
-    text: '**Create a TextWatermark** – define the text string and style.'
-  - name: '**Configure properties** – set opacity, rotation, color, and placement.'
-    text: '**Configure properties** – set opacity, rotation, color, and placement.'
-  - name: '**Add the watermark** – apply it to the desired pages or the whole document.'
-    text: '**Add the watermark** – apply it to the desired pages or the whole document.'
-  - name: '**Save the output** – write the modified file to disk or a stream.'
-    text: '**Save the output** – write the modified file to disk or a stream.'
-  - name: '**Load your image** – supply a `File` or `InputStream` containing the logo.'
-    text: '**Load your image** – supply a `File` or `InputStream` containing the logo.'
-  - name: '**Create an ImageWatermark** – configure size, rotation, and opacity.'
-    text: '**Create an ImageWatermark** – configure size, rotation, and opacity.'
-  - name: '**Apply to the document** – use the same `add()` method as with text.'
-    text: '**Apply to the document** – use the same `add()` method as with text.'
+  - name: '**Free trial** – Start by downloading a trial version to explore the library''s
+      features.'
+    text: '**Free trial** – Start by downloading a trial version to explore the library''s
+      features.'
+  - name: '**Temporary license** – Obtain a temporary license if you need more extensive
+      access during development.'
+    text: '**Temporary license** – Obtain a temporary license if you need more extensive
+      access during development.'
+  - name: '**Purchase** – For long‑term use, purchase a commercial license from GroupDocs.'
+    text: '**Purchase** – For long‑term use, purchase a commercial license from GroupDocs.'
+  - name: '**Create a text watermark** – Define the watermark content and styling.'
+    text: '**Create a text watermark** – Define the watermark content and styling.'
+  - name: '**Add watermark to document** – Embed the watermark into your document
+      or image.'
+    text: '**Add watermark to document** – Embed the watermark into your document
+      or image.'
+  - name: '**Save changes** – Ensure all changes are saved to reflect the new watermark.'
+    text: '**Save changes** – Ensure all changes are saved to reflect the new watermark.'
+  - name: '**Load your image** – Prepare the image file to be used as a watermark.'
+    text: '**Load your image** – Prepare the image file to be used as a watermark.'
+  - name: '**Configure watermark properties** – Set properties such as position and
+      opacity.'
+    text: '**Configure watermark properties** – Set properties such as position and
+      opacity.'
+  - name: '**Embed watermark** – Add the image watermark to your document.'
+    text: '**Embed watermark** – Add the image watermark to your document.'
+  - name: '**Document protection** – Secure sensitive PDFs with company logos or confidentiality
+      notices before sharing them externally.'
+    text: '**Document protection** – Secure sensitive PDFs with company logos or confidentiality
+      notices before sharing them externally.'
   type: HowTo
 - questions:
-  - answer: Yes, you can call `add()` repeatedly with different `TextWatermark` or
-      `ImageWatermark` instances before saving.
-    question: Can I add multiple watermarks to the same document?
-  - answer: GroupDocs.Watermark focuses on adding watermarks; removal requires either
-      re‑creating the document without the overlay or using a specialized extraction
-      tool.
-    question: Is it possible to remove an existing watermark?
-  - answer: Absolutely. Formats such as XLSX, XLS, and CSV are supported, and watermarks
-      are applied to each printable sheet.
-    question: Does the library support watermarking Excel spreadsheets?
-  - answer: Yes, retrieve `PageInfo` from the `Watermarker` and calculate coordinates
-      dynamically before calling `add()`.
-    question: Can I automate watermark placement based on page size?
+  - answer: Yes, you can add several watermarks—text and/or images—by calling the
+      `add()` method multiple times before saving.
+    question: Can I add multiple watermarks to the same document using GroupDocs.Watermark?
+  - answer: GroupDocs.Watermark primarily focuses on adding watermarks. To remove
+      or extract existing watermarks, you’ll need more advanced techniques or manual
+      editing, depending on the document type.
+    question: Is it possible to remove existing watermarks from a document with GroupDocs.Watermark?
+  - answer: It supports over 30 popular formats, including PDF, DOCX, XLSX, PPTX,
+      PNG, JPEG, and TIFF. Always verify the latest documentation for any newly added
+      formats.
+    question: Does GroupDocs.Watermark support watermarking for all file formats?
+  - answer: Yes, you can programmatically control watermark positioning, size, and
+      styling based on your logic, such as page dimensions or content areas.
+    question: Can I automate watermark placement and styling based on page layout
+      or content?
+  - answer: Absolutely. Use the `setOpacity()` method to adjust transparency levels,
+      enabling semi‑transparent watermarks for subtle protection.
+    question: Is there a way to apply transparent or semi‑transparent watermarks in
+      GroupDocs.Watermark?
   type: FAQPage
 tags:
-- watermark java
-- GroupDocs
-- document security
-- Java SDK
-- digital assets
-title: วิธีเพิ่มลายน้ำข้อความใน Java ด้วย GroupDocs.Watermark
+- add text watermark
+- GroupDocs.Watermark
+- Java watermarking
+title: วิธีเพิ่มข้อความลายน้ำ Java ด้วย GroupDocs.Watermark
 type: docs
 url: /th/java/advanced-features/groupdocs-watermark-java-tutorial/
 weight: 1
 ---
 
-# วิธีเพิ่มลายน้ำข้อความใน Java โดยใช้ GroupDocs.Watermark
+# วิธีเพิ่มลายน้ำข้อความใน Java ด้วย GroupDocs.Watermark
 
-ในแอปพลิเคชันระดับองค์กรสมัยใหม่ การปกป้องสินทรัพย์ดิจิทัลจากการนำไปใช้โดยไม่ได้รับอนุญาตเป็นข้อกำหนดที่ไม่อาจต่อรองได้ **Add text watermark java** ไปยังไฟล์ PDF, เอกสาร Word, สเปรดชีต หรือรูปภาพเพื่อฝังข้อมูลความเป็นเจ้าของโดยตรงลงในไฟล์ บทแนะนำนี้จะพาคุณผ่านทุกขั้นตอน—ตั้งแต่การติดตั้งไลบรารีจนถึงการปรับความทึบ, ตำแหน่ง, และสไตล์—เพื่อให้คุณมั่นใจในการปกป้องเอกสารของคุณด้วย GroupDocs.Watermark ใน Java.
+ในสภาพแวดล้อมดิจิทัลที่เคลื่อนที่อย่างรวดเร็วในปัจจุบัน, **add text watermark java** เป็นวิธีที่ปฏิบัติได้จริงในการปกป้อง PDF, ไฟล์ Word, รูปภาพ, และทรัพย์สินอื่น ๆ จากการใช้งานโดยไม่ได้รับอนุญาต. บทแนะนำนี้จะพาคุณผ่านการติดตั้ง GroupDocs.Watermark, การกำหนดค่า, และการฝังลายน้ำทั้งแบบข้อความและรูปภาพในแอปพลิเคชัน Java. เมื่อจบคุณจะเข้าใจวิธีปรับความทึบ, ตำแหน่ง, และการจัดรูปแบบ, และคุณจะมีโค้ดสแนปเพ็ทที่พร้อมใช้งานซึ่งสามารถปรับให้เข้ากับโครงการของคุณได้.
 
 ## คำตอบอย่างรวดเร็ว
-- **บรรทัดแรกของโค้ดเพื่อเพิ่มลายน้ำข้อความคืออะไร?**  
-  สร้างอินสแตนซ์ `TextWatermark`, ตั้งค่าคุณสมบัติต่าง ๆ, และเรียก `add()` บน `Watermarker`.
-- **ฉันต้องการ Maven artifact ใด?**  
-  `com.groupdocs:groupdocs-watermark` version 24.11 หรือใหม่กว่า.
-- **ฉันสามารถใส่ลายน้ำ PDFs โดยไม่โหลดไฟล์ทั้งหมดเข้าสู่หน่วยความจำได้หรือไม่?**  
-  ได้, ไลบรารีสตรีมหน้าต่าง ๆ ทำให้คุณสามารถประมวลผล PDFs หลายร้อยหน้าได้อย่างมีประสิทธิภาพ.
-- **ต้องการใบอนุญาตสำหรับการใช้งานในผลิตภัณฑ์หรือไม่?**  
-  ต้องมีใบอนุญาตเชิงพาณิชย์สำหรับการใช้งานในผลิตภัณฑ์; รุ่นทดลองฟรีใช้สำหรับการประเมินผล.
-- **เวอร์ชัน Java ที่รองรับคืออะไร?**  
-  Java 8 และรุ่นต่อมาถูกสนับสนุนอย่างเต็มที่.
+- **วิธีที่ง่ายที่สุดในการเพิ่มลายน้ำข้อความใน Java คืออะไร?** สร้างอ็อบเจกต์ `TextWatermark` กำหนดคุณสมบัติของมัน และเรียก `add()` บนอินสแตนซ์ `Watermarker`.  
+- **การพึ่งพา Maven ที่เพิ่ม GroupDocs.Watermark คืออะไร?** เพิ่มรายการ `<groupId>com.groupdocs</groupId>` และ `<artifactId>groupdocs-watermark</artifactId>` ลงในไฟล์ `pom.xml`.  
+- **ฉันสามารถควบคุมความทึบของลายน้ำได้หรือไม่?** ใช่, ใช้ `setOpacity(double)` โดยที่ 0 หมายถึงโปร่งใสเต็มที่และ 1 หมายถึงทึบเต็มที่.  
+- **จำเป็นต้องมีใบอนุญาตสำหรับการใช้งานในผลิตภัณฑ์หรือไม่?** จำเป็นต้องมีใบอนุญาตเชิงพาณิชย์สำหรับการใช้งานในผลิตภัณฑ์; มีรุ่นทดลองฟรีสำหรับการประเมิน.  
+- **ฟอร์แมตไฟล์ที่รองรับมีอะไรบ้าง?** มากกว่า 30 ฟอร์แมต รวมถึง PDF, DOCX, XLSX, PPTX, PNG, JPEG, และ TIFF.  
 
-## add text watermark java คืออะไร?
-`add text watermark java` หมายถึงกระบวนการแทรกโอเวอร์เลย์ข้อความลงในเอกสารหรือรูปภาพโดยใช้โค้ด Java. GroupDocs.Watermark มี API ที่ใช้งานง่ายซึ่งให้คุณกำหนดแบบอักษร, ขนาด, สี, ความทึบ, และตำแหน่งได้ในไม่กี่บรรทัด.
+`TextWatermark` แสดงถึงลายน้ำแบบข้อความที่สามารถนำไปใช้กับเอกสารได้.  
+`Watermarker` เป็นคลาสหลักที่ใช้โหลดเอกสารและใส่ลายน้ำ.  
+`setOpacity(double)` กำหนดระดับความโปร่งใสของลายน้ำ.
+
+## การเพิ่มลายน้ำข้อความใน Java คืออะไร?
+การเพิ่มลายน้ำข้อความใน Java หมายถึงการวางข้อความที่กำหนดเองลงบนเอกสารหรือรูปภาพในขณะรันไทม์โดยใช้ API. GroupDocs.Watermark ให้ส่วนต่อประสาน Java ที่ไหลลื่นเพื่อทำงานนี้โดยไม่ต้องพึ่งเครื่องมือของบุคคลที่สาม. ลายน้ำสามารถรวมฟอนต์ที่กำหนดเอง, สี, การหมุน, และตำแหน่ง, ทำให้นักพัฒนาสามารถสร้างแบรนด์หรือปกป้องเนื้อหาโดยอัตโนมัติในหลายประเภทไฟล์.
 
 ## ทำไมต้องใช้ GroupDocs.Watermark สำหรับ Java?
-GroupDocs.Watermark รองรับ **รูปแบบอินพุตและเอาต์พุตกว่า 50**—รวมถึง PDF, DOCX, XLSX, PPTX, PNG, JPEG, และ TIFF—และสามารถประมวลผลเอกสารได้ถึง **500 MB** โดยไม่ต้องโหลดไฟล์ทั้งหมดเข้าสู่ RAM. ไลบรารีทำงานบน Java 8+ runtime ใด ๆ, มีการดำเนินการที่ปลอดภัยต่อเธรด, และรวมการตรวจสอบความสอดคล้อง PDF/A ในตัว, ทำให้เป็นตัวเลือกพร้อมใช้งานสำหรับไพพ์ไลน์เอกสารปริมาณสูง.
-
-## บทนำ
-การปกป้องสินทรัพย์ดิจิทัลของคุณเป็นสิ่งสำคัญไม่ว่าคุณจะเป็นผู้ให้บริการ SaaS, บริษัทกฎหมาย, หรือทีมการตลาด การเพิ่มลายน้ำไม่เพียงแต่ขัดขวางการคัดลอกแบบไม่เป็นทางการ แต่ยังเสริมสร้างอัตลักษณ์แบรนด์และความเป็นเจ้าของทางกฎหมาย ในคู่มือนี้คุณจะได้เรียนรู้วิธี **add text watermark java** และวิธีฝังลายน้ำรูปภาพสำหรับโลโก้หรือแสตมป์ เมื่อจบบทเรียนคุณจะมีโค้ดสแนปเป็ตที่นำกลับมาใช้ใหม่ได้ซึ่งสามารถใส่ลงในบริการ Java ใดก็ได้.
+GroupDocs.Watermark รองรับ **30+ ฟอร์แมตการเข้าและออก** และสามารถประมวลผลไฟล์ได้ถึง **500 MB** โดยไม่ต้องโหลดเอกสารทั้งหมดเข้าสู่หน่วยความจำ. API ของมันเพิ่มลายน้ำภายใน **200 ms** สำหรับ PDF 10 หน้าแบบทั่วไปบน VM มาตรฐาน, ทำให้เร็วและใช้หน่วยความจำอย่างมีประสิทธิภาพสำหรับบริการที่ต้องการประมวลผลจำนวนมาก.
 
 ## ข้อกำหนดเบื้องต้น
-- **GroupDocs.Watermark Library** – version 24.11 หรือใหม่กว่า (แนะนำให้ใช้รุ่นเสถียรล่าสุดสำหรับแพตช์ความปลอดภัยและการสนับสนุนรูปแบบใหม่).
-- **Java Development Kit** – Java 8, 11 หรือใหม่กว่า ติดตั้งบนเครื่องของคุณ.
-- **Build tool** – แนะนำให้ใช้ Maven สำหรับการจัดการ dependencies, แต่ Gradle ก็ใช้งานได้เช่นกัน.
-- **IDE** – IntelliJ IDEA, Eclipse หรือเครื่องมือแก้ไขใด ๆ ที่คุณถนัด.
-- **Basic Java knowledge** – คุณควรสามารถสร้างเมธอด `public static void main` อย่างง่ายและเข้าใจแนวคิดเชิงวัตถุ.
-- **Maven basics** – คุ้นเคยกับการแก้ไขไฟล์ `pom.xml`.
+
+ก่อนที่เราจะเริ่ม, โปรดตรวจสอบว่าคุณมีสิ่งต่อไปนี้พร้อมใช้งาน:
+
+### ไลบรารีที่จำเป็น, เวอร์ชัน, และการพึ่งพา
+- **GroupDocs.Watermark Library**: เวอร์ชัน 24.11 หรือใหม่กว่า  
+- Java SE 8 หรือสูงกว่า (ไลบรารีนี้เข้ากันได้กับ Java 11, 17, และใหม่กว่า)
+
+### ความต้องการการตั้งค่าสภาพแวดล้อม
+- IDE เช่น IntelliJ IDEA หรือ Eclipse สำหรับเขียนและรันโค้ด Java ของคุณ.  
+- Maven ติดตั้งบนระบบของคุณเพื่อจัดการการพึ่งพาอย่างง่ายดาย.
+
+### ความรู้เบื้องต้นที่จำเป็น
+- ความเข้าใจพื้นฐานเกี่ยวกับแนวคิดการเขียนโปรแกรม Java  
+- ความคุ้นเคยกับไฟล์กำหนดค่า XML, โดยเฉพาะสำหรับโครงการ Maven  
+
+เมื่อข้อกำหนดเบื้องต้นเรียบร้อย, เรามาตั้งค่า GroupDocs.Watermark สำหรับ Java กันเถอะ.
 
 ## การตั้งค่า GroupDocs.Watermark สำหรับ Java
-เพื่อเพิ่ม GroupDocs.Watermark เข้าในโครงการของคุณ คุณมีสองตัวเลือกทั่วไป: Maven หรือการดาวน์โหลดโดยตรง เลือกวิธีที่สอดคล้องกับ pipeline การสร้างของคุณ.
 
-### ใช้ Maven
-เพิ่ม dependency ต่อไปนี้ในไฟล์ `pom.xml` ของคุณ. สิ่งนี้จะดึงไลบรารีหลักและ dependencies ทั้งหมดโดยอัตโนมัติ.
+เพื่อรวม GroupDocs.Watermark เข้าในโครงการของคุณ, คุณสามารถใช้ Maven หรือดาวน์โหลดไลบรารีโดยตรง. วิธีทำดังนี้:
 
-```xml
-<dependency>
-    <groupId>com.groupdocs</groupId>
-    <artifactId>groupdocs-watermark</artifactId>
-    <version>24.11.0</version>
-</dependency>
-```
+### การใช้ Maven
 
-> **Pro tip:** รักษาเลขเวอร์ชันให้สอดคล้องกับบันทึกการปล่อยอย่างเป็นทางการเพื่อรับประโยชน์จากการแก้ไขบั๊กเฉพาะรูปแบบ.
-
-### ดาวน์โหลดโดยตรง
-หากคุณไม่ต้องการใช้ Maven, คุณสามารถรับไฟล์ JAR จากหน้าปล่อยอย่างเป็นทางการ:
-
-[GroupDocs.Watermark for Java releases](https://releases.groupdocs.com/watermark/java/)
-
-#### ขั้นตอนการรับใบอนุญาต
-1. **Free trial** – ดาวน์โหลดแพคเกจทดลองเพื่อสำรวจความสามารถของ API โดยไม่มีคีย์ใบอนุญาต.
-2. **Temporary license** – ขอใบอนุญาตทดลองใช้ 30 วัน หากคุณต้องการการทดสอบต่อเนื่อง.
-3. **Commercial license** – ซื้อใบอนุญาตสำหรับการผลิตเพื่อยกเลิกข้อจำกัดของรุ่นทดลองและรับการสนับสนุนระดับพรีเมียม.
-
-### การเริ่มต้นและตั้งค่าเบื้องต้น
-สิ่งแรกที่คุณทำในโปรแกรม Java ใด ๆ คือการสร้างอินสแตนซ์ `Watermarker` ที่ชี้ไปยังไฟล์เป้าหมาย ด้านล่างเป็นรูปแบบการเริ่มต้นมาตรฐาน:
+เพิ่มการกำหนดค่าต่อไปนี้ในไฟล์ `pom.xml` ของคุณเพื่อรวม GroupDocs.Watermark ในโครงการที่ใช้ Maven:
 
 ```xml
 <repositories>
@@ -158,19 +150,19 @@ GroupDocs.Watermark รองรับ **รูปแบบอินพุตแ
 </dependencies>
 ```
 
-> **Note:** คลาส `Watermarker` เป็นจุดเริ่มต้นสำหรับการดำเนินการลายน้ำทั้งหมด มันจะตรวจจับประเภทไฟล์โดยอัตโนมัติและเตรียมโมเดลเอกสารภายใน.
+### ดาวน์โหลดโดยตรง
 
-## คู่มือการดำเนินการ
-### การเพิ่มลายน้ำข้อความ
-**Overview:**  
-การฝังโอเวอร์เลย์ข้อความเป็นวิธีที่พบบ่อยที่สุดในการทำแบรนด์ให้กับ PDF, เอกสาร Word หรือรูปภาพ GroupDocs.Watermark ให้คุณควบคุมทุกแง่มุมของภาพ, ตั้งแต่ฟอนต์ไปจนถึงมุมการหมุน.  
-TextWatermark แสดงโอเวอร์เลย์ข้อความที่สามารถเพิ่มลงในเอกสาร.
+หรือคุณสามารถดาวน์โหลดเวอร์ชันล่าสุดจาก [GroupDocs.Watermark for Java releases](https://releases.groupdocs.com/watermark/java/).
 
-#### ขั้นตอน
-1. **Create a TextWatermark** – กำหนดสตริงข้อความและสไตล์.
-2. **Configure properties** – ตั้งค่าความทึบ, การหมุน, สี, และตำแหน่ง.
-3. **Add the watermark** – ใช้กับหน้าที่ต้องการหรือทั้งเอกสาร.
-4. **Save the output** – เขียนไฟล์ที่แก้ไขแล้วลงดิสก์หรือสตรีม.
+#### ขั้นตอนการรับใบอนุญาต
+
+1. **รุ่นทดลองฟรี** – เริ่มต้นด้วยการดาวน์โหลดเวอร์ชันทดลองเพื่อสำรวจคุณสมบัติของไลบรารี.  
+2. **ใบอนุญาตชั่วคราว** – รับใบอนุญาตชั่วคราวหากคุณต้องการการเข้าถึงที่ครอบคลุมมากขึ้นระหว่างการพัฒนา.  
+3. **การซื้อ** – สำหรับการใช้งานระยะยาว, ซื้อใบอนุญาตเชิงพาณิชย์จาก GroupDocs.
+
+### การเริ่มต้นและตั้งค่าเบื้องต้น
+
+นี่คือวิธีการเริ่มต้น GroupDocs.Watermark ในแอปพลิเคชัน Java ของคุณ:
 
 ```java
 import com.groupdocs.watermark.Watermarker;
@@ -188,24 +180,19 @@ public class WatermarkSetup {
 }
 ```
 
-**Parameters & purpose:**  
-- `TextWatermark` – แสดงโอเวอร์เลย์ข้อความที่สามารถปรับแต่งฟอนต์, ขนาด, และสีได้.  
-- `setOpacity()` – ควบคุมความโปร่งใส; ค่า `0.5` ให้ลายน้ำที่โปร่งใส 50 %.
+เมื่อการตั้งค่าเสร็จสมบูรณ์, เราจะไปสู่การใช้งานฟีเจอร์ลายน้ำเฉพาะด้านต่อไป.
 
-#### เคล็ดลับการแก้ไขปัญหา
-- ตรวจสอบว่าเส้นทางไฟล์ที่ส่งให้ `Watermarker` มีอยู่และสามารถอ่านได้; หากไม่จะพบ `FileNotFoundException`.
-- หากฟอนต์ที่เลือกไม่ได้ติดตั้งบนเซิร์ฟเวอร์, ไลบรารีจะใช้ฟอนต์ sans‑serif เริ่มต้นแทน, ซึ่งอาจทำให้ลักษณะภาพเปลี่ยนแปลง.
+## คู่มือการใช้งาน
 
-### การเพิ่มลายน้ำรูปภาพ
+### การเพิ่มลายน้ำข้อความ
+
 **Overview:**  
-ลายน้ำรูปภาพเหมาะสำหรับโลโก้, ตราประทับ, หรือกราฟิกซับซ้อนที่ต้องการแสดงตามการออกแบบอย่างแม่นยำ.  
-ImageWatermark ประกอบด้วยภาพที่จะถูกวางเป็นลายน้ำบนเอกสาร.
+การฝังลายน้ำข้อความในเอกสารเป็นกระบวนการที่ตรงไปตรงมาด้วย GroupDocs.Watermark. ฟีเจอร์นี้ช่วยให้คุณเพิ่มข้อความที่กำหนดเองเป็นชั้นทับเพื่อปกป้องทรัพย์สินดิจิทัลของคุณอย่างมีประสิทธิภาพ.
 
 #### ขั้นตอน
-1. **Load your image** – ให้ `File` หรือ `InputStream` ที่มีโลโก้.
-2. **Create an ImageWatermark** – ตั้งค่าขนาด, การหมุน, และความทึบ.
-3. **Apply to the document** – ใช้วิธี `add()` เหมือนกับข้อความ.
-4. **Persist the changes** – บันทึกไฟล์ที่มีลายน้ำ.
+1. **สร้างลายน้ำข้อความ** – กำหนดเนื้อหาและการจัดรูปแบบของลายน้ำ.  
+2. **เพิ่มลายน้ำลงในเอกสาร** – ฝังลายน้ำลงในเอกสารหรือรูปภาพของคุณ.  
+3. **บันทึกการเปลี่ยนแปลง** – ตรวจสอบให้แน่ใจว่าการเปลี่ยนแปลงทั้งหมดถูกบันทึกเพื่อให้ลายน้ำใหม่แสดงผล.
 
 ```java
 import com.groupdocs.watermark.Watermarker;
@@ -237,23 +224,23 @@ public class AddTextWatermark {
 }
 ```
 
-**Parameters & purpose:**  
-- `ImageWatermark` – ประกอบข้อมูลภาพและการตั้งค่าการแสดงผล.  
-- `setOpacity()` – กำหนดความโปร่งใสของโลโก้; ค่าที่อยู่ระหว่าง `0.1` ถึง `0.9` เป็นค่าทั่วไป.
+**Parameters & purpose**  
+- `TextWatermark` เป็นคลาสที่แสดงถึงการทับข้อความที่สามารถปรับคุณสมบัติต่าง ๆ เช่น ฟอนต์, สี, และขนาด.  
+- `setOpacity()` ปรับความโปร่งใสหรือความทึบของลายน้ำ, รับค่าตั้งแต่ 0 (โปร่งใสเต็มที่) ถึง 1 (ทึบเต็มที่).
 
 #### เคล็ดลับการแก้ไขปัญหา
-- ตรวจสอบว่าไฟล์รูปภาพเข้าถึงได้และอยู่ในรูปแบบที่รองรับ (PNG, JPEG, BMP, GIF).
-- รูปภาพขนาดใหญ่อาจทำให้เวลาในการประมวลผลเพิ่มขึ้น; พิจารณาเปลี่ยนขนาดให้ไม่เกิน 300 KB ก่อนนำไปใช้.
+- ตรวจสอบให้แน่ใจว่าเส้นทางไฟล์เอกสารถูกต้องเพื่อหลีกเลี่ยงข้อผิดพลาด *file not found*.  
+- ตรวจสอบว่าฟอนต์ที่ต้องการ (เช่น Arial) ติดตั้งบนเครื่องโฮสต์; หากไม่, ไลบรารีจะใช้ฟอนต์เริ่มต้นแทน.
 
-## วิธีเพิ่มลายน้ำข้อความใน Java
-โหลดเอกสารเป้าหมายด้วย `Watermarker`, สร้างอ็อบเจ็กต์ `TextWatermark`, ตั้งค่าคุณสมบัติดูภาพ, และเรียก `add()` บน `Watermarker`. สุดท้ายเรียก `save()` เพื่อบันทึกไฟล์ที่มีลายน้ำ กระบวนการทั้งหมดนี้สามารถทำได้ในน้อยกว่า 10 บรรทัดของโค้ด Java และทำงานกับ PDF, DOCX, PPTX, และรูปแบบภาพ.
+### การเพิ่มลายน้ำรูปภาพ
 
-### ขั้นตอนการทำงานทีละขั้นตอน
-1. **Instantiate the watermarker** – ชี้ไปยังไฟล์ต้นฉบับ.  
-2. **Create the text watermark** – ระบุสตริง, ฟอนต์, ขนาด, และสี.  
-3. **Adjust opacity and rotation** – ใช้ `setOpacity()` และ `setRotationAngle()` เพื่อผลลัพธ์ภาพ.  
-4. **Add the watermark** – ตัดสินใจว่าจะใช้กับทุกหน้า หรือบางหน้า.  
-5. **Save the result** – เลือกเส้นทางหรือสตรีมสำหรับผลลัพธ์.
+**Overview:**  
+ลายน้ำรูปภาพสามารถเพิ่มชั้นการปกป้องเพิ่มเติมโดยฝังโลโก้หรือรูปภาพที่กำหนดเองลงในเอกสาร. ส่วนนี้จะแนะนำขั้นตอนการเพิ่มลายน้ำแบบรูปภาพ.
+
+#### ขั้นตอน
+1. **โหลดรูปภาพของคุณ** – เตรียมไฟล์รูปภาพที่จะใช้เป็นลายน้ำ.  
+2. **กำหนดคุณสมบัติลายน้ำ** – ตั้งค่าคุณสมบัติเช่น ตำแหน่งและความทึบ.  
+3. **ฝังลายน้ำ** – เพิ่มลายน้ำรูปภาพลงในเอกสารของคุณ.
 
 ```java
 import com.groupdocs.watermark.Watermarker;
@@ -283,54 +270,54 @@ public class AddImageWatermark {
 }
 ```
 
-> **Why this matters:** ด้วยการรวมตรรกะลายน้ำไว้ในเมธอดที่นำกลับมาใช้ใหม่ คุณสามารถผสานเข้ากับงานประมวลผลแบบแบตช์, REST API, หรือไพพ์ไลน์การสร้างเอกสารโดยลดการทำซ้ำโค้ด.
+**Parameters & purpose**  
+- `ImageWatermark` เป็นคลาสที่แสดงถึงการทับรูปภาพพร้อมตัวเลือกการสเกล, การหมุน, และการกำหนดตำแหน่ง.  
+- `setOpacity()` ทำงานเช่นเดียวกับลายน้ำข้อความ, ให้คุณสร้างแบรนด์ที่ดูอ่อนหรือเด่นชัดตามต้องการ.
 
-## วิธีใส่ลายน้ำ PDF ใน Java
-โหลด PDF ด้วย `Watermarker`, สร้าง `TextWatermark` หรือ `ImageWatermark`, ตั้งค่าตัวเลือกช่วงหน้า, และเรียก `save()` เพื่อสร้าง PDF ใหม่ที่คงเนื้อหาเดิมพร้อมแสดงลายน้ำบนแต่ละหน้า ไลบรารีสตรีมหน้าต่าง ๆ ทำให้แม้ PDF 300 หน้า ก็ประมวลผลได้โดยไม่ทำให้หน่วยความจำเต็ม.  
-PageLoadingMode ควบคุมวิธีการโหลดหน้าของ PDF, โดยโหมด Stream จะโหลดหน้าตามความต้องการ.  
-PdfSaveOptions ให้คุณระบุพารามิเตอร์การบันทึก PDF เช่นระดับความสอดคล้อง.
+#### เคล็ดลับการแก้ไขปัญหา
+- ยืนยันว่าเส้นทางรูปภาพถูกต้องและไฟล์สามารถเข้าถึงได้โดยกระบวนการ Java.  
+- หากรูปภาพไม่ปรากฏ, ตรวจสอบขนาดของมันและตรวจสอบว่าค่าความทึบไม่ได้ตั้งเป็น 0.
 
-### ข้อควรพิจารณาเชิงปฏิบัติ
-- **Performance:** สำหรับ PDF ที่ใหญ่กว่า 100 MB, เปิดใช้งาน `setPageLoadingMode(PageLoadingMode.Stream)` เพื่อรักษาการใช้หน่วยความจำให้อยู่ต่ำกว่า 200 MB.  
-- **Compliance:** ใช้ `PdfSaveOptions` เพื่อให้ผลลัพธ์สอดคล้องกับ PDF/A‑1b หากต้องการมาตรฐานการเก็บรักษา.  
-- **Security:** คุณสามารถรวมการใส่ลายน้ำกับการเข้ารหัสโดยเรียก `setPassword()` บนตัวเลือกการบันทึก.
+## การประยุกต์ใช้งานจริง
 
-## ปัญหาทั่วไปและวิธีแก้
-| ปัญหา | สาเหตุ | วิธีแก้ |
-|-------|-------|----------|
-| ลายน้ำไม่ปรากฏ | ความทึบตั้งค่าต่ำเกินไปหรือสีตรงกับพื้นหลัง | เพิ่มความทึบเป็น ≥ 0.4 และเลือกสีที่ตัดกัน |
-| ข้อความแสดงเป็นอักขระแปลก | ฟอนต์ไม่ได้ฝังหรือหายบนเซิร์ฟเวอร์ | ใช้ `setFont(new Font("Arial", FontStyle.BOLD, 36))` และฝังฟอนต์ |
-| ข้อผิดพลาด Out‑of‑memory บน PDF ขนาดใหญ่ | การโหลดหน้าด้วยค่าเริ่มต้นโหลดเอกสารทั้งหมด | สลับเป็นโหมดสตรีมตามที่อธิบายข้างต้น |
-| ลายน้ำรูปภาพถูกยืด | ขนาดภาพต้นฉบับเกินขนาดหน้า | ปรับขนาดภาพก่อนสร้าง `ImageWatermark` หรือกำหนด `setScaleFactor(0.5)` |
+GroupDocs.Watermark สามารถใช้ในสถานการณ์จริงหลายรูปแบบ:
+
+1. **การปกป้องเอกสาร** – ปกป้อง PDF ที่สำคัญด้วยโลโก้บริษัทหรือข้อความความลับก่อนแชร์ภายนอก.  
+2. **การคุ้มครองลิขสิทธิ์รูปภาพ** – ฝังข้อมูลลิขสิทธิ์ลงในรูปภาพเพื่อป้องกันการใช้งานโดยไม่ได้รับอนุญาต.  
+3. **สื่อการศึกษา** – เพิ่มลายน้ำในตำราเรียนดิจิทัลหรือโน้ตการบรรยายเพื่อป้องกันการแจกจ่ายโดยไม่ได้รับอนุญาต.  
+4. **สื่อการตลาด** – ปกป้องโบรชัวร์และงานนำเสนอโดยฝังองค์ประกอบแบรนด์เป็นลายน้ำ.  
+
+การผสานรวมกับระบบอื่น ๆ เช่น แพลตฟอร์ม CMS หรือโซลูชันการจัดการเอกสาร สามารถเพิ่มมาตรการความปลอดภัยให้กับทรัพย์สินดิจิทัลของคุณได้มากยิ่งขึ้น.
 
 ## คำถามที่พบบ่อย
-**Q: ฉันสามารถเพิ่มลายน้ำหลายรายการในเอกสารเดียวได้หรือไม่?**  
-A: ได้, คุณสามารถเรียก `add()` ซ้ำหลายครั้งด้วย `TextWatermark` หรือ `ImageWatermark` ที่แตกต่างกันก่อนบันทึก.
 
-**Q: สามารถลบลายน้ำที่มีอยู่ได้หรือไม่?**  
-A: GroupDocs.Watermark มุ่งเน้นการเพิ่มลายน้ำ; การลบต้องสร้างเอกสารใหม่โดยไม่มีโอเวอร์เลย์หรือใช้เครื่องมือสกัดพิเศษ.
+**Q: ฉันสามารถเพิ่มลายน้ำหลายชิ้นลงในเอกสารเดียวโดยใช้ GroupDocs.Watermark ได้หรือไม่?**  
+A: ใช่, คุณสามารถเพิ่มลายน้ำหลายชิ้น—ข้อความและ/หรือรูปภาพ—โดยเรียกเมธอด `add()` หลายครั้งก่อนบันทึก.
 
-**Q: ไลบรารีรองรับการใส่ลายน้ำในสเปรดชีต Excel หรือไม่?**  
-A: แน่นอน. รองรับรูปแบบเช่น XLSX, XLS, และ CSV, และลายน้ำจะถูกใส่ในแต่ละชีตที่พิมพ์ได้.
+**Q: สามารถลบลายน้ำที่มีอยู่ในเอกสารด้วย GroupDocs.Watermark ได้หรือไม่?**  
+A: GroupDocs.Watermark มุ่งเน้นที่การเพิ่มลายน้ำเป็นหลัก. การลบหรือดึงลายน้ำที่มีอยู่ต้องใช้เทคนิคขั้นสูงหรือการแก้ไขด้วยตนเอง, ขึ้นอยู่กับประเภทของเอกสาร.
 
-**Q: ฉันจะใส่ลายน้ำเฉพาะหน้าคี่ได้อย่างไร?**  
-PageOptions ระบุหน้าที่เป้าหมายสำหรับลายน้ำ.  
-PageNumberSelection กำหนดเกณฑ์เช่น Odd, Even หรือหมายเลขหน้าที่ระบุ.  
-A: ใช้ `watermarker.add(watermark, new PageOptions(PageNumberSelection.Odd))` เพื่อกำหนดเป้าหมายที่หน้าคี่เท่านั้น.
+**Q: GroupDocs.Watermark รองรับการใส่ลายน้ำสำหรับทุกฟอร์แมตไฟล์หรือไม่?**  
+A: รองรับมากกว่า 30 ฟอร์แมตยอดนิยม รวมถึง PDF, DOCX, XLSX, PPTX, PNG, JPEG, และ TIFF. ควรตรวจสอบเอกสารล่าสุดเพื่อดูฟอร์แมตที่เพิ่มใหม่.
 
-**Q: ฉันสามารถทำให้การวางลายน้ำอัตโนมัติตามขนาดหน้าได้หรือไม่?**  
-A: ได้, ดึง `PageInfo` จาก `Watermarker` แล้วคำนวณพิกัดแบบไดนามิกก่อนเรียก `add()`.
+**Q: ฉันสามารถอัตโนมัติการวางลายน้ำและการจัดรูปแบบตามเค้าโครงหรือเนื้อหาของหน้าได้หรือไม่?**  
+A: ใช่, คุณสามารถควบคุมตำแหน่ง, ขนาด, และการจัดรูปแบบของลายน้ำโดยโปรแกรมตามตรรกะของคุณ, เช่น ขนาดหน้ากระดาษหรือพื้นที่เนื้อหา.
 
-## สรุป
-การเชี่ยวชาญ **add text watermark java** ด้วย GroupDocs.Watermark ทำให้คุณสามารถปกป้อง PDF, ไฟล์ Word, สเปรดชีต, และรูปภาพในระดับใหญ่ได้ โดยทำตามขั้นตอนการตั้งค่า, ใช้ API ที่ใช้งานง่าย, และนำเคล็ดลับประสิทธิภาพข้างต้นไปใช้, คุณสามารถฝังแบรนด์, ประกาศความลับ, หรือข้อความลิขสิทธิ์ได้อย่างเชื่อถือได้ในทุกรูปแบบเอกสารหลัก. ผสานสแนปเป็ตโค้ดที่นำกลับมาใช้ได้เข้าสู่ไมโครเซอร์วิส, งานแบตช์, หรือเว็บเอ็นด์พอยท์เพื่อทำให้การปกป้องเอกสารเป็นอัตโนมัติทั่วทั้งองค์กร.
+**Q: มีวิธีใดบ้างที่จะใช้ลายน้ำที่โปร่งใสหรือกึ่งโปร่งใสใน GroupDocs.Watermark?**  
+A: แน่นอน. ใช้เมธอด `setOpacity()` เพื่อปรับระดับความโปร่งใส, ทำให้ลายน้ำกึ่งโปร่งใสสำหรับการปกป้องแบบละเอียดอ่อน.
+
+## สรุป  
+
+การเชี่ยวชาญ GroupDocs.Watermark ใน Java ทำให้คุณสามารถปกป้องและสร้างแบรนด์เอกสารและรูปภาพดิจิทัลได้อย่างง่ายดาย. ด้วยการปรับแต่งลายน้ำข้อความและรูปภาพ, คุณสามารถเพิ่มความปลอดภัย, ป้องกันการใช้งานโดยไม่ได้รับอนุญาต, และเสริมสร้างแบรนด์ของคุณได้อย่างราบรื่นภายในแอปพลิเคชันของคุณ.
 
 ---
 
-**อัปเดตล่าสุด:** 2026-12-10  
-**ทดสอบกับ:** GroupDocs.Watermark 24.11 for Java  
-**ผู้เขียน:** GroupDocs
+**Last updated:** 2026-09-26  
+**Tested with:** GroupDocs.Watermark 24.11 for Java  
+**Author:** GroupDocs
 
-## บทเรียนที่เกี่ยวข้อง
-- [วิธีเพิ่มลายน้ำข้อความลงในรูปภาพโดยใช้ GroupDocs.Watermark สำหรับ Java](/watermark/java/text-watermarks/add-text-watermarks-images-groupdocs-watermark-java/)
-- [เพิ่มและล็อกลายน้ำข้อความในเอกสาร Word ด้วย Java: คู่มือเชิงลึกกับ GroupDocs.Watermark](/watermark/java/word-processing-document-watermarking/add-lock-text-watermark-word-java-groupdocs/)
-- [สร้างตัวอย่างเอกสารโดยใช้ GroupDocs.Watermark ใน Java - คู่มือขั้นสูง](/watermark/java/advanced-features/groupdocs-watermark-java-document-previews/)
+## บทแนะนำที่เกี่ยวข้อง
+
+- [คู่มือการใส่ลายน้ำ Java: ปกป้องเอกสารด้วย GroupDocs.Watermark API](/watermark/java/getting-started/java-watermark-groupdocs-guide/)
+- [บทแนะนำฟีเจอร์ลายน้ำขั้นสูงสำหรับ GroupDocs.Watermark Java](/watermark/java/advanced-features/)
+- [วิธีเพิ่มลายน้ำข้อความใน PDF ด้วย GroupDocs.Watermark สำหรับ Java: คู่มือขั้นตอน](/watermark/java/pdf-document-watermarking/add-text-watermark-pdf-groupdocs-java/)

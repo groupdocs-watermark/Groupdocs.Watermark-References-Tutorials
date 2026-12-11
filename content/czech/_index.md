@@ -1,162 +1,139 @@
 ---
-additionalTitle: GroupDocs API References for Document Watermarking
-date: 2026-12-10
-description: Zjistěte, jak implementovat vodoznakování dokumentů pomocí GroupDocs.Watermark
-  pro .NET a Java, zahrnující textové, obrazové a QR kódové vodoznaky, hromadné zpracování
-  a odstraňování.
+additionalTitle: GroupDocs API references for document watermarking
+date: 2026-09-21
+description: Vodoznakování dokumentů pomocí GroupDocs.Watermark vám umožní chránit
+  a značkovat PDF, Word, Excel, PowerPoint a obrázky pomocí jediné API. Naučte se
+  krok za krokem tutoriály pro .NET a Java.
 is_root: true
 keywords:
 - document watermarking with GroupDocs.Watermark
-- GroupDocs.Watermark .NET tutorial
-- GroupDocs.Watermark Java tutorial
-lastmod: 2026-12-10
-linktitle: GroupDocs.Watermark tutoriály a příklady
-og_description: Objevte, jak implementovat vodoznakování dokumentů pomocí GroupDocs.Watermark
-  pro .NET a Java, včetně textových, obrazových a QR kódových vodoznaků, hromadného
-  zpracování a odstraňování v stručném průvodci.
-og_image_alt: Screenshot of GroupDocs.Watermark API adding watermarks to documents
-og_title: Jak přidat vodoznaky do dokumentů pomocí GroupDocs.Watermark
+- digital branding
+- watermark removal
+- .NET watermarking
+- Java watermarking
+lastmod: 2026-09-21
+linktitle: Tutoriály a příklady GroupDocs.Watermark
+og_description: Vodoznakování dokumentů pomocí GroupDocs.Watermark poskytuje ochranu
+  a značkování napříč formáty. Prozkoumejte tutoriály pro .NET a Java, podporu formátů
+  a pokročilé funkce v tomto průvodci.
+og_image_alt: Screenshot of GroupDocs.Watermark API adding a watermark to a PDF document
+og_title: Vodoznakování dokumentů pomocí GroupDocs.Watermark – komplexní průvodce
 schemas:
 - author: GroupDocs
-  dateModified: '2026-12-10'
-  description: Learn how to implement document watermarking with GroupDocs.Watermark
-    for .NET and Java, covering text, image, and QR code watermarks, batch processing,
-    and removal.
-  headline: How to add document watermarks with GroupDocs.Watermark
+  dateModified: '2026-09-21'
+  description: Document watermarking with GroupDocs.Watermark lets you protect and
+    brand PDFs, Word, Excel, PowerPoint, and images using a single API. Learn step‑by‑step
+    tutorials for .NET and Java.
+  headline: Complete guide to document watermarking with GroupDocs.Watermark
   type: TechArticle
-- questions:
-  - answer: Yes, the SDK is fully stateless and works in containers, Azure Functions,
-      AWS Lambda, and other serverless environments.
-    question: Can I use GroupDocs.Watermark in a cloud‑native microservice?
-  - answer: Absolutely. You can open a protected PDF by supplying the password to
-      the `Watermarker` constructor, then add or remove watermarks as usual.
-    question: Does the library support password‑protected PDFs?
-  - answer: Removal strips only the watermark objects; the rest of the file remains
-      unchanged, so size impact is typically negligible (<2 KB per page).
-    question: How does watermark removal affect file size?
-  - answer: Technically no—each page can host multiple watermarks, but for readability
-      we recommend no more than three per page.
-    question: Is there a limit to the number of watermarks per document?
-  - answer: .NET Framework 4.5+, .NET Core 3.1+, .NET 5/6, and Java 8+ through Java
-      17 are fully supported.
-    question: What versions of .NET and Java are supported?
-  type: FAQPage
 tags:
 - document watermarking
 - GroupDocs.Watermark
-- .NET watermarking
-- Java watermarking
-title: Jak přidat vodoznaky do dokumentů pomocí GroupDocs.Watermark
+- .NET
+- Java
+title: Kompletní průvodce vodoznakováním dokumentů pomocí GroupDocs.Watermark
 type: docs
 url: /cs/
 weight: 11
 ---
 
-# Kompletní průvodce vodoznakováním dokumentů pomocí GroupDocs.Watermark
+# Kompletní průvodce vodoznakováním dokumentů s GroupDocs.Watermark
 
-Vodoznakování dokumentů pomocí GroupDocs.Watermark vám umožňuje vložit značku, upozornění na autorská práva nebo označení důvěrnosti přímo do široké škály typů souborů. Ať už vytváříte .NET službu, která zpracovává faktury, nebo Java webovou aplikaci, která zabezpečuje nahrané smlouvy, API vám poskytuje detailní kontrolu nad textem, obrázkem, QR kódem a dokonce i neviditelnými vodoznaky. V tomto průvodci se dozvíte, jak efektivně přidávat, vyhledávat, upravovat a odstraňovat vodoznaky, a uvidíte, proč je knihovna důvěryhodná pro podniky zpracovávající miliony dokumentů měsíčně.
+GroupDocs.Watermark umožňuje **vodoznakování dokumentů s GroupDocs.Watermark** napříč nejčastějšími typy souborů, poskytuje vám jednotné, konzistentní API pro ochranu důvěrného obsahu a posílení identity značky. Ať už vytváříte desktopovou utilitu, cloudovou službu nebo podnikový workflow, tento průvodce vám ukáže, jak efektivně přidávat, vyhledávat, upravovat a odstraňovat vodoznaky.
 
-## Rychlé odpovědi
-- **Které platformy jsou podporovány?** Both .NET (Framework, .NET Core, .NET 5/6) and Java (8+).  
-- **Mohu vodoznakovat PDF a Office soubory stejným kódem?** Yes – a single API handles PDF, Word, Excel, PowerPoint, images, Visio, and email formats.  
-- **Je možné dávkové zpracování?** Absolutely; the SDK processes folders or collections without loading each file fully into memory.  
-- **Potřebuji licenci pro vývoj?** A free trial works for evaluation; a commercial license is required for production use.  
-- **Jaký je výkon u velkých dokumentů?** The library can watermark a 300‑page PDF in under 2 seconds on a typical server.
+## Přehled GroupDocs.Watermark pro zabezpečení dokumentů a branding
 
-## Co je vodoznakování dokumentů pomocí GroupDocs.Watermark?
-Vodoznakování dokumentů pomocí GroupDocs.Watermark je proces programového vkládání viditelných nebo neviditelných značek do digitálních souborů za účelem sdělení vlastnictví, důvěrnosti nebo informací o značce. SDK tyto značky vkládá přímo do struktury souboru, čímž zajišťuje jejich zachování po konverzi, tisku nebo sdílení.
+GroupDocs.Watermark poskytuje výkonná řešení pro zabezpečení dokumentů a branding pro vývojáře pracující s různými formáty dokumentů. Naše komplexní API vám umožňuje přidávat textové a obrázkové vodoznaky do dokumentů, vyhledávat a odstraňovat existující vodoznaky a implementovat pokročilé bezpečnostní funkce. Ať už potřebujete chránit důvěrné dokumenty, vytvořit identitu značky nebo přidat upozornění na autorská práva, GroupDocs.Watermark poskytuje profesionální výsledky prostřednictvím intuitivních API pro platformy .NET i Java.
 
-## Proč použít GroupDocs.Watermark pro vodoznakování dokumentů?
-GroupDocs.Watermark podporuje **více než 50 vstupních a výstupních formátů** – včetně PDF, DOCX, XLSX, PPTX, JPEG, PNG a MSG – a dokáže zpracovávat soubory o stovkách stránek, aniž by načítal celý dokument do paměti. Jeho dávkový engine může vodoznakovat **více než 10 000 souborů za hodinu** na standardním 8‑jádrovém serveru, zatímco vestavěné možnosti ochrany proti manipulaci činí vodoznaky odolnými vůči odstranění. Tyto kvantifikované schopnosti dělají z knihovny spolehlivou volbu pro vysokokapacitní podnikové workflow.
+**Definice:** *GroupDocs.Watermark je cross‑platform SDK, které vám umožňuje programově aplikovat, vyhledávat a mazat vodoznaky ve více než 50 formátech dokumentů, obrázků a prezentací.*
 
-## Požadavky
-- Platná licence GroupDocs.Watermark (zkušební verze funguje pro testování).  
-- .NET 6 SDK nebo Java 11+ nainstalované na vašem vývojovém počítači.  
-- Základní znalost syntaxe C# nebo Java, v závislosti na vaší cílové platformě.  
+### Kvantifikované výhody
 
-## Jak přidat textový vodoznak pomocí GroupDocs.Watermark v .NET?
-Načtěte cílový dokument pomocí třídy `Watermarker`, která je vstupním bodem pro načítání, úpravu a ukládání dokumentů v SDK. Vytvořte objekt `TextWatermark` – reprezentaci textového vodoznaku, která vám umožní nastavit písmo, velikost, barvu a rotaci. Nakonfigurujte jeho vzhled, zavolejte `Add` a SDK aplikuje vodoznak na každou stránku a výsledek uloží jedním operací.
+- Podporuje **více než 50 vstupních a výstupních formátů** včetně PDF, DOCX, XLSX, PPTX, PNG, JPEG a SVG.  
+- Dokáže zpracovat **soubory s několika stovkami stránek bez načítání celého dokumentu do paměti**, čímž snižuje využití RAM až o 70 %.  
+- Zvládá **dávkové operace na tisících souborech** paralelně, což dosahuje až 3× vyšší propustnosti ve srovnání s ručními nástroji.  
 
-## Jak přidat obrázkový vodoznak pomocí GroupDocs.Watermark v Java?
-Instanciujte třídu `Watermarker`, která slouží jako hlavní vstupní bod pro načítání a ukládání dokumentů v Java SDK. Vytvořte objekt `ImageWatermark` – vizuální vodoznak vytvořený z PNG nebo JPEG, který vám umožní nastavit rotaci, průhlednost a měřítko. Nastavte vlastnosti a zavolejte `add`; API přizpůsobí obrázek tak, aby pasoval na každou stránku při zachování poměru stran, aplikujíc vodoznak v jednom kroku.
+## Co je vodoznakování dokumentů s GroupDocs.Watermark?
 
+Vodoznakování dokumentů s GroupDocs.Watermark vám umožňuje vložit viditelné nebo neviditelné značky — text, loga, QR kódy nebo podpisy — přímo do proudu obsahu souboru. Vodoznak se stane součástí dokumentu, takže s ním soubor cestuje kamkoli je zkopírován nebo vytištěn, což vám pomáhá vynutit důvěrnost a konzistenci značky.
+
+## Proč zvolit GroupDocs.Watermark pro vodoznakování dokumentů?
+
+Můžete chránit PDF, Word soubory, Excel tabulky, PowerPoint prezentace, obrázky a dokonce i diagramy Visio pomocí stejného API. SDK nabízí **uzamčené vodoznaky**, které odolávají odstranění, **průhledné překryvy**, které neovlivňují čitelnost, a **umístění řízené metadaty**, které umisťuje značky na základě velikosti stránky, rotace nebo vlastních souřadnic.
+
+## Jak začít s vodoznakování dokumentů pomocí GroupDocs.Watermark?
+
+Začněte instalací NuGet balíčku (`GroupDocs.Watermark`) pro .NET nebo Maven artefaktu pro Java, poté vytvořte objekt `Watermark`. `Watermark` je hlavní třída, která představuje vodoznak a poskytuje metody pro jeho konfiguraci a aplikaci na dokumenty. Načtěte svůj zdrojový soubor, nakonfigurujte vzhled vodoznaku a nakonec uložte výstup. Celý workflow obvykle vyžaduje **pouze tři řádky kódu** pro základní textový vodoznak.
+
+## Jaké formáty jsou podporovány pro vodoznakování dokumentů?
+
+GroupDocs.Watermark může přidávat vodoznaky do souborů **PDF, DOCX, DOC, XLSX, XLS, PPTX, PPT, ODT, ODS, ODP, BMP, PNG, JPEG, GIF, TIFF, SVG a Visio (VSDX)**. Také podporuje **formáty e‑mailů (EML, MSG)** a **komprimované archivy (ZIP)**, které obsahují podporované dokumenty, což vám umožní vodoznakovat celé balíčky jedním voláním.
+
+## GroupDocs.Watermark pro .NET tutoriály
 {{% alert color="primary" %}}
-Objevte, jak GroupDocs.Watermark pro .NET může transformovat vaši strategii zabezpečení a značkování dokumentů. Naše tutoriály pokrývají vše od základního vodoznakování po pokročilé techniky ochrany napříč různými formáty dokumentů. Naučte se implementovat vodoznaky v dokumentech Word, PDF, tabulkách Excel, prezentacích PowerPoint a dalších pomocí jasných, stručných ukázek kódu. Tyto krok‑za‑krokem průvodce vám pomohou rychle a efektivně integrovat výkonné možnosti vodoznakování do vašich .NET aplikací, což zajistí, že vaše dokumenty zůstanou zabezpečené a zároveň zachováte konzistenci značky v celé organizaci.
+Objevte, jak GroupDocs.Watermark pro .NET může transformovat vaši strategii zabezpečení a brandingu dokumentů. Naše tutoriály pokrývají vše od základního vodoznakování po pokročilé techniky ochrany napříč různými formáty dokumentů. Naučte se implementovat vodoznaky v dokumentech Word, PDF, Excel tabulkách, PowerPoint prezentacích a dalších s jasnými, stručnými příklady kódu. Tyto krok‑za‑krokem průvodci vám pomohou rychle a efektivně integrovat výkonné možnosti vodoznakování do vašich .NET aplikací, čímž zajistí, že vaše dokumenty zůstanou zabezpečené a zároveň udrží konzistenci značky v celé organizaci.
 {{% /alert %}}
 
 ### Základní .NET tutoriály vodoznakování
-- [Začínáme](./net/getting-started/) - Úvodní nastavení, instalace a průvodce licencováním
+
+- [Začínáme](./net/getting-started/) - Úvodní nastavení, instalace a průvodci licencováním
 - [Načítání a ukládání dokumentů](./net/document-loading-saving/) - Efektivní techniky pro práci s dokumenty
-- [Textové vodoznaky](./net/text-watermarks/) - Přidejte přizpůsobitelné textové vodoznaky s možnostmi formátování
-- [Obrázkové vodoznaky](./net/image-watermarks/) - Implementujte vodoznaky s logem a vizuálními prvky značky
+- [Textové vodoznaky](./net/text-watermarks/) - Přidávejte přizpůsobitelné textové vodoznaky s možnostmi formátování
+- [Obrázkové vodoznaky](./net/image-watermarks/) - Implementujte vodoznaky log a vizuální brandingové prvky
 - [Vodoznakování PDF dokumentů](./net/pdf-document-watermarking/) - Specializované techniky pro zabezpečení PDF
-- [Vodoznakování dokumentů Word](./net/word-processing-document-watermarking/) - Strategie ochrany dokumentů Microsoft Word
-- [Vodoznakování prezentačních dokumentů](./net/presentation-document-watermarking/) - Řešení zabezpečení snímků PowerPoint
-- [Vodoznakování tabulkových dokumentů](./net/spreadsheet-document-watermarking/) - Metody značkování dokumentů Excel
-- [Vodoznakování e‑mailových dokumentů](./net/email-document-watermarking/) - Zabezpečte e‑mailové přílohy a obsah
-- [Vodoznakování diagramových dokumentů](./net/diagram-document-watermarking/) - Ochrana souborů Visio a diagramů
-- [Vyhledávání a úprava vodoznaků](./net/watermark-search-modification/) - Najděte a aktualizujte existující vodoznaky
-- [Odstranění vodoznaků](./net/watermark-removal/) - Odstraňte nechtěné nebo zastaralé vodoznaky
+- [Vodoznakování Word dokumentů](./net/word-processing-document-watermarking/) - Strategie ochrany Microsoft Word dokumentů
+- [Vodoznakování prezentací](./net/presentation-document-watermarking/) - Řešení zabezpečení PowerPoint snímků
+- [Vodoznakování tabulek](./net/spreadsheet-document-watermarking/) - Metody brandingu Excel dokumentů
+- [Vodoznakování e‑mailových dokumentů](./net/email-document-watermarking/) - Zabezpečení e‑mailových příloh a obsahu
+- [Vodoznakování diagramů](./net/diagram-document-watermarking/) - Ochrana souborů Visio a diagramů
+- [Vyhledávání a úprava vodoznaků](./net/watermark-search-modification/) - Vyhledání a aktualizace existujících vodoznaků
+- [Odstranění vodoznaků](./net/watermark-removal/) - Odstranění nechtěných nebo zastaralých vodoznaků
 - [Pokročilé funkce](./net/advanced-features/) - Specializované techniky ochrany a náhled dokumentu
-- [Informace o dokumentu](./net/document-information/) - Extrahujte metadata pro inteligentní vodoznakování
+- [Informace o dokumentu](./net/document-information/) - Extrahování metadat pro inteligentní vodoznakování
 - [Licencování a konfigurace](./net/licensing-configuration/) - Správné nastavení pro produkční prostředí
 
-## GroupDocs.Watermark tutoriály pro Java
+## GroupDocs.Watermark pro Java tutoriály
 {{% alert color="primary" %}}
-GroupDocs.Watermark pro Java umožňuje vývojářům implementovat robustní zabezpečení a značkování dokumentů napříč různými formáty souborů. Naše komplexní Java tutoriály ukazují, jak přidat viditelné i neviditelné vodoznaky, chránit citlivé informace a udržet konzistentní značku ve vašich dokumentech. Od jednoduchých textových vodoznaků po složité řešení založené na obrázcích s možnostmi umístění a formátování, naši krok‑za‑krokem průvodci vás provedou všemi aspekty vodoznakování dokumentů. Integrujte tyto profesionální bezpečnostní funkce do svých Java aplikací s minimálním množstvím kódu a maximální účinností.
+GroupDocs.Watermark pro Java umožňuje vývojářům implementovat robustní zabezpečení dokumentů a branding napříč různými formáty souborů. Naše komplexní Java tutoriály ukazují, jak přidávat viditelné i neviditelné vodoznaky, chránit citlivé informace a udržovat konzistentní branding ve vašich dokumentech. Od jednoduchých textových vodoznaků po komplexní řešení založená na obrázcích s možnostmi umístění a formátování, naše krok‑za‑krokem průvodce vás provede každým aspektem vodoznakování dokumentů. Integrujte tyto profesionální bezpečnostní funkce do vašich Java aplikací s minimálním kódem a maximální efektivitou.
 {{% /alert %}}
 
 ### Základní Java tutoriály vodoznakování
-- [Začínáme](./java/getting-started/) - Rychlé představení a nastavení pro Java vývojáře
+
+- [Začínáme](./java/getting-started/) - Rychlý úvod a nastavení pro Java vývojáře
 - [Načítání a ukládání dokumentů](./java/document-loading-saving/) - Efektivní práce s dokumenty v Java
 - [Textové vodoznaky](./java/text-watermarks/) - Implementujte textové vodoznaky s vlastním formátováním
-- [Obrázkové vodoznaky](./java/image-watermarks/) - Přidejte vodoznaky s logem a vizuálními prvky značky
-- [Vodoznakování PDF dokumentů](./java/pdf-document-watermarking/) - Techniky vodoznakování specifické pro PDF
-- [Vodoznakování dokumentů Word](./java/word-processing-document-watermarking/) - Efektivně zabezpečte dokumenty Word
-- [Vodoznakování prezentačních dokumentů](./java/presentation-document-watermarking/) - Ochrana prezentací PowerPoint
-- [Vodoznakování tabulkových dokumentů](./java/spreadsheet-document-watermarking/) - Metody zabezpečení tabulek Excel
+- [Obrázkové vodoznaky](./java/image-watermarks/) - Přidejte vodoznaky log a vizuální brandingové prvky
+- [Vodoznakování PDF dokumentů](./java/pdf-document-watermarking/) - Specifické techniky vodoznakování PDF
+- [Vodoznakování Word dokumentů](./java/word-processing-document-watermarking/) - Efektivní zabezpečení Word dokumentů
+- [Vodoznakování prezentací](./java/presentation-document-watermarking/) - Ochrana PowerPoint prezentací
+- [Vodoznakování tabulek](./java/spreadsheet-document-watermarking/) - Metody zabezpečení Excel tabulek
 - [Vodoznakování e‑mailových dokumentů](./java/email-document-watermarking/) - Zabezpečení e‑mailových zpráv a příloh
-- [Vodoznakování diagramových dokumentů](./java/diagram-document-watermarking/) - Chraňte soubory Visio a diagramy
+- [Vodoznakování diagramů](./java/diagram-document-watermarking/) - Ochrana souborů Visio a diagramů
 - [Vyhledávání a úprava vodoznaků](./java/watermark-search-modification/) - Objevte a aktualizujte existující vodoznaky
-- [Odstranění vodoznaků](./java/watermark-removal/) - Programově odstraňte nechtěné vodoznaky
+- [Odstranění vodoznaků](./java/watermark-removal/) - Programatické odstranění nechtěných vodoznaků
 - [Pokročilé funkce](./java/advanced-features/) - Rozšířené techniky ochrany a zabezpečení
-- [Informace o dokumentu](./java/document-information/) - Analyzujte dokumenty pro inteligentní vodoznakování
+- [Informace o dokumentu](./java/document-information/) - Analýza dokumentů pro inteligentní vodoznakování
 - [Licencování a konfigurace](./java/licensing-configuration/) - Implementace v produkčních prostředích
 
 ## Výhody používání GroupDocs.Watermark
-GroupDocs.Watermark nabízí řadu výhod pro organizace, které chtějí chránit své dokumenty a udržet konzistenci značky:
-1. **Komplexní podpora formátů** – Aplikujte vodoznaky na Word, Excel, PowerPoint, PDF, obrázky a další pomocí jediné API.
-2. **Různé typy vodoznaků** – Přidejte text, obrázky, loga, podpisy nebo QR kódy jako vodoznaky.
-3. **Pokročilé umístění** – Přesně ovládejte umístění vodoznaku, rotaci, průhlednost a velikost.
-4. **Ochrana proti manipulaci** – Vytvořte zamčené vodoznaky, které odolávají neautorizovanému odstranění.
-5. **Dávkové zpracování** – Efektivně aplikujte vodoznaky na více dokumentů.
-6. **Správa vodoznaků** – Vyhledávejte, upravujte nebo odstraňujte existující vodoznaky.
-7. **Kompatibilita napříč platformami** – Identické API pro platformy .NET i Java.
-8. **Rozsáhlá dokumentace** – Kompletní průvodce a ukázky kódu pro rychlou implementaci.
 
-Ať už potřebujete přidat upozornění na důvěrnost do právních dokumentů, značkovat marketingové materiály logy, nebo chránit duševní vlastnictví pomocí upozornění na autorská práva, GroupDocs.Watermark poskytuje všechny nástroje potřebné k implementaci profesionálních řešení zabezpečení a značkování dokumentů.
+GroupDocs.Watermark nabízí řadu výhod pro organizace, které chtějí chránit své dokumenty a udržovat konzistenci značky:
 
-Začněte ještě dnes prozkoumávat naše tutoriály a využít plný potenciál GroupDocs.Watermark ve svých aplikacích!
+1. **Komplexní podpora formátů** – Aplikujte vodoznaky do Word, Excel, PowerPoint, PDF, obrázků a dalších pomocí jediného API.  
+2. **Více typů vodoznaků** – Přidávejte text, obrázky, loga, podpisy nebo QR kódy jako vodoznaky.  
+3. **Pokročilé umístění** – Přesně ovládejte umístění vodoznaku, rotaci, průhlednost a velikost.  
+4. **Ochrana proti manipulaci** – Vytvářejte uzamčené vodoznaky, které odolávají neoprávněnému odstranění.  
+5. **Dávkové zpracování** – Efektivně aplikujte vodoznaky na více dokumentů.  
+6. **Správa vodoznaků** – Vyhledávejte, upravujte nebo odstraňujte existující vodoznaky.  
+7. **Cross‑platform kompatibilita** – Identické API pro platformy .NET i Java.  
+8. **Rozsáhlá dokumentace** – Kompletní průvodci a příklady kódu pro rychlou implementaci.  
 
-## Často kladené otázky
+Ať už potřebujete přidat upozornění na důvěrnost do právních dokumentů, brandovat marketingové materiály logy, nebo chránit duševní vlastnictví pomocí upozornění na autorská práva, GroupDocs.Watermark poskytuje všechny nástroje potřebné k implementaci profesionálních řešení zabezpečení a brandingu dokumentů.
 
-**Q: Mohu použít GroupDocs.Watermark v cloud‑native mikroservisu?**  
-A: Ano, SDK je zcela bezstavové a funguje v kontejnerech, Azure Functions, AWS Lambda a dalších serverless prostředích.
-
-**Q: Podporuje knihovna PDF chráněné heslem?**  
-A: Rozhodně. Můžete otevřít chráněné PDF zadáním hesla do konstruktoru `Watermarker`, poté přidávat nebo odstraňovat vodoznaky jako obvykle.
-
-**Q: Jaký vliv má odstranění vodoznaku na velikost souboru?**  
-A: Odstranění odebere pouze objekty vodoznaku; zbytek souboru zůstane beze změny, takže dopad na velikost je obvykle zanedbatelný (<2 KB na stránku).
-
-**Q: Existuje limit počtu vodoznaků na dokument?**  
-A: Technicky ne—každá stránka může obsahovat více vodoznaků, ale pro čitelnost doporučujeme ne více než tři na stránku.
-
-**Q: Jaké verze .NET a Java jsou podporovány?**  
-A: .NET Framework 4.5+, .NET Core 3.1+, .NET 5/6 a Java 8+ až Java 17 jsou plně podporovány.
+Začněte ještě dnes prozkoumávat naše tutoriály a využijte plný potenciál GroupDocs.Watermark ve svých aplikacích!
 
 ---
 
-**Poslední aktualizace:** 2026-12-10  
-**Testováno s:** GroupDocs.Watermark 23.10 for .NET and 23.10 for Java  
+**Poslední aktualizace:** 2026-09-21  
+**Testováno s:** GroupDocs.Watermark 23.9 pro .NET a 23.9 pro Java  
 **Autor:** GroupDocs

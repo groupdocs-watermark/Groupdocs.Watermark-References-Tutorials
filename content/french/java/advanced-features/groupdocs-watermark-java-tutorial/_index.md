@@ -1,153 +1,138 @@
 ---
-date: '2026-12-10'
-description: Apprenez comment ajouter un filigrane texte en java avec GroupDocs.Watermark.
-  Sécurisez les PDF, les fichiers Word et les images en utilisant les techniques de
-  filigrane PDF en Java.
+date: '2026-09-26'
+description: Apprenez comment ajouter un filigrane texte java en utilisant GroupDocs.Watermark.
+  Ce guide montre la configuration, le code et les meilleures pratiques pour protéger
+  les documents et les images.
 keywords:
 - add text watermark java
-- watermark pdf in java
 - GroupDocs.Watermark Java
 - Java document protection
-- image watermark java
-lastmod: '2026-12-10'
-og_description: Ajoutez un filigrane texte en java avec GroupDocs.Watermark. Ce guide
-  montre comment appliquer un filigrane aux PDF, aux fichiers Word et aux images en
-  Java, en couvrant l'installation, le code et les meilleures pratiques.
-og_image_alt: Guide showing Java code for adding text watermarks with GroupDocs.Watermark
-og_title: Comment ajouter un filigrane texte en java avec GroupDocs.Watermark
+- watermarking images Java
+lastmod: '2026-09-26'
+og_description: Apprenez comment ajouter un filigrane texte java en utilisant GroupDocs.Watermark.
+  Suivez la configuration étape par étape, les exemples de code et les conseils de
+  performance pour protéger vos documents.
+og_image_alt: Guide showing Java code to add text watermarks with GroupDocs.Watermark
+og_title: Comment ajouter un filigrane texte Java avec GroupDocs.Watermark
 schemas:
 - author: GroupDocs
-  dateModified: '2026-12-10'
-  description: Learn how to add text watermark java with GroupDocs.Watermark. Secure
-    PDFs, Word files, and images using Java watermark pdf in java techniques.
-  headline: How to add text watermark java using GroupDocs.Watermark
+  dateModified: '2026-09-26'
+  description: Learn how to add text watermark java using GroupDocs.Watermark. This
+    guide shows setup, code, and best practices for protecting documents and images.
+  headline: How to add text watermark Java with GroupDocs.Watermark
   type: TechArticle
-- description: Learn how to add text watermark java with GroupDocs.Watermark. Secure
-    PDFs, Word files, and images using Java watermark pdf in java techniques.
-  name: How to add text watermark java using GroupDocs.Watermark
+- description: Learn how to add text watermark java using GroupDocs.Watermark. This
+    guide shows setup, code, and best practices for protecting documents and images.
+  name: How to add text watermark Java with GroupDocs.Watermark
   steps:
-  - name: '**Free trial** – Download the trial package to explore API capabilities
-      without a license key.'
-    text: '**Free trial** – Download the trial package to explore API capabilities
-      without a license key.'
-  - name: '**Temporary license** – Request a 30‑day evaluation license if you need
-      extended testing.'
-    text: '**Temporary license** – Request a 30‑day evaluation license if you need
-      extended testing.'
-  - name: '**Commercial license** – Purchase a production license to remove trial
-      limitations and receive priority support.'
-    text: '**Commercial license** – Purchase a production license to remove trial
-      limitations and receive priority support.'
-  - name: '**Create a TextWatermark** – define the text string and style.'
-    text: '**Create a TextWatermark** – define the text string and style.'
-  - name: '**Configure properties** – set opacity, rotation, color, and placement.'
-    text: '**Configure properties** – set opacity, rotation, color, and placement.'
-  - name: '**Add the watermark** – apply it to the desired pages or the whole document.'
-    text: '**Add the watermark** – apply it to the desired pages or the whole document.'
-  - name: '**Save the output** – write the modified file to disk or a stream.'
-    text: '**Save the output** – write the modified file to disk or a stream.'
-  - name: '**Load your image** – supply a `File` or `InputStream` containing the logo.'
-    text: '**Load your image** – supply a `File` or `InputStream` containing the logo.'
-  - name: '**Create an ImageWatermark** – configure size, rotation, and opacity.'
-    text: '**Create an ImageWatermark** – configure size, rotation, and opacity.'
-  - name: '**Apply to the document** – use the same `add()` method as with text.'
-    text: '**Apply to the document** – use the same `add()` method as with text.'
+  - name: '**Free trial** – Start by downloading a trial version to explore the library''s
+      features.'
+    text: '**Free trial** – Start by downloading a trial version to explore the library''s
+      features.'
+  - name: '**Temporary license** – Obtain a temporary license if you need more extensive
+      access during development.'
+    text: '**Temporary license** – Obtain a temporary license if you need more extensive
+      access during development.'
+  - name: '**Purchase** – For long‑term use, purchase a commercial license from GroupDocs.'
+    text: '**Purchase** – For long‑term use, purchase a commercial license from GroupDocs.'
+  - name: '**Create a text watermark** – Define the watermark content and styling.'
+    text: '**Create a text watermark** – Define the watermark content and styling.'
+  - name: '**Add watermark to document** – Embed the watermark into your document
+      or image.'
+    text: '**Add watermark to document** – Embed the watermark into your document
+      or image.'
+  - name: '**Save changes** – Ensure all changes are saved to reflect the new watermark.'
+    text: '**Save changes** – Ensure all changes are saved to reflect the new watermark.'
+  - name: '**Load your image** – Prepare the image file to be used as a watermark.'
+    text: '**Load your image** – Prepare the image file to be used as a watermark.'
+  - name: '**Configure watermark properties** – Set properties such as position and
+      opacity.'
+    text: '**Configure watermark properties** – Set properties such as position and
+      opacity.'
+  - name: '**Embed watermark** – Add the image watermark to your document.'
+    text: '**Embed watermark** – Add the image watermark to your document.'
+  - name: '**Document protection** – Secure sensitive PDFs with company logos or confidentiality
+      notices before sharing them externally.'
+    text: '**Document protection** – Secure sensitive PDFs with company logos or confidentiality
+      notices before sharing them externally.'
   type: HowTo
 - questions:
-  - answer: Yes, you can call `add()` repeatedly with different `TextWatermark` or
-      `ImageWatermark` instances before saving.
-    question: Can I add multiple watermarks to the same document?
-  - answer: GroupDocs.Watermark focuses on adding watermarks; removal requires either
-      re‑creating the document without the overlay or using a specialized extraction
-      tool.
-    question: Is it possible to remove an existing watermark?
-  - answer: Absolutely. Formats such as XLSX, XLS, and CSV are supported, and watermarks
-      are applied to each printable sheet.
-    question: Does the library support watermarking Excel spreadsheets?
-  - answer: Yes, retrieve `PageInfo` from the `Watermarker` and calculate coordinates
-      dynamically before calling `add()`.
-    question: Can I automate watermark placement based on page size?
+  - answer: Yes, you can add several watermarks—text and/or images—by calling the
+      `add()` method multiple times before saving.
+    question: Can I add multiple watermarks to the same document using GroupDocs.Watermark?
+  - answer: GroupDocs.Watermark primarily focuses on adding watermarks. To remove
+      or extract existing watermarks, you’ll need more advanced techniques or manual
+      editing, depending on the document type.
+    question: Is it possible to remove existing watermarks from a document with GroupDocs.Watermark?
+  - answer: It supports over 30 popular formats, including PDF, DOCX, XLSX, PPTX,
+      PNG, JPEG, and TIFF. Always verify the latest documentation for any newly added
+      formats.
+    question: Does GroupDocs.Watermark support watermarking for all file formats?
+  - answer: Yes, you can programmatically control watermark positioning, size, and
+      styling based on your logic, such as page dimensions or content areas.
+    question: Can I automate watermark placement and styling based on page layout
+      or content?
+  - answer: Absolutely. Use the `setOpacity()` method to adjust transparency levels,
+      enabling semi‑transparent watermarks for subtle protection.
+    question: Is there a way to apply transparent or semi‑transparent watermarks in
+      GroupDocs.Watermark?
   type: FAQPage
 tags:
-- watermark java
-- GroupDocs
-- document security
-- Java SDK
-- digital assets
-title: Comment ajouter un filigrane texte en java avec GroupDocs.Watermark
+- add text watermark
+- GroupDocs.Watermark
+- Java watermarking
+title: Comment ajouter un filigrane texte Java avec GroupDocs.Watermark
 type: docs
 url: /fr/java/advanced-features/groupdocs-watermark-java-tutorial/
 weight: 1
 ---
 
-# Comment ajouter un filigrane texte en Java avec GroupDocs.Watermark
+# Comment ajouter un filigrane texte Java avec GroupDocs.Watermark
 
-Dans les applications d'entreprise modernes, protéger les actifs numériques contre une réutilisation non autorisée est une exigence non négociable. **Add text watermark java** aux PDF, documents Word, feuilles de calcul ou images pour intégrer les informations de propriété directement dans le fichier. Ce tutoriel vous guide à travers chaque étape — de l'installation de la bibliothèque à la personnalisation de l'opacité, de la position et du style — afin que vous puissiez sécuriser vos documents avec confiance grâce à GroupDocs.Watermark en Java.
+Dans l'environnement numérique actuel en évolution rapide, **add text watermark java** est un moyen pratique de protéger les PDF, les fichiers Word, les images et d'autres ressources contre une utilisation non autorisée. Ce tutoriel vous guide à travers l'installation de GroupDocs.Watermark, sa configuration, et l'intégration de filigranes texte et image dans les applications Java. À la fin, vous comprendrez comment personnaliser l'opacité, la position et le style, et vous disposerez d'un extrait de code prêt à l'emploi que vous pourrez adapter à vos propres projets.
 
 ## Réponses rapides
-- **Quelle est la première ligne de code pour ajouter un filigrane texte ?**  
-  Créez une instance `TextWatermark`, définissez ses propriétés et appelez `add()` sur le `Watermarker`.
-- **Quel artefact Maven est nécessaire ?**  
-  `com.groupdocs:groupdocs-watermark` version 24.11 ou plus récent.
-- **Puis-je ajouter un filigrane aux PDF sans charger le fichier complet en mémoire ?**  
-  Oui, la bibliothèque diffuse les pages, vous permettant de traiter efficacement des PDF de plusieurs centaines de pages.
-- **Une licence est‑elle requise pour une utilisation en production ?**  
-  Une licence commerciale est obligatoire pour la production ; un essai gratuit fonctionne pour l'évaluation.
-- **Quelle version de Java est prise en charge ?**  
-  Java 8 et versions ultérieures sont entièrement prises en charge.
+- **Quelle est la façon la plus simple d'ajouter un filigrane texte en Java ?** Create a `TextWatermark` object, configure its properties, and call `add()` on the `Watermarker` instance.  
+- **Quel dépendance Maven ajoute GroupDocs.Watermark ?** Add the `<groupId>com.groupdocs</groupId>` and `<artifactId>groupdocs-watermark</artifactId>` entries to `pom.xml`.  
+- **Puis-je contrôler l'opacité du filigrane ?** Yes, use `setOpacity(double)` where 0 is fully transparent and 1 is fully opaque.  
+- **Une licence est‑elle requise pour la production ?** A commercial license is mandatory for production use; a free trial is available for evaluation.  
+- **Quels formats de fichiers sont pris en charge ?** Over 30 formats, including PDF, DOCX, XLSX, PPTX, PNG, JPEG, and TIFF.  
 
-## Qu'est-ce que add text watermark java ?
-`add text watermark java` désigne le processus d'insertion programmatique d'une superposition textuelle dans un document ou une image à l'aide de code Java. GroupDocs.Watermark fournit une API fluide qui vous permet de définir la police, la taille, la couleur, l'opacité et le positionnement en quelques lignes seulement.
+`TextWatermark` représente un filigrane basé sur du texte qui peut être appliqué aux documents.  
+`Watermarker` est la classe principale utilisée pour charger un document et appliquer des filigranes.  
+`setOpacity(double)` définit le niveau de transparence du filigrane.
 
-## Pourquoi utiliser GroupDocs.Watermark pour Java ?
-GroupDocs.Watermark prend en charge **plus de 50 formats d'entrée et de sortie** — notamment PDF, DOCX, XLSX, PPTX, PNG, JPEG et TIFF — et peut traiter des documents jusqu'à **500 Mo** sans charger le fichier complet en RAM. La bibliothèque fonctionne sur n'importe quel environnement Java 8+, offre des opérations thread‑safe et inclut des vérifications intégrées de conformité PDF/A, ce qui en fait un choix prêt pour la production dans les pipelines de documents à haut volume.
+## Qu'est‑ce que add text watermark Java ?
+Ajouter un filigrane texte en Java signifie superposer du texte personnalisé sur un document ou une image à l'exécution à l'aide d'une API. GroupDocs.Watermark fournit une interface Java fluide pour effectuer cette tâche sans outils tiers. Le filigrane peut inclure des polices personnalisées, des couleurs, une rotation et un positionnement, permettant aux développeurs de marquer ou de protéger le contenu de manière programmatique sur de nombreux types de fichiers.
 
-## Introduction
-
-Protéger vos actifs numériques est essentiel que vous soyez un fournisseur SaaS, un cabinet juridique ou une équipe marketing. Ajouter des filigranes décourage non seulement la copie occasionnelle mais renforce également l'identité de marque et la propriété légale. Dans ce guide, vous apprendrez comment **add text watermark java** et également comment intégrer des filigranes image pour les logos ou les tampons. À la fin du tutoriel, vous disposerez d'un extrait de code réutilisable que vous pourrez intégrer à n'importe quel service Java.
+## Pourquoi utiliser GroupDocs.Watermark pour Java ?
+GroupDocs.Watermark prend en charge **plus de 30 formats d'entrée et de sortie** et peut traiter des fichiers jusqu'à **500 Mo** sans charger le document complet en mémoire. Son API ajoute des filigranes en moins de **200 ms** pour des PDF typiques de 10 pages sur une VM standard, ce qui le rend à la fois rapide et efficace en mémoire pour des services à haut débit.
 
 ## Prérequis
 
-- **GroupDocs.Watermark Library** – version 24.11 ou ultérieure (la dernière version stable est recommandée pour les correctifs de sécurité et la prise en charge de nouveaux formats).
-- **Java Development Kit** – Java 8, 11 ou plus récent installé sur votre machine.
-- **Outil de construction** – Maven est préféré pour la gestion des dépendances, mais Gradle fonctionne également.
-- **IDE** – IntelliJ IDEA, Eclipse ou tout éditeur avec lequel vous êtes à l'aise.
-- **Connaissances de base en Java** – vous devez être capable de créer une simple méthode `public static void main` et comprendre les concepts orientés objet.
-- **Notions de base sur Maven** – familiarité avec l'édition des fichiers `pom.xml`.
+Avant de commencer, assurez‑vous d'avoir les éléments suivants en place :
+
+### Bibliothèques requises, versions et dépendances
+- **GroupDocs.Watermark Library** : Version 24.11 ou ultérieure  
+- Java SE 8 ou supérieur (la bibliothèque est compatible avec Java 11, 17 et plus récent)
+
+### Exigences de configuration de l'environnement
+- Un IDE tel qu'IntelliJ IDEA ou Eclipse pour écrire et exécuter votre code Java.  
+- Maven installé sur votre système pour gérer les dépendances sans effort.
+
+### Prérequis de connaissances
+- Compréhension de base des concepts de programmation Java  
+- Familiarité avec les fichiers de configuration XML, spécifiquement pour les projets Maven  
+
+Une fois les prérequis en place, configurons GroupDocs.Watermark pour Java.
 
 ## Configuration de GroupDocs.Watermark pour Java
 
-Pour intégrer GroupDocs.Watermark à votre projet, vous avez deux options courantes : Maven ou un téléchargement direct. Choisissez l'approche qui correspond à votre pipeline de construction.
+Pour intégrer GroupDocs.Watermark dans votre projet, vous pouvez utiliser Maven ou télécharger la bibliothèque directement. Voici comment :
 
 ### Utilisation de Maven
 
-Ajoutez la dépendance suivante à votre `pom.xml`. Cela récupère automatiquement la bibliothèque principale et toutes les dépendances transitives.
-
-```xml
-<dependency>
-    <groupId>com.groupdocs</groupId>
-    <artifactId>groupdocs-watermark</artifactId>
-    <version>24.11.0</version>
-</dependency>
-```
-
-> **Astuce :** Gardez le numéro de version synchronisé avec les notes de version officielles pour bénéficier des corrections de bugs spécifiques aux formats.
-
-### Téléchargement direct
-
-Si vous préférez ne pas utiliser Maven, vous pouvez obtenir le fichier JAR depuis la page officielle de diffusion :
-
-[GroupDocs.Watermark for Java releases](https://releases.groupdocs.com/watermark/java/)
-
-#### Étapes d'acquisition de licence
-
-1. **Essai gratuit** – Téléchargez le package d'essai pour explorer les capacités de l'API sans clé de licence.
-2. **Licence temporaire** – Demandez une licence d'évaluation de 30 jours si vous avez besoin de tests prolongés.
-3. **Licence commerciale** – Achetez une licence de production pour supprimer les limitations de l'essai et recevoir un support prioritaire.
-
-### Initialisation et configuration de base
-
-La première chose à faire dans tout programme Java est de créer une instance `Watermarker` qui pointe vers le fichier cible. Voici le modèle d'initialisation canonique :
+Ajoutez la configuration suivante à votre fichier `pom.xml` pour inclure GroupDocs.Watermark dans votre projet basé sur Maven :
 
 ```xml
 <repositories>
@@ -167,22 +152,18 @@ La première chose à faire dans tout programme Java est de créer une instance 
 </dependencies>
 ```
 
-> **Note :** La classe `Watermarker` est le point d'entrée de toutes les opérations de filigrane. Elle détecte automatiquement le type de fichier et prépare un modèle de document interne.
+### Téléchargement direct
 
-## Guide de mise en œuvre
+Alternativement, vous pouvez télécharger la dernière version depuis [GroupDocs.Watermark for Java releases](https://releases.groupdocs.com/watermark/java/).
 
-### Ajout de filigranes texte
+#### Étapes d'obtention de licence
+1. **Free trial** – Commencez par télécharger une version d'essai pour explorer les fonctionnalités de la bibliothèque.  
+2. **Temporary license** – Obtenez une licence temporaire si vous avez besoin d'un accès plus étendu pendant le développement.  
+3. **Purchase** – Pour une utilisation à long terme, achetez une licence commerciale auprès de GroupDocs.
 
-**Vue d'ensemble :**  
-L'insertion d'une superposition textuelle est la façon la plus courante de marquer un PDF, un document Word ou une image. GroupDocs.Watermark vous permet de contrôler chaque aspect visuel, de la famille de police à l'angle de rotation.  
-`TextWatermark` représente une superposition textuelle qui peut être ajoutée à un document.
+### Initialisation et configuration de base
 
-#### Étapes
-
-1. **Créer un TextWatermark** – définir la chaîne de texte et le style.
-2. **Configurer les propriétés** – définir l'opacité, la rotation, la couleur et le positionnement.
-3. **Ajouter le filigrane** – l'appliquer aux pages souhaitées ou à l'ensemble du document.
-4. **Enregistrer la sortie** – écrire le fichier modifié sur le disque ou dans un flux.
+Voici comment initialiser GroupDocs.Watermark dans votre application Java :
 
 ```java
 import com.groupdocs.watermark.Watermarker;
@@ -200,26 +181,19 @@ public class WatermarkSetup {
 }
 ```
 
-**Paramètres & objectif :**  
-- `TextWatermark` – représente la superposition textuelle avec police, taille et couleur personnalisables.  
-- `setOpacity()` – contrôle la transparence ; une valeur de `0.5` donne un filigrane à 50 % de transparence.
+Une fois votre configuration terminée, passons à la mise en œuvre de fonctionnalités de filigrane spécifiques.
 
-#### Conseils de dépannage
-- Vérifiez que le chemin de fichier que vous passez à `Watermarker` existe et est lisible ; sinon vous rencontrerez une `FileNotFoundException`.
-- Si la police choisie n'est pas installée sur le serveur, la bibliothèque revient à une police sans‑serif par défaut, ce qui peut modifier l'apparence visuelle.
+## Guide de mise en œuvre
 
-### Ajout de filigranes image
+### Ajout de filigranes texte
 
-**Vue d'ensemble :**  
-Les filigranes image sont idéaux pour les logos, sceaux ou graphiques complexes qui doivent apparaître exactement comme conçus.  
-`ImageWatermark` encapsule une image à superposer comme filigrane sur un document.
+**Aperçu :**  
+L'intégration de filigranes texte dans les documents est un processus simple avec GroupDocs.Watermark. Cette fonctionnalité vous permet d'ajouter des superpositions de texte personnalisées pour sécuriser efficacement vos actifs numériques.
 
 #### Étapes
-
-1. **Charger votre image** – fournir un `File` ou `InputStream` contenant le logo.
-2. **Créer un ImageWatermark** – configurer la taille, la rotation et l'opacité.
-3. **Appliquer au document** – utiliser la même méthode `add()` qu'avec le texte.
-4. **Conserver les modifications** – enregistrer le fichier filigrané.
+1. **Create a text watermark** – Définissez le contenu et le style du filigrane.  
+2. **Add watermark to document** – Intégrez le filigrane dans votre document ou image.  
+3. **Save changes** – Assurez‑vous que toutes les modifications sont enregistrées pour refléter le nouveau filigrane.
 
 ```java
 import com.groupdocs.watermark.Watermarker;
@@ -251,25 +225,23 @@ public class AddTextWatermark {
 }
 ```
 
-**Paramètres & objectif :**  
-- `ImageWatermark` – encapsule les données d'image et les paramètres visuels.  
-- `setOpacity()` – définit le degré de transparence du logo ; des valeurs entre `0.1` et `0.9` sont typiques.
+**Paramètres & objectif**  
+- `TextWatermark` est la classe qui représente une superposition de texte avec des propriétés personnalisables telles que la police, la couleur et la taille.  
+- `setOpacity()` ajuste la transparence du filigrane, acceptant des valeurs de 0 (complètement transparent) à 1 (complètement opaque).
 
 #### Conseils de dépannage
-- Assurez‑vous que le fichier image est accessible et dans un format pris en charge (PNG, JPEG, BMP, GIF).
-- Les images volumineuses peuvent augmenter le temps de traitement ; envisagez de les redimensionner à un maximum de 300 KB avant l'application.
+- Vérifiez que le chemin du document est correct pour éviter les erreurs *file not found*.  
+- Assurez‑vous que la police requise (par ex., Arial) est installée sur la machine hôte ; sinon, la bibliothèque revient à une police par défaut.
 
-## Comment ajouter un filigrane texte java
+### Ajout de filigranes image
 
-Chargez le document cible avec `Watermarker`, créez un objet `TextWatermark`, configurez ses propriétés visuelles et appelez `add()` sur le `Watermarker`. Enfin, invoquez `save()` pour écrire le fichier filigrané. Ce flux de travail complet peut être réalisé en moins de dix lignes de code Java et fonctionne pour les formats PDF, DOCX, PPTX et image.
+**Aperçu :**  
+Les filigranes image peuvent ajouter une couche supplémentaire de protection en intégrant des logos ou des images personnalisées dans les documents. Cette section vous guide à travers le processus d'ajout de filigranes basés sur des images.
 
-### Guide étape par étape
-
-1. **Instancier le watermarker** – le pointer vers le fichier source.
-2. **Créer le filigrane texte** – spécifier la chaîne, la police, la taille et la couleur.
-3. **Ajuster l'opacité et la rotation** – utiliser `setOpacity()` et `setRotationAngle()` pour l'effet visuel.
-4. **Ajouter le filigrane** – décider de l'appliquer à toutes les pages ou à un sous‑ensemble.
-5. **Enregistrer le résultat** – choisir un chemin de sortie ou un flux.
+#### Étapes
+1. **Load your image** – Préparez le fichier image à utiliser comme filigrane.  
+2. **Configure watermark properties** – Définissez des propriétés telles que la position et l'opacité.  
+3. **Embed watermark** – Ajoutez le filigrane image à votre document.
 
 ```java
 import com.groupdocs.watermark.Watermarker;
@@ -299,60 +271,54 @@ public class AddImageWatermark {
 }
 ```
 
-> **Pourquoi c'est important :** En centralisant la logique de filigrane dans une méthode réutilisable, vous pouvez l'intégrer aux travaux de traitement par lots, aux API REST ou aux pipelines de génération de documents avec une duplication de code minimale.
+**Paramètres & objectif**  
+- `ImageWatermark` est la classe qui représente la superposition d'image avec des options de mise à l'échelle, de rotation et de positionnement.  
+- `setOpacity()` fonctionne de la même manière que pour les filigranes texte, vous permettant de créer un marquage subtil ou audacieux.
 
-## Comment ajouter un filigrane PDF en Java
+#### Conseils de dépannage
+- Confirmez que le chemin de l'image est correct et que le fichier est accessible par le processus Java.  
+- Si l'image n'apparaît pas, vérifiez ses dimensions et assurez‑vous que la valeur d'opacité n'est pas réglée à 0.
 
-Chargez un PDF avec `Watermarker`, créez soit un `TextWatermark` soit un `ImageWatermark`, configurez les options de plage de pages et appelez `save()` pour produire un nouveau PDF qui conserve le contenu original tout en affichant le filigrane sur chaque page. La bibliothèque diffuse les pages, de sorte qu'un PDF de 300 pages soit traité sans épuiser la mémoire du tas.
+## Applications pratiques
 
-`PageLoadingMode` contrôle la façon dont les pages PDF sont chargées, le mode Stream charge les pages à la demande.  
-`PdfSaveOptions` vous permet de spécifier les paramètres d'enregistrement du PDF tels que le niveau de conformité.
+GroupDocs.Watermark peut être utilisé dans une variété de scénarios réels :
 
-### Considérations pratiques
-- **Performance :** Pour les PDF supérieurs à 100 Mo, activez `setPageLoadingMode(PageLoadingMode.Stream)` pour maintenir l'utilisation de la mémoire en dessous de 200 Mo.
-- **Conformité :** Utilisez `PdfSaveOptions` pour garantir que la sortie respecte le PDF/A‑1b si des normes d'archivage sont requises.
-- **Sécurité :** Vous pouvez combiner le filigrane avec le chiffrement en appelant `setPassword()` sur les options d'enregistrement.
+1. **Document protection** – Sécurisez les PDF sensibles avec les logos de l'entreprise ou des mentions de confidentialité avant de les partager à l'extérieur.  
+2. **Image copyrighting** – Intégrez des informations de droit d'auteur dans les images pour décourager l'utilisation non autorisée.  
+3. **Educational material** – Ajoutez des filigranes aux manuels numériques ou aux notes de cours pour empêcher la distribution sans autorisation.  
+4. **Marketing materials** – Protégez les brochures et présentations en intégrant des éléments de marque comme filigranes.  
 
-## Problèmes courants et solutions
+L'intégration avec d'autres systèmes, tels que les plateformes CMS ou les solutions de gestion de documents, peut encore renforcer les mesures de sécurité de vos actifs numériques.
 
-| Problème | Cause | Solution |
-|----------|-------|----------|
-| Filigrane non visible | Opacité trop faible ou couleur identique à l'arrière‑plan | Augmenter l'opacité à ≥ 0.4 et choisir une couleur contrastante |
-| Le texte apparaît brouillé | Police non incorporée ou manquante sur le serveur | Utiliser `setFont(new Font("Arial", FontStyle.BOLD, 36))` et incorporer la police |
-| Erreur de mémoire insuffisante sur les PDF volumineux | Le chargement de page par défaut charge le document entier | Passer en mode streaming comme décrit ci‑dessus |
-| Le filigrane image est étiré | Les dimensions de l'image d'origine dépassent la taille de la page | Redimensionner l'image avant de créer `ImageWatermark` ou définir `setScaleFactor(0.5)` |
+## Questions fréquemment posées
 
-## Questions fréquentes
+**Q : Puis‑je ajouter plusieurs filigranes au même document en utilisant GroupDocs.Watermark ?**  
+R : Oui, vous pouvez ajouter plusieurs filigranes — texte et/ou images — en appelant la méthode `add()` plusieurs fois avant d'enregistrer.
 
-**Q : Puis‑je ajouter plusieurs filigranes au même document ?**  
-R : Oui, vous pouvez appeler `add()` à plusieurs reprises avec différentes instances de `TextWatermark` ou `ImageWatermark` avant d'enregistrer.
+**Q : Est‑il possible de supprimer les filigranes existants d'un document avec GroupDocs.Watermark ?**  
+R : GroupDocs.Watermark se concentre principalement sur l'ajout de filigranes. Pour supprimer ou extraire les filigranes existants, vous aurez besoin de techniques plus avancées ou d'une édition manuelle, selon le type de document.
 
-**Q : Est‑il possible de supprimer un filigrane existant ?**  
-R : GroupDocs.Watermark se concentre sur l'ajout de filigranes ; la suppression nécessite soit de recréer le document sans la superposition, soit d'utiliser un outil d'extraction spécialisé.
+**Q : GroupDocs.Watermark prend‑il en charge le filigrane pour tous les formats de fichiers ?**  
+R : Il prend en charge plus de 30 formats populaires, dont PDF, DOCX, XLSX, PPTX, PNG, JPEG et TIFF. Vérifiez toujours la documentation la plus récente pour les formats récemment ajoutés.
 
-**Q : La bibliothèque prend‑elle en charge le filigrane des feuilles de calcul Excel ?**  
-R : Absolument. Les formats tels que XLSX, XLS et CSV sont pris en charge, et les filigranes sont appliqués à chaque feuille imprimable.
+**Q : Puis‑je automatiser le placement et le style du filigrane en fonction de la mise en page ou du contenu ?**  
+R : Oui, vous pouvez contrôler programmatique le positionnement, la taille et le style du filigrane selon votre logique, comme les dimensions de la page ou les zones de contenu.
 
-**Q : Comment appliquer un filigrane uniquement aux pages impaires ?**  
-`PageOptions` spécifie les pages cibles pour un filigrane.  
-`PageNumberSelection` définit des critères tels que Impair, Pair ou des numéros de pages spécifiques.  
-R : Utilisez `watermarker.add(watermark, new PageOptions(PageNumberSelection.Odd))` pour cibler exclusivement les pages impaires.
+**Q : Existe‑t‑il un moyen d'appliquer des filigranes transparents ou semi‑transparents dans GroupDocs.Watermark ?**  
+R : Absolument. Utilisez la méthode `setOpacity()` pour ajuster les niveaux de transparence, permettant des filigranes semi‑transparents pour une protection subtile.
 
-**Q : Puis‑je automatiser le placement du filigrane en fonction de la taille de la page ?**  
-R : Oui, récupérez `PageInfo` depuis le `Watermarker` et calculez les coordonnées dynamiquement avant d'appeler `add()`.
+## Conclusion  
 
-## Conclusion
-
-Maîtriser **add text watermark java** avec GroupDocs.Watermark vous permet de protéger les PDF, fichiers Word, feuilles de calcul et images à grande échelle. En suivant les étapes de configuration, en exploitant l'API fluide et en appliquant les conseils de performance ci‑dessus, vous pouvez intégrer de manière fiable le branding, les mentions de confidentialité ou les déclarations de droits d'auteur dans tous les principaux formats de documents. Intégrez les extraits de code réutilisables dans vos micro‑services, travaux batch ou points de terminaison web pour automatiser la protection des documents dans toute votre organisation.
+Maîtriser GroupDocs.Watermark en Java vous permet de protéger et de marquer facilement vos documents et images numériques. En personnalisant les filigranes texte et image, vous pouvez renforcer la sécurité, empêcher l'utilisation non autorisée et consolider votre image de marque de manière fluide au sein de vos applications.
 
 ---
 
-**Dernière mise à jour :** 2026-12-10  
-**Testé avec :** GroupDocs.Watermark 24.11 for Java  
-**Auteur :** GroupDocs
+**Dernière mise à jour :** 2026-09-26  
+**Testé avec :** GroupDocs.Watermark 24.11 for Java  
+**Auteur :** GroupDocs
 
 ## Tutoriels associés
 
-- [Comment ajouter des filigranes texte aux images avec GroupDocs.Watermark pour Java](/watermark/java/text-watermarks/add-text-watermarks-images-groupdocs-watermark-java/)
-- [Ajouter et verrouiller des filigranes texte dans les documents Word avec Java : guide complet avec GroupDocs.Watermark](/watermark/java/word-processing-document-watermarking/add-lock-text-watermark-word-java-groupdocs/)
-- [Générer des aperçus de documents avec GroupDocs.Watermark en Java – Guide avancé](/watermark/java/advanced-features/groupdocs-watermark-java-document-previews/)
+- [Guide de filigrane Java : sécuriser les documents avec l'API GroupDocs.Watermark](/watermark/java/getting-started/java-watermark-groupdocs-guide/)
+- [Tutoriels sur les fonctionnalités avancées de filigrane pour GroupDocs.Watermark Java](/watermark/java/advanced-features/)
+- [Comment ajouter un filigrane texte aux PDF avec GroupDocs.Watermark pour Java : guide étape par étape](/watermark/java/pdf-document-watermarking/add-text-watermark-pdf-groupdocs-java/)

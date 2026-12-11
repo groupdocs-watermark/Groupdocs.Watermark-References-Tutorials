@@ -1,84 +1,119 @@
 ---
-date: '2026-12-10'
-description: Ismerje meg, hogyan készíthet előnézetet a dokumentumról a GroupDocs.Watermark
-  Java könyvtár használatával, nagy fájlok hatékony kezelésével és az erőforrások
-  megfelelő felszabadításával.
+date: '2026-09-26'
+description: Ismerje meg, hogyan lehet a dokumentumot képpé konvertálni és a Java
+  segítségével thumbnail-eket generálni a GroupDocs.Watermark használatával. A lépésről-lépésre
+  útmutató bemutatja a beállítást, az előnézeti adatfolyamokat és a teljesítmény tippeket.
 keywords:
-- how to preview document
-- java watermark library
-- release resources java
-- preview large documents
-lastmod: '2026-12-10'
-og_description: Fedezze fel, hogyan készíthet előnézetet a dokumentumról a GroupDocs.Watermark
-  Java könyvtár segítségével, nagy dokumentumokhoz hatékony előnézetek generálásával
-  és az erőforrások kezelésével.
-og_image_alt: Guide to preview document with GroupDocs.Watermark in Java
-og_title: Hogyan készíts előnézetet a dokumentumról a GroupDocs.Watermark Java könyvtár
-  segítségével
+- convert document to image
+- java generate thumbnails
+- GroupDocs.Watermark Java
+- document preview generation
+- Java watermarking library
+lastmod: '2026-09-26'
+og_description: Ismerje meg, hogyan lehet a dokumentumot képpé konvertálni és a Java
+  segítségével thumbnail-eket generálni a GroupDocs.Watermark használatával. Ez az
+  útmutató végigvezet a telepítésen, az adatfolyam-kezelésen és a teljesítmény optimalizáláson
+  a gyors előnézet létrehozásához.
+og_image_alt: Guide showing how to convert document to image with GroupDocs.Watermark
+  in Java
+og_title: Dokumentum átalakítása képpé a GroupDocs.Watermark Java segítségével
 schemas:
 - author: GroupDocs
-  dateModified: '2026-12-10'
-  description: Learn how to preview document using GroupDocs.Watermark Java library,
-    handling large files efficiently and releasing resources properly.
-  headline: How to preview document with GroupDocs.Watermark in Java
+  dateModified: '2026-09-26'
+  description: Learn how to convert document to image and java generate thumbnails
+    using GroupDocs.Watermark. Step-by-step guide covers setup, preview streams, and
+    performance tips.
+  headline: Convert document to image with GroupDocs.Watermark Java
   type: TechArticle
+- description: Learn how to convert document to image and java generate thumbnails
+    using GroupDocs.Watermark. Step-by-step guide covers setup, preview streams, and
+    performance tips.
+  name: Convert document to image with GroupDocs.Watermark Java
+  steps:
+  - name: '**Document browsers** – Show a grid of PNG thumbnails so users can skim
+      large PDFs without opening them.'
+    text: '**Document browsers** – Show a grid of PNG thumbnails so users can skim
+      large PDFs without opening them.'
+  - name: '**Search result snippets** – Attach a preview image to search index entries
+      for richer UI.'
+    text: '**Search result snippets** – Attach a preview image to search index entries
+      for richer UI.'
+  - name: '**Email attachments** – Embed a small preview of attached PDFs in the body
+      of an email.'
+    text: '**Email attachments** – Embed a small preview of attached PDFs in the body
+      of an email.'
+  - name: '**Mobile apps** – Reduce bandwidth by sending 200 KB PNG previews instead
+      of full PDFs.'
+    text: '**Mobile apps** – Reduce bandwidth by sending 200 KB PNG previews instead
+      of full PDFs.'
+  - name: '**Compliance portals** – Render legally‑required watermarked versions of
+      contracts as images for audit trails.'
+    text: '**Compliance portals** – Render legally‑required watermarked versions of
+      contracts as images for audit trails.'
+  type: HowTo
 - questions:
-  - answer: Yes. Load the document with `new Watermarker(filePath, new LoadOptions(password))`
-      and the preview process works the same way.
-    question: Can I preview password‑protected PDFs?
-  - answer: GroupDocs.Watermark can render SVG pages to raster images for preview
-      purposes, but the native preview output is limited to PNG, JPEG, and PDF.
-    question: Does the library support vector formats like SVG?
-  - answer: Set `previewOptions.setDpi(300)` (or any integer) before calling `generatePreview()`
-      to increase image resolution.
-    question: How do I control the DPI of the generated images?
-  - answer: There is no hard limit; the library streams pages, so you can process
-      documents with thousands of pages, limited only by disk space for the output
-      files.
-    question: Is there a limit to the number of pages I can preview in one call?
-  - answer: The `Watermarker` constructor throws a `DocumentCorruptedException`. Catch
-      this exception and log the file name for later analysis.
-    question: What happens if the source document is corrupted?
+  - answer: 'Yes. Pass the password to the `Watermarker` constructor: `new Watermarker("file.pdf",
+      "password")`.'
+    question: Can I generate previews for password‑protected PDFs?
+  - answer: PNG, JPEG, BMP, and TIFF are available. PNG is recommended for lossless
+      thumbnails.
+    question: Which image formats are supported for the preview output?
+  - answer: The library imposes no hard limit; you can preview documents with thousands
+      of pages, limited only by storage space and I/O throughput.
+    question: How many pages can be processed in a single call?
+  - answer: A single licence file can be reused across multiple instances as long
+      as the total usage complies with the licence terms.
+    question: Do I need a separate licence for each server instance?
+  - answer: Yes. Set `previewOptions.setPages(new int[]{1})` to limit generation to
+      the first page.
+    question: Is there a way to generate a single combined thumbnail (e.g., first
+      page only)?
   type: FAQPage
 tags:
-- preview document
+- convert document
+- generate thumbnails
 - GroupDocs.Watermark
-- Java watermark library
-- document preview
-- release resources java
-title: Hogyan készíts előnézetet a dokumentumról a GroupDocs.Watermark Java könyvtár
-  segítségével
+- Java document processing
+- preview generation
+title: Dokumentum átalakítása képpé a GroupDocs.Watermark Java segítségével
 type: docs
 url: /hu/java/advanced-features/groupdocs-watermark-java-document-previews/
 weight: 1
 ---
 
-# Hogyan készíts előnézetet a dokumentumról a GroupDocs.Watermark segítségével Java-ban
+# Dokumentum konvertálása képpé a GroupDocs.Watermark Java-val
 
-Az **előnézeti dokumentum** generálása lehetővé teszi a felhasználók számára, hogy gyorsan megtekintsék egy fájl tartalmát anélkül, hogy betöltenék a teljes dokumentumot, ami felgyorsítja a böngészést és csökkenti a sávszélesség használatát. A **GroupDocs.Watermark** Java könyvtárral oldalankénti bélyegképeket hozhatsz létre, kezelheted a PDF-eket, Word fájlokat, Visio diagramokat és még sok mást – mindezt alacsony memóriahasználat mellett. Ez az útmutató végigvezet a teljes munkafolyamaton, a környezet beállításától a források biztonságos felszabadításáig.
+Könnyűsúlyú kép előnézetek generálása többoldalas dokumentumokhoz gyakori követelmény a portálok, tartalomkezelő rendszerek és felhőalapú tárolási szolgáltatások számára. A **convert document to image** használatával a végfelhasználók gyors vizuális jelzést kapnak anélkül, hogy a teljes fájlt be kellene tölteni. A GroupDocs.Watermark Java könyvtár nem csak vízjeleket ad hozzá, hanem egy nagy teljesítményű előnézeti motorral is rendelkezik, amely **java generate thumbnails** képes minden oldalra egyetlen átfutásban.
+
+Ebben az oktatóanyagban megtanulja, hogyan állítsa be a könyvtárat, hozzon létre egyedi oldal‑streameket, szabadítsa fel a erőforrásokat biztonságosan, és végül állítson elő kép előnézeteket a forrásdokumentum minden oldalához. Az útmutató fejlesztőknek készült, akik jártasak a Java és az objektum‑orientált koncepciókban, és tartalmaz legjobb gyakorlatokra vonatkozó tippeket nagy fájlbatches kezeléséhez.
 
 ## Gyors válaszok
-- **Melyik könyvtár készít előnézeteket?** GroupDocs.Watermark for Java.  
-- **Képes 500 oldalas PDF-eket kezelni?** Igen, az oldalak streamelésével a teljes fájl soha nem töltődik be a memóriába.  
-- **Szükségem van licencre a termeléshez?** Teljes licenc szükséges; a próbaverzió értékelésre használható.  
-- **Melyik Java verzió támogatott?** Java 8‑tól Java 21‑ig (LTS).  
-- **Automatikus a források tisztítása?** Kézzel kell felszabadítani a stream-eket a szivárgások elkerülése érdekében.
+- **Mi az első lépés?** Add the GroupDocs.Watermark Maven dependency and initialise a `Watermarker` with the source file path.  
+- **Hogyan jönnek létre az előnézeti képek?** Implement `ICreatePageStream` to open an output stream for each page, then call `generatePreview()` with appropriate options.  
+- **Szükségem van licencre?** A trial works for basic scenarios, but a full license removes watermarks and unlocks batch processing.  
+- **Feldolgozhatok 200 oldalnál nagyobb PDF-eket?** Yes – the library streams pages, so memory usage stays low even for 500‑page files.  
+- **Milyen képformátumok támogatottak?** PNG, JPEG, BMP, and TIFF are available out of the box.
 
-## Mi az előnézeti dokumentum?
-Az előnézeti dokumentum egy könnyűsúlyú kép vagy PDF oldal, amely a forrásfájl vizuális elrendezését ábrázolja, lehetővé téve a gyors vizuális ellenőrzést az eredeti fájl megnyitása nélkül. Általában minden oldal lecsökkentett változatát tartalmazza, és PNG, JPEG vagy PDF formátumban mentődik, így elég kicsi a gyors átvitelhez.
+## Mi a convert document to image?
+A **convert document to image** kifejezés azt a folyamatot írja le, amikor egy forrásfájl (PDF, DOCX, PPTX stb.) minden oldalát raster képpé, például PNG vagy JPEG formátumba rendereljük. Ez a konverzió hasznos thumbnail galériákhoz, előnézeti panelekhez és mobilbarát dokumentumnézőkhöz.
 
-## Miért használjuk a GroupDocs.Watermark-ot az előnézeti dokumentumok generálásához?
-GroupDocs.Watermark támogat **30+ fájlformátumot** és képes **500 oldal**-ig terjedő dokumentumok előnézeteit generálni, miközben egy tipikus szerveren kevesebb mint **50 MB** RAM-ot használ. A könyvtár minden oldalt egy ideiglenes fájlba streamel, így nem kell a teljes forrást a memóriába betölteni, ami ideális nagy áteresztőképességű kötegelt feldolgozáshoz.
+## Miért használjuk a GroupDocs.Watermark-ot az előnézet generálásához?
+A GroupDocs.Watermark **30+ bemeneti formátumot** támogat, és képes előnézeteket generálni akár **500 oldalas** dokumentumokhoz is anélkül, hogy a teljes fájlt a memóriába töltené. Belsőleg oldalanként dolgozza fel a dokumentumot, ami a Java heap használatát 50 MB alá tartja még nagy PDF-ek esetén is. A könyvtár beépített képoptimalizálást is kínál, lehetővé téve DPI, színmélység és tömörítési szint megadását, ami általában **70 % kisebb** thumbnail‑eket eredményez a naív rasterizációhoz képest.
 
-## Előfeltételek
-- **GroupDocs.Watermark Java** verzió 24.11 (a legújabb stabil kiadás).  
-- Java Development Kit (JDK) 8 vagy újabb telepítve a gépeden.  
-- Egy IDE, például IntelliJ IDEA vagy Eclipse a minta lefordításához és futtatásához.  
-- Alapvető ismeretek a Java I/O és az objektum‑orientált programozás terén.  
+## Előkövetelmények
 
-### Maven függőség
-Add hozzá a következő Maven koordinátákat a `pom.xml`-hez (tartsd szinkronban a verziót a letöltött könyvtárral):
+- **Java Development Kit (JDK) 11 vagy újabb** – the library is compiled for Java 8+, but JDK 11 gives you long‑term support and better performance.
+- **Maven 3.6+** – for dependency management.
+- **GroupDocs.Watermark for Java version 24.11** – the latest stable release at the time of writing.
+- **Basic knowledge of Java I/O streams** – you’ll be creating `FileOutputStream` objects for each preview page.
+- **A licence key** (optional for production) – the trial limits preview size to 5 MB per document.
 
+## Hogyan állítsuk be a GroupDocs.Watermark-ot Java-hoz
+
+A GroupDocs.Watermark beállításához először adja hozzá a Maven tárolót, majd tartalmazza a könyvtárat függőségként a projekt `pom.xml`‑ében. Ez biztosítja, hogy a Maven letölthesse a megfelelő artefaktumokat, és a osztályok elérhetők legyenek a fordítás és futás során.
+
+### Maven függőség hozzáadása
+A könyvtár a Maven Central‑on keresztül érhető el. Adja hozzá a következő kódrészletet a `pom.xml`‑jéhez a `<dependencies>` blokkba:
 ```xml
 <dependency>
     <groupId>com.groupdocs</groupId>
@@ -87,68 +122,156 @@ Add hozzá a következő Maven koordinátákat a `pom.xml`-hez (tartsd szinkronb
 </dependency>
 ```
 
-> **Megjegyzés:** A JAR-t közvetlenül a hivatalos kiadási oldalról is letöltheted: [GroupDocs.Watermark for Java releases](https://releases.groupdocs.com/watermark/java/).
+> **Pro tip:** Keep the version number in a property (`<groupdocs.watermark.version>24.11</groupdocs.watermark.version>`) so you can upgrade easily.
 
-## Hogyan készíts előnézetet a dokumentumról a GroupDocs.Watermark segítségével Java-ban?
+### Közvetlen letöltés (alternatíva)
+Ha a manuális telepítést részesíti előnyben, letöltheti a JAR‑t a hivatalos kiadási oldalról: [GroupDocs.Watermark for Java releases](https://releases.groupdocs.com/watermark/java/).
 
-Töltsd be a forrásfájlt egy `Watermarker` példány segítségével, biztosíts egy egyedi stream létrehozót, amely minden oldalt külön fájlba ír, majd végül hívd meg a `generatePreview()` metódust a kívánt beállításokkal. A könyvtár alapértelmezés szerint PNG formátumban írja az előnézeteket, de a `PreviewOptions` módosításával átválthatsz JPEG vagy PDF formátumra. A művelet befejezése után zárd le a stream-eket a natív kezelők felszabadításához.
+## Hogyan szerezzünk és alkalmazzunk licencet
 
-### A Watermarker objektum inicializálása
-`Watermarker` osztály a belépési pont minden GroupDocs.Watermark művelethez. Egy memóriába betöltött egyetlen dokumentumot képvisel, és metódusokat biztosít a vízjelezéshez, előnézet generáláshoz és metaadat kinyeréshez.
+A licenc alkalmazása a GroupDocs.Watermark‑on eltávolítja a próbaverzió korlátozásait és letiltja az alapértelmezett vízjel‑réteget. Helyezze a licencfájlt egy ismert helyre, és mutassa meg az API‑nak, vagy ágyazza be a licenc útvonalát közvetlenül a kódban minden más hívás előtt. Betöltés után minden további művelet teljes funkcionalitással fut.
 
-- **1. lépés:** Add meg a forrásfájl abszolút útvonalát (pl. `C:/docs/contract.pdf`).  
-- **2. lépés:** Hozz létre egy új `Watermarker` példányt az útvonal használatával.  
-- **3. lépés:** Opcionálisan állíts be egy licencfájlt, ha termelési módban futtatod.  
+Megteheti:
 
-### Oldalstream létrehozása az előnézet generálásához
-`ICreatePageStream` egy szerződést definiál az egyes generált oldalak kimeneti streamjének létrehozására. A `FeatureCreatePageStream` implementáció egy sablonból (`preview_page_{0}.png`) épít fájlnevet, és megnyit egy `FileOutputStream`-ot ehhez a fájlhoz.
+- **Request a free trial** from the GroupDocs portal – it provides a 30‑day licence file.
+- **Generate a temporary licence** via the online licence generator for evaluation environments.
+- **Purchase a commercial licence** for unlimited production use and priority support.
 
-- **Definíció:** `FeatureCreatePageStream` implementálja az `ICreatePageStream` interfészt, hogy minden oldalhoz friss kimeneti streamet biztosítson.  
-- **Kulcsfontosságú tulajdonság:** `fileNameTemplate` lehetővé teszi az oldal index (`{0}`) beágyazását a fájlnévbe, biztosítva, hogy minden előnézet egyedileg legyen mentve.  
+Helyezze a licencfájlt (`GroupDocs.Watermark.lic`) a projekt gyökerébe, vagy adja meg az útvonalát programozottan a `Watermarker.setLicense("path/to/license.file")` hívással.
 
-### Oldalstream felszabadítása az előnézet létrehozása után
-`IReleasePageStream` felelős a stream lezárásáért, miután egy oldal előnézete ki lett írva. A `FeatureReleasePageStream` implementáció egyszerűen meghívja a `close()` metódust a megadott `OutputStream`-on.
+## Hogyan inicializáljuk a Watermarker-t
 
-- **Definíció:** `FeatureReleasePageStream` implementálja az `IReleasePageStream`-et, hogy garantálja minden megnyitott stream megfelelő lezárását, megelőzve a fájlkezelő szivárgásokat.  
-- **Miért fontos:** A források megfelelő felszabadítása létfontosságú a hosszú távon futó szolgáltatásoknál, amelyek óránként több száz dokumentumot dolgoznak fel.  
+Inicializálja a `Watermarker`‑t a forrásdokumentum útvonalának megadásával, opcionálisan jelszóval a védett fájlokhoz. A konstruktor ellenőrzi a formátumot és előkészíti a belső parszereket, lehetővé téve, hogy azonnal hívja az előnézet vagy vízjel metódusokat. Létrehozás után tartson egy referenciát, hogy több művelethez újra felhasználhassa az objektumot, ha szükséges.
 
-### A dokumentum előnézetének generálása
-A `generatePreview()` metódus irányítja a teljes folyamatot: végig iterál minden oldalon, a `ICreatePageStream` implementációtól kér egy kimeneti streamet, írja az előnézeti képet, és végül értesíti a `IReleasePageStream` implementációt a stream lezárásáról.
+```text
+Watermarker watermarker = new Watermarker("YOUR_DOCUMENT_DIRECTORY/diagram.vdx");
+```
 
-- **Közvetlen válasz:** Hívd meg a `watermarker.generatePreview(previewOptions, createPageStream, releasePageStream);` metódust – ez az egy sor PNG előnézeteket hoz létre minden oldalra, a névadási sablont használva tárolja őket, és biztosítja, hogy minden stream később le legyen zárva.  
-- **Magyarázat:** A `previewOptions` lehetővé teszi a képformátum, DPI és oldal tartomány megadását. A metódus egy fájlútvonalak gyűjteményét adja vissza, amelyet tárolhatsz vagy megjeleníthetsz a felhasználói felületen.  
+- **`inputDocumentPath`** – absolute or relative path to the source file.
+- The constructor validates the file format and prepares internal parsers.
 
-## Teljesítménybeli szempontok nagy dokumentumok előnézetéhez
-- **Memóriahasználat:** A könyvtár minden oldalt streamel, így a memóriafogyasztás **50 MB** alatt marad még 500 oldalas fájlok esetén is.  
-- **I/O hatékonyság:** Használj pufferelt stream-eket (az alapértelmezett implementáció már így tesz), hogy csökkentsd a lemezterhelést.  
-- **Párhuzamos feldolgozás:** Több dokumentum előnézetének generálásakor futtasd minden `Watermarker` példányt egy saját szálkészlet munkavállalóban; a könyvtár szálbiztos, amíg minden dokumentumnak saját `Watermarker`-e van.  
-- **Köteg mérete:** Nagyon nagy kötegek esetén korlátozd a párhuzamos szálak számát a CPU magok számához, hogy elkerüld a kontextusváltási terhelést.  
+> **Definition anchor:** `Watermarker` is the entry point for all document‑processing actions in GroupDocs.Watermark for Java.
 
-## Gyakori buktatók és hogyan kerülhetők el
-- **A stream-ek felszabadításának elfelejtése:** Ha a `FeatureReleasePageStream` hiányzik, a nyitott fájlkezelők felhalmozódnak, végül “Túl sok nyitott fájl” hibát okozva. Mindig biztosíts egy felszabadító implementációt.  
-- **A rossz fájlformátum használata:** Olyan formátum kérése, amelyet a forrás nem támogat (pl. TIFF előnézet generálása egyszerű szövegfájlból) kivételt dob. Maradj a PNG, JPEG vagy PDF formátumoknál a vizuális előnézetekhez.  
-- **Helytelen útvonal jogosultságok:** Győződj meg róla, hogy a kimeneti könyvtár írható a Java folyamat számára; ellenkező esetben a `FileNotFoundException` leállítja az előnézet generálást.  
+## Hogyan hozzunk létre oldal‑streameket az előnézet generálásához
+
+Hozzon létre egyedi oldal‑streameket az `ICreatePageStream` interfész megvalósításával, amelyet a könyvtár minden renderelt oldalhoz meghív. A megvalósításnak friss `OutputStream`‑et kell előállítania – általában `FileOutputStream`‑et – amely egy egyedi névvel ellátott fájlra mutat az oldal száma alapján. Ez a megközelítés elkülöníti az egyes oldalak kimenetét és megakadályozza az adat‑átfedést.
+
+A **java generate thumbnails** funkcióhoz minden oldalhoz streamet kell biztosítania, ahová a renderelt kép íródik. Implementálja az `ICreatePageStream` interfészt; a könyvtár minden feldolgozott oldalhoz meghívja az Ön megvalósítását.
+```text
+public class FeatureCreatePageStream implements ICreatePageStream {
+    private final String outputDir;
+    private final String fileNameTemplate; // e.g. "preview_page_{0}.png"
+
+    public FeatureCreatePageStream(String outputDir, String fileNameTemplate) {
+        this.outputDir = outputDir;
+        this.fileNameTemplate = fileNameTemplate;
+    }
+
+    @Override
+    public OutputStream createPageStream(int pageNumber) throws IOException {
+        String fileName = fileNameTemplate.replace("{0}", String.valueOf(pageNumber));
+        return new FileOutputStream(Paths.get(outputDir, fileName).toFile());
+    }
+}
+```
+
+- **`fileNameTemplate`** lets you embed the page number directly into the file name, making batch processing straightforward.
+- The method returns a fresh `OutputStream` for each page, ensuring that previous pages do not interfere with subsequent writes.
+
+> **Definition anchor:** `ICreatePageStream` is a callback interface that lets you define how output streams are created for each preview page.
+
+## Hogyan szabadítsuk fel az oldal‑streameket az előnézet generálása után
+
+Miután egy oldal képe ki lett írva, a könyvtár meghívja az `IReleasePageStream`‑et, hogy lehetőséget adjon a kapcsolódó output stream biztonságos lezárására és takarítására. Implementálja ezt a visszahívást a fájl‑handle‑ek zárásához, puffer‑flush‑hoz és esetleges további naplózáshoz. A megfelelő takarítás elkerüli a descriptor‑szivárgásokat és biztosítja, hogy a következő oldalak feldolgozása zavarás nélkül folytatódhasson.
+
+A megfelelő erőforrás‑takarítás megakadályozza a fájl‑handle‑szivárgásokat és megakadályozza, hogy a JVM kifogyjon a descriptor‑okból. Implementálja az `IReleasePageStream`‑et, hogy a streamek lezáródjanak, amint a könyvtár jelzi, hogy az oldal befejeződött.
+```text
+public class FeatureReleasePageStream implements IReleasePageStream {
+    @Override
+    public void releasePageStream(OutputStream stream) throws IOException {
+        stream.close();
+    }
+}
+```
+
+> **Definition anchor:** `IReleasePageStream` is a callback interface that lets you define custom logic for disposing of page‑specific output resources.
+
+## Hogyan generáljunk dokumentum előnézeteket (convert document to image)
+
+Generáljon előnézeteket a `Watermarker` példány `generatePreview()` metódusának meghívásával, egy `PreviewOptions` objektum átadásával, amely meghatározza a felbontást, a képformátumot és az oldaltartományt. A metódus minden oldalon iterál, az Ön stream‑készítőit használva írja a raster képet, majd felszabadítja a streameket. Ez a folyamat egy sor képfájlt hoz létre, amelyek a dokumentum oldalait képviselik.
+
+A `Watermarker`, a `FeatureCreatePageStream` és a `FeatureReleasePageStream` készen áll, meghívhatja az előnézeti motort. A `generatePreview()` metódus minden oldalon iterál, meghívja az Ön stream‑készítőit, írja a képet, és végül felszabadítja a streameket.
+```text
+Watermarker watermarker = new Watermarker("YOUR_DOCUMENT_DIRECTORY/diagram.vdx");
+ICreatePageStream createPageStream = new FeatureCreatePageStream("output/previews", "preview_page_{0}.png");
+IReleasePageStream releasePageStream = new FeatureReleasePageStream();
+
+PreviewOptions previewOptions = new PreviewOptions();
+previewOptions.setResolution(150); // DPI, higher = sharper but larger files
+previewOptions.setImageFormat(ImageFormat.Png); // PNG is lossless and web‑friendly
+
+watermarker.generatePreview(previewOptions, createPageStream, releasePageStream);
+```
+
+- **`Resolution`** controls the DPI; 150 DPI is a good balance for web thumbnails.
+- **`ImageFormat`** can be PNG, JPEG, BMP, or TIFF depending on your downstream requirements.
+- The method processes pages sequentially, so memory consumption stays low even for documents with hundreds of pages.
+
+> **Definition anchor:** `generatePreview()` is the API call that renders each page of the loaded document into an image using the streams you supplied.
+
+## A convert document to image gyakorlati alkalmazásai
+
+A kép előnézetek generálása számos lehetőséget nyit meg:
+
+1. **Document browsers** – Show a grid of PNG thumbnails so users can skim large PDFs without opening them.
+2. **Search result snippets** – Attach a preview image to search index entries for richer UI.
+3. **Email attachments** – Embed a small preview of attached PDFs in the body of an email.
+4. **Mobile apps** – Reduce bandwidth by sending 200 KB PNG previews instead of full PDFs.
+5. **Compliance portals** – Render legally‑required watermarked versions of contracts as images for audit trails.
+
+## Teljesítmény szempontok, amikor java generate thumbnails
+
+Bulk feldolgozás esetén tartsa szem előtt ezeket az optimalizálási tippeket:
+
+- **Stream buffering** – Wrap the `FileOutputStream` in a `BufferedOutputStream` to minimise disk I/O.
+- **Parallel batch execution** – Use Java’s `ForkJoinPool` to process multiple documents concurrently; each task should create its own `Watermarker` instance to avoid thread‑safety issues.
+- **Limit DPI for thumbnails** – 72–150 DPI is sufficient for most UI scenarios; higher DPI should be reserved for print‑ready previews.
+- **Reuse licence objects** – Loading the licence file once per JVM reduces overhead.
+- **Monitor memory** – The library keeps only the current page in memory. For extremely large files, consider increasing the JVM heap modestly (e.g., `-Xmx512m`) to accommodate occasional spikes.
+
+## Gyakori buktatók és hogyan kerüljük el őket
+
+| Tünet | Valószínű ok | Javítás |
+|-------|--------------|---------|
+| `OutOfMemoryError` during preview generation | `ImageFormat.Jpeg` használata 300 DPI‑vel egy 1000‑oldalas PDF‑en | Reduce DPI or switch to PNG with lower colour depth |
+| Empty preview files | `FeatureCreatePageStream` returns the same `FileOutputStream` for every page | Ensure a new stream is created per `pageNumber` |
+| Preview images are rotated | Source PDF contains rotation metadata that isn’t honoured | Call `previewOptions.setRotatePages(true)` (if available) |
+| License warning appears | Licence file not found or path incorrect | Verify `Watermarker.setLicense("path/to/license.file")` runs before any other API calls |
 
 ## Gyakran feltett kérdések
 
-**K: Előnézetet készíthetek jelszóval védett PDF-ekről?**  
-V: Igen. Töltsd be a dokumentumot a `new Watermarker(filePath, new LoadOptions(password))` segítségével, és az előnézeti folyamat ugyanúgy működik.
+**Q: Generálhatok előnézetet jelszóval védett PDF‑ekhez?**  
+A: Yes. Pass the password to the `Watermarker` constructor: `new Watermarker("file.pdf", "password")`.
 
-**K: Támogatja a könyvtár a vektoros formátumokat, például az SVG-t?**  
-V: A GroupDocs.Watermark képes SVG oldalakat raszteres képekké renderelni előnézeti célokra, de a natív előnézeti kimenet korlátozott a PNG, JPEG és PDF formátumokra.
+**Q: Mely képformátumok támogatottak az előnézeti kimenethez?**  
+A: PNG, JPEG, BMP, and TIFF are available. PNG is recommended for lossless thumbnails.
 
-**K: Hogyan szabályozhatom a generált képek DPI-jét?**  
-V: Állítsd be a `previewOptions.setDpi(300)` (vagy bármely egész szám) hívás előtt a `generatePreview()` metódus előtt, hogy növeld a kép felbontását.
+**Q: Hány oldalt lehet feldolgozni egyetlen hívásban?**  
+A: The library imposes no hard limit; you can preview documents with thousands of pages, limited only by storage space and I/O throughput.
 
-**K: Van korlátozás arra, hogy hány oldalt tudok előnézetben megjeleníteni egy hívásban?**  
-V: Nincs szigorú korlát; a könyvtár streameli az oldalakat, így több ezer oldalas dokumentumokat is feldolgozhatsz, csak a kimeneti fájlok lemezterülete korlátozza.
+**Q: Szükség van külön licencre minden szerverpéldányhoz?**  
+A: A single licence file can be reused across multiple instances as long as the total usage complies with the licence terms.
 
-**K: Mi történik, ha a forrásdokumentum sérült?**  
-V: A `Watermarker` konstruktor `DocumentCorruptedException`-t dob. Fogd el ezt a kivételt, és naplózd a fájl nevét későbbi elemzés céljából.
+**Q: Van mód egyetlen kombinált thumbnail (pl. csak az első oldal) generálására?**  
+A: Yes. Set `previewOptions.setPages(new int[]{1})` to limit generation to the first page.
+
+## Következtetés
+
+Most már rendelkezik egy teljes, termelésre kész munkafolyamattal a **convert document to image** és **java generate thumbnails** használatához a GroupDocs.Watermark segítségével. Egyedi oldal‑stream kezelők konfigurálásával alacsony memóriahasználatot tart, a `PreviewOptions` finomhangolásával pedig szabályozhatja a képminőséget és a fájlméretet. Ezek a technikák lehetővé teszik, hogy gyors, magas minőségű előnézeteket ágyazzon be bármely Java‑alapú alkalmazásba – legyen az webportál, asztali kliens vagy felhő‑natív mikroszolgáltatás.
 
 ---
 
-**Utolsó frissítés:** 2026-12-10  
+**Utoljára frissítve:** 2026-09-26  
 **Tesztelve ezzel:** GroupDocs.Watermark 24.11 for Java  
 **Szerző:** GroupDocs
 
@@ -252,6 +375,6 @@ public class FeatureGenerateDocumentPreview {
 
 ## Kapcsolódó oktatóanyagok
 
-- [Haladó vízjelezési funkciók oktatóanyagok a GroupDocs.Watermark Java-hoz](/watermark/java/advanced-features/)
-- [Dokumentum betöltési és mentési műveletek a GroupDocs.Watermark Java-val](/watermark/java/document-loading-saving/)
-- [Dokumentum információk kinyerésének oktatóanyagai a GroupDocs.Watermark Java-hoz](/watermark/java/document-information/)
+- [Hogyan lehet lekérni a dokumentum információkat a GroupDocs.Watermark for Java segítségével: lépésről lépésre útmutató](/watermark/java/document-information/retrieve-document-info-groupdocs-watermark-java/)
+- [Haladó vízjel funkciók oktatóanyagok a GroupDocs.Watermark Java-hoz](/watermark/java/advanced-features/)
+- [Hogyan adjunk hozzá képi vízjelet Java-ban a GroupDocs.Watermark segítségével: lépésről lépésre útmutató](/watermark/java/image-watermarks/add-image-watermark-java-groupdocs/)

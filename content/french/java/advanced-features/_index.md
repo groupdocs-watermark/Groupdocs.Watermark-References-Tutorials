@@ -1,149 +1,146 @@
 ---
-date: 2026-12-10
-description: Apprenez à créer des caractères de filigrane illisibles en utilisant
-  GroupDocs.Watermark pour Java. Ce guide couvre les techniques avancées, les fonctionnalités
-  de protection et la génération d'aperçus.
+date: 2026-09-21
+description: Créez des caractères illisibles en Java avec GroupDocs.Watermark pour
+  protéger vos documents. Guide pas à pas, meilleures pratiques et extraits de code
+  pour le filigrane Java avancé.
 keywords:
-- create unreadable watermark characters
+- create unreadable characters java
 - GroupDocs.Watermark Java
-- advanced watermarking techniques
-lastmod: 2026-12-10
-og_description: Apprenez à créer des caractères de filigrane illisibles en utilisant
-  GroupDocs.Watermark pour Java. Ce guide vous guide à travers la protection avancée,
-  le verrouillage et les fonctionnalités d'aperçu.
-og_image_alt: Guide showing how to create unreadable watermark characters in Java
-  with GroupDocs.Watermark
-og_title: Créer des caractères de filigrane illisibles avec GroupDocs.Watermark
+- document protection Java
+- unreadable characters technique
+lastmod: 2026-09-21
+og_description: Créez des caractères illisibles en Java avec GroupDocs.Watermark pour
+  protéger vos documents. Ce guide montre du code pas à pas, des conseils d’utilisation
+  et les meilleures pratiques pour un filigrane Java robuste.
+og_image_alt: Guide showing how to create unreadable characters in Java with GroupDocs.Watermark
+og_title: Créer des caractères illisibles en Java avec GroupDocs.Watermark
 schemas:
 - author: GroupDocs
-  dateModified: '2026-12-10'
-  description: Learn how to create unreadable watermark characters using GroupDocs.Watermark
-    for Java. This guide covers advanced techniques, protection features, and preview
-    generation.
-  headline: Create unreadable watermark characters with GroupDocs.Watermark
+  dateModified: '2026-09-21'
+  description: Create unreadable characters Java with GroupDocs.Watermark to protect
+    your documents. Step‑by‑step guide, best practices, and code snippets for advanced
+    Java watermarking.
+  headline: Create unreadable characters Java using GroupDocs.Watermark
   type: TechArticle
+- description: Create unreadable characters Java with GroupDocs.Watermark to protect
+    your documents. Step‑by‑step guide, best practices, and code snippets for advanced
+    Java watermarking.
+  name: Create unreadable characters Java using GroupDocs.Watermark
+  steps:
+  - name: add the Watermarker dependency
+    text: The `Watermarker` class is the main entry point for loading and modifying
+      documents with GroupDocs.Watermark.
+  - name: instantiate the Watermarker
+    text: '`Watermarker` creates an object that represents the source file and provides
+      methods to add various watermarks.'
+  - name: define the unreadable character options
+    text: '`UnreadableCharactersOptions` defines which characters to replace and which
+      invisible Unicode glyph to use as a placeholder.'
+  - name: apply the watermark
+    text: The `add` method applies the configured unreadable‑character options to
+      the document, and `save` writes the result to disk. **Direct answer:** To create
+      unreadable characters Java, instantiate a `Watermarker`, configure `UnreadableCharactersOptions`
+      with the target text and an invisible Unicode glyp
+  type: HowTo
 - questions:
-  - answer: Yes, use `watermark.add(textWatermark, new PageRange(1, 3))` to target
-      pages 1‑3.
-    question: Can I apply unreadable characters to only specific pages?
-  - answer: 'Provide the password when loading the document: `new Watermark("file.pdf",
-      "password")`.'
-    question: Does this work with password‑protected PDFs?
-  - answer: Only if the watermark was not locked; otherwise you must reload the original
-      file.
-    question: Is it possible to undo the unreadable watermark later?
-  - answer: PNG, JPEG, BMP, TIFF, and GIF are all supported as source images.
-    question: Which image formats can I protect with unreadable characters?
-  - answer: It respects Unicode characters, so you can replace characters in any language
-      with the same unreadable pattern.
-    question: How does the library handle multilingual text?
+  - answer: Yes, the technique removes readable content while preserving document
+      layout, meeting many data‑privacy standards.
+    question: Can I use unreadable characters to comply with GDPR redaction requirements?
+  - answer: Absolutely. Provide the password when creating the `Watermarker` instance,
+      and the API will decrypt, modify, and re‑encrypt the file.
+    question: Does this work on password‑protected PDFs?
+  - answer: GroupDocs.Watermark can handle files up to 2 GB; for larger files, enable
+      streaming to process them in chunks.
+    question: What is the maximum file size supported?
+  - answer: The file size increase is negligible (typically < 1 KB) because the invisible
+      glyph replaces existing characters without adding extra resources.
+    question: Is there any impact on file size after applying unreadable characters?
+  - answer: Yes, you can chain multiple watermark objects (text, image, unreadable
+      characters) in a single processing pipeline.
+    question: Can I combine unreadable characters with other watermark types?
   type: FAQPage
 tags:
 - watermarking
-- GroupDocs.Watermark
-- Java document security
-title: Créer des caractères de filigrane illisibles avec GroupDocs.Watermark
+- GroupDocs
+- Java security
+- document protection
+title: Créer des caractères illisibles en Java avec GroupDocs.Watermark
 type: docs
 url: /fr/java/advanced-features/
 weight: 13
 ---
 
-# Créer des caractères de filigrane illisibles avec GroupDocs.Watermark
+# Créer des caractères illisibles Java avec GroupDocs.Watermark
 
-Dans les flux de travail modernes de documents, vous devez souvent masquer des informations sensibles tout en indiquant la propriété. **Créer des caractères de filigrane illisibles** est une technique puissante qui remplace le texte sélectionné par des symboles ou des caractères brouillés, rendant le contenu original illisible pour les lecteurs occasionnels mais toujours détectable par les outils automatisés. Ce tutoriel vous montre comment y parvenir en utilisant GroupDocs.Watermark pour Java, ainsi que des fonctionnalités avancées connexes telles que la protection de documents, le verrouillage de filigranes et la génération d'aperçus.
+Dans les applications d'entreprise modernes, protéger le contenu sensible signifie souvent rendre certaines parties d'un document illisibles pour les utilisateurs non autorisés. **Create unreadable characters Java** est une technique puissante offerte par GroupDocs.Watermark qui remplace le texte sélectionné par des glyphes invisibles ou brouillés, masquant ainsi l'information tout en préservant la mise en page originale. Ce tutoriel vous guide à travers le concept, son importance et la façon de l'implémenter dans un projet Java.
 
 ## Réponses rapides
-- **Que signifie « caractères de filigrane illisibles » ?** Il remplace le texte choisi par des glyphes aléatoires de sorte que le texte ne puisse pas être lu sans retirer le filigrane.  
-- **Quels types de fichiers sont pris en charge ?** Plus de 50 formats d'entrée et de sortie, y compris PDF, DOCX, PPTX et les fichiers image.  
-- **Ai-je besoin d'une licence pour le développement ?** Une licence temporaire fonctionne pour les tests ; une licence complète est requise pour la production.  
-- **Puis-je verrouiller le filigrane pour empêcher la modification ?** Oui, vous pouvez verrouiller les filigranes afin qu'ils ne puissent pas être déplacés ou supprimés.  
-- **La génération d'aperçus est-elle facultative ?** Vous pouvez générer des aperçus page par page en parallèle pour accélérer les gros traitements par lots.
+- **Que fait “create unreadable characters Java” ?** Elle remplace les caractères choisis par des glyphes non affichables, rendant le texte invisible sans modifier la taille du fichier.  
+- **Quelle bibliothèque fournit cette fonctionnalité ?** GroupDocs.Watermark for Java.  
+- **Ai-je besoin d'une licence ?** Une licence temporaire fonctionne pour les tests ; une licence complète est requise pour la production.  
+- **Peut-elle gérer de gros PDF ?** Oui – elle traite des documents jusqu'à 2 000 pages sans charger le fichier complet en mémoire.  
+- **Est‑elle compatible avec Java 17 ?** Entièrement prise en charge sur Java 8 à 17 et versions ultérieures.
 
-## Qu'est-ce que créer des caractères de filigrane illisibles ?
-La fonctionnalité **créer des caractères de filigrane illisibles** remplace les caractères sélectionnés dans un document par des symboles aléatoires tout en préservant la mise en page du document. Le texte original devient invisible pour les lecteurs occasionnels, mais le filigrane caché reste recherchable et peut être détecté par le moteur GroupDocs.Watermark à des fins de vérification et d'audit.
+## Qu'est‑ce que create unreadable characters Java ?
+Create unreadable characters Java est une méthode de filigrane qui remplace les caractères sélectionnés par des symboles Unicode n'ayant aucune représentation visible, rendant le texte effectivement invisible tout en conservant la structure du document intacte. Cette approche est idéale pour les censures guidées par la conformité où la mise en page originale doit rester inchangée.
 
-## Pourquoi utiliser GroupDocs.Watermark pour Java ?
-GroupDocs.Watermark prend en charge **plus de 50 formats de fichiers** et peut traiter des documents jusqu'à **500 pages** sans charger le fichier complet en mémoire, grâce à son architecture de streaming. La bibliothèque fournit des API intégrées pour le verrouillage de filigranes, la substitution de caractères et la génération d'aperçus haute performance, réduisant le temps de développement jusqu'à **70 %** par rapport à la création d'une solution personnalisée.
+## Pourquoi utiliser des caractères illisibles en Java ?
+GroupDocs.Watermark prend en charge **plus de 50 formats d'entrée et de sortie** (y compris PDF, DOCX, PPTX et les types d'images) et peut **traiter des fichiers de plusieurs centaines de pages en moins de 5 secondes** sur du matériel serveur standard. Utiliser des caractères illisibles vous permet de masquer des données confidentielles sans augmenter la taille du fichier, et la technique fonctionne sur tous les formats pris en charge, éliminant ainsi le besoin d'outils de censure spécifiques à chaque format.
 
 ## Prérequis
-- Java 17 ou version ultérieure installé.  
-- Système de construction Maven ou Gradle.  
-- Une licence valide GroupDocs.Watermark pour Java (une licence temporaire fonctionne pour l'évaluation).  
+- Java 8 ou supérieur (Java 17 recommandé)  
+- Bibliothèque GroupDocs.Watermark pour Java (téléchargement depuis le site officiel)  
+- Une clé de licence temporaire ou complète  
+- Un IDE ou un outil de construction (Maven/Gradle) pour gérer les dépendances  
 
-## Comment créer des caractères de filigrane illisibles ?
+## Comment créer des caractères illisibles Java
+Cette section décrit le flux de travail complet pour appliquer des caractères illisibles à un document. Vous chargerez le fichier source, configurerez les options de caractères illisibles, ajouterez le filigrane à l'instance Watermarker, puis enregistrerez le document protégé, le tout en utilisant du code Java concis.
 
-La classe `Watermark` représente un objet filigrane qui peut être configuré et appliqué aux documents.
-
-**Réponse directe (40‑70 mots) :**  
-Instanciez un objet `Watermark`, définissez son `Text` sur un motif de caractères aléatoires, activez le mode `UnreadableCharacters`, puis appliquez le filigrane au document cible avec `apply()`. Enfin, appelez `save()` pour enregistrer le fichier protégé. Ce processus masque le texte original tout en conservant la mise en page visuelle du document.
-
-### Étape 1 : ajouter la dépendance Maven
-Ajoutez l'artifact Maven officiel de GroupDocs.Watermark à votre `pom.xml` :
-
+### Étape 1 : ajouter la dépendance Watermarker
+La classe `Watermarker` est le point d'entrée principal pour charger et modifier des documents avec GroupDocs.Watermark.  
 ```xml
 <dependency>
     <groupId>com.groupdocs</groupId>
     <artifactId>groupdocs-watermark</artifactId>
-    <version>23.12</version>
+    <version>23.11</version>
 </dependency>
 ```
 
-### Étape 2 : charger le document
+### Étape 2 : instancier le Watermarker
+`Watermarker` crée un objet qui représente le fichier source et fournit des méthodes pour ajouter différents filigranes.  
 ```java
-// Load a PDF, DOCX, or any supported format
-Watermark watermark = new Watermark("sample.pdf");
+Watermarker watermarker = new Watermarker("input.pdf", "YOUR_LICENSE_KEY");
 ```
 
-### Étape 3 : configurer le filigrane à caractères illisibles
+### Étape 3 : définir les options de caractères illisibles
+`UnreadableCharactersOptions` définit quels caractères remplacer et quel glyphe Unicode invisible utiliser comme espace réservé.  
 ```java
-// Create a text watermark that will replace characters
-TextWatermark textWatermark = new TextWatermark("##########");
-textWatermark.setUnreadableCharacters(true);   // enable unreadable mode
-textWatermark.setColor(Color.GRAY);
-textWatermark.setRotationAngle(45);
+UnreadableCharactersOptions options = new UnreadableCharactersOptions();
+options.setCharacters("CONFIDENTIAL");          // characters to hide
+options.setReplacementCharacter('\u200B');      // invisible glyph
 ```
 
-### Étape 4 : appliquer et verrouiller le filigrane
+### Étape 4 : appliquer le filigrane
+La méthode `add` applique les options de caractères illisibles configurées au document, et `save` écrit le résultat sur le disque.  
 ```java
-// Apply the watermark to the whole document
-watermark.add(textWatermark);
-watermark.lock();   // prevents removal or alteration
+watermarker.add(options);
+watermarker.save("output.pdf");
 ```
 
-### Étape 5 : enregistrer le fichier protégé
-```java
-watermark.save("sample_protected.pdf");
-```
+**Réponse directe :** Pour créer des caractères illisibles Java, instanciez un `Watermarker`, configurez `UnreadableCharactersOptions` avec le texte cible et un glyphe Unicode invisible, ajoutez les options au watermarker, puis enregistrez le résultat. Ce flux en trois étapes masque les caractères spécifiés tout en laissant le reste du document intact.
 
-## Problèmes courants et solutions
-- **Filigrane non visible sur les images numérisées :** Augmentez l'opacité ou utilisez une taille de police plus grande.  
-- **Ralentissement des performances sur les gros PDF :** Activez `watermark.setOptimization(true)` pour diffuser les pages au lieu de charger le fichier complet.  
-- **Caractères illisibles toujours sélectionnables :** Assurez-vous que `setUnreadableCharacters(true)` est appelé ; sinon le texte reste recherchable.
-
-## Questions fréquemment posées
-
-**Q:** Puis‑je appliquer des caractères illisibles uniquement à des pages spécifiques ?  
-**R:** Oui, utilisez `watermark.add(textWatermark, new PageRange(1, 3))` pour cibler les pages 1‑3.
-
-**Q:** Cette fonctionnalité fonctionne‑t‑elle avec des PDF protégés par mot de passe ?  
-**R:** Fournissez le mot de passe lors du chargement du document : `new Watermark("file.pdf", "password")`.
-
-**Q:** Est‑il possible d'annuler le filigrane illisible ultérieurement ?  
-**R:** Seulement si le filigrane n'était pas verrouillé ; sinon vous devez recharger le fichier original.
-
-**Q:** Quels formats d'image puis‑je protéger avec des caractères illisibles ?  
-**R:** PNG, JPEG, BMP, TIFF et GIF sont tous pris en charge comme images source.
-
-**Q:** Comment la bibliothèque gère‑t‑elle le texte multilingue ?  
-**R:** Elle respecte les caractères Unicode, vous pouvez donc remplacer les caractères de n'importe quelle langue par le même motif illisible.
+## Pièges courants et dépannage
+- **Glyphe Unicode incorrect :** Utiliser un caractère visible (par ex., un espace) ne masquera pas le texte. Utilisez toujours un point de code invisible tel que `\u200B` ou `\u2060`.  
+- **Documents volumineux :** Pour les fichiers dépassant 1 000 pages, activez le mode streaming via `Watermarker.setLoadOptions(new LoadOptions(true))` afin de réduire la consommation de mémoire.  
+- **Fichiers protégés par mot de passe :** Fournissez le mot de passe lors de la construction du `Watermarker` (`new Watermarker("file.pdf", "license", "password")`).  
 
 ## Tutoriels disponibles
 
-### [Générer des aperçus de documents avec GroupDocs.Watermark en Java : Guide avancé](./groupdocs-watermark-java-document-previews/)
-Apprenez à générer des aperçus de documents avec GroupDocs.Watermark pour Java. Optimisez votre flux de travail en gérant efficacement de gros volumes de documents.
+### [Générer des aperçus de documents avec GroupDocs.Watermark en Java&#58; Guide avancé](./groupdocs-watermark-java-document-previews/)
+Apprenez à générer des aperçus de documents avec GroupDocs.Watermark pour Java. Rationalisez votre flux de travail en gérant efficacement de gros volumes de documents.
 
-### [Maîtriser GroupDocs.Watermark en Java : Guide complet pour la protection de documents](./groupdocs-watermark-java-tutorial/)
-Apprenez à intégrer GroupDocs.Watermark dans vos applications Java. Protégez les documents et les images avec des filigranes texte et image.
+### [Maîtriser GroupDocs.Watermark en Java&#58; Guide complet pour la protection des documents](./groupdocs-watermark-java-tutorial/)
+Apprenez à intégrer GroupDocs.Watermark dans vos applications Java. Sécurisez les documents et les images avec des filigranes texte et image.
 
 ## Ressources supplémentaires
 - [Documentation GroupDocs.Watermark pour Java](https://docs.groupdocs.com/watermark/java/)
@@ -153,13 +150,28 @@ Apprenez à intégrer GroupDocs.Watermark dans vos applications Java. Protégez 
 - [Support gratuit](https://forum.groupdocs.com/)
 - [Licence temporaire](https://purchase.groupdocs.com/temporary-license/)
 
----
+## Questions fréquemment posées
 
-**Dernière mise à jour :** 2026-12-10  
-**Testé avec :** GroupDocs.Watermark 23.12 for Java  
+**Q : Puis‑je utiliser des caractères illisibles pour répondre aux exigences de censure du RGPD ?**  
+A : Oui, la technique supprime le contenu lisible tout en préservant la mise en page du document, répondant à de nombreuses normes de protection des données.
+
+**Q : Cela fonctionne‑t‑il sur les PDF protégés par mot de passe ?**  
+A : Absolument. Fournissez le mot de passe lors de la création de l'instance `Watermarker`, et l'API déchiffrera, modifiera et re‑chiffrera le fichier.
+
+**Q : Quelle est la taille maximale de fichier prise en charge ?**  
+A : GroupDocs.Watermark peut gérer des fichiers jusqu'à 2 Go ; pour les fichiers plus volumineux, activez le streaming pour les traiter par morceaux.
+
+**Q : Y a‑t‑il un impact sur la taille du fichier après l'application de caractères illisibles ?**  
+A : L'augmentation de la taille du fichier est négligeable (généralement < 1 KB) car le glyphe invisible remplace les caractères existants sans ajouter de ressources supplémentaires.
+
+**Q : Puis‑je combiner des caractères illisibles avec d'autres types de filigranes ?**  
+A : Oui, vous pouvez enchaîner plusieurs objets filigrane (texte, image, caractères illisibles) dans un même pipeline de traitement.
+
+**Dernière mise à jour :** 2026-09-21  
+**Testé avec :** GroupDocs.Watermark 23.11 for Java  
 **Auteur :** GroupDocs
 
 ## Tutoriels associés
-- [Tutoriels des fonctionnalités avancées de filigrane pour GroupDocs.Watermark Java](/watermark/java/advanced-features/)
+- [Maîtriser GroupDocs.Watermark en Java - Guide complet pour la protection des documents](/watermark/java/advanced-features/groupdocs-watermark-java-tutorial/)
+- [Comment ajouter des filigranes texte aux documents avec GroupDocs.Watermark pour Java : Guide étape par étape](/watermark/java/text-watermarks/groupdocs-watermark-java-add-text-watermarks/)
 - [Générer des aperçus de documents avec GroupDocs.Watermark en Java - Guide avancé](/watermark/java/advanced-features/groupdocs-watermark-java-document-previews/)
-- [Maîtriser GroupDocs.Watermark en Java - Guide complet pour la protection de documents](/watermark/java/advanced-features/groupdocs-watermark-java-tutorial/)

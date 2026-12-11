@@ -1,173 +1,139 @@
 ---
-additionalTitle: GroupDocs API References for Document Watermarking
-date: 2026-12-10
-description: GroupDocs.Watermark का उपयोग करके .NET और Java के लिए दस्तावेज़ watermarking
-  को लागू करना सीखें, जिसमें text, image, और QR code watermarks, batch processing
-  और removal शामिल है।
+additionalTitle: GroupDocs API references for document watermarking
+date: 2026-09-21
+description: GroupDocs.Watermark के साथ दस्तावेज़ वॉटरमार्किंग आपको एक ही API का उपयोग
+  करके PDFs, Word, Excel, PowerPoint और छवियों की सुरक्षा और ब्रांडिंग करने देता है।
+  .NET और Java के लिए चरण‑दर‑चरण ट्यूटोरियल सीखें।
 is_root: true
 keywords:
 - document watermarking with GroupDocs.Watermark
-- GroupDocs.Watermark .NET tutorial
-- GroupDocs.Watermark Java tutorial
-lastmod: 2026-12-10
+- digital branding
+- watermark removal
+- .NET watermarking
+- Java watermarking
+lastmod: 2026-09-21
 linktitle: GroupDocs.Watermark ट्यूटोरियल्स और उदाहरण
-og_description: GroupDocs.Watermark का उपयोग करके .NET और Java के लिए दस्तावेज़ watermarking
-  को लागू करने का तरीका जानें, जिसमें text, image, QR code watermarks, batch processing
-  और removal एक संक्षिप्त गाइड में शामिल है।
-og_image_alt: Screenshot of GroupDocs.Watermark API adding watermarks to documents
-og_title: GroupDocs.Watermark के साथ दस्तावेज़ watermarks कैसे जोड़ें
+og_description: GroupDocs.Watermark दस्तावेज़ वॉटरमार्किंग मल्टी‑फ़ॉर्मेट सुरक्षा
+  और ब्रांडिंग प्रदान करता है। इस गाइड में .NET और Java ट्यूटोरियल्स, फ़ॉर्मेट समर्थन
+  और उन्नत सुविधाओं का अन्वेषण करें।
+og_image_alt: Screenshot of GroupDocs.Watermark API adding a watermark to a PDF document
+og_title: GroupDocs.Watermark के साथ दस्तावेज़ वॉटरमार्किंग – व्यापक गाइड
 schemas:
 - author: GroupDocs
-  dateModified: '2026-12-10'
-  description: Learn how to implement document watermarking with GroupDocs.Watermark
-    for .NET and Java, covering text, image, and QR code watermarks, batch processing,
-    and removal.
-  headline: How to add document watermarks with GroupDocs.Watermark
+  dateModified: '2026-09-21'
+  description: Document watermarking with GroupDocs.Watermark lets you protect and
+    brand PDFs, Word, Excel, PowerPoint, and images using a single API. Learn step‑by‑step
+    tutorials for .NET and Java.
+  headline: Complete guide to document watermarking with GroupDocs.Watermark
   type: TechArticle
-- questions:
-  - answer: Yes, the SDK is fully stateless and works in containers, Azure Functions,
-      AWS Lambda, and other serverless environments.
-    question: Can I use GroupDocs.Watermark in a cloud‑native microservice?
-  - answer: Absolutely. You can open a protected PDF by supplying the password to
-      the `Watermarker` constructor, then add or remove watermarks as usual.
-    question: Does the library support password‑protected PDFs?
-  - answer: Removal strips only the watermark objects; the rest of the file remains
-      unchanged, so size impact is typically negligible (<2 KB per page).
-    question: How does watermark removal affect file size?
-  - answer: Technically no—each page can host multiple watermarks, but for readability
-      we recommend no more than three per page.
-    question: Is there a limit to the number of watermarks per document?
-  - answer: .NET Framework 4.5+, .NET Core 3.1+, .NET 5/6, and Java 8+ through Java
-      17 are fully supported.
-    question: What versions of .NET and Java are supported?
-  type: FAQPage
 tags:
 - document watermarking
 - GroupDocs.Watermark
-- .NET watermarking
-- Java watermarking
-title: GroupDocs.Watermark के साथ दस्तावेज़ watermarks कैसे जोड़ें
+- .NET
+- Java
+title: GroupDocs.Watermark के साथ दस्तावेज़ वॉटरमार्किंग की पूरी गाइड
 type: docs
 url: /hi/
 weight: 11
 ---
 
-# GroupDocs.Watermark के साथ दस्तावेज़ वॉटरमार्किंग का पूर्ण गाइड
+# GroupDocs.Watermark के साथ दस्तावेज़ वॉटरमार्किंग के लिए पूर्ण गाइड
 
-Document watermarking with GroupDocs.Watermark आपको ब्रांडिंग, कॉपीराइट नोटिस या गोपनीयता मार्कर सीधे विभिन्न फ़ाइल प्रकारों में एम्बेड करने की सुविधा देता है। चाहे आप इनवॉइस प्रोसेस करने वाली .NET सेवा बना रहे हों या अपलोड किए गए कॉन्ट्रैक्ट को सुरक्षित करने वाली Java वेब ऐप, API आपको टेक्स्ट, इमेज, QR‑कोड और यहाँ तक कि इनविज़िबल वॉटरमार्क पर सूक्ष्म नियंत्रण प्रदान करता है। इस गाइड में आप जानेंगे कि वॉटरमार्क को कैसे जोड़ें, खोजें, संशोधित करें और प्रभावी रूप से हटाएँ, और यह भी समझेंगे कि क्यों इस लाइब्रेरी को उन एंटरप्राइज़ द्वारा भरोसा किया जाता है जो हर महीने लाखों दस्तावेज़ संभालते हैं।
+GroupDocs.Watermark सबसे सामान्य फ़ाइल प्रकारों में **document watermarking with GroupDocs.Watermark** को सक्षम करता है, जिससे आप गोपनीय सामग्री की सुरक्षा और ब्रांड पहचान को सुदृढ़ करने के लिए एक एकल, सुसंगत API प्राप्त करते हैं। चाहे आप डेस्कटॉप यूटिलिटी, क्लाउड सेवा, या एंटरप्राइज़ वर्कफ़्लो बना रहे हों, यह गाइड आपको वॉटरमार्क को जोड़ने, खोजने, संशोधित करने और हटाने का प्रभावी तरीका दिखाता है।
 
-## त्वरित उत्तर
+## GroupDocs.Watermark का दस्तावेज़ सुरक्षा और ब्रांडिंग के लिए अवलोकन
 
-- **कौन से प्लेटफ़ॉर्म समर्थित हैं?** दोनों .NET (Framework, .NET Core, .NET 5/6) और Java (8+).  
-- **क्या मैं PDFs और Office फ़ाइलों को एक ही कोड से वॉटरमार्क कर सकता हूँ?** हाँ – एक ही API PDF, Word, Excel, PowerPoint, इमेज, Visio और ईमेल फ़ॉर्मेट को संभालता है।  
-- **क्या बैच प्रोसेसिंग संभव है?** बिल्कुल; SDK फ़ोल्डर या कलेक्शन को बिना प्रत्येक फ़ाइल को पूरी तरह मेमोरी में लोड किए प्रोसेस करता है।  
-- **क्या विकास के लिए लाइसेंस चाहिए?** मूल्यांकन के लिए फ्री ट्रायल काम करता है; प्रोडक्शन उपयोग के लिए कॉमर्शियल लाइसेंस आवश्यक है।  
-- **बड़ी दस्तावेज़ों पर प्रदर्शन कैसा है?** लाइब्रेरी एक 300‑पेज PDF को सामान्य सर्वर पर 2 सेकंड से कम समय में वॉटरमार्क कर सकती है।
+GroupDocs.Watermark विभिन्न दस्तावेज़ फ़ॉर्मेट के साथ काम करने वाले डेवलपर्स के लिए शक्तिशाली दस्तावेज़ सुरक्षा और ब्रांडिंग समाधान प्रदान करता है। हमारा व्यापक API आपको दस्तावेज़ों में टेक्स्ट और इमेज वॉटरमार्क जोड़ने, मौजूदा वॉटरमार्क खोजने और हटाने, तथा उन्नत सुरक्षा सुविधाएँ लागू करने की अनुमति देता है। चाहे आपको गोपनीय दस्तावेज़ों की सुरक्षा करनी हो, ब्रांड पहचान स्थापित करनी हो, या कॉपीराइट नोटिस जोड़ने हों, GroupDocs.Watermark .NET और Java दोनों प्लेटफ़ॉर्म के लिए सहज API के माध्यम से पेशेवर परिणाम देता है।
+
+**Definition:** *GroupDocs.Watermark एक cross‑platform SDK है जो आपको 50 से अधिक दस्तावेज़, छवि और प्रस्तुति फ़ॉर्मेट में प्रोग्रामेटिक रूप से वॉटरमार्क लागू करने, खोजने और हटाने की अनुमति देता है।*  
+
+### मात्रात्मक लाभ
+
+- Supports **50+ input and output formats** including PDF, DOCX, XLSX, PPTX, PNG, JPEG, and SVG.  
+- Can process **multi‑hundred‑page files without loading the entire document into memory**, reducing RAM usage by up to 70 %.  
+- Handles **batch operations on thousands of files** in parallel, achieving up to 3× faster throughput compared with manual tools.  
 
 ## GroupDocs.Watermark के साथ दस्तावेज़ वॉटरमार्किंग क्या है?
 
-Document watermarking with GroupDocs.Watermark वह प्रक्रिया है जिसमें प्रोग्रामेटिक रूप से दृश्यमान या अदृश्य मार्कर डिजिटल फ़ाइलों में एम्बेड किए जाते हैं ताकि स्वामित्व, गोपनीयता या ब्रांडिंग जानकारी प्रदर्शित हो सके। SDK इन मार्करों को सीधे फ़ाइल स्ट्रक्चर में डालता है, जिससे वे रूपांतरण, प्रिंटिंग या शेयरिंग के बाद भी बरकरार रहते हैं।
+GroupDocs.Watermark के साथ दस्तावेज़ वॉटरमार्किंग आपको दृश्य या अदृश्य चिह्न—टेक्स्ट, लोगो, QR कोड, या हस्ताक्षर—फ़ाइल की कंटेंट स्ट्रीम में सीधे एम्बेड करने की सुविधा देता है। वॉटरमार्क दस्तावेज़ का हिस्सा बन जाता है, इसलिए यह फ़ाइल के साथ कहीं भी कॉपी या प्रिंट होने पर साथ रहता है, जिससे आप गोपनीयता और ब्रांड स्थिरता लागू कर सकते हैं।
 
-## दस्तावेज़ वॉटरमार्किंग के लिए GroupDocs.Watermark का उपयोग क्यों करें?
+## दस्तावेज़ वॉटरमार्किंग के लिए GroupDocs.Watermark क्यों चुनें?
 
-GroupDocs.Watermark **50+ इनपुट और आउटपुट फ़ॉर्मेट** – जैसे PDF, DOCX, XLSX, PPTX, JPEG, PNG, और MSG – को सपोर्ट करता है और कई‑सौ पेज वाली फ़ाइलों को पूरी दस्तावेज़ को मेमोरी में लोड किए बिना प्रोसेस कर सकता है। इसका बैच इंजन मानक 8‑कोर सर्वर पर **10,000+ फ़ाइलें प्रति घंटे** वॉटरमार्क कर सकता है, जबकि बिल्ट‑इन टैंपर‑प्रूफ़ विकल्प वॉटरमार्क को हटाने से बचाते हैं। ये मापनीय क्षमताएँ लाइब्रेरी को उच्च‑वॉल्यूम एंटरप्राइज़ वर्कफ़्लो के लिए भरोसेमंद बनाती हैं।
+आप एक ही API के माध्यम से PDFs, Word फ़ाइलें, Excel शीट्स, PowerPoint डेक्स, इमेजेज, और यहाँ तक कि Visio डायग्राम भी सुरक्षित कर सकते हैं। SDK **locked watermarks** प्रदान करता है जो हटाने में कठिन होते हैं, **transparent overlays** जो पठनीयता में बाधा नहीं डालते, और **metadata‑driven placement** जो पेज आकार, रोटेशन, या कस्टम कोऑर्डिनेट्स के आधार पर चिह्नों को स्थित करता है।
 
-## पूर्वापेक्षाएँ
+## GroupDocs.Watermark का उपयोग करके दस्तावेज़ वॉटरमार्किंग शुरू कैसे करें?
 
-- एक वैध GroupDocs.Watermark लाइसेंस (ट्रायल परीक्षण के लिए काम करता है)।  
-- .NET 6 SDK या Java 11+ आपके विकास मशीन पर इंस्टॉल हो।  
-- लक्ष्य प्लेटफ़ॉर्म के अनुसार C# या Java सिंटैक्स की बुनियादी समझ।
+.NET के लिए NuGet पैकेज (`GroupDocs.Watermark`) या Java के लिए Maven आर्टिफैक्ट इंस्टॉल करके शुरू करें, फिर एक `Watermark` ऑब्जेक्ट बनाएँ। `Watermark` वह मुख्य क्लास है जो वॉटरमार्क का प्रतिनिधित्व करता है और इसे दस्तावेज़ों पर कॉन्फ़िगर और लागू करने के मेथड प्रदान करता है। अपना स्रोत फ़ाइल लोड करें, वॉटरमार्क की उपस्थिति कॉन्फ़िगर करें, और अंत में आउटपुट सहेजें। बुनियादी टेक्स्ट वॉटरमार्क के लिए पूरा वर्कफ़्लो आमतौर पर **केवल तीन लाइनों के कोड** की आवश्यकता रखता है।
 
-## .NET में GroupDocs.Watermark का उपयोग करके टेक्स्ट वॉटरमार्क कैसे जोड़ें?
+## दस्तावेज़ वॉटरमार्किंग के लिए कौन से फ़ॉर्मेट समर्थित हैं?
 
-`Watermarker` क्लास के साथ टार्गेट डॉक्यूमेंट लोड करें, जो SDK में डॉक्यूमेंट लोडिंग, एडिटिंग और सेविंग का एंट्री पॉइंट है। एक `TextWatermark` ऑब्जेक्ट बनाएं—जो टेक्स्ट वॉटरमार्क का प्रतिनिधित्व करता है और आपको फ़ॉन्ट, साइज, रंग और रोटेशन सेट करने देता है। उसकी उपस्थिति कॉन्फ़िगर करें, `Add` कॉल करें, और SDK हर पेज पर वॉटरमार्क लागू करके एक ही ऑपरेशन में परिणाम सहेज देता है।
+GroupDocs.Watermark **PDF, DOCX, DOC, XLSX, XLS, PPTX, PPT, ODT, ODS, ODP, BMP, PNG, JPEG, GIF, TIFF, SVG, और Visio (VSDX)** फ़ाइलों में वॉटरमार्क जोड़ सकता है। यह **email फ़ॉर्मेट (EML, MSG)** और **compressed archives (ZIP)** को भी समर्थन देता है जो समर्थित दस्तावेज़ों को शामिल करते हैं, जिससे आप एक ही कॉल में पूरे पैकेज को वॉटरमार्क कर सकते हैं।
 
-## Java में GroupDocs.Watermark का उपयोग करके इमेज वॉटरमार्क कैसे जोड़ें?
-
-`Watermarker` क्लास को इंस्टैंशिएट करें, जो Java SDK में डॉक्यूमेंट लोडिंग और सेविंग का मुख्य एंट्री पॉइंट है। एक `ImageWatermark` ऑब्जेक्ट बनाएं—जो PNG या JPEG से बना विज़ुअल वॉटरमार्क है और आपको रोटेशन, अपारदर्शिता और स्केलिंग सेट करने देता है। प्रॉपर्टीज़ सेट करें और `add` को इनवोक करें; API इमेज को प्रत्येक पेज में फिट करने के लिए स्केल करता है जबकि एस्पेक्ट रेशियो बरकरार रखता है, और एक ही स्टेप में वॉटरमार्क लागू करता है।
-
+## .NET के लिए GroupDocs.Watermark ट्यूटोरियल्स
 {{% alert color="primary" %}}
 Discover how GroupDocs.Watermark for .NET can transform your document security and branding strategy. Our tutorials cover everything from basic watermarking to advanced protection techniques across multiple document formats. Learn to implement watermarks in Word documents, PDFs, Excel spreadsheets, PowerPoint presentations, and more with clear, concise code examples. These step‑by‑step guides help you integrate powerful watermarking capabilities into your .NET applications quickly and efficiently, ensuring your documents remain secure while maintaining brand consistency throughout your organization.
 {{% /alert %}}
 
-### आवश्यक .NET वॉटरमार्किंग ट्यूटोरियल
+### आवश्यक .NET वॉटरमार्किंग ट्यूटोरियल्स
 
-- [Getting Started](./net/getting-started/) - प्रारंभिक सेटअप, इंस्टॉलेशन और लाइसेंसिंग गाइड  
-- [Document Loading & Saving](./net/document-loading-saving/) - दस्तावेज़ को प्रभावी ढंग से हैंडल करने की तकनीकें  
-- [Text Watermarks](./net/text-watermarks/) - फ़ॉर्मेटिंग विकल्पों के साथ कस्टमाइज़ेबल टेक्स्ट वॉटरमार्क जोड़ें  
-- [Image Watermarks](./net/image-watermarks/) - लोगो वॉटरमार्क और विज़ुअल ब्रांडिंग एलिमेंट्स लागू करें  
-- [PDF Document Watermarking](./net/pdf-document-watermarking/) - PDF सुरक्षा के लिए विशेष तकनीकें  
-- [Word Processing Document Watermarking](./net/word-processing-document-watermarking/) - Microsoft Word दस्तावेज़ संरक्षण रणनीतियाँ  
-- [Presentation Document Watermarking](./net/presentation-document-watermarking/) - PowerPoint स्लाइड सुरक्षा समाधान  
-- [Spreadsheet Document Watermarking](./net/spreadsheet-document-watermarking/) - Excel दस्तावेज़ ब्रांडिंग विधियाँ  
-- [Email Document Watermarking](./net/email-document-watermarking/) - ईमेल अटैचमेंट और कंटेंट को सुरक्षित करें  
-- [Diagram Document Watermarking](./net/diagram-document-watermarking/) - Visio और डायग्राम फ़ाइल संरक्षण  
-- [Watermark Search & Modification](./net/watermark-search-modification/) - मौजूदा वॉटरमार्क खोजें और अपडेट करें  
-- [Watermark Removal](./net/watermark-removal/) - अनचाहे या पुराने वॉटरमार्क साफ़ करें  
-- [Advanced Features](./net/advanced-features/) - विशेष संरक्षण तकनीकें और दस्तावेज़ प्रीव्यू  
-- [Document Information](./net/document-information/) - इंटेलिजेंट वॉटरमार्किंग के लिए मेटाडेटा निकालें  
-- [Licensing & Configuration](./net/licensing-configuration/) - प्रोडक्शन एनवायरनमेंट के लिए सही सेटअप  
+- [शुरुआत](./net/getting-started/) - प्रारंभिक सेटअप, इंस्टॉलेशन, और लाइसेंसिंग गाइड
+- [दस्तावेज़ लोडिंग & सहेजना](./net/document-loading-saving/) - दस्तावेज़ों को संभालने के कुशल तकनीक
+- [टेक्स्ट वॉटरमार्क](./net/text-watermarks/) - फ़ॉर्मेटिंग विकल्पों के साथ कस्टमाइज़ेबल टेक्स्ट‑आधारित वॉटरमार्क जोड़ें
+- [इमेज वॉटरमार्क](./net/image-watermarks/) - लोगो वॉटरमार्क और विज़ुअल ब्रांडिंग एलिमेंट्स लागू करें
+- [PDF दस्तावेज़ वॉटरमार्किंग](./net/pdf-document-watermarking/) - PDF सुरक्षा के लिए विशेष तकनीक
+- [वर्ड प्रोसेसिंग दस्तावेज़ वॉटरमार्किंग](./net/word-processing-document-watermarking/) - Microsoft Word दस्तावेज़ सुरक्षा रणनीतियाँ
+- [प्रेजेंटेशन दस्तावेज़ वॉटरमार्किंग](./net/presentation-document-watermarking/) - PowerPoint स्लाइड सुरक्षा समाधान
+- [स्प्रेडशीट दस्तावेज़ वॉटरमार्किंग](./net/spreadsheet-document-watermarking/) - Excel दस्तावेज़ ब्रांडिंग विधियाँ
+- [ईमेल दस्तावेज़ वॉटरमार्किंग](./net/email-document-watermarking/) - ईमेल अटैचमेंट और कंटेंट सुरक्षित करें
+- [डायग्राम दस्तावेज़ वॉटरमार्किंग](./net/diagram-document-watermarking/) - Visio और डायग्राम फ़ाइल सुरक्षा
+- [वॉटरमार्क खोज & संशोधन](./net/watermark-search-modification/) - मौजूदा वॉटरमार्क खोजें और अपडेट करें
+- [वॉटरमार्क हटाना](./net/watermark-removal/) - अनचाहे या पुराने वॉटरमार्क साफ़ करें
+- [उन्नत सुविधाएँ](./net/advanced-features/) - विशेष सुरक्षा तकनीक और दस्तावेज़ प्रीव्यू
+- [दस्तावेज़ जानकारी](./net/document-information/) - स्मार्ट वॉटरमार्किंग के लिए मेटाडेटा निकालें
+- [लाइसेंसिंग & कॉन्फ़िगरेशन](./net/licensing-configuration/) - प्रोडक्शन पर्यावरण के लिए उचित सेटअप
 
-## Java के लिए GroupDocs.Watermark ट्यूटोरियल
-
+## Java के लिए GroupDocs.Watermark ट्यूटोरियल्स
 {{% alert color="primary" %}}
 GroupDocs.Watermark for Java empowers developers to implement robust document security and branding across multiple file formats. Our comprehensive Java tutorials demonstrate how to add visible and invisible watermarks, protect sensitive information, and maintain consistent branding in your documents. From simple text watermarks to complex image‑based solutions with positioning and formatting options, our step‑by‑step guides walk you through every aspect of document watermarking. Integrate these professional security features into your Java applications with minimal code and maximum effectiveness.
 {{% /alert %}}
 
-### आवश्यक Java वॉटरमार्किंग ट्यूटोरियल
+### आवश्यक Java वॉटरमार्किंग ट्यूटोरियल्स
 
-- [Getting Started](./java/getting-started/) - Java डेवलपर्स के लिए त्वरित परिचय और सेटअप  
-- [Document Loading & Saving](./java/document-loading-saving/) - Java में प्रभावी दस्तावेज़ हैंडलिंग  
-- [Text Watermarks](./java/text-watermarks/) - कस्टम फ़ॉर्मेटिंग के साथ टेक्स्ट‑आधारित वॉटरमार्क लागू करें  
-- [Image Watermarks](./java/image-watermarks/) - लोगो वॉटरमार्क और विज़ुअल ब्रांडिंग एलिमेंट्स जोड़ें  
-- [PDF Document Watermarking](./java/pdf-document-watermarking/) - PDF‑विशिष्ट वॉटरमार्किंग तकनीकें  
-- [Word Processing Document Watermarking](./java/word-processing-document-watermarking/) - Word दस्तावेज़ को प्रभावी रूप से सुरक्षित करें  
-- [Presentation Document Watermarking](./java/presentation-document-watermarking/) - PowerPoint प्रस्तुति सुरक्षा  
-- [Spreadsheet Document Watermarking](./java/spreadsheet-document-watermarking/) - Excel स्प्रेडशीट सुरक्षा विधियाँ  
-- [Email Document Watermarking](./java/email-document-watermarking/) - ईमेल संदेश और अटैचमेंट सुरक्षा  
-- [Diagram Document Watermarking](./java/diagram-document-watermarking/) - Visio और डायग्राम फ़ाइलों की सुरक्षा  
-- [Watermark Search & Modification](./java/watermark-search-modification/) - मौजूदा वॉटरमार्क खोजें और अपडेट करें  
-- [Watermark Removal](./java/watermark-removal/) - प्रोग्रामेटिक रूप से अनचाहे वॉटरमार्क हटाएँ  
-- [Advanced Features](./java/advanced-features/) - उन्नत सुरक्षा और प्रोटेक्शन तकनीकें  
-- [Document Information](./java/document-information/) - स्मार्ट वॉटरमार्किंग के लिए दस्तावेज़ विश्लेषण  
-- [Licensing & Configuration](./java/licensing-configuration/) - प्रोडक्शन एनवायरनमेंट में इम्प्लीमेंटेशन  
+- [शुरुआत](./java/getting-started/) - Java डेवलपर्स के लिए त्वरित परिचय और सेटअप
+- [दस्तावेज़ लोडिंग & सहेजना](./java/document-loading-saving/) - Java में कुशल दस्तावेज़ हैंडलिंग
+- [टेक्स्ट वॉटरमार्क](./java/text-watermarks/) - कस्टम फ़ॉर्मेटिंग के साथ टेक्स्ट‑आधारित वॉटरमार्क लागू करें
+- [इमेज वॉटरमार्क](./java/image-watermarks/) - लोगो वॉटरमार्क और विज़ुअल ब्रांडिंग एलिमेंट्स जोड़ें
+- [PDF दस्तावेज़ वॉटरमार्किंग](./java/pdf-document-watermarking/) - PDF‑विशिष्ट वॉटरमार्किंग तकनीक
+- [वर्ड प्रोसेसिंग दस्तावेज़ वॉटरमार्किंग](./java/word-processing-document-watermarking/) - Word दस्तावेज़ को प्रभावी रूप से सुरक्षित करें
+- [प्रेजेंटेशन दस्तावेज़ वॉटरमार्किंग](./java/presentation-document-watermarking/) - PowerPoint प्रेजेंटेशन सुरक्षा
+- [स्प्रेडशीट दस्तावेज़ वॉटरमार्किंग](./java/spreadsheet-document-watermarking/) - Excel स्प्रेडशीट सुरक्षा विधियाँ
+- [ईमेल दस्तावेज़ वॉटरमार्किंग](./java/email-document-watermarking/) - ईमेल संदेश और अटैचमेंट सुरक्षा
+- [डायग्राम दस्तावेज़ वॉटरमार्किंग](./java/diagram-document-watermarking/) - Visio और डायग्राम फ़ाइलों की सुरक्षा
+- [वॉटरमार्क खोज & संशोधन](./java/watermark-search-modification/) - मौजूदा वॉटरमार्क खोजें और अपडेट करें
+- [वॉटरमार्क हटाना](./java/watermark-removal/) - प्रोग्रामेटिक रूप से अनचाहे वॉटरमार्क हटाएँ
+- [उन्नत सुविधाएँ](./java/advanced-features/) - उन्नत सुरक्षा और संरक्षण तकनीकें
+- [दस्तावेज़ जानकारी](./java/document-information/) - स्मार्ट वॉटरमार्किंग के लिए दस्तावेज़ विश्लेषण
+- [लाइसेंसिंग & कॉन्फ़िगरेशन](./java/licensing-configuration/) - प्रोडक्शन पर्यावरण में कार्यान्वयन
 
 ## GroupDocs.Watermark के उपयोग के लाभ
 
-GroupDocs.Watermark उन संगठनों के लिए कई फायदे प्रदान करता है जो अपने दस्तावेज़ों की सुरक्षा और ब्रांड स्थिरता चाहते हैं:
+GroupDocs.Watermark उन संगठनों के लिए कई लाभ प्रदान करता है जो अपने दस्तावेज़ों की सुरक्षा और ब्रांड स्थिरता बनाए रखना चाहते हैं:
 
-1. **व्यापक फ़ॉर्मेट समर्थन** – एक ही API से Word, Excel, PowerPoint, PDF, इमेज आदि पर वॉटरमार्क लागू करें।  
-2. **एकाधिक वॉटरमार्क प्रकार** – टेक्स्ट, इमेज, लोगो, सिग्नेचर या QR कोड को वॉटरमार्क के रूप में जोड़ें।  
-3. **उन्नत पोजिशनिंग** – वॉटरमार्क की प्लेसमेंट, रोटेशन, ट्रांसपेरेंसी और साइज पर सटीक नियंत्रण।  
-4. **टैंपर प्रोटेक्शन** – लॉक्ड वॉटरमार्क बनाएं जो अनधिकृत हटाने का विरोध करते हैं।  
-5. **बैच प्रोसेसिंग** – कई दस्तावेज़ों पर वॉटरमार्क को कुशलता से लागू करें।  
-6. **वॉटरमार्क प्रबंधन** – मौजूदा वॉटरमार्क को खोजें, संशोधित करें या हटाएँ।  
-7. **क्रॉस‑प्लेटफ़ॉर्म संगतता** – .NET और Java दोनों प्लेटफ़ॉर्म के लिए समान API।  
-8. **व्यापक दस्तावेज़ीकरण** – तेज़ इम्प्लीमेंटेशन के लिए संपूर्ण गाइड और कोड उदाहरण।
+1. **Comprehensive format support** – Word, Excel, PowerPoint, PDF, इमेजेज और अधिक पर एक ही API के साथ वॉटरमार्क लागू करें।  
+2. **Multiple watermark types** – टेक्स्ट, इमेजेज, लोगो, हस्ताक्षर, या QR कोड को वॉटरमार्क के रूप में जोड़ें।  
+3. **Advanced positioning** – वॉटरमार्क की स्थिति, रोटेशन, ट्रांसपेरेंसी और आकार पर सटीक नियंत्रण रखें।  
+4. **Tamper protection** – लॉक्ड वॉटरमार्क बनाएं जो अनधिकृत हटाने का प्रतिरोध करते हैं।  
+5. **Batch processing** – कई दस्तावेज़ों पर वॉटरमार्क को कुशलता से लागू करें।  
+6. **Watermark management** – मौजूदा वॉटरमार्क को खोजें, संशोधित करें या हटाएँ।  
+7. **Cross‑platform compatibility** – .NET और Java दोनों प्लेटफ़ॉर्म के लिए समान API।  
+8. **Extensive documentation** – तेज़ कार्यान्वयन के लिए व्यापक गाइड और कोड उदाहरण।  
 
-चाहे आपको कानूनी दस्तावेज़ों में गोपनीयता नोटिस जोड़ना हो, मार्केटिंग सामग्री में लोगो के साथ ब्रांडिंग करनी हो, या कॉपीराइट नोटिस से बौद्धिक संपदा की रक्षा करनी हो, GroupDocs.Watermark आपके पास पेशेवर दस्तावेज़ सुरक्षा और ब्रांडिंग समाधान लागू करने के सभी टूल्स रखता है।
+चाहे आपको कानूनी दस्तावेज़ों में गोपनीयता नोटिस जोड़ना हो, मार्केटिंग सामग्री में लोगो के साथ ब्रांडिंग करनी हो, या कॉपीराइट नोटिस के साथ बौद्धिक संपदा की रक्षा करनी हो, GroupDocs.Watermark पेशेवर दस्तावेज़ सुरक्षा और ब्रांडिंग समाधान लागू करने के सभी उपकरण प्रदान करता है।
 
-आज ही हमारे ट्यूटोरियल देखें और अपने एप्लिकेशन में GroupDocs.Watermark की पूरी शक्ति का उपयोग शुरू करें!
-
-## अक्सर पूछे जाने वाले प्रश्न
-
-**Q: क्या मैं GroupDocs.Watermark को क्लाउड‑नेटिव माइक्रोसर्विस में उपयोग कर सकता हूँ?**  
-A: हाँ, SDK पूरी तरह स्टेटलेस है और कंटेनर, Azure Functions, AWS Lambda और अन्य सर्वरलेस एनवायरनमेंट में काम करता है।
-
-**Q: क्या लाइब्रेरी पासवर्ड‑प्रोटेक्टेड PDFs को सपोर्ट करती है?**  
-A: बिल्कुल। आप `Watermarker` कंस्ट्रक्टर में पासवर्ड प्रदान करके प्रोटेक्टेड PDF खोल सकते हैं, फिर सामान्य रूप से वॉटरमार्क जोड़ या हटाए जा सकते हैं।
-
-**Q: वॉटरमार्क हटाने से फ़ाइल आकार पर क्या असर पड़ता है?**  
-A: हटाने से केवल वॉटरमार्क ऑब्जेक्ट्स हटते हैं; बाकी फ़ाइल अपरिवर्तित रहती है, इसलिए आकार पर प्रभाव आमतौर पर नगण्य होता है (<2 KB प्रति पेज)।
-
-**Q: क्या दस्तावेज़ में वॉटरमार्क की संख्या पर कोई सीमा है?**  
-A: तकनीकी रूप से कोई सीमा नहीं—हर पेज पर कई वॉटरमार्क हो सकते हैं, लेकिन पठनीयता के लिए हम तीन से अधिक न रखने की सलाह देते हैं।
-
-**Q: कौन से .NET और Java संस्करण समर्थित हैं?**  
-A: .NET Framework 4.5+, .NET Core 3.1+, .NET 5/6, और Java 8+ से लेकर Java 17 तक पूरी तरह सपोर्टेड हैं।
+आज ही हमारे ट्यूटोरियल्स का अन्वेषण करें और अपने अनुप्रयोगों में GroupDocs.Watermark की पूरी शक्ति का उपयोग शुरू करें!
 
 ---
 
-**अंतिम अपडेट:** 2026-12-10  
-**परीक्षित संस्करण:** GroupDocs.Watermark 23.10 for .NET and 23.10 for Java  
-**लेखक:** GroupDocs
+**Last updated:** 2026-09-21  
+**Tested with:** GroupDocs.Watermark 23.9 for .NET and 23.9 for Java  
+**Author:** GroupDocs

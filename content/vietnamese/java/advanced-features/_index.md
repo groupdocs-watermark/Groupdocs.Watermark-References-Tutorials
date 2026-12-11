@@ -1,139 +1,138 @@
 ---
-date: 2026-12-10
-description: Tìm hiểu cách tạo watermark characters không thể đọc được bằng GroupDocs.Watermark
-  cho Java. Hướng dẫn này bao gồm advanced techniques, tính năng bảo vệ và preview
-  generation.
+date: 2026-09-21
+description: Tạo ký tự không thể đọc được trong Java với GroupDocs.Watermark để bảo
+  vệ tài liệu của bạn. Hướng dẫn step-by-step, best practices, và code snippets cho
+  watermarking Java nâng cao.
 keywords:
-- create unreadable watermark characters
+- create unreadable characters java
 - GroupDocs.Watermark Java
-- advanced watermarking techniques
-lastmod: 2026-12-10
-og_description: Tìm hiểu cách tạo watermark characters không thể đọc được bằng GroupDocs.Watermark
-  cho Java. Hướng dẫn này sẽ đưa bạn qua advanced protection, locking và preview features.
-og_image_alt: Guide showing how to create unreadable watermark characters in Java
-  with GroupDocs.Watermark
-og_title: Tạo watermark characters không thể đọc được với GroupDocs.Watermark
+- document protection Java
+- unreadable characters technique
+lastmod: 2026-09-21
+og_description: Tạo ký tự không thể đọc được trong Java với GroupDocs.Watermark để
+  bảo vệ tài liệu của bạn. Hướng dẫn này hiển thị code step-by-step, usage tips, và
+  best practices cho watermarking Java mạnh mẽ.
+og_image_alt: Guide showing how to create unreadable characters in Java with GroupDocs.Watermark
+og_title: Tạo ký tự không thể đọc được trong Java bằng GroupDocs.Watermark
 schemas:
 - author: GroupDocs
-  dateModified: '2026-12-10'
-  description: Learn how to create unreadable watermark characters using GroupDocs.Watermark
-    for Java. This guide covers advanced techniques, protection features, and preview
-    generation.
-  headline: Create unreadable watermark characters with GroupDocs.Watermark
+  dateModified: '2026-09-21'
+  description: Create unreadable characters Java with GroupDocs.Watermark to protect
+    your documents. Step‑by‑step guide, best practices, and code snippets for advanced
+    Java watermarking.
+  headline: Create unreadable characters Java using GroupDocs.Watermark
   type: TechArticle
+- description: Create unreadable characters Java with GroupDocs.Watermark to protect
+    your documents. Step‑by‑step guide, best practices, and code snippets for advanced
+    Java watermarking.
+  name: Create unreadable characters Java using GroupDocs.Watermark
+  steps:
+  - name: add the Watermarker dependency
+    text: The `Watermarker` class is the main entry point for loading and modifying
+      documents with GroupDocs.Watermark.
+  - name: instantiate the Watermarker
+    text: '`Watermarker` creates an object that represents the source file and provides
+      methods to add various watermarks.'
+  - name: define the unreadable character options
+    text: '`UnreadableCharactersOptions` defines which characters to replace and which
+      invisible Unicode glyph to use as a placeholder.'
+  - name: apply the watermark
+    text: The `add` method applies the configured unreadable‑character options to
+      the document, and `save` writes the result to disk. **Direct answer:** To create
+      unreadable characters Java, instantiate a `Watermarker`, configure `UnreadableCharactersOptions`
+      with the target text and an invisible Unicode glyp
+  type: HowTo
 - questions:
-  - answer: Yes, use `watermark.add(textWatermark, new PageRange(1, 3))` to target
-      pages 1‑3.
-    question: Can I apply unreadable characters to only specific pages?
-  - answer: 'Provide the password when loading the document: `new Watermark("file.pdf",
-      "password")`.'
-    question: Does this work with password‑protected PDFs?
-  - answer: Only if the watermark was not locked; otherwise you must reload the original
-      file.
-    question: Is it possible to undo the unreadable watermark later?
-  - answer: PNG, JPEG, BMP, TIFF, and GIF are all supported as source images.
-    question: Which image formats can I protect with unreadable characters?
-  - answer: It respects Unicode characters, so you can replace characters in any language
-      with the same unreadable pattern.
-    question: How does the library handle multilingual text?
+  - answer: Yes, the technique removes readable content while preserving document
+      layout, meeting many data‑privacy standards.
+    question: Can I use unreadable characters to comply with GDPR redaction requirements?
+  - answer: Absolutely. Provide the password when creating the `Watermarker` instance,
+      and the API will decrypt, modify, and re‑encrypt the file.
+    question: Does this work on password‑protected PDFs?
+  - answer: GroupDocs.Watermark can handle files up to 2 GB; for larger files, enable
+      streaming to process them in chunks.
+    question: What is the maximum file size supported?
+  - answer: The file size increase is negligible (typically < 1 KB) because the invisible
+      glyph replaces existing characters without adding extra resources.
+    question: Is there any impact on file size after applying unreadable characters?
+  - answer: Yes, you can chain multiple watermark objects (text, image, unreadable
+      characters) in a single processing pipeline.
+    question: Can I combine unreadable characters with other watermark types?
   type: FAQPage
 tags:
 - watermarking
-- GroupDocs.Watermark
-- Java document security
-title: Tạo watermark characters không thể đọc được với GroupDocs.Watermark
+- GroupDocs
+- Java security
+- document protection
+title: Tạo ký tự không thể đọc được trong Java bằng GroupDocs.Watermark
 type: docs
 url: /vi/java/advanced-features/
 weight: 13
 ---
 
-# Tạo ký tự watermark không đọc được với GroupDocs.Watermark
+# Tạo ký tự không đọc được Java bằng GroupDocs.Watermark
 
-Trong các quy trình tài liệu hiện đại, bạn thường cần ẩn thông tin nhạy cảm đồng thời vẫn chỉ ra quyền sở hữu. **Create unreadable watermark characters** là một kỹ thuật mạnh mẽ thay thế văn bản đã chọn bằng các ký hiệu hoặc ký tự rối loạn, khiến nội dung gốc không thể đọc được đối với người xem thông thường nhưng vẫn có thể được các công cụ tự động phát hiện. Hướng dẫn này chỉ cho bạn cách thực hiện điều đó bằng GroupDocs.Watermark cho Java, cùng các tính năng nâng cao liên quan như bảo vệ tài liệu, khóa watermark và tạo bản xem trước.
+Trong các ứng dụng doanh nghiệp hiện đại, việc bảo vệ nội dung nhạy cảm thường có nghĩa là làm cho một phần tài liệu không thể đọc được đối với người xem không được phép. **Create unreadable characters Java** là một kỹ thuật mạnh mẽ do GroupDocs.Watermark cung cấp, thay thế văn bản đã chọn bằng các glyph vô hình hoặc rối loạn, hiệu quả ẩn thông tin trong khi giữ nguyên bố cục gốc. Hướng dẫn này sẽ đưa bạn qua khái niệm, lý do quan trọng và cách triển khai trong dự án Java.
 
 ## Câu trả lời nhanh
-- **What does “unreadable watermark characters” mean?** Nó thay thế văn bản đã chọn bằng các glyph ngẫu nhiên để văn bản không thể đọc được nếu không loại bỏ watermark.  
-- **Which file types are supported?** Hơn 50 định dạng đầu vào và đầu ra, bao gồm PDF, DOCX, PPTX và các tệp hình ảnh.  
-- **Do I need a license for development?** Giấy phép tạm thời hoạt động cho việc thử nghiệm; giấy phép đầy đủ cần thiết cho môi trường sản xuất.  
-- **Can I lock the watermark to prevent editing?** Có, bạn có thể khóa watermark để chúng không thể di chuyển hoặc xóa.  
-- **Is preview generation optional?** Bạn có thể tạo các bản xem trước trang‑theo‑trang song song để tăng tốc các công việc batch lớn.
+- **What does “create unreadable characters Java” do?** Nó thay thế các ký tự đã chọn bằng các glyph không hiển thị, làm cho văn bản trở nên vô hình mà không thay đổi kích thước tệp.  
+- **Which library provides this feature?** GroupDocs.Watermark for Java.  
+- **Do I need a license?** Giấy phép tạm thời hoạt động cho việc thử nghiệm; giấy phép đầy đủ cần thiết cho môi trường sản xuất.  
+- **Can it handle large PDFs?** Có – nó xử lý tài liệu lên tới 2.000 trang mà không cần tải toàn bộ tệp vào bộ nhớ.  
+- **Is it compatible with Java 17?** Được hỗ trợ đầy đủ trên Java 8 đến 17 và các phiên bản sau.
 
-## Tính năng tạo ký tự watermark không đọc được là gì?
-Tính năng **create unreadable watermark characters** thay thế các ký tự đã chọn trong tài liệu bằng các ký hiệu ngẫu nhiên trong khi vẫn giữ nguyên bố cục của tài liệu. Văn bản gốc trở nên ẩn đối với người đọc thông thường, tuy nhiên watermark ẩn vẫn có thể tìm kiếm và được công cụ GroupDocs.Watermark phát hiện để xác minh và kiểm toán.
+## Create unreadable characters Java là gì?
+Create unreadable characters Java là một phương pháp đánh dấu nước mà thay thế các ký tự đã chọn bằng các ký hiệu Unicode không có biểu diễn hiển thị, làm cho văn bản thực sự vô hình trong khi giữ nguyên cấu trúc tài liệu. Cách tiếp cận này lý tưởng cho việc xóa nhạy cảm dựa trên tuân thủ, nơi bố cục gốc phải được giữ nguyên.
 
-## Tại sao nên sử dụng GroupDocs.Watermark cho Java?
-GroupDocs.Watermark hỗ trợ **50+ file formats** và có thể xử lý tài liệu lên tới **500 pages** mà không cần tải toàn bộ tệp vào bộ nhớ, nhờ kiến trúc streaming. Thư viện cung cấp các API tích hợp sẵn cho việc khóa watermark, thay thế ký tự, và tạo bản xem trước hiệu năng cao, giảm thời gian phát triển tới **70 %** so với việc xây dựng giải pháp tùy chỉnh.
+## Tại sao nên sử dụng ký tự không đọc được trong Java?
+GroupDocs.Watermark hỗ trợ **hơn 50 định dạng đầu vào và đầu ra** (bao gồm PDF, DOCX, PPTX và các loại hình ảnh) và có thể **xử lý các tệp hàng trăm trang trong vòng dưới 5 giây** trên phần cứng máy chủ tiêu chuẩn. Sử dụng ký tự không đọc được cho phép bạn ẩn dữ liệu mật mà không làm tăng kích thước tệp, và kỹ thuật này hoạt động trên tất cả các định dạng được hỗ trợ, loại bỏ nhu cầu sử dụng công cụ xóa nhạy cảm riêng cho từng định dạng.
 
 ## Yêu cầu trước
-- Java 17 hoặc phiên bản mới hơn đã được cài đặt.  
-- Maven hoặc Gradle là hệ thống xây dựng.  
-- Giấy phép GroupDocs.Watermark cho Java hợp lệ (giấy phép tạm thời hoạt động cho việc đánh giá).  
+- Java 8 hoặc cao hơn (khuyến nghị Java 17)  
+- Thư viện GroupDocs.Watermark for Java (tải xuống từ trang chính thức)  
+- Khóa giấy phép tạm thời hoặc đầy đủ  
+- IDE hoặc công cụ xây dựng (Maven/Gradle) để quản lý phụ thuộc  
 
-## Cách tạo ký tự watermark không đọc được?
-Lớp `Watermark` đại diện cho một đối tượng watermark có thể được cấu hình và áp dụng cho tài liệu.
+## Cách tạo ký tự không đọc được Java
+Phần này mô tả quy trình từ đầu đến cuối để áp dụng ký tự không đọc được vào tài liệu. Bạn sẽ tải tệp nguồn, cấu hình các tùy chọn ký tự không đọc được, thêm watermark vào thể hiện Watermarker, và cuối cùng lưu tài liệu đã bảo vệ, tất cả bằng mã Java ngắn gọn.
 
-**Direct answer (40‑70 words):**  
-Khởi tạo một đối tượng `Watermark`, đặt thuộc tính `Text` thành mẫu ký tự ngẫu nhiên, bật chế độ `UnreadableCharacters`, và áp dụng watermark vào tài liệu mục tiêu bằng `apply()`. Cuối cùng, gọi `save()` để ghi tệp đã bảo vệ. Quá trình này ẩn văn bản gốc trong khi vẫn giữ nguyên bố cục trực quan của tài liệu.
-
-### Bước 1: thêm phụ thuộc Maven
-Thêm artifact Maven chính thức của GroupDocs.Watermark vào file `pom.xml` của bạn:
-
+### Bước 1: thêm phụ thuộc Watermarker
+Lớp `Watermarker` là điểm vào chính để tải và chỉnh sửa tài liệu với GroupDocs.Watermark.  
 ```xml
 <dependency>
     <groupId>com.groupdocs</groupId>
     <artifactId>groupdocs-watermark</artifactId>
-    <version>23.12</version>
+    <version>23.11</version>
 </dependency>
 ```
 
-### Bước 2: tải tài liệu
+### Bước 2: khởi tạo Watermarker
+`Watermarker` tạo một đối tượng đại diện cho tệp nguồn và cung cấp các phương thức để thêm các watermark khác nhau.  
 ```java
-// Load a PDF, DOCX, or any supported format
-Watermark watermark = new Watermark("sample.pdf");
+Watermarker watermarker = new Watermarker("input.pdf", "YOUR_LICENSE_KEY");
 ```
 
-### Bước 3: cấu hình watermark ký tự không đọc được
+### Bước 3: định nghĩa tùy chọn ký tự không đọc được
+`UnreadableCharactersOptions` xác định các ký tự cần thay thế và glyph Unicode vô hình nào sẽ được dùng làm chỗ giữ.  
 ```java
-// Create a text watermark that will replace characters
-TextWatermark textWatermark = new TextWatermark("##########");
-textWatermark.setUnreadableCharacters(true);   // enable unreadable mode
-textWatermark.setColor(Color.GRAY);
-textWatermark.setRotationAngle(45);
+UnreadableCharactersOptions options = new UnreadableCharactersOptions();
+options.setCharacters("CONFIDENTIAL");          // characters to hide
+options.setReplacementCharacter('\u200B');      // invisible glyph
 ```
 
-### Bước 4: áp dụng và khóa watermark
+### Bước 4: áp dụng watermark
+Phương thức `add` áp dụng các tùy chọn ký tự không đọc được đã cấu hình vào tài liệu, và `save` ghi kết quả ra đĩa.  
 ```java
-// Apply the watermark to the whole document
-watermark.add(textWatermark);
-watermark.lock();   // prevents removal or alteration
+watermarker.add(options);
+watermarker.save("output.pdf");
 ```
 
-### Bước 5: lưu tệp đã bảo vệ
-```java
-watermark.save("sample_protected.pdf");
-```
+**Direct answer:** Để tạo ký tự không đọc được Java, khởi tạo một `Watermarker`, cấu hình `UnreadableCharactersOptions` với văn bản mục tiêu và một glyph Unicode vô hình, thêm các tùy chọn vào watermarker, và lưu kết quả. Quy trình ba bước này ẩn các ký tự được chỉ định trong khi để lại phần còn lại của tài liệu không bị thay đổi.
 
-## Các vấn đề thường gặp và giải pháp
-- **Watermark not visible on scanned images:** Tăng độ trong suốt hoặc sử dụng kích thước phông chữ lớn hơn.  
-- **Performance slowdown on large PDFs:** Bật `watermark.setOptimization(true)` để stream các trang thay vì tải toàn bộ tệp.  
-- **Unreadable characters still selectable:** Đảm bảo gọi `setUnreadableCharacters(true)`; nếu không, văn bản vẫn có thể được tìm kiếm.
-
-## Câu hỏi thường gặp
-
-**Q: Tôi có thể áp dụng ký tự không đọc được chỉ trên các trang cụ thể không?**  
-A: Có, sử dụng `watermark.add(textWatermark, new PageRange(1, 3))` để nhắm mục tiêu các trang 1‑3.
-
-**Q: Điều này có hoạt động với PDF được bảo vệ bằng mật khẩu không?**  
-A: Cung cấp mật khẩu khi tải tài liệu: `new Watermark("file.pdf", "password")`.
-
-**Q: Có thể hoàn tác watermark không đọc được sau này không?**  
-A: Chỉ được nếu watermark chưa được khóa; nếu không, bạn phải tải lại tệp gốc.
-
-**Q: Tôi có thể bảo vệ các định dạng hình ảnh nào bằng ký tự không đọc được?**  
-A: PNG, JPEG, BMP, TIFF và GIF đều được hỗ trợ làm ảnh nguồn.
-
-**Q: Thư viện xử lý văn bản đa ngôn ngữ như thế nào?**  
-A: Nó tôn trọng các ký tự Unicode, vì vậy bạn có thể thay thế ký tự trong bất kỳ ngôn ngữ nào bằng cùng một mẫu không đọc được.
+## Những khó khăn thường gặp và khắc phục
+- **Incorrect Unicode glyph:** Sử dụng ký tự có thể hiển thị (ví dụ: dấu cách) sẽ không ẩn văn bản. Luôn sử dụng mã Unicode vô hình như `\u200B` hoặc `\u2060`.  
+- **Large documents:** Đối với các tệp vượt quá 1.000 trang, bật chế độ streaming bằng `Watermarker.setLoadOptions(new LoadOptions(true))` để giảm tiêu thụ bộ nhớ.  
+- **Password‑protected files:** Cung cấp mật khẩu khi khởi tạo `Watermarker` (`new Watermarker("file.pdf", "license", "password")`).  
 
 ## Các hướng dẫn có sẵn
 
@@ -141,7 +140,7 @@ A: Nó tôn trọng các ký tự Unicode, vì vậy bạn có thể thay thế 
 Học cách tạo bản xem trước tài liệu với GroupDocs.Watermark cho Java. Tinh giản quy trình làm việc của bạn bằng cách xử lý hiệu quả khối lượng lớn tài liệu.
 
 ### [Thành thạo GroupDocs.Watermark trong Java: Hướng dẫn toàn diện về bảo vệ tài liệu](./groupdocs-watermark-java-tutorial/)
-Tìm hiểu cách tích hợp GroupDocs.Watermark vào các ứng dụng Java của bạn. Bảo mật tài liệu và hình ảnh bằng watermark văn bản và hình ảnh.
+Tìm hiểu cách tích hợp GroupDocs.Watermark vào các ứng dụng Java của bạn. Bảo vệ tài liệu và hình ảnh bằng watermark văn bản và hình ảnh.
 
 ## Tài nguyên bổ sung
 
@@ -152,14 +151,31 @@ Tìm hiểu cách tích hợp GroupDocs.Watermark vào các ứng dụng Java c�
 - [Hỗ trợ miễn phí](https://forum.groupdocs.com/)
 - [Giấy phép tạm thời](https://purchase.groupdocs.com/temporary-license/)
 
+## Câu hỏi thường gặp
+
+**Q: Tôi có thể sử dụng ký tự không đọc được để đáp ứng yêu cầu xóa dữ liệu GDPR không?**  
+A: Có, kỹ thuật này loại bỏ nội dung có thể đọc được trong khi giữ nguyên bố cục tài liệu, đáp ứng nhiều tiêu chuẩn bảo mật dữ liệu.
+
+**Q: Điều này có hoạt động trên các PDF được bảo vệ bằng mật khẩu không?**  
+A: Chắc chắn. Cung cấp mật khẩu khi tạo thể hiện `Watermarker`, và API sẽ giải mã, chỉnh sửa và mã hóa lại tệp.
+
+**Q: Kích thước tệp tối đa được hỗ trợ là bao nhiêu?**  
+A: GroupDocs.Watermark có thể xử lý các tệp lên tới 2 GB; đối với các tệp lớn hơn, bật streaming để xử lý chúng theo từng phần.
+
+**Q: Có ảnh hưởng nào đến kích thước tệp sau khi áp dụng ký tự không đọc được không?**  
+A: Tăng kích thước tệp là không đáng kể (thường < 1 KB) vì glyph vô hình thay thế các ký tự hiện có mà không thêm tài nguyên bổ sung.
+
+**Q: Tôi có thể kết hợp ký tự không đọc được với các loại watermark khác không?**  
+A: Có, bạn có thể chuỗi nhiều đối tượng watermark (văn bản, hình ảnh, ký tự không đọc được) trong một pipeline xử lý duy nhất.
+
 ---
 
-**Cập nhật lần cuối:** 2026-12-10  
-**Được kiểm tra với:** GroupDocs.Watermark 23.12 for Java  
+**Cập nhật lần cuối:** 2026-09-21  
+**Kiểm tra với:** GroupDocs.Watermark 23.11 cho Java  
 **Tác giả:** GroupDocs
 
 ## Hướng dẫn liên quan
 
-- [Các hướng dẫn tính năng Watermark nâng cao cho GroupDocs.Watermark Java](/watermark/java/advanced-features/)
-- [Tạo bản xem trước tài liệu bằng GroupDocs.Watermark trong Java - Hướng dẫn nâng cao](/watermark/java/advanced-features/groupdocs-watermark-java-document-previews/)
 - [Thành thạo GroupDocs.Watermark trong Java - Hướng dẫn toàn diện về bảo vệ tài liệu](/watermark/java/advanced-features/groupdocs-watermark-java-tutorial/)
+- [Cách thêm Watermark văn bản vào tài liệu bằng GroupDocs.Watermark cho Java: Hướng dẫn từng bước](/watermark/java/text-watermarks/groupdocs-watermark-java-add-text-watermarks/)
+- [Tạo bản xem trước tài liệu bằng GroupDocs.Watermark trong Java - Hướng dẫn nâng cao](/watermark/java/advanced-features/groupdocs-watermark-java-document-previews/)

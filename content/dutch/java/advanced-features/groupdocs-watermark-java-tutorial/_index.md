@@ -1,145 +1,138 @@
 ---
-date: '2026-12-10'
-description: Leer hoe je tekstwatermerk toevoegt in java met GroupDocs.Watermark.
-  Beveilig PDF's, Word-bestanden en afbeeldingen met Java watermark pdf in java-technieken.
+date: '2026-09-26'
+description: Leer hoe je een tekstwatermerk in Java toevoegt met GroupDocs.Watermark.
+  Deze gids toont installatie, code en beste praktijken voor het beschermen van documenten
+  en afbeeldingen.
 keywords:
 - add text watermark java
-- watermark pdf in java
 - GroupDocs.Watermark Java
 - Java document protection
-- image watermark java
-lastmod: '2026-12-10'
-og_description: Voeg tekstwatermerk toe in java met GroupDocs.Watermark. Deze gids
-  laat zien hoe je PDF, Word en afbeeldingen watermerkt in Java, met uitleg over installatie,
-  code en best practices.
-og_image_alt: Guide showing Java code for adding text watermarks with GroupDocs.Watermark
-og_title: Hoe tekstwatermerk toevoegen in java met GroupDocs.Watermark
+- watermarking images Java
+lastmod: '2026-09-26'
+og_description: Leer hoe je een tekstwatermerk in Java toevoegt met GroupDocs.Watermark.
+  Volg stap‑voor‑stap installatie, code‑voorbeelden en prestatietips voor het beschermen
+  van je documenten.
+og_image_alt: Guide showing Java code to add text watermarks with GroupDocs.Watermark
+og_title: Hoe tekstwatermerk toevoegen in Java met GroupDocs.Watermark
 schemas:
 - author: GroupDocs
-  dateModified: '2026-12-10'
-  description: Learn how to add text watermark java with GroupDocs.Watermark. Secure
-    PDFs, Word files, and images using Java watermark pdf in java techniques.
-  headline: How to add text watermark java using GroupDocs.Watermark
+  dateModified: '2026-09-26'
+  description: Learn how to add text watermark java using GroupDocs.Watermark. This
+    guide shows setup, code, and best practices for protecting documents and images.
+  headline: How to add text watermark Java with GroupDocs.Watermark
   type: TechArticle
-- description: Learn how to add text watermark java with GroupDocs.Watermark. Secure
-    PDFs, Word files, and images using Java watermark pdf in java techniques.
-  name: How to add text watermark java using GroupDocs.Watermark
+- description: Learn how to add text watermark java using GroupDocs.Watermark. This
+    guide shows setup, code, and best practices for protecting documents and images.
+  name: How to add text watermark Java with GroupDocs.Watermark
   steps:
-  - name: '**Free trial** – Download the trial package to explore API capabilities
-      without a license key.'
-    text: '**Free trial** – Download the trial package to explore API capabilities
-      without a license key.'
-  - name: '**Temporary license** – Request a 30‑day evaluation license if you need
-      extended testing.'
-    text: '**Temporary license** – Request a 30‑day evaluation license if you need
-      extended testing.'
-  - name: '**Commercial license** – Purchase a production license to remove trial
-      limitations and receive priority support.'
-    text: '**Commercial license** – Purchase a production license to remove trial
-      limitations and receive priority support.'
-  - name: '**Create a TextWatermark** – define the text string and style.'
-    text: '**Create a TextWatermark** – define the text string and style.'
-  - name: '**Configure properties** – set opacity, rotation, color, and placement.'
-    text: '**Configure properties** – set opacity, rotation, color, and placement.'
-  - name: '**Add the watermark** – apply it to the desired pages or the whole document.'
-    text: '**Add the watermark** – apply it to the desired pages or the whole document.'
-  - name: '**Save the output** – write the modified file to disk or a stream.'
-    text: '**Save the output** – write the modified file to disk or a stream.'
-  - name: '**Load your image** – supply a `File` or `InputStream` containing the logo.'
-    text: '**Load your image** – supply a `File` or `InputStream` containing the logo.'
-  - name: '**Create an ImageWatermark** – configure size, rotation, and opacity.'
-    text: '**Create an ImageWatermark** – configure size, rotation, and opacity.'
-  - name: '**Apply to the document** – use the same `add()` method as with text.'
-    text: '**Apply to the document** – use the same `add()` method as with text.'
+  - name: '**Free trial** – Start by downloading a trial version to explore the library''s
+      features.'
+    text: '**Free trial** – Start by downloading a trial version to explore the library''s
+      features.'
+  - name: '**Temporary license** – Obtain a temporary license if you need more extensive
+      access during development.'
+    text: '**Temporary license** – Obtain a temporary license if you need more extensive
+      access during development.'
+  - name: '**Purchase** – For long‑term use, purchase a commercial license from GroupDocs.'
+    text: '**Purchase** – For long‑term use, purchase a commercial license from GroupDocs.'
+  - name: '**Create a text watermark** – Define the watermark content and styling.'
+    text: '**Create a text watermark** – Define the watermark content and styling.'
+  - name: '**Add watermark to document** – Embed the watermark into your document
+      or image.'
+    text: '**Add watermark to document** – Embed the watermark into your document
+      or image.'
+  - name: '**Save changes** – Ensure all changes are saved to reflect the new watermark.'
+    text: '**Save changes** – Ensure all changes are saved to reflect the new watermark.'
+  - name: '**Load your image** – Prepare the image file to be used as a watermark.'
+    text: '**Load your image** – Prepare the image file to be used as a watermark.'
+  - name: '**Configure watermark properties** – Set properties such as position and
+      opacity.'
+    text: '**Configure watermark properties** – Set properties such as position and
+      opacity.'
+  - name: '**Embed watermark** – Add the image watermark to your document.'
+    text: '**Embed watermark** – Add the image watermark to your document.'
+  - name: '**Document protection** – Secure sensitive PDFs with company logos or confidentiality
+      notices before sharing them externally.'
+    text: '**Document protection** – Secure sensitive PDFs with company logos or confidentiality
+      notices before sharing them externally.'
   type: HowTo
 - questions:
-  - answer: Yes, you can call `add()` repeatedly with different `TextWatermark` or
-      `ImageWatermark` instances before saving.
-    question: Can I add multiple watermarks to the same document?
-  - answer: GroupDocs.Watermark focuses on adding watermarks; removal requires either
-      re‑creating the document without the overlay or using a specialized extraction
-      tool.
-    question: Is it possible to remove an existing watermark?
-  - answer: Absolutely. Formats such as XLSX, XLS, and CSV are supported, and watermarks
-      are applied to each printable sheet.
-    question: Does the library support watermarking Excel spreadsheets?
-  - answer: Yes, retrieve `PageInfo` from the `Watermarker` and calculate coordinates
-      dynamically before calling `add()`.
-    question: Can I automate watermark placement based on page size?
+  - answer: Yes, you can add several watermarks—text and/or images—by calling the
+      `add()` method multiple times before saving.
+    question: Can I add multiple watermarks to the same document using GroupDocs.Watermark?
+  - answer: GroupDocs.Watermark primarily focuses on adding watermarks. To remove
+      or extract existing watermarks, you’ll need more advanced techniques or manual
+      editing, depending on the document type.
+    question: Is it possible to remove existing watermarks from a document with GroupDocs.Watermark?
+  - answer: It supports over 30 popular formats, including PDF, DOCX, XLSX, PPTX,
+      PNG, JPEG, and TIFF. Always verify the latest documentation for any newly added
+      formats.
+    question: Does GroupDocs.Watermark support watermarking for all file formats?
+  - answer: Yes, you can programmatically control watermark positioning, size, and
+      styling based on your logic, such as page dimensions or content areas.
+    question: Can I automate watermark placement and styling based on page layout
+      or content?
+  - answer: Absolutely. Use the `setOpacity()` method to adjust transparency levels,
+      enabling semi‑transparent watermarks for subtle protection.
+    question: Is there a way to apply transparent or semi‑transparent watermarks in
+      GroupDocs.Watermark?
   type: FAQPage
 tags:
-- watermark java
-- GroupDocs
-- document security
-- Java SDK
-- digital assets
-title: Hoe tekstwatermerk toevoegen in java met GroupDocs.Watermark
+- add text watermark
+- GroupDocs.Watermark
+- Java watermarking
+title: Hoe tekstwatermerk toevoegen in Java met GroupDocs.Watermark
 type: docs
 url: /nl/java/advanced-features/groupdocs-watermark-java-tutorial/
 weight: 1
 ---
 
-# Hoe tekstwatermerk toevoegen java met GroupDocs.Watermark
+# Hoe een tekstwatermerk toevoegen in Java met GroupDocs.Watermark
 
-In moderne bedrijfsapplicaties is het beschermen van digitale activa tegen ongeoorloofd hergebruik een niet‑onderhandelbare eis. **Add text watermark java** aan PDF's, Word-documenten, spreadsheets of afbeeldingen om eigendomsinformatie direct in het bestand te embedden. Deze tutorial leidt u door elke stap — van het installeren van de bibliotheek tot het aanpassen van doorzichtigheid, positie en stijl — zodat u uw documenten met vertrouwen kunt beveiligen met GroupDocs.Watermark in Java.
+In de snel veranderende digitale omgeving is **add text watermark java** een praktische manier om PDF's, Word‑bestanden, afbeeldingen en andere assets te beschermen tegen ongeautoriseerd hergebruik. Deze tutorial leidt je door het installeren van GroupDocs.Watermark, het configureren ervan en het insluiten van zowel tekst‑ als afbeeldingswatermerken in Java‑toepassingen. Aan het einde begrijp je hoe je de opacity, positie en styling kunt aanpassen, en heb je een kant‑klaar code‑fragment dat je kunt aanpassen voor je eigen projecten.
 
 ## Snelle antwoorden
-- **Wat is de eerste regel code om een tekstwatermerk toe te voegen?**  
-  Maak een `TextWatermark`‑instantie, stel de eigenschappen in en roep `add()` aan op de `Watermarker`.
-- **Welk Maven‑artifact heb ik nodig?**  
-  `com.groupdocs:groupdocs-watermark` version 24.11 or newer.
-- **Kan ik PDF's watermerken zonder het hele bestand in het geheugen te laden?**  
-  Ja, de bibliotheek streamt pagina's, waardoor u multi‑hundred‑page PDF's efficiënt kunt verwerken.
-- **Is een licentie vereist voor productiegebruik?**  
-  Een commerciële licentie is verplicht voor productie; een gratis proefversie werkt voor evaluatie.
-- **Welke Java‑versie wordt ondersteund?**  
-  Java 8 en later worden volledig ondersteund.
+- **Wat is de eenvoudigste manier om een tekstwatermerk toe te voegen in Java?** Maak een `TextWatermark`‑object, configureer de eigenschappen en roep `add()` aan op de `Watermarker`‑instantie.  
+- **Welke Maven‑dependency voegt GroupDocs.Watermark toe?** Voeg de `<groupId>com.groupdocs</groupId>`‑ en `<artifactId>groupdocs-watermark</artifactId>`‑items toe aan `pom.xml`.  
+- **Kan ik de opacity van het watermerk regelen?** Ja, gebruik `setOpacity(double)` waarbij 0 volledig transparant is en 1 volledig ondoorzichtig.  
+- **Is een licentie vereist voor productie?** Een commerciële licentie is verplicht voor productiegebruik; een gratis proefversie is beschikbaar voor evaluatie.  
+- **Welke bestandsformaten worden ondersteund?** Meer dan 30 formaten, waaronder PDF, DOCX, XLSX, PPTX, PNG, JPEG en TIFF.  
 
-## Wat is add text watermark java?
-`add text watermark java` verwijst naar het proces van programmatisch invoegen van een tekstuele overlay in een document of afbeelding met Java‑code. GroupDocs.Watermark biedt een vloeiende API waarmee u lettertype, grootte, kleur, doorzichtigheid en plaatsing in slechts een paar regels kunt definiëren.
+`TextWatermark` vertegenwoordigt een op tekst gebaseerd watermerk dat op documenten kan worden toegepast.  
+`Watermarker` is de hoofdklasse die wordt gebruikt om een document te laden en watermerken toe te passen.  
+`setOpacity(double)` stelt het transparentieniveau van het watermerk in.
 
-## Waarom GroupDocs.Watermark voor Java gebruiken?
-GroupDocs.Watermark ondersteunt **50+ invoer‑ en uitvoerformaten** — waaronder PDF, DOCX, XLSX, PPTX, PNG, JPEG en TIFF — en kan documenten tot **500 MB** verwerken zonder het volledige bestand in RAM te laden. De bibliotheek draait op elke Java 8+ runtime, biedt thread‑veilige bewerkingen en bevat ingebouwde PDF/A‑compliance‑controles, waardoor het een productie‑klaar keuze is voor high‑volume document‑pijplijnen.
+## Wat is add text watermark Java?
+Een tekstwatermerk toevoegen in Java betekent het overleggen van aangepaste tekst op een document of afbeelding tijdens runtime met behulp van een API. GroupDocs.Watermark biedt een vloeiende Java‑interface om deze taak uit te voeren zonder tools van derden. Het watermerk kan aangepaste lettertypen, kleuren, rotatie en positionering bevatten, waardoor ontwikkelaars inhoud programmatisch kunnen branden of beschermen over vele bestandstypen.
 
-## Introductie
-Het beschermen van uw digitale activa is essentieel, of u nu een SaaS‑provider, een juridisch kantoor of een marketingteam bent. Het toevoegen van watermerken ontmoedigt niet alleen casual kopiëren, maar versterkt ook de merkidentiteit en juridische eigendom. In deze gids leert u hoe u **add text watermark java** kunt toevoegen en ook hoe u afbeeldingswatermerken voor logo's of stempels kunt embedden. Aan het einde van de tutorial heeft u een herbruikbare code‑snippet die in elke Java‑service kan worden geplaatst.
+## Waarom GroupDocs.Watermark gebruiken voor Java?
+GroupDocs.Watermark ondersteunt **30+ invoer‑ en uitvoerformaten** en kan bestanden tot **500 MB** verwerken zonder het volledige document in het geheugen te laden. De API voegt watermerken toe in minder dan **200 ms** voor typische 10‑pagina‑PDF's op een standaard VM, waardoor het zowel snel als geheugen‑efficiënt is voor high‑throughput services.
 
-## Vereisten
-- **GroupDocs.Watermark Library** – versie 24.11 of later (de nieuwste stabiele release wordt aanbevolen voor beveiligingspatches en nieuwe formatondersteuning).
-- **Java Development Kit** – Java 8, 11 of nieuwer geïnstalleerd op uw machine.
-- **Build tool** – Maven heeft de voorkeur voor afhankelijkheidsbeheer, maar Gradle werkt ook.
-- **IDE** – IntelliJ IDEA, Eclipse of elke editor waarmee u zich prettig voelt.
-- **Basic Java knowledge** – u moet in staat zijn een eenvoudige `public static void main`‑methode te maken en object‑georiënteerde concepten te begrijpen.
-- **Maven basics** – vertrouwdheid met het bewerken van `pom.xml`‑bestanden.
+## Voorvereisten
+
+Voordat we beginnen, zorg ervoor dat je het volgende hebt:
+
+### Vereiste bibliotheken, versies en afhankelijkheden
+- **GroupDocs.Watermark Library**: Versie 24.11 of hoger  
+- Java SE 8 of hoger (de bibliotheek is compatibel met Java 11, 17 en nieuwer)
+
+### Vereisten voor omgeving configuratie
+- Een IDE zoals IntelliJ IDEA of Eclipse om je Java‑code te schrijven en uit te voeren.  
+- Maven geïnstalleerd op je systeem om afhankelijkheden moeiteloos te beheren.
+
+### Kennisvoorvereisten
+- Basiskennis van Java‑programmeervoorconcepten  
+- Vertrouwdheid met XML‑configuratiebestanden, specifiek voor Maven‑projecten  
+
+Met de voorvereisten afgehandeld, laten we GroupDocs.Watermark voor Java instellen.
 
 ## GroupDocs.Watermark voor Java instellen
-Om GroupDocs.Watermark in uw project te brengen heeft u twee veelvoorkomende opties: Maven of een directe download. Kies de aanpak die past bij uw build‑pipeline.
+
+Om GroupDocs.Watermark in je project te integreren, kun je Maven gebruiken of de bibliotheek direct downloaden. Zo doe je dat:
 
 ### Maven gebruiken
-Voeg de volgende afhankelijkheid toe aan uw `pom.xml`. Dit haalt automatisch de kernbibliotheek en alle transitieve afhankelijkheden op.
 
-```xml
-<dependency>
-    <groupId>com.groupdocs</groupId>
-    <artifactId>groupdocs-watermark</artifactId>
-    <version>24.11.0</version>
-</dependency>
-```
-
-> **Pro tip:** Houd het versienummer synchroon met de officiële release‑notities om te profiteren van format‑specifieke bugfixes.
-
-### Directe download
-Als u liever geen Maven gebruikt, kunt u het JAR‑bestand verkrijgen van de officiële release‑pagina:
-
-[GroupDocs.Watermark for Java releases](https://releases.groupdocs.com/watermark/java/)
-
-#### Stappen voor licentie‑acquisitie
-1. **Free trial** – Download het proefpakket om API‑mogelijkheden te verkennen zonder licentiesleutel.
-2. **Temporary license** – Vraag een 30‑daagse evaluatielicentie aan als u uitgebreid testen nodig heeft.
-3. **Commercial license** – Koop een productie‑licentie om proefbeperkingen te verwijderen en prioriteitsondersteuning te ontvangen.
-
-### Basisinitialisatie en -instelling
-Het eerste wat u doet in elk Java‑programma is een `Watermarker`‑instantie maken die naar het doelbestand wijst. Hieronder staat het canonieke initialisatie‑patroon:
+Voeg de volgende configuratie toe aan je `pom.xml`‑bestand om GroupDocs.Watermark op te nemen in je Maven‑gebaseerde project:
 
 ```xml
 <repositories>
@@ -159,20 +152,19 @@ Het eerste wat u doet in elk Java‑programma is een `Watermarker`‑instantie m
 </dependencies>
 ```
 
-> **Note:** De `Watermarker`‑klasse is het toegangspunt voor alle watermerk‑operaties. Het detecteert automatisch het bestandstype en bereidt een intern documentmodel voor.
+### Direct downloaden
 
-## Implementatiegids
+Je kunt ook de nieuwste versie downloaden van [GroupDocs.Watermark for Java releases](https://releases.groupdocs.com/watermark/java/).
 
-### Tekstwatermerken toevoegen
-**Overview:**  
-Het embedden van een tekstuele overlay is de meest voorkomende manier om een PDF, Word‑document of afbeelding te branden. GroupDocs.Watermark laat u elk visueel aspect regelen, van lettertypefamilie tot rotatiehoek.  
-TextWatermark vertegenwoordigt een tekstuele overlay die aan een document kan worden toegevoegd.
+#### Stappen voor licentie‑acquisitie
 
-#### Stappen
-1. **Create a TextWatermark** – definieer de tekststring en stijl.
-2. **Configure properties** – stel doorzichtigheid, rotatie, kleur en plaatsing in.
-3. **Add the watermark** – pas het toe op de gewenste pagina's of het hele document.
-4. **Save the output** – schrijf het gewijzigde bestand naar schijf of een stream.
+1. **Free trial** – Begin met het downloaden van een proefversie om de functies van de bibliotheek te verkennen.  
+2. **Temporary license** – Verkrijg een tijdelijke licentie als je meer uitgebreide toegang nodig hebt tijdens de ontwikkeling.  
+3. **Purchase** – Voor langdurig gebruik, koop een commerciële licentie van GroupDocs.
+
+### Basisinitialisatie en configuratie
+
+Zo initialiseert je GroupDocs.Watermark in je Java‑applicatie:
 
 ```java
 import com.groupdocs.watermark.Watermarker;
@@ -190,24 +182,19 @@ public class WatermarkSetup {
 }
 ```
 
-**Parameters & purpose:**  
-- `TextWatermark` – vertegenwoordigt de tekstuele overlay met aanpasbaar lettertype, grootte en kleur.  
-- `setOpacity()` – regelt de transparantie; een waarde van `0.5` levert een 50 % transparant watermerk op.
+Met je configuratie voltooid, gaan we verder met het implementeren van specifieke watermerk‑functies.
 
-#### Probleemoplossingstips
-- Controleer of het bestandspad dat u aan `Watermarker` doorgeeft bestaat en leesbaar is; anders krijgt u een `FileNotFoundException`.
-- Als het gekozen lettertype niet op de server is geïnstalleerd, valt de bibliotheek terug op een standaard sans‑serif lettertype, wat de visuele weergave kan wijzigen.
+## Implementatie‑gids
 
-### Afbeeldingswatermerken toevoegen
-**Overview:**  
-Afbeeldingswatermerken zijn ideaal voor logo's, zegels of complexe graphics die precies zoals ontworpen moeten verschijnen.  
-ImageWatermark omvat een afbeelding die als watermerk op een document wordt overlegd.
+### Tekstwatermerken toevoegen
+
+**Overzicht:**  
+Het insluiten van tekstwatermerken in documenten is een eenvoudig proces met GroupDocs.Watermark. Deze functie stelt je in staat om aangepaste tekstoverlays toe te voegen om je digitale assets effectief te beveiligen.
 
 #### Stappen
-1. **Load your image** – lever een `File` of `InputStream` met het logo.
-2. **Create an ImageWatermark** – configureer grootte, rotatie en doorzichtigheid.
-3. **Apply to the document** – gebruik dezelfde `add()`‑methode als bij tekst.
-4. **Persist the changes** – sla het watergemerkte bestand op.
+1. **Create a text watermark** – Definieer de inhoud en styling van het watermerk.  
+2. **Add watermark to document** – Integreer het watermerk in je document of afbeelding.  
+3. **Save changes** – Zorg ervoor dat alle wijzigingen worden opgeslagen zodat het nieuwe watermerk zichtbaar is.
 
 ```java
 import com.groupdocs.watermark.Watermarker;
@@ -239,23 +226,23 @@ public class AddTextWatermark {
 }
 ```
 
-**Parameters & purpose:**  
-- `ImageWatermark` – omvat de afbeeldingsdata en visuele instellingen.  
-- `setOpacity()` – bepaalt hoe doorschijnend het logo verschijnt; waarden tussen `0.1` en `0.9` zijn typisch.
+**Parameters & doel**  
+- `TextWatermark` is de klasse die een tekstoverlay vertegenwoordigt met aanpasbare eigenschappen zoals lettertype, kleur en grootte.  
+- `setOpacity()` past aan hoe transparant of ondoorzichtig het watermerk verschijnt, met waarden van 0 (volledig transparant) tot 1 (volledig ondoorzichtig).
 
-#### Probleemoplossingstips
-- Zorg ervoor dat het afbeeldingsbestand toegankelijk is en in een ondersteund formaat (PNG, JPEG, BMP, GIF).
-- Grote afbeeldingen kunnen de verwerkingstijd verhogen; overweeg ze te verkleinen tot maximaal 300 KB voordat u ze toepast.
+#### Tips voor probleemoplossing
+- Controleer of het documentpad correct is om *file not found*-fouten te voorkomen.  
+- Zorg ervoor dat het vereiste lettertype (bijv. Arial) is geïnstalleerd op de hostmachine; anders valt de bibliotheek terug op een standaardlettertype.
 
-## Hoe tekstwatermerk toevoegen java
-Laad het doeldocument met `Watermarker`, maak een `TextWatermark`‑object, configureer de visuele eigenschappen en roep `add()` aan op de `Watermarker`. Roep tenslotte `save()` aan om het watergemerkte bestand te schrijven. Deze volledige workflow kan in minder dan tien regels Java‑code worden voltooid en werkt voor PDF, DOCX, PPTX en afbeeldingsformaten.
+### Afbeeldingswatermerken toevoegen
 
-### Stapsgewijze walkthrough
-1. **Instantiate the watermarker** – wijs het naar het bronbestand.  
-2. **Create the text watermark** – specificeer de string, het lettertype, de grootte en de kleur.  
-3. **Adjust opacity and rotation** – gebruik `setOpacity()` en `setRotationAngle()` voor visueel effect.  
-4. **Add the watermark** – bepaal of u het op alle pagina's of een subset wilt toepassen.  
-5. **Save the result** – kies een uitvoerpad of stream.
+**Overzicht:**  
+Afbeeldingswatermerken kunnen een extra beschermingslaag toevoegen door logo's of aangepaste afbeeldingen in documenten te embedden. Deze sectie leidt je door het proces van het toevoegen van op afbeeldingen gebaseerde watermerken.
+
+#### Stappen
+1. **Load your image** – Bereid het afbeeldingsbestand voor dat als watermerk wordt gebruikt.  
+2. **Configure watermark properties** – Stel eigenschappen in zoals positie en opacity.  
+3. **Embed watermark** – Voeg het afbeeldingswatermerk toe aan je document.
 
 ```java
 import com.groupdocs.watermark.Watermarker;
@@ -285,55 +272,54 @@ public class AddImageWatermark {
 }
 ```
 
-> **Waarom dit belangrijk is:** Door watermark‑logica te centraliseren in een herbruikbare methode, kunt u deze integreren in batch‑verwerkingsjobs, REST‑API's of document‑generatie‑pijplijnen met minimale code‑duplicatie.
+**Parameters & doel**  
+- `ImageWatermark` is de klasse die de afbeeldingoverlay vertegenwoordigt met opties voor schalen, rotatie en positionering.  
+- `setOpacity()` werkt op dezelfde manier als bij tekstwatermerken, waardoor je subtiele of opvallende branding kunt creëren.
 
-## Hoe PDF's watermerken in Java
-Laad een PDF met `Watermarker`, maak een `TextWatermark` of `ImageWatermark`, configureer pagina‑bereikopties, en roep `save()` aan om een nieuwe PDF te produceren die de oorspronkelijke inhoud behoudt terwijl het watermerk op elke pagina wordt weergegeven. De bibliotheek streamt pagina's, zodat zelfs een PDF van 300 pagina's wordt verwerkt zonder het heap‑geheugen uit te putten.  
-PageLoadingMode regelt hoe PDF‑pagina's worden geladen, met Stream‑modus die pagina's on‑demand laadt.  
-PdfSaveOptions laat u PDF‑opsla-parameters specificeren, zoals het compliance‑niveau.
+#### Tips voor probleemoplossing
+- Bevestig dat het afbeeldingspad correct is en het bestand toegankelijk is voor het Java‑proces.  
+- Als de afbeelding niet verschijnt, controleer dan de afmetingen en zorg ervoor dat de opacity‑waarde niet op 0 staat.
 
-### Praktische overwegingen
-- **Performance:** Voor PDF's groter dan 100 MB, schakel `setPageLoadingMode(PageLoadingMode.Stream)` in om het geheugenverbruik onder 200 MB te houden.
-- **Compliance:** Gebruik `PdfSaveOptions` om te verzekeren dat de output voldoet aan PDF/A‑1b als archiveringsnormen vereist zijn.
-- **Security:** U kunt watermerken combineren met encryptie door `setPassword()` aan te roepen op de save‑options.
+## Praktische toepassingen
 
-## Veelvoorkomende problemen en oplossingen
+GroupDocs.Watermark kan worden gebruikt in verschillende praktijkscenario's:
 
-| Issue | Cause | Solution |
-|-------|-------|----------|
-| Watermerk niet zichtbaar | Doorzichtigheid te laag ingesteld of kleur komt overeen met achtergrond | Verhoog de doorzichtigheid tot ≥ 0.4 en kies een contrasterende kleur |
-| Tekst verschijnt onsamenhangend | Lettertype niet ingesloten of ontbreekt op server | Gebruik `setFont(new Font("Arial", FontStyle.BOLD, 36))` en embed het lettertype |
-| Out‑of‑memory‑fout bij grote PDF's | Standaard pagina‑laden laadt het volledige document | Schakel over naar streaming‑modus zoals hierboven beschreven |
-| Afbeeldingswatermerk is uitgerekt | Originele afbeeldingsafmetingen overschrijden paginagrootte | Verklein de afbeelding voordat u `ImageWatermark` maakt of stel `setScaleFactor(0.5)` in |
+1. **Document protection** – Beveilig gevoelige PDF's met bedrijfslogo's of vertrouwelijkheidsmededelingen voordat je ze extern deelt.  
+2. **Image copyrighting** – Voeg copyright‑informatie toe aan afbeeldingen om ongeautoriseerd gebruik te ontmoedigen.  
+3. **Educational material** – Voeg watermerken toe aan digitale studieboeken of college‑notities om distributie zonder toestemming te voorkomen.  
+4. **Marketing materials** – Bescherm brochures en presentaties door branding‑elementen als watermerken in te sluiten.
+
+Integratie met andere systemen, zoals CMS‑platforms of document‑managementoplossingen, kan de beveiligingsmaatregelen voor je digitale assets verder verbeteren.
 
 ## Veelgestelde vragen
-**Q: Kan ik meerdere watermerken aan hetzelfde document toevoegen?**  
-A: Ja, u kunt `add()` herhaaldelijk aanroepen met verschillende `TextWatermark`‑ of `ImageWatermark`‑instanties voordat u opslaat.
 
-**Q: Is het mogelijk een bestaand watermerk te verwijderen?**  
-A: GroupDocs.Watermark richt zich op het toevoegen van watermerken; verwijderen vereist het opnieuw maken van het document zonder de overlay of het gebruik van een gespecialiseerd extractietool.
+**Q: Kan ik meerdere watermerken toevoegen aan hetzelfde document met GroupDocs.Watermark?**  
+A: Ja, je kunt meerdere watermerken—tekst en/of afbeeldingen—toevoegen door de `add()`‑methode meerdere keren aan te roepen voordat je opslaat.
 
-**Q: Ondersteunt de bibliotheek het watermerken van Excel‑spreadsheets?**  
-A: Zeker. Formaten zoals XLSX, XLS en CSV worden ondersteund, en watermerken worden toegepast op elk afdrukbaar blad.
+**Q: Is het mogelijk om bestaande watermerken uit een document te verwijderen met GroupDocs.Watermark?**  
+A: GroupDocs.Watermark richt zich voornamelijk op het toevoegen van watermerken. Om bestaande watermerken te verwijderen of te extraheren, heb je meer geavanceerde technieken of handmatige bewerking nodig, afhankelijk van het documenttype.
 
-**Q: Hoe pas ik een watermerk alleen toe op oneven pagina's?**  
-PageOptions specificeert de doelpagina's voor een watermerk.  
-PageNumberSelection definieert criteria zoals Odd, Even, of specifieke paginanummers.  
-A: Gebruik `watermarker.add(watermark, new PageOptions(PageNumberSelection.Odd))` om uitsluitend oneven genummerde pagina's te targeten.
+**Q: Ondersteunt GroupDocs.Watermark watermerken voor alle bestandsformaten?**  
+A: Het ondersteunt meer dan 30 populaire formaten, waaronder PDF, DOCX, XLSX, PPTX, PNG, JPEG en TIFF. Controleer altijd de nieuwste documentatie voor eventuele nieuw toegevoegde formaten.
 
-**Q: Kan ik de plaatsing van watermerken automatiseren op basis van paginagrootte?**  
-A: Ja, haal `PageInfo` op van de `Watermarker` en bereken de coördinaten dynamisch voordat u `add()` aanroept.
+**Q: Kan ik de plaatsing en styling van watermerken automatiseren op basis van paginalay-out of inhoud?**  
+A: Ja, je kunt programmatisch de positionering, grootte en styling van het watermerk regelen op basis van je logica, zoals paginademensies of inhoudsgebieden.
 
-## Conclusie
-Het beheersen van **add text watermark java** met GroupDocs.Watermark stelt u in staat PDF's, Word‑bestanden, spreadsheets en afbeeldingen op schaal te beschermen. Door de installatie‑stappen te volgen, de vloeiende API te benutten en de bovenstaande prestatie‑tips toe te passen, kunt u branding, vertrouwelijkheidsmededelingen of copyright‑verklaringen betrouwbaar embedden in alle belangrijke documentformaten. Integreer de herbruikbare code‑snippets in uw microservices, batch‑jobs of web‑endpoints om documentbescherming door uw hele organisatie te automatiseren.
+**Q: Is er een manier om transparante of semi‑transparante watermerken toe te passen in GroupDocs.Watermark?**  
+A: Absoluut. Gebruik de `setOpacity()`‑methode om transparentieniveaus aan te passen, waardoor semi‑transparante watermerken mogelijk zijn voor subtiele bescherming.
+
+## Conclusie  
+
+Het beheersen van GroupDocs.Watermark in Java stelt je in staat om eenvoudig je digitale documenten en afbeeldingen te beschermen en te branden. Door tekst- en afbeeldingswatermerken aan te passen, kun je de beveiliging verbeteren, ongeautoriseerd gebruik voorkomen en je branding naadloos binnen je applicaties versterken.
 
 ---
 
-**Laatst bijgewerkt:** 2026-12-10  
-**Getest met:** GroupDocs.Watermark 24.11 for Java  
+**Laatst bijgewerkt:** 2026-09-26  
+**Getest met:** GroupDocs.Watermark 24.11 for Java  
 **Auteur:** GroupDocs
 
 ## Gerelateerde tutorials
-- [Hoe tekstwatermerken aan afbeeldingen toe te voegen met GroupDocs.Watermark voor Java](/watermark/java/text-watermarks/add-text-watermarks-images-groupdocs-watermark-java/)
-- [Tekstwatermerken toevoegen en vergrendelen in Word-documenten met Java: Een uitgebreide gids met GroupDocs.Watermark](/watermark/java/word-processing-document-watermarking/add-lock-text-watermark-word-java-groupdocs/)
-- [Documentvoorbeelden genereren met GroupDocs.Watermark in Java - Geavanceerde gids](/watermark/java/advanced-features/groupdocs-watermark-java-document-previews/)
+
+- [Java Watermarking-gids: Documenten beveiligen met GroupDocs.Watermark API](/watermark/java/getting-started/java-watermark-groupdocs-guide/)
+- [Geavanceerde watermerk‑functies tutorials voor GroupDocs.Watermark Java](/watermark/java/advanced-features/)
+- [Hoe een tekstwatermerk toevoegen aan PDF's met GroupDocs.Watermark voor Java: Een stapsgewijze gids](/watermark/java/pdf-document-watermarking/add-text-watermark-pdf-groupdocs-java/)

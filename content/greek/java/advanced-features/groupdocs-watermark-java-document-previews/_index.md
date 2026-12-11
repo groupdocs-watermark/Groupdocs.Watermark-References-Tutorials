@@ -1,82 +1,118 @@
 ---
-date: '2026-12-10'
-description: Μάθετε πώς να προεπισκοπήσετε ένα έγγραφο χρησιμοποιώντας τη βιβλιοθήκη
-  GroupDocs.Watermark Java, διαχειριζόμενοι μεγάλες αρχεία αποδοτικά και απελευθερώνοντας
-  τους πόρους σωστά.
+date: '2026-09-26'
+description: Μάθετε πώς να μετατρέψετε ένα έγγραφο σε εικόνα και να δημιουργήσετε
+  thumbnails με Java χρησιμοποιώντας το GroupDocs.Watermark. Ο οδηγός βήμα-βήμα καλύπτει
+  το setup, τα preview streams και τα performance tips.
 keywords:
-- how to preview document
-- java watermark library
-- release resources java
-- preview large documents
-lastmod: '2026-12-10'
-og_description: Ανακαλύψτε πώς να προεπισκοπήσετε ένα έγγραφο χρησιμοποιώντας τη βιβλιοθήκη
-  GroupDocs.Watermark Java, δημιουργώντας αποδοτικά προεπισκοπήσεις για μεγάλα έγγραφα
-  και διαχειριζόμενοι τους πόρους.
-og_image_alt: Guide to preview document with GroupDocs.Watermark in Java
-og_title: Πώς να προεπισκοπήσετε ένα έγγραφο με το GroupDocs.Watermark σε Java
+- convert document to image
+- java generate thumbnails
+- GroupDocs.Watermark Java
+- document preview generation
+- Java watermarking library
+lastmod: '2026-09-26'
+og_description: Μάθετε πώς να μετατρέψετε ένα έγγραφο σε εικόνα και να δημιουργήσετε
+  thumbnails με Java χρησιμοποιώντας το GroupDocs.Watermark. Αυτός ο οδηγός σας καθοδηγεί
+  μέσω του installation, του stream handling και του performance optimisation για
+  γρήγορη δημιουργία preview creation.
+og_image_alt: Guide showing how to convert document to image with GroupDocs.Watermark
+  in Java
+og_title: Μετατροπή εγγράφου σε εικόνα με GroupDocs.Watermark Java
 schemas:
 - author: GroupDocs
-  dateModified: '2026-12-10'
-  description: Learn how to preview document using GroupDocs.Watermark Java library,
-    handling large files efficiently and releasing resources properly.
-  headline: How to preview document with GroupDocs.Watermark in Java
+  dateModified: '2026-09-26'
+  description: Learn how to convert document to image and java generate thumbnails
+    using GroupDocs.Watermark. Step-by-step guide covers setup, preview streams, and
+    performance tips.
+  headline: Convert document to image with GroupDocs.Watermark Java
   type: TechArticle
+- description: Learn how to convert document to image and java generate thumbnails
+    using GroupDocs.Watermark. Step-by-step guide covers setup, preview streams, and
+    performance tips.
+  name: Convert document to image with GroupDocs.Watermark Java
+  steps:
+  - name: '**Document browsers** – Show a grid of PNG thumbnails so users can skim
+      large PDFs without opening them.'
+    text: '**Document browsers** – Show a grid of PNG thumbnails so users can skim
+      large PDFs without opening them.'
+  - name: '**Search result snippets** – Attach a preview image to search index entries
+      for richer UI.'
+    text: '**Search result snippets** – Attach a preview image to search index entries
+      for richer UI.'
+  - name: '**Email attachments** – Embed a small preview of attached PDFs in the body
+      of an email.'
+    text: '**Email attachments** – Embed a small preview of attached PDFs in the body
+      of an email.'
+  - name: '**Mobile apps** – Reduce bandwidth by sending 200 KB PNG previews instead
+      of full PDFs.'
+    text: '**Mobile apps** – Reduce bandwidth by sending 200 KB PNG previews instead
+      of full PDFs.'
+  - name: '**Compliance portals** – Render legally‑required watermarked versions of
+      contracts as images for audit trails.'
+    text: '**Compliance portals** – Render legally‑required watermarked versions of
+      contracts as images for audit trails.'
+  type: HowTo
 - questions:
-  - answer: Yes. Load the document with `new Watermarker(filePath, new LoadOptions(password))`
-      and the preview process works the same way.
-    question: Can I preview password‑protected PDFs?
-  - answer: GroupDocs.Watermark can render SVG pages to raster images for preview
-      purposes, but the native preview output is limited to PNG, JPEG, and PDF.
-    question: Does the library support vector formats like SVG?
-  - answer: Set `previewOptions.setDpi(300)` (or any integer) before calling `generatePreview()`
-      to increase image resolution.
-    question: How do I control the DPI of the generated images?
-  - answer: There is no hard limit; the library streams pages, so you can process
-      documents with thousands of pages, limited only by disk space for the output
-      files.
-    question: Is there a limit to the number of pages I can preview in one call?
-  - answer: The `Watermarker` constructor throws a `DocumentCorruptedException`. Catch
-      this exception and log the file name for later analysis.
-    question: What happens if the source document is corrupted?
+  - answer: 'Yes. Pass the password to the `Watermarker` constructor: `new Watermarker("file.pdf",
+      "password")`.'
+    question: Can I generate previews for password‑protected PDFs?
+  - answer: PNG, JPEG, BMP, and TIFF are available. PNG is recommended for lossless
+      thumbnails.
+    question: Which image formats are supported for the preview output?
+  - answer: The library imposes no hard limit; you can preview documents with thousands
+      of pages, limited only by storage space and I/O throughput.
+    question: How many pages can be processed in a single call?
+  - answer: A single licence file can be reused across multiple instances as long
+      as the total usage complies with the licence terms.
+    question: Do I need a separate licence for each server instance?
+  - answer: Yes. Set `previewOptions.setPages(new int[]{1})` to limit generation to
+      the first page.
+    question: Is there a way to generate a single combined thumbnail (e.g., first
+      page only)?
   type: FAQPage
 tags:
-- preview document
+- convert document
+- generate thumbnails
 - GroupDocs.Watermark
-- Java watermark library
-- document preview
-- release resources java
-title: Πώς να προεπισκοπήσετε ένα έγγραφο με το GroupDocs.Watermark σε Java
+- Java document processing
+- preview generation
+title: Μετατροπή εγγράφου σε εικόνα με GroupDocs.Watermark Java
 type: docs
 url: /el/java/advanced-features/groupdocs-watermark-java-document-previews/
 weight: 1
 ---
 
-# Πώς να προεπισκοπήσετε έγγραφο με το GroupDocs.Watermark σε Java
+# Μετατροπή εγγράφου σε εικόνα με το GroupDocs.Watermark Java
 
-Η δημιουργία ενός **preview document** επιτρέπει στους χρήστες να ρίξουν μια ματιά στο περιεχόμενο ενός αρχείου χωρίς να φορτώσουν ολόκληρο το έγγραφο, κάτι που επιταχύνει την περιήγηση και μειώνει το εύρος ζώνης. Με τη βιβλιοθήκη Java **GroupDocs.Watermark** μπορείτε να δημιουργήσετε μικρογραφίες σελίδα‑με‑σελίδα, να επεξεργαστείτε PDFs, αρχεία Word, διαγράμματα Visio και άλλα—όλα ενώ διατηρείτε τη χρήση μνήμης χαμηλή. Αυτός ο οδηγός σας καθοδηγεί μέσα από τη πλήρη ροή εργασίας, από τη ρύθμιση του περιβάλλοντος μέχρι την ασφαλή απελευθέρωση των πόρων.
+Generating lightweight image previews of multi‑page documents is a common requirement for portals, content‑management systems, and cloud storage services. By **convert document to image** you give end‑users a fast visual cue without the overhead of loading the full file. The GroupDocs.Watermark Java library not only adds watermarks but also provides a high‑performance preview engine that can **java generate thumbnails** for every page in a single pass.
+
+In this tutorial you will learn how to set up the library, create custom page streams, release resources safely, and finally produce image previews for each page of a source document. The instructions are written for developers familiar with Java and object‑oriented concepts, and they include best‑practice tips for handling large batches of files.
 
 ## Γρήγορες απαντήσεις
-- **Ποια βιβλιοθήκη δημιουργεί προεπισκοπήσεις;** GroupDocs.Watermark for Java.  
-- **Μπορεί να χειριστεί PDFs 500 σελίδων;** Ναι, μεταδίδει τις σελίδες ώστε ολόκληρο το αρχείο να μην φορτώνεται ποτέ στη μνήμη.  
-- **Χρειάζομαι άδεια για παραγωγή;** Απαιτείται πλήρης άδεια· μια δοκιμαστική λειτουργεί για αξιολόγηση.  
-- **Ποια έκδοση Java υποστηρίζεται;** Java 8 μέχρι Java 21 (LTS).  
-- **Είναι η εκκαθάριση πόρων αυτόματη;** Πρέπει να απελευθερώσετε ρητά τις ροές για να αποφύγετε διαρροές.
+- **Τι είναι το πρώτο βήμα;** Προσθέστε την εξάρτηση Maven του GroupDocs.Watermark και αρχικοποιήστε ένα `Watermarker` με τη διαδρομή του πηγαίου αρχείου.  
+- **Πώς δημιουργούνται οι εικόνες προεπισκόπησης;** Υλοποιήστε το `ICreatePageStream` για να ανοίξετε ένα ρεύμα εξόδου για κάθε σελίδα, στη συνέχεια καλέστε το `generatePreview()` με τις κατάλληλες επιλογές.  
+- **Χρειάζομαι άδεια;** Μια δοκιμαστική έκδοση λειτουργεί για βασικά σενάρια, αλλά μια πλήρης άδεια αφαιρεί τα υδατογραφήματα και ξεκλειδώνει την επεξεργασία παρτίδων.  
+- **Μπορώ να επεξεργαστώ PDF μεγαλύτερα από 200 σελίδες;** Ναι – η βιβλιοθήκη μεταδίδει τις σελίδες, έτσι η χρήση μνήμης παραμένει χαμηλή ακόμη και για αρχεία 500 σελίδων.  
+- **Ποιοι μορφές εικόνας υποστηρίζονται;** PNG, JPEG, BMP και TIFF είναι διαθέσιμα έτοιμα.
 
-## Τι είναι το έγγραφο προεπισκόπησης;
-Ένα preview document είναι μια ελαφριά εικόνα ή σελίδα PDF που αντιπροσωπεύει τη οπτική διάταξη ενός αρχικού αρχείου, επιτρέποντας γρήγορη οπτική επιθεώρηση χωρίς το άνοιγμα του αρχικού αρχείου. Συνήθως περιέχει μια μειωμένη έκδοση κάθε σελίδας και αποθηκεύεται ως PNG, JPEG ή PDF, καθιστώντας το αρκετά μικρό για γρήγορη μετάδοση.
+## Τι είναι η μετατροπή εγγράφου σε εικόνα;
+Η φράση **convert document to image** περιγράφει τη διαδικασία απόδοσης κάθε σελίδας ενός πηγαίου αρχείου (PDF, DOCX, PPTX κ.λπ.) σε μια ραστερ εικόνα όπως PNG ή JPEG. Αυτή η μετατροπή είναι χρήσιμη για γκαλερί μικρογραφιών, παράθυρα προεπισκόπησης και προβολείς εγγράφων φιλικούς προς τα κινητά.
 
-## Γιατί να χρησιμοποιήσετε το GroupDocs.Watermark για δημιουργία προεπισκόπησης εγγράφου;
-Το GroupDocs.Watermark υποστηρίζει **30+ μορφές αρχείων** και μπορεί να δημιουργήσει προεπισκοπήσεις για έγγραφα έως **500 σελίδες** ενώ χρησιμοποιεί λιγότερο από **50 MB** RAM σε έναν τυπικό διακομιστή. Η βιβλιοθήκη μεταδίδει (streams) κάθε σελίδα σε ένα προσωρινό αρχείο, εξαλείφοντας την ανάγκη φόρτωσης ολόκληρου του πηγαίου αρχείου στη μνήμη, κάτι που είναι ιδανικό για επεξεργασία μεγάλου όγκου σε παρτίδες.
+## Γιατί να χρησιμοποιήσετε το GroupDocs.Watermark για τη δημιουργία προεπισκοπήσεων;
+Το GroupDocs.Watermark υποστηρίζει **30+ μορφές εισόδου** και μπορεί να δημιουργήσει προεπισκοπήσεις για έγγραφα έως **500 σελίδες** χωρίς να φορτώνει ολόκληρο το αρχείο στη μνήμη. Εσωτερικά επεξεργάζεται τις σελίδες διαδοχικά, κάτι που διατηρεί τη χρήση της στοίβας Java κάτω από 50 MB ακόμη και για μεγάλα PDF. Η βιβλιοθήκη προσφέρει επίσης ενσωματωμένη βελτιστοποίηση εικόνας, επιτρέποντάς σας να καθορίσετε DPI, βάθος χρώματος και επίπεδο συμπίεσης, με αποτέλεσμα μικρογραφίες που είναι συνήθως **70 % μικρότερες** από την αδική ραστεροποίηση.
 
 ## Προαπαιτούμενα
-- **GroupDocs.Watermark Java** έκδοση 24.11 (η τελευταία σταθερή έκδοση).  
-- Java Development Kit (JDK) 8 ή νεότερο εγκατεστημένο στον υπολογιστή σας.  
-- Ένα IDE όπως IntelliJ IDEA ή Eclipse για τη μεταγλώττιση και εκτέλεση του παραδείγματος.  
-- Βασικές γνώσεις Java I/O και αντικειμενοστραφούς προγραμματισμού.  
+- **Java Development Kit (JDK) 11 or newer** – η βιβλιοθήκη είναι μεταγλωττισμένη για Java 8+, αλλά το JDK 11 παρέχει μακροπρόθεσμη υποστήριξη και καλύτερη απόδοση.
+- **Maven 3.6+** – για διαχείριση εξαρτήσεων.
+- **GroupDocs.Watermark for Java version 24.11** – η πιο πρόσφατη σταθερή έκδοση τη στιγμή της συγγραφής.
+- **Basic knowledge of Java I/O streams** – θα δημιουργείτε αντικείμενα `FileOutputStream` για κάθε σελίδα προεπισκόπησης.
+- **A licence key** (optional for production) – η δοκιμαστική έκδοση περιορίζει το μέγεθος προεπισκόπησης στα 5 MB ανά έγγραφο.
 
-### Εξάρτηση Maven
-Προσθέστε τις παρακάτω συντεταγμένες Maven στο `pom.xml` σας (διατηρήστε την έκδοση σε συγχρονισμό με τη βιβλιοθήκη που κατεβάσατε):
+## Πώς να ρυθμίσετε το GroupDocs.Watermark για Java
 
+Για να ρυθμίσετε το GroupDocs.Watermark, πρώτα προσθέστε το αποθετήριο Maven και στη συνέχεια συμπεριλάβετε τη βιβλιοθήκη ως εξάρτηση στο `pom.xml` του έργου σας. Αυτό εξασφαλίζει ότι το Maven μπορεί να κατεβάσει τα σωστά αρχεία και κάνει τις κλάσεις διαθέσιμες στο classpath για μεταγλώττιση και εκτέλεση.
+
+### Προσθήκη της εξάρτησης Maven
+Η βιβλιοθήκη διανέμεται μέσω Maven Central. Προσθέστε το παρακάτω απόσπασμα στο `pom.xml` σας μέσα στο μπλοκ `<dependencies>`:
 ```xml
 <dependency>
     <groupId>com.groupdocs</groupId>
@@ -85,67 +121,146 @@ weight: 1
 </dependency>
 ```
 
-> **Σημείωση:** Μπορείτε επίσης να αποκτήσετε το JAR απευθείας από τη σελίδα επίσημης κυκλοφορίας: [GroupDocs.Watermark for Java releases](https://releases.groupdocs.com/watermark/java/).
+> **Συμβουλή:** Keep the version number in a property (`<groupdocs.watermark.version>24.11</groupdocs.watermark.version>`) so you can upgrade easily.
 
-## Πώς να προεπισκοπήσετε έγγραφο χρησιμοποιώντας το GroupDocs.Watermark σε Java;
+### Άμεση λήψη (εναλλακτική)
+Αν προτιμάτε χειροκίνητη εγκατάσταση, μπορείτε να κατεβάσετε το JAR από τη σελίδα επίσημων εκδόσεων: [Εκδόσεις GroupDocs.Watermark για Java](https://releases.groupdocs.com/watermark/java/).
 
-Φορτώστε το πηγαίο αρχείο με μια παρουσία `Watermarker`, παρέχετε έναν προσαρμοσμένο δημιουργό ροής που γράφει κάθε σελίδα σε ξεχωριστό αρχείο, και τέλος καλέστε `generatePreview()` με τις επιθυμητές επιλογές. Η βιβλιοθήκη γράφει κάθε προεπισκόπηση ως PNG εξ ορισμού, αλλά μπορείτε να μεταβείτε σε JPEG ή PDF προσαρμόζοντας το `PreviewOptions`. Μετά το τέλος της λειτουργίας, κλείστε τις ροές για να ελευθερώσετε τους εγγενείς χειριστές.
+## Πώς να αποκτήσετε και να εφαρμόσετε άδεια
+Η εφαρμογή άδειας στο GroupDocs.Watermark αφαιρεί τους περιορισμούς της δοκιμαστικής έκδοσης και απενεργοποιεί την προεπιλεγμένη επικάλυψη υδατογραφήματος. Τοποθετήστε το αρχείο άδειας σε μια γνωστή θέση και κατευθύνετε το API σε αυτό, ή ενσωματώστε τη διαδρομή άδειας απευθείας στον κώδικα πριν από οποιαδήποτε άλλη κλήση. Μόλις φορτωθεί, όλες οι επόμενες λειτουργίες εκτελούνται σε πλήρη λειτουργία.
 
-### Αρχικοποίηση του αντικειμένου Watermarker
-Η κλάση `Watermarker` είναι το σημείο εισόδου για όλες τις λειτουργίες στο GroupDocs.Watermark. Αντιπροσωπεύει ένα μοναδικό έγγραφο που έχει φορτωθεί στη μνήμη και παρέχει μεθόδους για υδατογράφημα, δημιουργία προεπισκόπησης και εξαγωγή μεταδεδομένων.
+- **Ζητήστε δωρεάν δοκιμή** from the GroupDocs portal – it provides a 30‑day licence file.
+- **Δημιουργήστε προσωρινή άδεια** via the online licence generator for evaluation environments.
+- **Αγοράστε εμπορική άδεια** for unlimited production use and priority support.
 
-- **Βήμα 1:** Παρέχετε την απόλυτη διαδρομή προς το πηγαίο αρχείο (π.χ., `C:/docs/contract.pdf`).  
-- **Βήμα 2:** Δημιουργήστε μια νέα παρουσία `Watermarker` χρησιμοποιώντας αυτή τη διαδρομή.  
-- **Βήμα 3:** Προαιρετικά ορίστε ένα αρχείο άδειας εάν εκτελείτε σε λειτουργία παραγωγής.
+Τοποθετήστε το αρχείο άδειας (`GroupDocs.Watermark.lic`) στη ρίζα του έργου σας ή καθορίστε τη διαδρομή του προγραμματιστικά με `Watermarker.setLicense("path/to/license.file")`.
 
-### Δημιουργία ροής σελίδας για δημιουργία προεπισκόπησης
-`ICreatePageStream` ορίζει ένα συμβόλαιο για τη δημιουργία ροής εξόδου για κάθε παραγόμενη σελίδα. Η υλοποίηση `FeatureCreatePageStream` δημιουργεί ένα όνομα αρχείου από ένα πρότυπο (`preview_page_{0}.png`) και ανοίγει ένα `FileOutputStream` για αυτό το αρχείο.
+## Πώς να αρχικοποιήσετε το Watermarker
+Αρχικοποιήστε το `Watermarker` παρέχοντας τη διαδρομή του πηγαίου εγγράφου, προαιρετικά συμπεριλαμβάνοντας κωδικό πρόσβασης για προστατευμένα αρχεία. Ο κατασκευαστής επικυρώνει τη μορφή και προετοιμάζει εσωτερικούς αναλυτές, επιτρέποντάς σας να καλέσετε αμέσως μεθόδους προεπισκόπησης ή υδατογραφήματος. Μετά τη δημιουργία, διατηρήστε μια αναφορά για επαναχρησιμοποίηση του αντικειμένου σε πολλαπλές λειτουργίες εάν χρειάζεται.
 
-- **Ορισμός:** `FeatureCreatePageStream` υλοποιεί τη διεπαφή `ICreatePageStream` για να παρέχει μια νέα ροή εξόδου ανά σελίδα.  
-- **Κύρια ιδιότητα:** `fileNameTemplate` σας επιτρέπει να ενσωματώσετε τον δείκτη σελίδας (`{0}`) στο όνομα του αρχείου, διασφαλίζοντας ότι κάθε προεπισκόπηση αποθηκεύεται μοναδικά.
+Η κλάση `Watermarker` είναι το βασικό αντικείμενο του GroupDocs.Watermark που φορτώνει ένα έγγραφο και εκθέτει λειτουργίες όπως η εισαγωγή υδατογραφήματος και η δημιουργία προεπισκοπήσεων.
+```text
+Watermarker watermarker = new Watermarker("YOUR_DOCUMENT_DIRECTORY/diagram.vdx");
+```
 
-### Απελευθέρωση ροής σελίδας μετά τη δημιουργία προεπισκόπησης
-`IReleasePageStream` είναι υπεύθυνο για το κλείσιμο της ροής μόλις η προεπισκόπηση μιας σελίδας έχει γραφτεί. Η υλοποίηση `FeatureReleasePageStream` απλώς καλεί `close()` στην παρεχόμενη `OutputStream`.
+- **`inputDocumentPath`** – απόλυτη ή σχετική διαδρομή προς το πηγαίο αρχείο.
+- Ο κατασκευαστής επικυρώνει τη μορφή του αρχείου και προετοιμάζει εσωτερικούς αναλυτές.
 
-- **Ορισμός:** `FeatureReleasePageStream` υλοποιεί το `IReleasePageStream` για να εγγυηθεί ότι κάθε ανοιχτή ροή κλείνει σωστά, αποτρέποντας διαρροές χειριστών αρχείων.  
-- **Γιατί είναι σημαντικό:** Η σωστή απελευθέρωση πόρων είναι κρίσιμη σε υπηρεσίες μακράς διάρκειας που επεξεργάζονται εκατοντάδες έγγραφα ανά ώρα.
+> **Ορισμός άγκυρας:** `Watermarker` is the entry point for all document‑processing actions in GroupDocs.Watermark for Java.
 
-### Δημιουργία της προεπισκόπησης του εγγράφου
-Η μέθοδος `generatePreview()` οργανώνει όλη τη διαδικασία: επαναλαμβάνει κάθε σελίδα, ζητά από την υλοποίηση `ICreatePageStream` μια ροή εξόδου, γράφει την εικόνα προεπισκόπησης και τέλος ειδοποιεί την υλοποίηση `IReleasePageStream` να κλείσει τη ροή.
+## Πώς να δημιουργήσετε ρεύματα σελίδων για τη δημιουργία προεπισκοπήσεων
+Δημιουργήστε προσαρμοσμένα ρεύματα σελίδων υλοποιώντας το interface `ICreatePageStream`, το οποίο η βιβλιοθήκη καλεί για κάθε σελίδα που αποδίδει. Η υλοποίησή σας πρέπει να δημιουργεί ένα νέο `OutputStream` — συνήθως ένα `FileOutputStream` — που δείχνει σε ένα μοναδικά ονομασμένο αρχείο βάσει του αριθμού σελίδας. Αυτή η προσέγγιση απομονώνει την έξοδο κάθε σελίδας και αποτρέπει την επικάλυψη δεδομένων.
 
-- **Άμεση απάντηση:** Καλέστε `watermarker.generatePreview(previewOptions, createPageStream, releasePageStream);` – αυτή η μοναδική γραμμή δημιουργεί PNG προεπισκοπήσεις για κάθε σελίδα, τις αποθηκεύει χρησιμοποιώντας το πρότυπο ονομασίας και διασφαλίζει ότι όλες οι ροές κλείνουν μετά.  
-- **Εξήγηση:** Το `previewOptions` σας επιτρέπει να καθορίσετε μορφή εικόνας, DPI και εύρος σελίδων. Η μέθοδος επιστρέφει μια συλλογή διαδρομών αρχείων, τις οποίες μπορείτε να αποθηκεύσετε ή να εμφανίσετε στη διεπαφή χρήστη.
+Για να **java generate thumbnails**, πρέπει να παρέχετε ένα ρεύμα για κάθε σελίδα όπου θα γραφτεί η αποδοθείσα εικόνα. Υλοποιήστε το interface `ICreatePageStream`; η βιβλιοθήκη καλεί την υλοποίησή σας για κάθε σελίδα που επεξεργάζεται.
+```text
+public class FeatureCreatePageStream implements ICreatePageStream {
+    private final String outputDir;
+    private final String fileNameTemplate; // e.g. "preview_page_{0}.png"
 
-## Σκέψεις απόδοσης για προεπισκόπηση μεγάλων εγγράφων
-- **Χρήση μνήμης:** Η βιβλιοθήκη μεταδίδει (streams) κάθε σελίδα, έτσι η κατανάλωση μνήμης παραμένει κάτω από **50 MB** ακόμη και για αρχεία 500 σελίδων.  
-- **Αποδοτικότητα I/O:** Χρησιμοποιήστε ροές με buffer (η προεπιλεγμένη υλοποίηση το κάνει ήδη) για να μειώσετε την υπερβολική πρόσβαση στο δίσκο.  
-- **Παράλληλη επεξεργασία:** Κατά τη δημιουργία προεπισκοπήσεων για πολλά έγγραφα, εκτελέστε κάθε παρουσία `Watermarker` σε δικό του εργάτη από την ομάδα νήματος· η βιβλιοθήκη είναι thread‑safe εφόσον κάθε έγγραφο έχει το δικό του `Watermarker`.  
-- **Μέγεθος παρτίδας:** Για εξαιρετικά μεγάλες παρτίδες, περιορίστε τα ταυτόχρονα νήματα στον αριθμό των πυρήνων CPU για να αποφύγετε το κόστος εναλλαγής περιεχομένου.
+    public FeatureCreatePageStream(String outputDir, String fileNameTemplate) {
+        this.outputDir = outputDir;
+        this.fileNameTemplate = fileNameTemplate;
+    }
+
+    @Override
+    public OutputStream createPageStream(int pageNumber) throws IOException {
+        String fileName = fileNameTemplate.replace("{0}", String.valueOf(pageNumber));
+        return new FileOutputStream(Paths.get(outputDir, fileName).toFile());
+    }
+}
+```
+
+- **`fileNameTemplate`** σας επιτρέπει να ενσωματώσετε τον αριθμό σελίδας απευθείας στο όνομα του αρχείου, καθιστώντας την επεξεργασία παρτίδας απλή.
+- Η μέθοδος επιστρέφει ένα νέο `OutputStream` για κάθε σελίδα, εξασφαλίζοντας ότι οι προηγούμενες σελίδες δεν επηρεάζουν τις επόμενες εγγραφές.
+
+> **Ορισμός άγκυρας:** `ICreatePageStream` is a callback interface that lets you define how output streams are created for each preview page.
+
+## Πώς να απελευθερώσετε τα ρεύματα σελίδων μετά τη δημιουργία προεπισκοπήσεων
+Μετά τη γραφή μιας εικόνας σελίδας, η βιβλιοθήκη καλεί το `IReleasePageStream` ώστε να μπορείτε να κλείσετε και να καθαρίσετε το σχετικό ρεύμα εξόδου. Υλοποιήστε αυτήν την κλήση επιστροφής για να απελευθερώσετε με ασφάλεια τους χειριστές αρχείων, να αδειάσετε τις προσωρινές μνήμες και να εκτελέσετε τυχόν πρόσθετη καταγραφή. Η σωστή εκκαθάριση αποτρέπει διαρροές περιγραφέων και εξασφαλίζει ότι οι επόμενες σελίδες μπορούν να επεξεργαστούν χωρίς παρεμβολές.
+
+Η σωστή εκκαθάριση πόρων αποτρέπει διαρροές χειριστών αρχείων και κρατά το JVM από το να εξαντλήσει τους περιγραφείς. Υλοποιήστε το `IReleasePageStream` για να κλείσετε τα ρεύματα μόλις η βιβλιοθήκη υποδείξει ότι η σελίδα ολοκληρώθηκε.
+```text
+public class FeatureReleasePageStream implements IReleasePageStream {
+    @Override
+    public void releasePageStream(OutputStream stream) throws IOException {
+        stream.close();
+    }
+}
+```
+
+> **Ορισμός άγκυρας:** `IReleasePageStream` is a callback interface that lets you define custom logic for disposing of page‑specific output resources.
+
+## Πώς να δημιουργήσετε προεπισκοπήσεις εγγράφου (convert document to image)
+Δημιουργήστε προεπισκοπήσεις καλώντας το `generatePreview()` στο αντικείμενο `Watermarker`, παρέχοντας ένα αντικείμενο `PreviewOptions` που ορίζει την ανάλυση, τη μορφή εικόνας και το εύρος σελίδων. Η μέθοδος επαναλαμβάνει για κάθε σελίδα, χρησιμοποιεί τους δημιουργούς ρευμάτων σας για να γράψει τη ραστερ εικόνα και στη συνέχεια απελευθερώνει τα ρεύματα. Αυτή η διαδικασία παράγει ένα σύνολο αρχείων εικόνας που αντιπροσωπεύουν τις σελίδες του εγγράφου.
+
+Με το `Watermarker`, `FeatureCreatePageStream` και `FeatureReleasePageStream` έτοιμα, μπορείτε να καλέσετε τη μηχανή προεπισκόπησης. Η μέθοδος `generatePreview()` επαναλαμβάνει για κάθε σελίδα, καλεί τους δημιουργούς ρευμάτων, γράφει την εικόνα και τελικά απελευθερώνει τα ρεύματα.
+```text
+Watermarker watermarker = new Watermarker("YOUR_DOCUMENT_DIRECTORY/diagram.vdx");
+ICreatePageStream createPageStream = new FeatureCreatePageStream("output/previews", "preview_page_{0}.png");
+IReleasePageStream releasePageStream = new FeatureReleasePageStream();
+
+PreviewOptions previewOptions = new PreviewOptions();
+previewOptions.setResolution(150); // DPI, higher = sharper but larger files
+previewOptions.setImageFormat(ImageFormat.Png); // PNG is lossless and web‑friendly
+
+watermarker.generatePreview(previewOptions, createPageStream, releasePageStream);
+```
+
+- **`Resolution`** ελέγχει το DPI· 150 DPI είναι μια καλή ισορροπία για μικρογραφίες ιστού.
+- **`ImageFormat`** μπορεί να είναι PNG, JPEG, BMP ή TIFF ανάλογα με τις απαιτήσεις σας.
+- Η μέθοδος επεξεργάζεται τις σελίδες διαδοχικά, έτσι η κατανάλωση μνήμης παραμένει χαμηλή ακόμη και για έγγραφα με εκατοντάδες σελίδες.
+
+> **Ορισμός άγκυρας:** `generatePreview()` is the API call that renders each page of the loaded document into an image using the streams you supplied.
+
+## Πρακτικές εφαρμογές της μετατροπής εγγράφου σε εικόνα
+Η δημιουργία προεπισκοπήσεων εικόνας ανοίγει πολλές δυνατότητες:
+
+1. **Document browsers** – Εμφανίστε ένα πλέγμα PNG μικρογραφιών ώστε οι χρήστες να περιηγηθούν γρήγορα σε μεγάλα PDF χωρίς να τα ανοίξουν.
+2. **Search result snippets** – Προσθέστε μια εικόνα προεπισκόπησης στις εγγραφές του ευρετηρίου αναζήτησης για πιο πλούσιο UI.
+3. **Email attachments** – Ενσωματώστε μια μικρή προεπισκόπηση των συνημμένων PDF στο σώμα ενός email.
+4. **Mobile apps** – Μειώστε το εύρος ζώνης στέλνοντας PNG προεπισκοπήσεις 200 KB αντί για πλήρη PDF.
+5. **Compliance portals** – Δημιουργήστε νομικά απαιτούμενες υδατογραφημένες εκδόσεις συμβάσεων ως εικόνες για γραμμές ελέγχου.
+
+## Σκέψεις απόδοσης όταν κάνετε java generate thumbnails
+Όταν ασχολείστε με μαζική επεξεργασία, κρατήστε αυτές τις συμβουλές βελτιστοποίησης στο μυαλό:
+
+- **Stream buffering** – Τυλίξτε το `FileOutputStream` σε ένα `BufferedOutputStream` για ελαχιστοποίηση του I/O του δίσκου.
+- **Parallel batch execution** – Χρησιμοποιήστε το `ForkJoinPool` της Java για να επεξεργαστείτε πολλαπλά έγγραφα ταυτόχρονα· κάθε εργασία πρέπει να δημιουργεί το δικό της αντικείμενο `Watermarker` για να αποφύγετε προβλήματα ασφαλείας νήματος.
+- **Limit DPI for thumbnails** – 72–150 DPI είναι επαρκές για τις περισσότερες περιπτώσεις UI· υψηλότερο DPI πρέπει να διατηρείται για προεπισκοπήσεις έτοιμες για εκτύπωση.
+- **Reuse licence objects** – Η φόρτωση του αρχείου άδειας μία φορά ανά JVM μειώνει το κόστος.
+- **Monitor memory** – Η βιβλιοθήκη κρατά μόνο την τρέχουσα σελίδα στη μνήμη. Για εξαιρετικά μεγάλα αρχεία, σκεφτείτε να αυξήσετε ελαφρώς τη στοίβα JVM (π.χ., `-Xmx512m`) για να αντιμετωπίσετε περιστασιακές αυξήσεις.
 
 ## Συνηθισμένα προβλήματα και πώς να τα αποφύγετε
-- **Ξεχάσμα απελευθέρωσης ροών:** Εάν παραλειφθεί το `FeatureReleasePageStream`, τα ανοιχτά χειριστήρια αρχείων συσσωρεύονται, προκαλώντας τελικά σφάλματα “Too many open files”. Πάντα παρέχετε μια υλοποίηση απελευθέρωσης.  
-- **Χρήση λανθασμένης μορφής αρχείου:** Η αίτηση μορφής που δεν υποστηρίζεται από το πηγαίο αρχείο (π.χ., προσπάθεια δημιουργίας προεπισκόπησης TIFF από αρχείο απλού κειμένου) θα προκαλέσει εξαίρεση. Παραμείνετε σε PNG, JPEG ή PDF για οπτικές προεπισκοπήσεις.  
-- **Λανθασμένα δικαιώματα διαδρομής:** Βεβαιωθείτε ότι ο φάκελος εξόδου είναι εγγράψιμος από τη διαδικασία Java· διαφορετικά το `FileNotFoundException` θα ακυρώσει τη δημιουργία προεπισκόπησης.
+| Σύμπτωμα | Πιθανή αιτία | Διόρθωση |
+|---------|--------------|-----|
+| `OutOfMemoryError` κατά τη δημιουργία προεπισκόπησης | Χρήση του `ImageFormat.Jpeg` με 300 DPI σε PDF 1000 σελίδων | Μειώστε το DPI ή μεταβείτε σε PNG με χαμηλότερο βάθος χρώματος |
+| Κενά αρχεία προεπισκόπησης | `FeatureCreatePageStream` επιστρέφει το ίδιο `FileOutputStream` για κάθε σελίδα | Βεβαιωθείτε ότι δημιουργείται νέο ρεύμα ανά `pageNumber` |
+| Οι εικόνες προεπισκόπησης είναι περιστραμμένες | Το πηγαίο PDF περιέχει μεταδεδομένα περιστροφής που δεν τηρούνται | Καλέστε `previewOptions.setRotatePages(true)` (αν είναι διαθέσιμο) |
+| Εμφανίζεται προειδοποίηση άδειας | Το αρχείο άδειας δεν βρέθηκε ή η διαδρομή είναι λανθασμένη | Επαληθεύστε ότι το `Watermarker.setLicense("path/to/license.file")` εκτελείται πριν από οποιεσδήποτε άλλες κλήσεις API |
 
 ## Συχνές ερωτήσεις
+**Q: Μπορώ να δημιουργήσω προεπισκοπήσεις για PDF με κωδικό πρόσβασης;**  
+A: Ναι. Περνάτε τον κωδικό πρόσβασης στον κατασκευαστή `Watermarker`: `new Watermarker("file.pdf", "password")`.
 
-**Ε: Μπορώ να προεπισκοπήσω PDFs με κωδικό πρόσβασης;**  
-Α: Ναι. Φορτώστε το έγγραφο με `new Watermarker(filePath, new LoadOptions(password))` και η διαδικασία προεπισκόπησης λειτουργεί με τον ίδιο τρόπο.
+**Q: Ποιες μορφές εικόνας υποστηρίζονται για την έξοδο προεπισκόπησης;**  
+A: Διατίθενται PNG, JPEG, BMP και TIFF. Το PNG συνιστάται για μη απωλεστικές μικρογραφίες.
 
-**Ε: Υποστηρίζει η βιβλιοθήκη διανυσματικές μορφές όπως SVG;**  
-Α: Το GroupDocs.Watermark μπορεί να αποδώσει σελίδες SVG σε ραστερ εικόνες για σκοπούς προεπισκόπησης, αλλά η εγγενής έξοδος προεπισκόπησης περιορίζεται σε PNG, JPEG και PDF.
+**Q: Πόσες σελίδες μπορούν να επεξεργαστούν σε μία κλήση;**  
+A: Η βιβλιοθήκη δεν επιβάλλει σκληρό όριο· μπορείτε να προεπισκοπήσετε έγγραφα με χιλιάδες σελίδες, περιορισμένο μόνο από τον χώρο αποθήκευσης και τη διαύγεια I/O.
 
-**Ε: Πώς ελέγχω το DPI των παραγόμενων εικόνων;**  
-Α: Ορίστε `previewOptions.setDpi(300)` (ή οποιοδήποτε ακέραιο) πριν καλέσετε `generatePreview()` για να αυξήσετε την ανάλυση της εικόνας.
+**Q: Χρειάζομαι ξεχωριστή άδεια για κάθε instance του διακομιστή;**  
+A: Ένα μόνο αρχείο άδειας μπορεί να επαναχρησιμοποιηθεί σε πολλαπλά instances, εφόσον η συνολική χρήση συμμορφώνεται με τους όρους της άδειας.
 
-**Ε: Υπάρχει όριο στον αριθμό των σελίδων που μπορώ να προεπισκοπήσω σε μία κλήση;**  
-Α: Δεν υπάρχει σκληρό όριο· η βιβλιοθήκη μεταδίδει (streams) τις σελίδες, έτσι μπορείτε να επεξεργαστείτε έγγραφα με χιλιάδες σελίδες, περιοριζόμενοι μόνο από τον χώρο στο δίσκο για τα αρχεία εξόδου.
+**Q: Υπάρχει τρόπος να δημιουργήσετε μια ενιαία συνδυαστική μικρογραφία (π.χ., μόνο την πρώτη σελίδα);**  
+A: Ναι. Ορίστε `previewOptions.setPages(new int[]{1})` για να περιορίσετε τη δημιουργία στην πρώτη σελίδα.
 
-**Ε: Τι συμβαίνει αν το πηγαίο έγγραφο είναι κατεστραμμένο;**  
-Α: Ο κατασκευαστής `Watermarker` ρίχνει μια `DocumentCorruptedException`. Πιάστε αυτήν την εξαίρεση και καταγράψτε το όνομα του αρχείου για μεταγενέστερη ανάλυση.
+## Συμπέρασμα
+Τώρα έχετε μια πλήρη, έτοιμη για παραγωγή ροή εργασίας για **convert document to image** και **java generate thumbnails** χρησιμοποιώντας το GroupDocs.Watermark. Με τη διαμόρφωση προσαρμοσμένων χειριστών ρεύματος σελίδων, διατηρείτε τη χρήση μνήμης χαμηλή, και με την προσαρμογή των `PreviewOptions` ελέγχετε την ποιότητα εικόνας και το μέγεθος αρχείου. Αυτές οι τεχνικές σας επιτρέπουν να ενσωματώσετε γρήγορες, υψηλής ποιότητας προεπισκοπήσεις σε οποιαδήποτε εφαρμογή βασισμένη σε Java — είτε είναι μια διαδικτυακή πύλη, ένας πελάτης επιφάνειας εργασίας ή μια cloud‑native μικροϋπηρεσία.
 
-**Τελευταία ενημέρωση:** 2026-12-10  
-**Δοκιμάστηκε με:** GroupDocs.Watermark 24.11 for Java  
+---
+
+**Τελευταία ενημέρωση:** 2026-09-26  
+**Δοκιμή με:** GroupDocs.Watermark 24.11 for Java  
 **Συγγραφέας:** GroupDocs
 
 ```xml
@@ -248,6 +363,6 @@ public class FeatureGenerateDocumentPreview {
 
 ## Σχετικά Μαθήματα
 
-- [Προχωρημένα Μαθήματα Χαρακτηριστικών Υδατογράφησης για GroupDocs.Watermark Java](/watermark/java/advanced-features/)
-- [Λειτουργίες Φόρτωσης και Αποθήκευσης Εγγράφων με GroupDocs.Watermark για Java](/watermark/java/document-loading-saving/)
-- [Μαθήματα Εξαγωγής Πληροφοριών Εγγράφου για GroupDocs.Watermark Java](/watermark/java/document-information/)
+- [Πώς να ανακτήσετε πληροφορίες εγγράφου χρησιμοποιώντας το GroupDocs.Watermark για Java&#58; Οδηγός βήμα προς βήμα](/watermark/java/document-information/retrieve-document-info-groupdocs-watermark-java/)
+- [Προχωρημένα μαθήματα χαρακτηριστικών υδατογράφησης για το GroupDocs.Watermark Java](/watermark/java/advanced-features/)
+- [Πώς να προσθέσετε υδατογράφημα εικόνας σε Java χρησιμοποιώντας το GroupDocs.Watermark&#58; Οδηγός βήμα προς βήμα](/watermark/java/image-watermarks/add-image-watermark-java-groupdocs/)

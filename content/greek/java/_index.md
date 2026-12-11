@@ -1,212 +1,256 @@
 ---
-date: 2026-12-10
-description: Μάθετε πώς να προσθέσετε watermark java χρησιμοποιώντας GroupDocs.Watermark
-  for Java. Εξερευνήστε text and image watermarking, loading documents, και handling
-  password‑protected files με σαφή παραδείγματα.
+date: 2026-10-01
+description: Μάθετε πώς να προσθέσετε watermark java σε PDFs, Word, Excel, PowerPoint
+  και άλλες μορφές χρησιμοποιώντας το GroupDocs.Watermark for Java. Περιλαμβάνει step‑by‑step
+  tutorials, code snippets, και best‑practice tips.
 is_root: true
 keywords:
 - add watermark java
-- load document java
-- password protected watermark
+- protect pdf java
 - GroupDocs.Watermark Java
 - document security Java
-lastmod: 2026-12-10
-linktitle: GroupDocs.Watermark for Java Tutorials
-og_description: Προσθήκη watermark java χρησιμοποιώντας GroupDocs.Watermark for Java.
-  Ανακαλύψτε πώς να load documents, apply text or image watermarks, και protect password‑protected
-  files σε λίγα λεπτά.
-og_image_alt: Screenshot of GroupDocs.Watermark Java API adding a watermark to a PDF
-og_title: Προσθήκη watermark java με GroupDocs.Watermark – πλήρες tutorial
+- Java watermarking tutorial
+lastmod: 2026-10-01
+linktitle: Οδηγοί GroupDocs.Watermark for Java
+og_description: Ανακαλύψτε πώς να προσθέσετε watermark java σε PDFs, Word, Excel και
+  PowerPoint χρησιμοποιώντας το GroupDocs.Watermark. Step‑by‑step tutorials, code
+  examples και tips for protecting PDF java files.
+og_image_alt: Screenshot of GroupDocs.Watermark Java API adding a text watermark to
+  a PDF
+og_title: Πώς να προσθέσετε watermark java με το GroupDocs.Watermark – οδηγός
 schemas:
 - author: GroupDocs
-  dateModified: '2026-12-10'
-  description: Learn how to add watermark java using GroupDocs.Watermark for Java.
-    Explore text and image watermarking, loading documents, and handling password‑protected
-    files with clear examples.
-  headline: Add watermark java with GroupDocs.Watermark – full tutorial
+  dateModified: '2026-10-01'
+  description: Learn how to add watermark java to PDFs, Word, Excel, PowerPoint and
+    other formats using GroupDocs.Watermark for Java. Includes step‑by‑step tutorials,
+    code snippets, and best‑practice tips.
+  headline: How to add watermark java with GroupDocs.Watermark – complete guide
   type: TechArticle
-- description: Learn how to add watermark java using GroupDocs.Watermark for Java.
-    Explore text and image watermarking, loading documents, and handling password‑protected
-    files with clear examples.
-  name: Add watermark java with GroupDocs.Watermark – full tutorial
+- description: Learn how to add watermark java to PDFs, Word, Excel, PowerPoint and
+    other formats using GroupDocs.Watermark for Java. Includes step‑by‑step tutorials,
+    code snippets, and best‑practice tips.
+  name: How to add watermark java with GroupDocs.Watermark – complete guide
   steps:
-  - name: '**Cross‑format watermarking** – Apply consistent watermarks across **50+**
-      formats including PDF, DOCX, XLSX, PPTX, and common image types.'
-    text: '**Cross‑format watermarking** – Apply consistent watermarks across **50+**
-      formats including PDF, DOCX, XLSX, PPTX, and common image types.'
-  - name: '**Flexible watermark options** – Add text watermarks with custom fonts
-      or image watermarks with adjustable opacity and rotation.'
-    text: '**Flexible watermark options** – Add text watermarks with custom fonts
-      or image watermarks with adjustable opacity and rotation.'
-  - name: '**Format‑specific features** – Utilize specialized APIs for each document
-      type, such as PDF annotation layers, Word header/footer sections, and Excel
-      worksheet backgrounds.'
-    text: '**Format‑specific features** – Utilize specialized APIs for each document
-      type, such as PDF annotation layers, Word header/footer sections, and Excel
-      worksheet backgrounds.'
-  - name: '**Watermark protection** – Create tamper‑resistant watermarks that survive
-      editing and conversion attempts.'
-    text: '**Watermark protection** – Create tamper‑resistant watermarks that survive
-      editing and conversion attempts.'
-  - name: '**Search & management** – Programmatically find, modify, or delete existing
-      watermarks with a single call.'
-    text: '**Search & management** – Programmatically find, modify, or delete existing
-      watermarks with a single call.'
-  - name: '**High performance** – Process multi‑hundred‑page documents using streaming
-      APIs that keep memory usage under 100 MB.'
-    text: '**High performance** – Process multi‑hundred‑page documents using streaming
-      APIs that keep memory usage under 100 MB.'
-  - name: '**Pure Java solution** – No native binaries or external dependencies; works
-      on any JVM‑compatible platform.'
-    text: '**Pure Java solution** – No native binaries or external dependencies; works
-      on any JVM‑compatible platform.'
+  - name: '**Add the Maven dependency**'
+    text: '**Add the Maven dependency**'
+  - name: '**Configure the license**'
+    text: '**Configure the license**'
+  - name: '**Create a document instance**'
+    text: '**Create a document instance**'
+  - name: '**Define a text watermark**'
+    text: '**Define a text watermark**'
+  - name: '**Apply and save**'
+    text: '**Apply and save**'
   type: HowTo
 - questions:
-  - answer: Yes, you can embed hidden text or metadata that survives format conversion
-      and is detectable via the API.
-    question: Does GroupDocs.Watermark support invisible watermarks?
-  - answer: Absolutely. Iterate over the files, create a `Watermarker` for each, apply
-      the same watermark, and call `save` – the library is thread‑safe for parallel
-      execution.
-    question: Is it possible to batch‑process a folder of documents?
-  - answer: Use the `setHorizontalAlignment`, `setVerticalAlignment`, and `setRotationAngle`
-      methods on the `ImageWatermark` object to fine‑tune placement.
-    question: How do I control the position of an image watermark?
-  - answer: Yes. Set the `setLocked(true)` property; the watermark becomes part of
-      the document’s immutable content layer.
-    question: Can I lock a watermark so it cannot be removed?
-  - answer: The library requires Java 8 or newer and works on all major JVM distributions,
-      including OpenJDK and Oracle JDK.
-    question: What Java versions are compatible?
+  - answer: Yes. Create separate `Watermark` objects for each type and call `apply`
+      sequentially on the same `Document`.
+    question: Can I add both text and image watermarks to the same page?
+  - answer: Absolutely. You can load documents from `InputStream` objects, which lets
+      you process files larger than available RAM without performance degradation.
+    question: Does the library support streaming large files?
+  - answer: After applying a locked watermark, attempt removal with `WatermarkSearch`
+      – the API will return a status indicating the watermark cannot be deleted.
+    question: How do I verify that a watermark is truly locked?
+  - answer: No hard limit, but each additional watermark adds processing overhead;
+      batch operations are recommended for high‑volume scenarios.
+    question: Is there a limit to the number of watermarks per document?
+  - answer: GroupDocs.Watermark for Java runs on Java 8 and newer, including Java
+      11, 17, and 21 LTS releases.
+    question: Which Java versions are supported?
   type: FAQPage
 tags:
 - watermark java
 - GroupDocs.Watermark
 - Java document processing
-title: Προσθήκη watermark java με GroupDocs.Watermark – πλήρες tutorial
+- PDF protection Java
+title: Πώς να προσθέσετε watermark java με το GroupDocs.Watermark – πλήρης οδηγός
 type: docs
 url: /el/java/
 weight: 10
 ---
 
-# Προσθήκη υδατογραφήματος java με GroupDocs.Watermark – πλήρες σεμινάριο
+# Πλήρης οδηγός για το GroupDocs.Watermark για Java – μαθήματα & παραδείγματα
 
-Σε αυτόν τον ολοκληρωμένο οδηγό θα μάθετε **πώς να προσθέσετε υδατογράφημα java** σε μια ευρεία γκάμα τύπων εγγράφων χρησιμοποιώντας τη βιβλιοθήκη GroupDocs.Watermark for Java. Είτε χρειάζεστε να προσαρμόσετε PDFs, να προστατεύσετε εμπιστευτικά αρχεία Word, ή να ενσωματώσετε αόρατα σημάδια σε λογιστικά φύλλα Excel, τα παρακάτω βήματα δείχνουν ακριβώς πώς να επιτύχετε επαγγελματική υδατογράφημα διατηρώντας τον κώδικά σας καθαρό και συντηρήσιμο.
+## Εισαγωγή στην ασφάλεια εγγράφων & branding με Java
+
+Σε αυτόν τον οδηγό θα μάθετε **how to add watermark java** σε ένα ευρύ φάσμα τύπων εγγράφων—PDF, Word, Excel, PowerPoint, εικόνες και άλλα—χρησιμοποιώντας τη βιβλιοθήκη GroupDocs.Watermark Java. Το watermarking σας επιτρέπει να προστατεύετε εμπιστευτικές πληροφορίες, να ενισχύετε την ταυτότητα της μάρκας και να ενσωματώνετε ειδοποιήσεις πνευματικών δικαιωμάτων απευθείας στο αρχείο. Είτε χρειάζεστε μια ορατή ετικέτα κειμένου, μια διακριτική επικάλυψη εικόνας, είτε μια αόρατη ψηφιακή υπογραφή, τα παραδείγματα παρακάτω δείχνουν πώς να υλοποιήσετε προστασία επαγγελματικού επιπέδου με ελάχιστο κώδικα.
 
 ## Γρήγορες απαντήσεις
-- **Ποιο είναι το σημείο εισόδου για την υδατογράφημα;** `Watermarker` είναι η βασική κλάση που φορτώνει ένα έγγραφο και εφαρμόζει υδατογραφήματα.  
-- **Ποιες μορφές υποστηρίζονται;** Πάνω από 50 μορφές εισόδου και εξόδου, συμπεριλαμβανομένων PDF, DOCX, XLSX, PPTX και κοινών τύπων εικόνων.  
-- **Μπορώ να προσθέσω υδατογράφημα σε αρχείο με προστασία κωδικού;** Ναι – περάστε τον κωδικό στο κατασκευαστή `Watermarker` ή στη μέθοδο `load`.  
-- **Χρειάζομαι ξεχωριστή βιβλιοθήκη για κάθε μορφή;** Όχι, το ίδιο API λειτουργεί σε όλες τις υποστηριζόμενες μορφές.  
-- **Ποιο runtime απαιτείται;** Java 8 ή νεότερη; η βιβλιοθήκη δεν έχει εγγενείς εξαρτήσεις.
+- **Ποιο είναι το πρώτο βήμα;** Εγκαταστήστε το πακέτο GroupDocs.Watermark Maven και διαμορφώστε το αρχείο άδειας χρήσης.  
+- **Ποιοι μορφότυποι υποστηρίζονται;** Πάνω από 70 μορφότυπους εισόδου και εξόδου, συμπεριλαμβανομένων PDF, DOCX, XLSX, PPTX, PNG και JPEG.  
+- **Μπορώ να προσθέσω watermark σε PDF με κωδικό πρόσβασης;** Ναι—παρέχετε τον κωδικό πρόσβασης κατά τη φόρτωση του εγγράφου.  
+- **Υπάρχει τρόπος να κάνω τα watermarks αδιάσπαστα;** Χρησιμοποιήστε τη λειτουργία κλειδώματος watermarks της βιβλιοθήκης για να αποτρέψετε την αφαίρεση.  
+- **Χρειάζομαι εμπορική άδεια για παραγωγή;** Απαιτείται έγκυρη άδεια GroupDocs.Watermark για μη‑δοκιμαστικές εγκαταστάσεις.
 
-{{% alert color="primary" %}}
-Τα ολοκληρωμένα μας Java σεμινάρια καλύπτουν τα πάντα, από βασικές έννοιες υδατογράφησης μέχρι προχωρημένες τεχνικές προστασίας εγγράφων. Μάθετε πώς να προσθέτετε ορατά και αόρατα υδατογραφήματα, να προστατεύετε ευαίσθητες πληροφορίες και να διατηρείτε συνεπή branding στα έγγραφά σας. Από απλά κείμενα υδατογραφήματος μέχρι σύνθετες λύσεις βασισμένες σε εικόνες με ακριβή τοποθέτηση και μορφοποίηση, αυτά τα οδηγίες σας καθοδηγούν σε κάθε πτυχή της υδατογράφησης εγγράφων σε εφαρμογές Java. Ακολουθήστε τα λεπτομερή μας παραδείγματα για να υλοποιήσετε επαγγελματικά χαρακτηριστικά ασφάλειας εγγράφων με ελάχιστο κώδικα και μέγιστη αποτελεσματικότητα.
-{{% /alert %}}
+## Τι είναι το watermarking σε Java;
+Το watermarking είναι η διαδικασία ενσωμάτωσης ορατών ή αόρατων σημάτων σε ένα έγγραφο για να μεταφέρει ιδιοκτησία, εμπιστευτικότητα ή branding. Στη Java, το GroupDocs.Watermark παρέχει μια ευέλικτη API που σας επιτρέπει να προσθέτετε κείμενο, εικόνες ή ψηφιακές υπογραφές σε υποστηριζόμενους τύπους αρχείων με ακριβή έλεγχο θέσης, διαφάνειας και περιστροφής.
 
-## Οδηγοί GroupDocs.Watermark για Java
-### [Ξεκινώντας](./getting-started/)
-Ξεκινήστε το ταξίδι σας με τους οδηγούς GroupDocs.Watermark για Java που σας καθοδηγούν μέσα από την εγκατάσταση, τη ρύθμιση αδειών και τη δημιουργία των πρώτων υδατογραφημάτων εγγράφων. Κατακτήστε τα βασικά γρήγορα με τους βήμα‑βήμα οδηγούς μας.
+## Γιατί να χρησιμοποιήσετε το GroupDocs.Watermark για Java;
+Το GroupDocs.Watermark υποστηρίζει **70+ μορφότυπους αρχείων** και μπορεί να επεξεργαστεί έγγραφα εκατοντάδων σελίδων χωρίς να φορτώνει ολόκληρο το αρχείο στη μνήμη, προσφέροντας υψηλή απόδοση ακόμη και σε μέτριους διακομιστές. Η βιβλιοθήκη είναι καθαρά Java, **χωρίς εξωτερικές εξαρτήσεις**, και περιλαμβάνει ενσωματωμένες λειτουργίες προστασίας όπως κλείδωμα watermarks, αόρατα watermarks και εργαλεία μαζικής επεξεργασίας.
 
-### [Φόρτωση & Αποθήκευση Εγγράφου](./document-loading-saving/)
-Μάθετε ολοκληρωμένες λειτουργίες φόρτωσης και αποθήκευσης εγγράφων με το GroupDocs.Watermark για Java. Διαχειριστείτε αρχεία από δίσκο, ροές και έγγραφα με προστασία κωδικού με ευκολία μέσω πρακτικών παραδειγμάτων κώδικα.
+## Πώς να προσθέσετε watermark java σε ένα έγγραφο
+Φορτώστε το έγγραφό σας, δημιουργήστε ένα αντικείμενο watermark και εφαρμόστε το σε τρεις σύντομες γραμμές κώδικα. Η διαδικασία περιλαμβάνει την αρχικοποίηση μιας παρουσίας `Watermark`, τη διαμόρφωση των οπτικών επιλογών του και την κλήση της μεθόδου `apply` σε ένα αντικείμενο `Document`. Αυτή η παράγραφος απάντησης δείχνει το βασικό μοτίβο πριν από οποιαδήποτε περαιτέρω εξήγηση.
 
-### [Υδατογραφήματα Κειμένου](./text-watermarks/)
-Κατακτήστε τη δημιουργία υδατογραφημάτων κειμένου με το GroupDocs.Watermark για Java. Τα λεπτομερή μας σεμινάρια δείχνουν πώς να προσθέτετε υδατογραφήματα κειμένου με προσαρμοσμένες γραμματοσειρές, μορφοποίηση και τοποθέτηση για αποτελεσματική προστασία των εγγράφων σας.
+```java
+Watermark watermark = new Watermark("Confidential");
+watermark.addText("Confidential", new TextOptions());
+watermark.apply(new Document("sample.pdf"));
+```
 
-### [Υδατογραφήματα Εικόνας](./image-watermarks/)
-Εφαρμόστε οπτικά ελκυστικά υδατογραφήματα εικόνας στα έγγραφά σας με το GroupDocs.Watermark για Java. Μάθετε πώς να προσθέτετε υδατογραφήματα εικόνας από αρχεία ή ροές, να δημιουργείτε μοτίβα πλακιδίων και να εφαρμόζετε εφέ διαφάνειας.
+Η κλάση `Watermark` είναι το σημείο εισόδου για όλες τις λειτουργίες watermark στο GroupDocs.Watermark για Java. Αφού τη δημιουργήσετε, διαμορφώνετε την οπτική εμφάνιση με `TextOptions` ή `ImageOptions`, έπειτα καλείτε `apply` σε ένα αντικείμενο `Document` που αντιπροσωπεύει το αρχείο που θέλετε να προστατεύσετε. Η API χειρίζεται αυτόματα ιδιαιτερότητες μορφότυπων, ώστε ο ίδιος κώδικας να λειτουργεί για PDF, DOCX, XLSX, PPTX και αρχεία εικόνας.
 
-### [Υδατογράφημα Εγγράφου PDF](./pdf-document-watermarking/)
-Ανακαλύψτε ισχυρές λύσεις υδατογράφησης PDF με το GroupDocs.Watermark για Java. Προσθέστε υδατογραφήματα σε σημειώσεις, αντικείμενα και XObjects διατηρώντας τη δομή και τη λειτουργικότητα του εγγράφου.
+### Οδηγός βήμα‑βήμα
 
-### [Υδατογράφημα Εγγράφου Επεξεργασίας Κειμένου](./word-processing-document-watermarking/)
-Δημιουργήστε επαγγελματικά υδατογραφημένα έγγραφα Word με το GroupDocs.Watermark για Java. Εφαρμόστε υδατογραφήματα ανά ενότητα, κλειδωμένα υδατογραφήματα που αντέχουν σε παραποίηση, καθώς και υδατογραφήματα κεφαλίδων και υποσέλιδων.
+1. **Προσθήκη της εξάρτησης Maven**  
+   Συμπεριλάβετε τις παρακάτω συντεταγμένες στο `pom.xml` σας (αντικαταστήστε το `x.y.z` με την τελευταία έκδοση):
+   ```xml
+   <dependency>
+       <groupId>com.groupdocs</groupId>
+       <artifactId>groupdocs-watermark</artifactId>
+       <version>23.12</version>
+   </dependency>
+   ```
 
-### [Υδατογράφημα Παρουσίασης](./presentation-document-watermarking/)
-Βελτιώστε τις παρουσιάσεις PowerPoint με επαγγελματικά υδατογραφήματα χρησιμοποιώντας το GroupDocs.Watermark για Java. Εφαρμόστε υδατογραφήματα σε συγκεκριμένες διαφάνειες, υλοποιήστε υδατογραφήματα εικόνας φόντου και δημιουργήστε υδατογραφήματα ανθεκτικά στην παραποίηση.
+2. **Διαμόρφωση της άδειας**  
+   Τοποθετήστε το αρχείο `license.json` στον φάκελο resources και φορτώστε το κατά την εκτέλεση:
+   ```java
+   License license = new License();
+   license.setLicense("path/to/license.json");
+   ```
 
-### [Υδατογράφημα Φύλλου Υπολογιστικού](./spreadsheet-document-watermarking/)
-Κατακτήστε τεχνικές υδατογράφησης Excel με το GroupDocs.Watermark για Java. Προσθέστε υδατογραφήματα σε συγκεκριμένα φύλλα εργασίας, εφαρμόστε υδατογραφήματα κεφαλίδας και υποσέλιδου, και δημιουργήστε υδατογραφήματα φόντου με ακριβή τοποθέτηση.
+3. **Δημιουργία παρουσίας εγγράφου**  
+   ```java
+   Document doc = new Document("input.pdf"); // works with streams, too
+   ```
 
-### [Υδατογράφημα Εγγράφου Email](./email-document-watermarking/)
-Εφαρμόστε ασφάλεια και branding σε μηνύματα email χρησιμοποιώντας το GroupDocs.Watermark για Java. Εξάγετε και υδατογραφήστε συνημμένα email, προσθέστε ενσωματωμένες εικόνες και ενημερώστε το περιεχόμενο του μηνύματος με τα ολοκληρωμένα μας σεμινάρια.
+4. **Ορισμός watermark κειμένου**  
+   ```java
+   TextOptions options = new TextOptions();
+   options.setFontFamily("Arial");
+   options.setFontSize(36);
+   options.setColor(Color.RED);
+   options.setOpacity(0.3);
+   options.setRotationAngle(-45);
+   Watermark watermark = new Watermark("CONFIDENTIAL", options);
+   ```
 
-### [Υδατογράφημα Διαγράμματος](./diagram-document-watermarking/)
-Υδατογραφήστε αποτελεσματικά έγγραφα διαγράμματος με το GroupDocs.Watermark για Java. Προσθέστε υδατογραφήματα σε συγκεκριμένες σελίδες, εφαρμόστε υδατογραφήματα φόντου και εργαστείτε με σχήματα διατηρώντας τη οπτική δομή των διαγραμμάτων.
+5. **Εφαρμογή και αποθήκευση**  
+   ```java
+   watermark.apply(doc);
+   doc.save("output.pdf");
+   ```
 
-### [Αναζήτηση & Τροποποίηση Υδατογραφημάτων](./watermark-search-modification/)
-Ανακαλύψτε πώς να αναζητάτε και να τροποποιείτε υπάρχοντα υδατογραφήματα χρησιμοποιώντας το GroupDocs.Watermark για Java. Βρείτε υδατογραφήματα κειμένου και εικόνας, τροποποιήστε τα εντοπισμένα υδατογραφήματα και εφαρμόστε προχωρημένες στρατηγικές αναζήτησης.
+Αυτά τα βήματα καλύπτουν το πιο κοινό σενάριο: προσθήκη ημιδιαφανή, διαγώνια ετικέτας κειμένου σε PDF. Αντικαταστήστε το `TextOptions` με `ImageOptions` για ενσωμάτωση λογότυπου ή εικόνας.
 
-### [Αφαίρεση Υδατογραφημάτων](./watermark-removal/)
-Κατακτήστε τεχνικές αφαίρεσης υδατογραφημάτων με το GroupDocs.Watermark για Java. Αφαιρέστε υδατογραφήματα βάσει περιεχομένου, μορφοποίησης ή άλλων κριτηρίων για να διατηρήσετε την εμφάνιση του εγγράφου και να αφαιρέσετε ανεπιθύμητα στοιχεία branding.
+## Πώς να προστατεύσετε αρχεία pdf java με watermarks
+Φορτώστε το προστατευμένο PDF χρησιμοποιώντας τον κωδικό πρόσβασης, δημιουργήστε ένα `Watermark` με την επιθυμητή εμφάνιση, ενεργοποιήστε τη λειτουργία κλειδώματος και, στη συνέχεια, εφαρμόστε το στο έγγραφο πριν αποθηκεύσετε το αποτέλεσμα—όλα σε μία απλή κλήση μεθόδου. Αυτό εξασφαλίζει ότι το watermark δεν μπορεί να αφαιρεθεί από τυπικά εργαλεία και ότι το PDF παραμένει πλήρως λειτουργικό.
 
-### [Προηγμένες Λειτουργίες](./advanced-features/)
-Εξερευνήστε εξειδικευμένες τεχνικές υδατογράφησης με το GroupDocs.Watermark για Java, συμπεριλαμβανομένης της προστασίας εγγράφων, του κλειδώματος υδατογραφημάτων, τεχνικών ακατανόητων χαρακτήρων και δημιουργίας προεπισκόπησης εγγράφου.
+```java
+Document doc = new Document("secured.pdf", "ownerPassword");
+Watermark watermark = new Watermark("Top Secret");
+watermark.setLocked(true); // makes removal extremely difficult
+watermark.apply(doc);
+doc.save("secured_watermarked.pdf");
+```
 
-### [Πληροφορίες Εγγράφου](./document-information/)
-Αναλύστε έγγραφα χρησιμοποιώντας το GroupDocs.Watermark για Java για να εξάγετε μεταδεδομένα, να εντοπίσετε στοιχεία δομής και να καθορίσετε ιδιότητες εγγράφου για έξυπνες αποφάσεις τοποθέτησης υδατογραφημάτων.
+Ο κατασκευαστής `Document` δέχεται προαιρετικό όρισμα κωδικού πρόσβασης, επιτρέποντας την εργασία με κρυπτογραφημένα PDF χωρίς χειροκίνητη αποκρυπτογράφηση. Η ρύθμιση `setLocked(true)` υποδεικνύει στη μηχανή να ενσωματώσει το watermark με τρόπο που τα τυπικά εργαλεία αφαίρεσης δεν μπορούν να το διαγράψουν, προστατεύοντας έτσι τα **pdf java** αρχεία από παραποίηση.
 
-### [Αδειοδότηση & Διαμόρφωση](./licensing-configuration/)
-Μάθετε τη σωστή αδειοδότηση και διαμόρφωση για το GroupDocs.Watermark για Java. Ρυθμίστε αρχεία αδειών, εφαρμόστε αδειοδότηση με μέτρηση, και κατανοήστε τις υποστηριζόμενες μορφές αρχείων για να δημιουργήσετε σωστά αδειοδοτημένες εφαρμογές.
+## Συνηθισμένες περιπτώσεις χρήσης και βέλτιστες πρακτικές
 
-## Κύρια οφέλη του GroupDocs.Watermark για Java
+| Περίπτωση χρήσης | Συνιστώμενη προσέγγιση | Γιατί είναι σημαντικό |
+|------------------|------------------------|------------------------|
+| Branding corporate reports | Χρήση image watermarks με λογότυπο εταιρείας, διαφάνεια 20 %, τοποθέτηση στο header/footer | Εγγυάται ορατότητα της μάρκας χωρίς να κρύβει το περιεχόμενο |
+| Confidential legal contracts | Εφαρμογή μεγάλου, διαγώνιου κειμένου watermark και κλείδωμα | Καθιστά την τυχαία αποκάλυψη προφανή και αποθαρρύνει την μη εξουσιοδοτημένη διανομή |
+| Batch processing of invoices | Συνδυάστε την API με Java streams για επανάληψη σε φάκελο PDF | Μειώνει την χειροκίνητη εργασία και εξασφαλίζει συνεπή προστασία χιλιάδων αρχείων |
+| Watermarking scanned images | Μετατρέψτε τις εικόνες σε PDF, έπειτα προσθέστε αόρατο ψηφιακό watermark | Διευκολύνει την επαλήθευση αυθεντικότητας αργότερα χωρίς να επηρεάζει την οπτική ποιότητα |
 
-Η υλοποίηση του GroupDocs.Watermark στις Java εφαρμογές σας προσφέρει πολυάριθμα πλεονεκτήματα:
+## Προηγμένα χαρακτηριστικά που μπορείτε να εξερευνήσετε
 
-1. **Υδατογράφημα μεταξύ μορφών** – Εφαρμόστε συνεπή υδατογραφήματα σε **50+** μορφές, συμπεριλαμβανομένων PDF, DOCX, XLSX, PPTX και κοινών τύπων εικόνων.  
-2. **Ευέλικτες επιλογές υδατογραφημάτων** – Προσθέστε υδατογραφήματα κειμένου με προσαρμοσμένες γραμματοσειρές ή υδατογραφήματα εικόνας με ρυθμιζόμενη διαφάνεια και περιστροφή.  
-3. **Χαρακτηριστικά ανά μορφή** – Χρησιμοποιήστε εξειδικευμένα API για κάθε τύπο εγγράφου, όπως στρώματα σημειώσεων PDF, ενότητες κεφαλίδας/υποσέλιδου Word, και φόντα φύλλων Excel.  
-4. **Προστασία υδατογραφημάτων** – Δημιουργήστε υδατογραφήματα ανθεκτικά στην παραποίηση που επιβιώνουν σε επεξεργασία και μετατροπές.  
-5. **Αναζήτηση & διαχείριση** – Προγραμματιστικά εντοπίστε, τροποποιήστε ή διαγράψτε υπάρχοντα υδατογραφήματα με μία κλήση.  
-6. **Υψηλή απόδοση** – Επεξεργαστείτε έγγραφα με εκατοντάδες σελίδες χρησιμοποιώντας streaming API που διατηρούν τη χρήση μνήμης κάτω από 100 MB.  
-7. **Καθαρή λύση Java** – Χωρίς εγγενή δυαδικά αρχεία ή εξωτερικές εξαρτήσεις· λειτουργεί σε οποιαδήποτε πλατφόρμα συμβατή με JVM.
-
-Αυτά τα ποσοτικοποιημένα οφέλη καθιστούν το GroupDocs.Watermark την ιδανική λύση για προγραμματιστές Java που επιθυμούν να υλοποιήσουν ισχυρή ασφάλεια εγγράφων και branding στις εφαρμογές τους.
-
-## Τι είναι η προσθήκη υδατογραφήματος java;
-**Add watermark java** αναφέρεται στη διαδικασία προγραμματιστικής εισαγωγής ορατών ή αόρατων σημείων σε έγγραφα χρησιμοποιώντας κώδικα Java. Με το GroupDocs.Watermark, μπορείτε να ενσωματώσετε κείμενο, εικόνες ή προσαρμοσμένα γραφικά σε PDF, αρχεία Office και πολλές άλλες μορφές για να δηλώσετε την ιδιοκτησία ή να υποδείξετε εμπιστευτικό χαρακτήρα.
-
-## Πώς να προσθέσετε υδατογράφημα java σε έγγραφα;
-Η κλάση `Watermarker` είναι το κύριο σημείο εισόδου για τη φόρτωση εγγράφων και την εφαρμογή υδατογραφημάτων.  
-`TextWatermark` αντιπροσωπεύει ένα κειμενικό υδατογράφημα, ενώ `ImageWatermark` αντιπροσωπεύει ένα υδατογράφημα βασισμένο σε εικόνα.  
-Φορτώστε το αρχείο-στόχο με την κλάση `Watermarker`, δημιουργήστε ένα αντικείμενο `TextWatermark` ή `ImageWatermark`, διαμορφώστε την εμφάνισή του και, στη συνέχεια, καλέστε `add` ακολουθούμενο από `save`. Αυτή η τριβήμα ροή σας επιτρέπει να υδατογραφήσετε οποιοδήποτε υποστηριζόμενο αρχείο σε λιγότερο από ένα λεπτό κώδικα, ακόμη και όταν το πηγαίο έγγραφο είναι προστατευμένο με κωδικό.
-
-### Πώς να φορτώσετε έγγραφο java;
-Περάστε τη διαδρομή του αρχείου (ή το ρεύμα εισόδου) και, αν χρειάζεται, τον κωδικό στον κατασκευαστή `Watermarker`. Η βιβλιοθήκη ανιχνεύει αυτόματα τη μορφή, οπότε δεν χρειάζεστε ξεχωριστούς φορτωτές για PDF, Word ή Excel.
-
-### Μπορείτε να προσθέσετε υδατογράφημα σε έγγραφο με προστασία κωδικού;
-Ναι. Παρέχετε τον κωδικό του εγγράφου ως δεύτερο όρισμα στο `Watermarker`. Το API αποκρυπτογραφεί το αρχείο στη μνήμη, εφαρμόζει το υδατογράφημα και το κρυπτογραφεί ξανά όταν καλείτε `save`, διατηρώντας τις αρχικές ρυθμίσεις προστασίας.
-
-## Συνηθισμένα προβλήματα και συμβουλές αντιμετώπισης
-- **Λάθος κωδικός** – Εάν ο παρεχόμενος κωδικός είναι λανθασμένος, η βιβλιοθήκη ρίχνει `InvalidPasswordException`. Πάντα πιάστε αυτήν την εξαίρεση και ζητήστε από τον χρήστη τον σωστό κωδικό.  
-- **Πίεση μνήμης σε μεγάλα αρχεία** – Χρησιμοποιήστε την υπερφόρτωση του `Watermarker` που δέχεται `InputStream` για να ενεργοποιήσετε τη λειτουργία streaming, η οποία διατηρεί τη χρήση RAM χαμηλή.  
-- **Ορατότητα υδατογραφήματος** – Ρυθμίστε τη διαφάνεια (εύρος 0–1) και την περιστροφή ώστε το υδατογράφημα να είναι εμφανές αλλά να μην καλύπτει κρίσιμο περιεχόμενο.  
-- **Ιδιαιτερότητες ανά μορφή** – Για έγγραφα Word, τοποθετήστε τα υδατογραφήματα στην κεφαλίδα/υποσέλιδο για να εξασφαλίσετε ότι εμφανίζονται σε κάθε σελίδα· για PDF, προτιμήστε την προσθήκη στο ρεύμα περιεχομένου της σελίδας ώστε να μην αφαιρεθούν από βελτιστοποιητές PDF.
+- **Invisible digital watermarks** – ενσωματώστε ένα μοναδικό αναγνωριστικό που μπορεί να εξαχθεί αργότερα για εγκληματολογική παρακολούθηση.  
+- **Watermark search & modification** – εντοπίστε υπάρχοντα watermarks, αλλάξτε το κείμενο ή την εικόνα τους και επανεφαρμόστε τα προγραμματικά.  
+- **Watermark removal** – αφαιρέστε με ασφάλεια watermarks που ταιριάζουν σε συγκεκριμένα κριτήρια διατηρώντας το αρχικό περιεχόμενο.  
+- **Document preview generation** – δημιουργήστε μικρογραφίες σελίδων με watermark για γρήγορες προεπισκοπήσεις UI.
 
 ## Συχνές ερωτήσεις
-**Q: Υποστηρίζει το GroupDocs.Watermark αόρατα υδατογραφήματα;**  
-A: Ναι, μπορείτε να ενσωματώσετε κρυφό κείμενο ή μεταδεδομένα που επιβιώνουν τη μετατροπή μορφής και είναι ανιχνεύσιμα μέσω του API.
 
-**Q: Είναι δυνατόν να επεξεργαστείτε μαζικά έναν φάκελο εγγράφων;**  
-A: Απόλυτα. Επανάλαβε τα αρχεία, δημιούργησε ένα `Watermarker` για το καθένα, εφάρμοσε το ίδιο υδατογράφημα και κάλεσε `save` – η βιβλιοθήκη είναι thread‑safe για παράλληλη εκτέλεση.
+**Q: Μπορώ να προσθέσω τόσο κείμενο όσο και εικόνα watermarks στην ίδια σελίδα;**  
+A: Ναι. Δημιουργήστε ξεχωριστά αντικείμενα `Watermark` για κάθε τύπο και καλέστε `apply` διαδοχικά στο ίδιο `Document`.
 
-**Q: Πώς ελέγχω τη θέση ενός υδατογραφήματος εικόνας;**  
-A: Χρησιμοποιήστε τις μεθόδους `setHorizontalAlignment`, `setVerticalAlignment` και `setRotationAngle` στο αντικείμενο `ImageWatermark` για ακριβή ρύθμιση της τοποθέτησης.
+**Q: Υποστηρίζει η βιβλιοθήκη streaming μεγάλων αρχείων;**  
+A: Απόλυτα. Μπορείτε να φορτώνετε έγγραφα από αντικείμενα `InputStream`, επιτρέποντας την επεξεργασία αρχείων μεγαλύτερων από τη διαθέσιμη RAM χωρίς μείωση απόδοσης.
 
-**Q: Μπορώ να κλειδώσω ένα υδατογράφημα ώστε να μην μπορεί να αφαιρεθεί;**  
-A: Ναι. Ορίστε την ιδιότητα `setLocked(true)`· το υδατογράφημα γίνεται μέρος του αμετάβλητου στρώματος περιεχομένου του εγγράφου.
+**Q: Πώς μπορώ να επαληθεύσω ότι ένα watermark είναι πραγματικά κλειδωμένο;**  
+A: Μετά την εφαρμογή ενός κλειδωμένου watermark, προσπαθήστε να το αφαιρέσετε με `WatermarkSearch` – η API θα επιστρέψει κατάσταση που υποδεικνύει ότι το watermark δεν μπορεί να διαγραφεί.
 
-**Q: Ποιες εκδόσεις Java είναι συμβατές;**  
-A: Η βιβλιοθήκη απαιτεί Java 8 ή νεότερη και λειτουργεί σε όλες τις κύριες διανομές JVM, συμπεριλαμβανομένων OpenJDK και Oracle JDK.
+**Q: Υπάρχει όριο στον αριθμό των watermarks ανά έγγραφο;**  
+A: Δεν υπάρχει σκληρό όριο, αλλά κάθε επιπλέον watermark προσθέτει επιπλέον φόρτο επεξεργασίας· συνιστώνται μαζικές λειτουργίες για σενάρια υψηλού όγκου.
+
+**Q: Ποιες εκδόσεις Java υποστηρίζονται;**  
+A: Το GroupDocs.Watermark για Java λειτουργεί σε Java 8 και νεότερες, συμπεριλαμβανομένων των εκδόσεων Java 11, 17 και 21 LTS.
+
+## Συμπέρασμα
+
+Τώρα έχετε μια σταθερή βάση για **adding watermark java** σε πρακτικά οποιονδήποτε τύπο εγγράφου χρησιμοποιώντας το GroupDocs.Watermark. Ξεκινήστε με το απλό παράδειγμα κειμενικού watermark, στη συνέχεια εξερευνήστε επικάλυψη εικόνας, αόρατες υπογραφές και κλειδωμένη προστασία για να καλύψετε τις απαιτήσεις ασφάλειας και branding του οργανισμού σας. Για πιο εις βάθος οδηγούς, ακολουθήστε τους συνδέσμους μαθημάτων παρακάτω, καθένας από τους οποίους επεκτείνεται σε συγκεκριμένο μορφότυπο ή προχωρημένο σενάριο.
+
+### Μαθήματα GroupDocs.Watermark για Java
+{{% alert color="primary" %}}
+Τα ολοκληρωμένα μαθήματα Java καλύπτουν όλα, από βασικές έννοιες watermarking μέχρι προχωρημένες τεχνικές προστασίας εγγράφων. Μάθετε πώς να προσθέτετε ορατά και αόρατα watermarks, να προστατεύετε ευαίσθητες πληροφορίες και να διατηρείτε συνεπή branding στα έγγραφά σας. Από απλά κειμενικά watermarks μέχρι σύνθετες λύσεις βασισμένες σε εικόνες με ακριβή τοποθέτηση και μορφοποίηση, αυτά τα οδηγίες σας καθοδηγούν σε κάθε πτυχή του watermarking εγγράφων σε εφαρμογές Java. Ακολουθήστε τα λεπτομερή παραδείγματα για να υλοποιήσετε επαγγελματικές λειτουργίες ασφάλειας εγγράφων με ελάχιστο κώδικα και μέγιστη αποτελεσματικότητα.
+{{% /alert %}}
+
+### [Ξεκινώντας](./getting-started/)
+Ξεκινήστε το ταξίδι σας με τα μαθήματα GroupDocs.Watermark για Java που σας οδηγούν μέσω της εγκατάστασης, διαμόρφωσης άδειας και δημιουργίας των πρώτων watermarks εγγράφων. Κατακτήστε τα βασικά γρήγορα με τους βήμα‑βήμα οδηγούς μας.
+
+### [Φόρτωση & Αποθήκευση Εγγράφων](./document-loading-saving/)
+Μάθετε ολοκληρωμένες λειτουργίες φόρτωσης και αποθήκευσης εγγράφων με GroupDocs.Watermark για Java. Διαχειριστείτε αρχεία από δίσκο, streams και κρυπτογραφημένα έγγραφα με ευκολία μέσω πρακτικών παραδειγμάτων κώδικα.
+
+### [Watermarks Κειμένου](./text-watermarks/)
+Κατακτήστε τη δημιουργία watermarks κειμένου με GroupDocs.Watermark για Java. Τα λεπτομερή μαθήματά μας δείχνουν πώς να προσθέτετε κειμενικά watermarks με προσαρμοσμένες γραμματοσειρές, μορφοποίηση και τοποθέτηση για αποτελεσματική προστασία των εγγράφων σας.
+
+### [Watermarks Εικόνας](./image-watermarks/)
+Εφαρμόστε οπτικά ελκυστικά watermarks εικόνας στα έγγραφά σας με GroupDocs.Watermark για Java. Μάθετε να προσθέτετε watermarks εικόνας από αρχεία ή streams, να δημιουργείτε μοτίβα πλέγματος και να εφαρμόζετε εφέ διαφάνειας.
+
+### [Watermarking Εγγράφων PDF](./pdf-document-watermarking/)
+Ανακαλύψτε ισχυρές λύσεις watermarking PDF με GroupDocs.Watermark για Java. Προσθέστε watermarks σε σημειώσεις, αντικείμενα και XObjects διατηρώντας τη δομή και τη λειτουργικότητα του εγγράφου.
+
+### [Watermarking Εγγράφων Επεξεργασίας Κειμένου](./word-processing-document-watermarking/)
+Δημιουργήστε επαγγελματικά watermarks σε έγγραφα Word με GroupDocs.Watermark για Java. Εφαρμόστε watermarks σε συγκεκριμένα τμήματα, κλειδωμένα watermarks που αντέχουν στην παραποίηση, καθώς και watermarks σε κεφαλίδες και υποσέλιδα.
+
+### [Watermarking Παρουσιάσεων](./presentation-document-watermarking/)
+Βελτιώστε τις παρουσιάσεις PowerPoint με επαγγελματικά watermarks χρησιμοποιώντας GroupDocs.Watermark για Java. Εφαρμόστε watermarks σε συγκεκριμένες διαφάνειες, υλοποιήστε watermarks εικόνας φόντου και δημιουργήστε watermarks ανθεκτικά στην παραποίηση.
+
+### [Watermarking Φύλλων Εργασίας](./spreadsheet-document-watermarking/)
+Κατακτήστε τις τεχνικές watermarking σε Excel με GroupDocs.Watermark για Java. Προσθέστε watermarks σε συγκεκριμένα φύλλα, υλοποιήστε watermarks σε κεφαλίδες και υποσέλιδα, και δημιουργήστε watermarks φόντου με ακριβή τοποθέτηση.
+
+### [Watermarking Εγγράφων Email](./email-document-watermarking/)
+Εφαρμόστε ασφάλεια και branding σε μηνύματα email χρησιμοποιώντας GroupDocs.Watermark για Java. Εξάγετε και προσθέστε watermarks σε συνημμένα email, ενσωματώστε εικόνες και ενημερώστε το περιεχόμενο του μηνύματος με τα ολοκληρωμένα μαθήματά μας.
+
+### [Watermarking Διαγραμμάτων](./diagram-document-watermarking/)
+Εφαρμόστε αποτελεσματικά watermarks σε έγγραφα διαγραμμάτων με GroupDocs.Watermark για Java. Προσθέστε watermarks σε συγκεκριμένες σελίδες, υλοποιήστε watermarks φόντου και εργαστείτε με σχήματα διατηρώντας τη δομή των διαγραμμάτων.
+
+### [Αναζήτηση & Τροποποίηση Watermarks](./watermark-search-modification/)
+Ανακαλύψτε πώς να αναζητάτε και να τροποποιείτε υπάρχοντα watermarks χρησιμοποιώντας GroupDocs.Watermark για Java. Βρείτε watermarks κειμένου και εικόνας, τροποποιήστε τα εντοπισμένα watermarks και εφαρμόστε προχωρημένες στρατηγικές αναζήτησης.
+
+### [Αφαίρεση Watermarks](./watermark-removal/)
+Κατακτήστε τις τεχνικές αφαίρεσης watermarks με GroupDocs.Watermark για Java. Αφαιρέστε watermarks βάσει περιεχομένου, μορφοποίησης ή άλλων κριτηρίων για να διατηρήσετε την εμφάνιση του εγγράφου και να αφαιρέσετε ανεπιθύμητα στοιχεία branding.
+
+### [Προηγμένα Χαρακτηριστικά](./advanced-features/)
+Εξερευνήστε εξειδικευμένες τεχνικές watermarking με GroupDocs.Watermark για Java, συμπεριλαμβανομένης της προστασίας εγγράφων, κλειδώματος watermarks, τεχνικών ακατανόητων χαρακτήρων και δημιουργίας προεπισκοπήσεων εγγράφων.
+
+### [Πληροφορίες Εγγράφου](./document-information/)
+Αναλύστε έγγραφα χρησιμοποιώντας GroupDocs.Watermark για Java για εξαγωγή μεταδεδομένων, αναγνώριση στοιχείων δομής και καθορισμό ιδιοτήτων εγγράφου για έξυπνες αποφάσεις τοποθέτησης watermarks.
+
+### [Άδεια & Διαμόρφωση](./licensing-configuration/)
+Μάθετε τη σωστή διαχείριση αδειών και τη διαμόρφωση για GroupDocs.Watermark για Java. Ρυθμίστε αρχεία άδειας, εφαρμόστε μετρημένη άδεια και κατανοήστε τους υποστηριζόμενους μορφότυπους για τη δημιουργία σωστά αδειοδοτημένων εφαρμογών.
 
 ---
 
-**Τελευταία ενημέρωση:** 2026-12-10  
-**Δοκιμή με:** GroupDocs.Watermark for Java 23.11  
+**Τελευταία ενημέρωση:** 2026-10-01  
+**Δοκιμή με:** GroupDocs.Watermark 23.12 for Java  
 **Συγγραφέας:** GroupDocs
 
-## Σχετικοί Οδηγοί
-- [Πώς να φορτώσετε έγγραφα με προστασία κωδικού σε Java χρησιμοποιώντας το GroupDocs.Watermark](/watermark/java/document-loading-saving/groupdocs-watermark-java-password-protected-documents/)
-- [Προσθήκη υδατογραφημάτων εικόνας σε έγγραφα Java χρησιμοποιώντας τη βιβλιοθήκη GroupDocs.Watermark](/watermark/java/image-watermarks/add-image-watermarks-groupdocs-java/)
-- [Πώς να προσθέσετε υδατογραφήματα κειμένου και εικόνας σε συγκεκριμένες σελίδες PDF χρησιμοποιώντας το GroupDocs.Watermark για Java](/watermark/java/pdf-document-watermarking/add-watermarks-pdf-pages-groupdocs-java/)
+## Σχετικά Μαθήματα
+
+- [Πώς να Προσθέσετε Watermark Κειμένου σε PDF με GroupDocs.Watermark για Java: Οδηγός Βήμα‑Βήμα](/watermark/java/pdf-document-watermarking/add-text-watermark-pdf-groupdocs-java/)
+- [Πώς να Προσθέσετε Watermark Εικόνας σε Java χρησιμοποιώντας GroupDocs.Watermark: Οδηγός Βήμα‑Βήμα](/watermark/java/image-watermarks/add-image-watermark-java-groupdocs/)
+- [Προσθήκη Watermarks σε Διαφάνειες PowerPoint με GroupDocs.Watermark για Java: Οδηγός Βήμα‑Βήμα](/watermark/java/presentation-document-watermarking/add-watermarks-powerpoint-groupdocs-java/)

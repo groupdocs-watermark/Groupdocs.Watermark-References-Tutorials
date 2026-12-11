@@ -1,80 +1,120 @@
 ---
-date: '2026-12-10'
-description: Naučte se, jak zobrazit náhled dokumentu pomocí knihovny GroupDocs.Watermark
-  Java, efektivně pracovat s velkými soubory a správně uvolňovat prostředky.
+date: '2026-09-26'
+description: Zjistěte, jak převést dokument na obrázek a v Javě generovat miniatury
+  pomocí GroupDocs.Watermark. Praktický průvodce krok za krokem pokrývá nastavení,
+  preview streams a tipy pro výkon.
 keywords:
-- how to preview document
-- java watermark library
-- release resources java
-- preview large documents
-lastmod: '2026-12-10'
-og_description: Objevte, jak zobrazit náhled dokumentu pomocí knihovny GroupDocs.Watermark
-  Java, efektivně generovat náhledy pro velké dokumenty a spravovat prostředky.
-og_image_alt: Guide to preview document with GroupDocs.Watermark in Java
-og_title: Jak zobrazit náhled dokumentu pomocí GroupDocs.Watermark v Javě
+- convert document to image
+- java generate thumbnails
+- GroupDocs.Watermark Java
+- document preview generation
+- Java watermarking library
+lastmod: '2026-09-26'
+og_description: Zjistěte, jak převést dokument na obrázek a v Javě generovat miniatury
+  pomocí GroupDocs.Watermark. Tento průvodce vás provede instalací, zpracováním streamů
+  a optimalizací výkonu pro rychlé vytváření náhledů.
+og_image_alt: Guide showing how to convert document to image with GroupDocs.Watermark
+  in Java
+og_title: Převod dokumentu na obrázek pomocí GroupDocs.Watermark Java
 schemas:
 - author: GroupDocs
-  dateModified: '2026-12-10'
-  description: Learn how to preview document using GroupDocs.Watermark Java library,
-    handling large files efficiently and releasing resources properly.
-  headline: How to preview document with GroupDocs.Watermark in Java
+  dateModified: '2026-09-26'
+  description: Learn how to convert document to image and java generate thumbnails
+    using GroupDocs.Watermark. Step-by-step guide covers setup, preview streams, and
+    performance tips.
+  headline: Convert document to image with GroupDocs.Watermark Java
   type: TechArticle
+- description: Learn how to convert document to image and java generate thumbnails
+    using GroupDocs.Watermark. Step-by-step guide covers setup, preview streams, and
+    performance tips.
+  name: Convert document to image with GroupDocs.Watermark Java
+  steps:
+  - name: '**Document browsers** – Show a grid of PNG thumbnails so users can skim
+      large PDFs without opening them.'
+    text: '**Document browsers** – Show a grid of PNG thumbnails so users can skim
+      large PDFs without opening them.'
+  - name: '**Search result snippets** – Attach a preview image to search index entries
+      for richer UI.'
+    text: '**Search result snippets** – Attach a preview image to search index entries
+      for richer UI.'
+  - name: '**Email attachments** – Embed a small preview of attached PDFs in the body
+      of an email.'
+    text: '**Email attachments** – Embed a small preview of attached PDFs in the body
+      of an email.'
+  - name: '**Mobile apps** – Reduce bandwidth by sending 200 KB PNG previews instead
+      of full PDFs.'
+    text: '**Mobile apps** – Reduce bandwidth by sending 200 KB PNG previews instead
+      of full PDFs.'
+  - name: '**Compliance portals** – Render legally‑required watermarked versions of
+      contracts as images for audit trails.'
+    text: '**Compliance portals** – Render legally‑required watermarked versions of
+      contracts as images for audit trails.'
+  type: HowTo
 - questions:
-  - answer: Yes. Load the document with `new Watermarker(filePath, new LoadOptions(password))`
-      and the preview process works the same way.
-    question: Can I preview password‑protected PDFs?
-  - answer: GroupDocs.Watermark can render SVG pages to raster images for preview
-      purposes, but the native preview output is limited to PNG, JPEG, and PDF.
-    question: Does the library support vector formats like SVG?
-  - answer: Set `previewOptions.setDpi(300)` (or any integer) before calling `generatePreview()`
-      to increase image resolution.
-    question: How do I control the DPI of the generated images?
-  - answer: There is no hard limit; the library streams pages, so you can process
-      documents with thousands of pages, limited only by disk space for the output
-      files.
-    question: Is there a limit to the number of pages I can preview in one call?
-  - answer: The `Watermarker` constructor throws a `DocumentCorruptedException`. Catch
-      this exception and log the file name for later analysis.
-    question: What happens if the source document is corrupted?
+  - answer: 'Yes. Pass the password to the `Watermarker` constructor: `new Watermarker("file.pdf",
+      "password")`.'
+    question: Can I generate previews for password‑protected PDFs?
+  - answer: PNG, JPEG, BMP, and TIFF are available. PNG is recommended for lossless
+      thumbnails.
+    question: Which image formats are supported for the preview output?
+  - answer: The library imposes no hard limit; you can preview documents with thousands
+      of pages, limited only by storage space and I/O throughput.
+    question: How many pages can be processed in a single call?
+  - answer: A single licence file can be reused across multiple instances as long
+      as the total usage complies with the licence terms.
+    question: Do I need a separate licence for each server instance?
+  - answer: Yes. Set `previewOptions.setPages(new int[]{1})` to limit generation to
+      the first page.
+    question: Is there a way to generate a single combined thumbnail (e.g., first
+      page only)?
   type: FAQPage
 tags:
-- preview document
+- convert document
+- generate thumbnails
 - GroupDocs.Watermark
-- Java watermark library
-- document preview
-- release resources java
-title: Jak zobrazit náhled dokumentu pomocí GroupDocs.Watermark v Javě
+- Java document processing
+- preview generation
+title: Převod dokumentu na obrázek pomocí GroupDocs.Watermark Java
 type: docs
 url: /cs/java/advanced-features/groupdocs-watermark-java-document-previews/
 weight: 1
 ---
 
-# Jak zobrazit náhled dokumentu pomocí GroupDocs.Watermark v Javě
+# Převod dokumentu na obrázek pomocí GroupDocs.Watermark Java
 
-Generování **preview document** umožňuje uživatelům rychle nahlédnout do obsahu souboru, aniž by načítali celý dokument, což urychluje prohlížení a snižuje spotřebu šířky pásma. S knihovnou **GroupDocs.Watermark** pro Java můžete vytvářet miniatury stránku po stránce, pracovat s PDF, Word soubory, Visio diagramy a dalšími – a to při nízké spotřebě paměti. Tento průvodce vás provede kompletním pracovním postupem, od nastavení prostředí až po bezpečné uvolnění prostředků.
+Generování lehkých náhledových obrázků více‑stránkových dokumentů je běžnou potřebou pro portály, systémy pro správu obsahu a cloudové úložiště. **convert document to image** poskytuje koncovým uživatelům rychlou vizuální ukázku bez zátěže načítání celého souboru. Knihovna GroupDocs.Watermark Java nejen přidává vodoznaky, ale také nabízí vysoce výkonný náhledový engine, který může **java generate thumbnails** pro každou stránku v jediném průchodu.
+
+V tomto tutoriálu se naučíte, jak nastavit knihovnu, vytvořit vlastní proudy stránek, bezpečně uvolnit prostředky a nakonec vytvořit náhledové obrázky pro každou stránku zdrojového dokumentu. Pokyny jsou určeny vývojářům se znalostí Javy a objektově orientovaných konceptů a obsahují tipy pro nejlepší postupy při zpracování velkých dávkách souborů.
 
 ## Rychlé odpovědi
-- **Která knihovna vytváří náhledy?** GroupDocs.Watermark for Java.  
-- **Umí zpracovat PDF soubory s 500 stránkami?** Ano, streamuje stránky, takže celý soubor se nikdy nenačte do paměti.  
-- **Potřebuji licenci pro produkci?** Je vyžadována plná licence; zkušební verze funguje pro hodnocení.  
-- **Která verze Javy je podporována?** Java 8 až Java 21 (LTS).  
-- **Je čištění prostředků automatické?** Musíte explicitně uvolnit streamy, aby nedocházelo k únikům.
+- **Jaký je první krok?** Přidejte Maven závislost GroupDocs.Watermark a inicializujte `Watermarker` s cestou ke zdrojovému souboru.  
+- **Jak se vytvářejí náhledové obrázky?** Implementujte `ICreatePageStream` pro otevření výstupního proudu pro každou stránku a poté zavolejte `generatePreview()` s příslušnými možnostmi.  
+- **Potřebuji licenci?** Zkušební verze funguje pro základní scénáře, ale plná licence odstraňuje vodoznaky a odemyká dávkové zpracování.  
+- **Mohu zpracovat PDF soubory větší než 200 stránek?** Ano – knihovna streamuje stránky, takže spotřeba paměti zůstává nízká i pro soubory s 500 stránkami.  
+- **Jaké formáty obrázků jsou podporovány?** PNG, JPEG, BMP a TIFF jsou k dispozici ihned po instalaci.
 
-## Co je náhledový dokument?
-Náhledový dokument je lehký obrázek nebo PDF stránka, která představuje vizuální rozložení zdrojového souboru a umožňuje rychlou vizuální kontrolu bez otevření originálu. Obvykle obsahuje zmenšenou verzi každé stránky a je uložen jako PNG, JPEG nebo PDF, což zajišťuje malou velikost pro rychlý přenos.
+## Co je převod dokumentu na obrázek?
+Fráze **convert document to image** popisuje proces vykreslení každé stránky zdrojového souboru (PDF, DOCX, PPTX atd.) do rastrového obrázku, například PNG nebo JPEG. Tento převod je užitečný pro galerie miniatur, náhledové panely a mobilní prohlížeče dokumentů.
 
-## Proč použít GroupDocs.Watermark pro generování náhledových dokumentů?
-GroupDocs.Watermark podporuje **30+ formátů souborů** a může generovat náhledy pro dokumenty až do **500 stránek** při využití méně než **50 MB** RAM na typickém serveru. Knihovna streamuje každou stránku do dočasného souboru, čímž eliminuje potřebu načítat celý zdroj do paměti – ideální pro zpracování s vysokou propustností.
+## Proč použít GroupDocs.Watermark pro generování náhledů?
+GroupDocs.Watermark podporuje **30+ vstupních formátů** a může generovat náhledy dokumentů až do **500 stránek** bez načítání celého souboru do paměti. Interně zpracovává stránky sekvenčně, což udržuje využití Java heap pod 50 MB i u velkých PDF. Knihovna také nabízí vestavěnou optimalizaci obrázků, umožňující nastavit DPI, hloubku barev a úroveň komprese, což vede k miniaturám, které jsou typicky **70 % menší** než při naivní rasterizaci.
 
 ## Požadavky
-- **GroupDocs.Watermark Java** verze 24.11 (nejnovější stabilní vydání).  
-- Java Development Kit (JDK) 8 nebo novější nainstalovaný na vašem počítači.  
-- IDE, například IntelliJ IDEA nebo Eclipse, pro kompilaci a spuštění ukázky.  
-- Základní znalost Java I/O a objektově orientovaného programování.  
 
-### Maven závislost
-Přidejte následující Maven koordináty do svého `pom.xml` (verzi udržujte v souladu s knihovnou, kterou jste stáhli):
+Před zahájením se ujistěte, že máte následující:
 
+- **Java Development Kit (JDK) 11 nebo novější** – knihovna je zkompilována pro Java 8+, ale JDK 11 poskytuje dlouhodobou podporu a lepší výkon.
+- **Maven 3.6+** – pro správu závislostí.
+- **GroupDocs.Watermark pro Java verze 24.11** – nejnovější stabilní vydání v době psaní.
+- **Základní znalost Java I/O streamů** – budete vytvářet objekty `FileOutputStream` pro každou náhledovou stránku.
+- **Licenční klíč** (volitelně pro produkci) – zkušební verze omezuje velikost náhledu na 5 MB na dokument.
+
+## Jak nastavit GroupDocs.Watermark pro Java
+
+Pro nastavení GroupDocs.Watermark nejprve přidejte Maven repozitář a poté zahrňte knihovnu jako závislost ve vašem souboru `pom.xml`. Tím zajistíte, že Maven stáhne správné artefakty a třídy budou dostupné na classpath pro kompilaci i běh.
+
+### Přidejte Maven závislost
+Knihovna je distribuována přes Maven Central. Přidejte následující úryvek do vašeho `pom.xml` uvnitř bloku `<dependencies>`:
 ```xml
 <dependency>
     <groupId>com.groupdocs</groupId>
@@ -83,69 +123,158 @@ Přidejte následující Maven koordináty do svého `pom.xml` (verzi udržujte 
 </dependency>
 ```
 
-> **Poznámka:** Můžete také získat JAR přímo z oficiální stránky vydání: [vydání GroupDocs.Watermark pro Java](https://releases.groupdocs.com/watermark/java/).
+> **Tip:** Uložte číslo verze do vlastnosti (`<groupdocs.watermark.version>24.11</groupdocs.watermark.version>`), abyste mohli snadno provádět aktualizace.
 
-## Jak zobrazit náhled dokumentu pomocí GroupDocs.Watermark v Javě?
+### Přímé stažení (alternativa)
+Pokud dáváte přednost ruční instalaci, můžete stáhnout JAR z oficiální stránky vydání: [vydání GroupDocs.Watermark pro Java](https://releases.groupdocs.com/watermark/java/).
 
-Načtěte zdrojový soubor pomocí instance `Watermarker`, poskytněte vlastní tvůrce streamu, který zapisuje každou stránku do samostatného souboru, a nakonec zavolejte `generatePreview()` s požadovanými možnostmi. Knihovna standardně zapisuje každý náhled jako PNG, ale můžete přepnout na JPEG nebo PDF úpravou `PreviewOptions`. Po dokončení operace uzavřete streamy, aby se uvolnily nativní handly.
+## Jak získat a použít licenci
 
-### Inicializace objektu Watermarker
-Třída `Watermarker` je vstupním bodem pro všechny operace v GroupDocs.Watermark. Reprezentuje jeden dokument načtený do paměti a poskytuje metody pro vkládání vodoznaků, generování náhledů a extrakci metadat.
+Aplikace licence na GroupDocs.Watermark odstraňuje omezení zkušební verze a vypíná výchozí překrytí vodoznakem. Umístěte licenční soubor na známé místo a nasměrujte API na něj, nebo vložte cestu k licenci přímo do kódu před jakýmkoli dalším voláním. Po načtení všechny následující operace běží v režimu plné funkčnosti.
 
-- **Krok 1:** Zadejte absolutní cestu ke zdrojovému souboru (např. `C:/docs/contract.pdf`).  
-- **Krok 2:** Vytvořte novou instanci `Watermarker` pomocí této cesty.  
-- **Krok 3:** Volitelně nastavte licenční soubor, pokud běžíte v produkčním režimu.
+Můžete:
 
-### Vytvoření streamu stránky pro generování náhledu
-`ICreatePageStream` definuje kontrakt pro vytvoření výstupního streamu pro každou vygenerovanou stránku. Implementace `FeatureCreatePageStream` sestavuje název souboru ze šablony (`preview_page_{0}.png`) a otevírá `FileOutputStream` pro tento soubor.
+- **Požádat o bezplatnou zkušební verzi** na portálu GroupDocs – poskytne 30‑denní licenční soubor.
+- **Vygenerovat dočasnou licenci** pomocí online generátoru licencí pro evaluační prostředí.
+- **Zakoupit komerční licenci** pro neomezené produkční použití a prioritu podpory.
 
-- **Definice:** `FeatureCreatePageStream` implementuje rozhraní `ICreatePageStream` a poskytuje nový výstupní stream pro každou stránku.  
-- **Klíčová vlastnost:** `fileNameTemplate` umožňuje vložit index stránky (`{0}`) do názvu souboru, čímž zajistí jedinečné uložení každého náhledu.
+Umístěte licenční soubor (`GroupDocs.Watermark.lic`) do kořenového adresáře projektu nebo specifikujte jeho cestu programově pomocí `Watermarker.setLicense("path/to/license.file")`.
 
-### Uvolnění streamu stránky po vytvoření náhledu
-`IReleasePageStream` je zodpovědný za uzavření streamu, jakmile je náhled pro stránku zapsán. Implementace `FeatureReleasePageStream` jednoduše volá `close()` na poskytnutém `OutputStream`.
+## Jak inicializovat Watermarker
 
-- **Definice:** `FeatureReleasePageStream` implementuje `IReleasePageStream` a zajišťuje, že každý otevřený stream je řádně uvolněn, čímž se předchází únikům souborových popisovačů.  
-- **Proč je to důležité:** Správné uvolňování prostředků je klíčové v dlouhodobě běžících službách, které zpracovávají stovky dokumentů za hodinu.
+Inicializujte `Watermarker` zadáním cesty ke zdrojovému dokumentu, volitelně včetně hesla pro chráněné soubory. Konstruktor ověří formát a připraví interní parsery, což vám umožní okamžitě volat metody pro náhled nebo vodoznak. Po vytvoření si můžete uchovat referenci pro opakované použití instance při více operacích, pokud je to potřeba.
 
-### Generování náhledu dokumentu
-Metoda `generatePreview()` orchestruje celý proces: iteruje přes každou stránku, požádá implementaci `ICreatePageStream` o výstupní stream, zapíše obrázek náhledu a nakonec informuje implementaci `IReleasePageStream`, aby stream uzavřela.
+Třída `Watermarker` je jádrem GroupDocs.Watermark, která načítá dokument a poskytuje operace jako vkládání vodoznaku a generování náhledů.
+```text
+Watermarker watermarker = new Watermarker("YOUR_DOCUMENT_DIRECTORY/diagram.vdx");
+```
 
-- **Přímá odpověď:** Zavolejte `watermarker.generatePreview(previewOptions, createPageStream, releasePageStream);` – tento jediný řádek vytvoří PNG náhledy pro každou stránku, uloží je podle šablony názvu a zajistí, že všechny streamy budou po dokončení uzavřeny.  
-- **Vysvětlení:** `previewOptions` vám umožňuje nastavit formát obrázku, DPI a rozsah stránek. Metoda vrací kolekci cest k souborům, které můžete uložit nebo zobrazit ve vašem UI.
+- **`inputDocumentPath`** – absolutní nebo relativní cesta ke zdrojovému souboru.
+- Konstruktor ověří formát souboru a připraví interní parsery.
 
-## Výkonnostní úvahy při náhledu velkých dokumentů
-- **Využití paměti:** Knihovna streamuje každou stránku, takže spotřeba paměti zůstává pod **50 MB** i u souborů s 500 stránkami.  
-- **Efektivita I/O:** Používejte bufferované streamy (výchozí implementace to již dělá) ke snížení zatížení disku.  
-- **Paralelní zpracování:** Při generování náhledů pro mnoho dokumentů spusťte každou instanci `Watermarker` ve vlastním vláknovém poolu; knihovna je thread‑safe, pokud má každý dokument svůj vlastní `Watermarker`.  
-- **Velikost dávky:** Pro extrémně velké dávky omezte počet souběžných vláken na počet CPU jader, aby nedocházelo k přetížení přepínáním kontextu.
+> **Definice:** `Watermarker` je vstupní bod pro všechny operace zpracování dokumentů v GroupDocs.Watermark pro Java.
 
-## Časté úskalí a jak se jim vyhnout
-- **Zapomenutí uvolnit streamy:** Pokud je `FeatureReleasePageStream` vynechán, otevřené souborové popisovače se hromadí a nakonec způsobí chybu „Too many open files“. Vždy poskytněte implementaci uvolnění.  
-- **Použití nesprávného formátu souboru:** Požadování formátu, který zdroj nepodporuje (např. generování TIFF náhledu z prostého textového souboru), vyvolá výjimku. Držte se PNG, JPEG nebo PDF pro vizuální náhledy.  
-- **Nesprávná oprávnění cesty:** Ujistěte se, že výstupní adresář je zapisovatelný procesem Java; jinak `FileNotFoundException` přeruší generování náhledu.
+## Jak vytvořit proudy stránek pro generování náhledů
+
+Vytvořte vlastní proudy stránek implementací rozhraní `ICreatePageStream`, které knihovna volá pro každou stránku, kterou vykreslí. Vaše implementace by měla vytvořit čerstvý `OutputStream` – typicky `FileOutputStream` – který ukazuje na jedinečně pojmenovaný soubor založený na čísle stránky. Tento přístup izoluje výstup každé stránky a zabraňuje překrývání dat.
+
+Pro **java generate thumbnails** musíte poskytnout proud pro každou stránku, kam bude vykreslený obrázek zapsán. Implementujte rozhraní `ICreatePageStream`; knihovna zavolá vaši implementaci pro každou zpracovávanou stránku.
+```text
+public class FeatureCreatePageStream implements ICreatePageStream {
+    private final String outputDir;
+    private final String fileNameTemplate; // e.g. "preview_page_{0}.png"
+
+    public FeatureCreatePageStream(String outputDir, String fileNameTemplate) {
+        this.outputDir = outputDir;
+        this.fileNameTemplate = fileNameTemplate;
+    }
+
+    @Override
+    public OutputStream createPageStream(int pageNumber) throws IOException {
+        String fileName = fileNameTemplate.replace("{0}", String.valueOf(pageNumber));
+        return new FileOutputStream(Paths.get(outputDir, fileName).toFile());
+    }
+}
+```
+
+- **`fileNameTemplate`** vám umožní vložit číslo stránky přímo do názvu souboru, což usnadňuje dávkové zpracování.
+- Metoda vrací nový `OutputStream` pro každou stránku, čímž zajišťuje, že předchozí stránky neovlivní následné zápisy.
+
+> **Definice:** `ICreatePageStream` je zpětné volání, které vám umožňuje definovat, jak jsou vytvářeny výstupní proudy pro každou náhledovou stránku.
+
+## Jak uvolnit proudy stránek po generování náhledů
+
+Po zapsání obrázku stránky knihovna zavolá `IReleasePageStream`, aby vám umožnila uzavřít a vyčistit související výstupní proud. Implementujte toto zpětné volání pro bezpečné uvolnění souborových popisovačů, vyprázdnění bufferů a případné další logování. Správné čištění zabraňuje únikům popisovačů a zajišťuje, že následující stránky mohou být zpracovány bez rušení.
+
+Správná údržba prostředků zabraňuje únikům souborových popisovačů a chrání JVM před vyčerpáním descriptorů. Implementujte `IReleasePageStream` pro uzavření proudů, jakmile knihovna signalizuje, že stránka je dokončena.
+```text
+public class FeatureReleasePageStream implements IReleasePageStream {
+    @Override
+    public void releasePageStream(OutputStream stream) throws IOException {
+        stream.close();
+    }
+}
+```
+
+> **Definice:** `IReleasePageStream` je zpětné volání, které vám umožňuje definovat vlastní logiku pro uvolnění výstupních prostředků specifických pro stránku.
+
+## Jak generovat náhledy dokumentů (převod dokumentu na obrázek)
+
+Generujte náhledy voláním `generatePreview()` na instanci `Watermarker` a předáním objektu `PreviewOptions`, který určuje rozlišení, formát obrázku a rozsah stránek. Metoda iteruje přes každou stránku, používá vaše tvůrce proudů k zápisu rastrového obrázku a následně uvolní proudy. Tento proces vytvoří sadu souborů obrázků představujících stránky dokumentu.
+
+S připraveným `Watermarker`, `FeatureCreatePageStream` a `FeatureReleasePageStream` můžete spustit náhledový engine. Metoda `generatePreview()` iteruje přes každou stránku, volá vaše tvůrce proudů, zapisuje obrázek a nakonec uvolňuje proudy.
+```text
+Watermarker watermarker = new Watermarker("YOUR_DOCUMENT_DIRECTORY/diagram.vdx");
+ICreatePageStream createPageStream = new FeatureCreatePageStream("output/previews", "preview_page_{0}.png");
+IReleasePageStream releasePageStream = new FeatureReleasePageStream();
+
+PreviewOptions previewOptions = new PreviewOptions();
+previewOptions.setResolution(150); // DPI, higher = sharper but larger files
+previewOptions.setImageFormat(ImageFormat.Png); // PNG is lossless and web‑friendly
+
+watermarker.generatePreview(previewOptions, createPageStream, releasePageStream);
+```
+
+- **`Resolution`** řídí DPI; 150 DPI je dobrá rovnováha pro webové miniatury.
+- **`ImageFormat`** může být PNG, JPEG, BMP nebo TIFF podle vašich následných požadavků.
+- Metoda zpracovává stránky sekvenčně, takže spotřeba paměti zůstává nízká i u dokumentů se stovkami stránek.
+
+> **Definice:** `generatePreview()` je API volání, které vykreslí každou stránku načteného dokumentu do obrázku pomocí poskytnutých proudů.
+
+## Praktické aplikace převodu dokumentu na obrázek
+
+Generování náhledových obrázků otevírá mnoho možností:
+
+1. **Prohlížeče dokumentů** – Zobrazte mřížku PNG miniatur, aby uživatelé mohli rychle prolistovat velké PDF bez jejich otevírání.
+2. **Ukázky ve výsledcích vyhledávání** – Připojte náhledový obrázek k položkám vyhledávacího indexu pro bohatší UI.
+3. **Přílohy e‑mailů** – Vložte malý náhled přiložených PDF do těla e‑mailu.
+4. **Mobilní aplikace** – Snižte šířku pásma odesíláním 200 KB PNG náhledů místo kompletních PDF.
+5. **Portály pro soulad** – Vygenerujte právně požadované verze smluv s vodoznakem jako obrázky pro auditní stopy.
+
+## Úvahy o výkonu při generování náhledů v Javě
+
+Při hromadném zpracování mějte na paměti následující optimalizační tipy:
+
+- **Bufferování streamu** – Zabalte `FileOutputStream` do `BufferedOutputStream`, aby se minimalizovalo I/O na disku.
+- **Paralelní dávkové spouštění** – Použijte `ForkJoinPool` v Javě k souběžnému zpracování více dokumentů; každá úloha by měla vytvořit vlastní instanci `Watermarker`, aby nedocházelo k problémům s thread‑safety.
+- **Omezte DPI pro miniatury** – 72–150 DPI stačí pro většinu UI scénářů; vyšší DPI rezervujte pro náhledy připravené k tisku.
+- **Znovupoužití licenčních objektů** – Načtení licenčního souboru jednou na JVM snižuje režii.
+- **Monitorování paměti** – Knihovna drží v paměti jen aktuální stránku. U extrémně velkých souborů zvažte mírné zvýšení heapu JVM (např. `-Xmx512m`) pro zvládnutí občasných špiček.
+
+## Běžné úskalí a jak se jim vyhnout
+
+| Symptom | Předpokládaná příčina | Řešení |
+|---------|-----------------------|--------|
+| `OutOfMemoryError` během generování náhledu | Použití `ImageFormat.Jpeg` s 300 DPI na 1000‑stránkovém PDF | Snižte DPI nebo přepněte na PNG s nižší hloubkou barev |
+| Prázdné soubory náhledu | `FeatureCreatePageStream` vrací stejný `FileOutputStream` pro každou stránku | Zajistěte vytvoření nového proudu pro každé `pageNumber` |
+| Náhledové obrázky jsou otočeny | PDF obsahuje metadata o rotaci, která není respektována | Zavolejte `previewOptions.setRotatePages(true)` (pokud je k dispozici) |
+| Zobrazí se varování o licenci | Licenční soubor nebyl nalezen nebo je cesta nesprávná | Ověřte, že `Watermarker.setLicense("path/to/license.file")` běží před jakýmkoli jiným API voláním |
 
 ## Často kladené otázky
 
-**Q: Mohu zobrazit náhled chráněných PDF heslem?**  
-A: Ano. Načtěte dokument pomocí `new Watermarker(filePath, new LoadOptions(password))` a proces náhledu funguje stejným způsobem.
+**Q: Mohu generovat náhledy pro PDF chráněné heslem?**  
+A: Ano. Předávejte heslo konstruktoru `Watermarker`: `new Watermarker("file.pdf", "password")`.
 
-**Q: Podporuje knihovna vektorové formáty jako SVG?**  
-A: GroupDocs.Watermark může renderovat SVG stránky na rastrové obrázky pro účely náhledu, ale nativní výstup náhledu je omezen na PNG, JPEG a PDF.
+**Q: Které formáty obrázků jsou podporovány pro výstup náhledu?**  
+A: K dispozici jsou PNG, JPEG, BMP a TIFF. PNG se doporučuje pro bezztrátové miniatury.
 
-**Q: Jak mohu nastavit DPI generovaných obrázků?**  
-A: Nastavte `previewOptions.setDpi(300)` (nebo libovolné celé číslo) před voláním `generatePreview()`, čímž zvýšíte rozlišení obrázku.
+**Q: Kolik stránek lze zpracovat v jednom volání?**  
+A: Knihovna neklade žádný pevný limit; můžete generovat náhledy dokumentů s tisíci stránkami, omezené jen úložištěm a propustností I/O.
 
-**Q: Existuje limit počtu stránek, které mohu zobrazit v jednom volání?**  
-A: Neexistuje pevný limit; knihovna streamuje stránky, takže můžete zpracovávat dokumenty s tisíci stránkami, omezené jen volným místem na disku pro výstupní soubory.
+**Q: Potřebuji samostatnou licenci pro každou instanci serveru?**  
+A: Jeden licenční soubor může být používán napříč více instancemi, pokud celkové využití odpovídá podmínkám licence.
 
-**Q: Co se stane, pokud je zdrojový dokument poškozený?**  
-A: Konstruktor `Watermarker` vyhodí `DocumentCorruptedException`. Zachyťte tuto výjimku a zaznamenejte název souboru pro pozdější analýzu.
+**Q: Existuje způsob, jak vygenerovat jediný kombinovaný náhled (např. jen první stránku)?**  
+A: Ano. Nastavte `previewOptions.setPages(new int[]{1})` pro omezení generování na první stránku.
+
+## Závěr
+
+Nyní máte kompletní, připravený workflow pro **convert document to image** a **java generate thumbnails** pomocí GroupDocs.Watermark. Konfigurací vlastních obslužných funkcí pro proudy stránek udržujete nízkou spotřebu paměti a laděním `PreviewOptions` řídíte kvalitu a velikost souboru. Tyto techniky vám umožní vložit rychlé, vysoce kvalitní náhledy do jakékoli Java‑aplikace – ať už jde o webový portál, desktopového klienta nebo cloud‑nativní mikroservisu.
 
 ---
 
-**Poslední aktualizace:** 2026-12-10  
-**Testováno s:** GroupDocs.Watermark 24.11 for Java  
+**Poslední aktualizace:** 2026-09-26  
+**Testováno s:** GroupDocs.Watermark 24.11 pro Java  
 **Autor:** GroupDocs
 
 ```xml
@@ -248,6 +377,6 @@ public class FeatureGenerateDocumentPreview {
 
 ## Související tutoriály
 
-- [Pokročilé tutoriály funkcí vodoznaků pro GroupDocs.Watermark Java](/watermark/java/advanced-features/)
-- [Operace načítání a ukládání dokumentů s GroupDocs.Watermark pro Java](/watermark/java/document-loading-saving/)
-- [Tutoriály extrakce informací o dokumentu pro GroupDocs.Watermark Java](/watermark/java/document-information/)
+- [Jak získat informace o dokumentu pomocí GroupDocs.Watermark pro Java: Průvodce krok za krokem](/watermark/java/document-information/retrieve-document-info-groupdocs-watermark-java/)
+- [Pokročilé tutoriály funkcí vodoznakování pro GroupDocs.Watermark Java](/watermark/java/advanced-features/)
+- [Jak přidat obrázkový vodoznak v Javě pomocí GroupDocs.Watermark: Průvodce krok za krokem](/watermark/java/image-watermarks/add-image-watermark-java-groupdocs/)

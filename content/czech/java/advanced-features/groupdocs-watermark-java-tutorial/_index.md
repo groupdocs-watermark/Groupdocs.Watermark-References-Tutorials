@@ -1,152 +1,138 @@
 ---
-date: '2026-12-10'
-description: Naučte se, jak přidat textový vodoznak java pomocí GroupDocs.Watermark.
-  Zabezpečte PDF, soubory Word a obrázky pomocí technik Java watermark pdf v java.
+date: '2026-09-26'
+description: Naučte se, jak přidat textový vodoznak v Java pomocí GroupDocs.Watermark.
+  Tento průvodce ukazuje nastavení, kód a osvědčené postupy pro ochranu dokumentů
+  a obrázků.
 keywords:
 - add text watermark java
-- watermark pdf in java
 - GroupDocs.Watermark Java
 - Java document protection
-- image watermark java
-lastmod: '2026-12-10'
-og_description: Přidejte textový vodoznak java pomocí GroupDocs.Watermark. Tento průvodce
-  ukazuje, jak vodoznakovat PDF, Word a obrázky v Java, včetně nastavení, kódu a osvědčených
-  postupů.
-og_image_alt: Guide showing Java code for adding text watermarks with GroupDocs.Watermark
-og_title: Jak přidat textový vodoznak java pomocí GroupDocs.Watermark
+- watermarking images Java
+lastmod: '2026-09-26'
+og_description: Naučte se, jak přidat textový vodoznak v Java pomocí GroupDocs.Watermark.
+  Postupujte podle krok‑za‑krokem nastavení, příkladů kódu a tipů na výkon pro ochranu
+  vašich dokumentů.
+og_image_alt: Guide showing Java code to add text watermarks with GroupDocs.Watermark
+og_title: Jak přidat textový vodoznak v Java pomocí GroupDocs.Watermark
 schemas:
 - author: GroupDocs
-  dateModified: '2026-12-10'
-  description: Learn how to add text watermark java with GroupDocs.Watermark. Secure
-    PDFs, Word files, and images using Java watermark pdf in java techniques.
-  headline: How to add text watermark java using GroupDocs.Watermark
+  dateModified: '2026-09-26'
+  description: Learn how to add text watermark java using GroupDocs.Watermark. This
+    guide shows setup, code, and best practices for protecting documents and images.
+  headline: How to add text watermark Java with GroupDocs.Watermark
   type: TechArticle
-- description: Learn how to add text watermark java with GroupDocs.Watermark. Secure
-    PDFs, Word files, and images using Java watermark pdf in java techniques.
-  name: How to add text watermark java using GroupDocs.Watermark
+- description: Learn how to add text watermark java using GroupDocs.Watermark. This
+    guide shows setup, code, and best practices for protecting documents and images.
+  name: How to add text watermark Java with GroupDocs.Watermark
   steps:
-  - name: '**Free trial** – Download the trial package to explore API capabilities
-      without a license key.'
-    text: '**Free trial** – Download the trial package to explore API capabilities
-      without a license key.'
-  - name: '**Temporary license** – Request a 30‑day evaluation license if you need
-      extended testing.'
-    text: '**Temporary license** – Request a 30‑day evaluation license if you need
-      extended testing.'
-  - name: '**Commercial license** – Purchase a production license to remove trial
-      limitations and receive priority support.'
-    text: '**Commercial license** – Purchase a production license to remove trial
-      limitations and receive priority support.'
-  - name: '**Create a TextWatermark** – define the text string and style.'
-    text: '**Create a TextWatermark** – define the text string and style.'
-  - name: '**Configure properties** – set opacity, rotation, color, and placement.'
-    text: '**Configure properties** – set opacity, rotation, color, and placement.'
-  - name: '**Add the watermark** – apply it to the desired pages or the whole document.'
-    text: '**Add the watermark** – apply it to the desired pages or the whole document.'
-  - name: '**Save the output** – write the modified file to disk or a stream.'
-    text: '**Save the output** – write the modified file to disk or a stream.'
-  - name: '**Load your image** – supply a `File` or `InputStream` containing the logo.'
-    text: '**Load your image** – supply a `File` or `InputStream` containing the logo.'
-  - name: '**Create an ImageWatermark** – configure size, rotation, and opacity.'
-    text: '**Create an ImageWatermark** – configure size, rotation, and opacity.'
-  - name: '**Apply to the document** – use the same `add()` method as with text.'
-    text: '**Apply to the document** – use the same `add()` method as with text.'
+  - name: '**Free trial** – Start by downloading a trial version to explore the library''s
+      features.'
+    text: '**Free trial** – Start by downloading a trial version to explore the library''s
+      features.'
+  - name: '**Temporary license** – Obtain a temporary license if you need more extensive
+      access during development.'
+    text: '**Temporary license** – Obtain a temporary license if you need more extensive
+      access during development.'
+  - name: '**Purchase** – For long‑term use, purchase a commercial license from GroupDocs.'
+    text: '**Purchase** – For long‑term use, purchase a commercial license from GroupDocs.'
+  - name: '**Create a text watermark** – Define the watermark content and styling.'
+    text: '**Create a text watermark** – Define the watermark content and styling.'
+  - name: '**Add watermark to document** – Embed the watermark into your document
+      or image.'
+    text: '**Add watermark to document** – Embed the watermark into your document
+      or image.'
+  - name: '**Save changes** – Ensure all changes are saved to reflect the new watermark.'
+    text: '**Save changes** – Ensure all changes are saved to reflect the new watermark.'
+  - name: '**Load your image** – Prepare the image file to be used as a watermark.'
+    text: '**Load your image** – Prepare the image file to be used as a watermark.'
+  - name: '**Configure watermark properties** – Set properties such as position and
+      opacity.'
+    text: '**Configure watermark properties** – Set properties such as position and
+      opacity.'
+  - name: '**Embed watermark** – Add the image watermark to your document.'
+    text: '**Embed watermark** – Add the image watermark to your document.'
+  - name: '**Document protection** – Secure sensitive PDFs with company logos or confidentiality
+      notices before sharing them externally.'
+    text: '**Document protection** – Secure sensitive PDFs with company logos or confidentiality
+      notices before sharing them externally.'
   type: HowTo
 - questions:
-  - answer: Yes, you can call `add()` repeatedly with different `TextWatermark` or
-      `ImageWatermark` instances before saving.
-    question: Can I add multiple watermarks to the same document?
-  - answer: GroupDocs.Watermark focuses on adding watermarks; removal requires either
-      re‑creating the document without the overlay or using a specialized extraction
-      tool.
-    question: Is it possible to remove an existing watermark?
-  - answer: Absolutely. Formats such as XLSX, XLS, and CSV are supported, and watermarks
-      are applied to each printable sheet.
-    question: Does the library support watermarking Excel spreadsheets?
-  - answer: Yes, retrieve `PageInfo` from the `Watermarker` and calculate coordinates
-      dynamically before calling `add()`.
-    question: Can I automate watermark placement based on page size?
+  - answer: Yes, you can add several watermarks—text and/or images—by calling the
+      `add()` method multiple times before saving.
+    question: Can I add multiple watermarks to the same document using GroupDocs.Watermark?
+  - answer: GroupDocs.Watermark primarily focuses on adding watermarks. To remove
+      or extract existing watermarks, you’ll need more advanced techniques or manual
+      editing, depending on the document type.
+    question: Is it possible to remove existing watermarks from a document with GroupDocs.Watermark?
+  - answer: It supports over 30 popular formats, including PDF, DOCX, XLSX, PPTX,
+      PNG, JPEG, and TIFF. Always verify the latest documentation for any newly added
+      formats.
+    question: Does GroupDocs.Watermark support watermarking for all file formats?
+  - answer: Yes, you can programmatically control watermark positioning, size, and
+      styling based on your logic, such as page dimensions or content areas.
+    question: Can I automate watermark placement and styling based on page layout
+      or content?
+  - answer: Absolutely. Use the `setOpacity()` method to adjust transparency levels,
+      enabling semi‑transparent watermarks for subtle protection.
+    question: Is there a way to apply transparent or semi‑transparent watermarks in
+      GroupDocs.Watermark?
   type: FAQPage
 tags:
-- watermark java
-- GroupDocs
-- document security
-- Java SDK
-- digital assets
-title: Jak přidat textový vodoznak java pomocí GroupDocs.Watermark
+- add text watermark
+- GroupDocs.Watermark
+- Java watermarking
+title: Jak přidat textový vodoznak v Java pomocí GroupDocs.Watermark
 type: docs
 url: /cs/java/advanced-features/groupdocs-watermark-java-tutorial/
 weight: 1
 ---
 
-# Jak přidat textový vodoznak v Javě pomocí GroupDocs.Watermark
+# Jak přidat textový vodoznak v Javě s GroupDocs.Watermark
 
-V moderních podnikových aplikacích je ochrana digitálních aktiv před neoprávněným opětovným použitím nevyjednatelným požadavkem. **Add text watermark java** do PDF, Word dokumentů, tabulek nebo obrázků, aby se přímo do souboru vložily informace o vlastnictví. Tento tutoriál vás provede každým krokem – od instalace knihovny po přizpůsobení opacity, pozice a stylu – takže můžete s jistotou zabezpečit své dokumenty pomocí GroupDocs.Watermark v Javě.
+V dnešním rychle se rozvíjejícím digitálním prostředí je **add text watermark java** praktickým způsobem, jak chránit PDF, soubory Word, obrázky a další aktiva před neoprávněným použitím. Tento tutoriál vás provede instalací GroupDocs.Watermark, jeho konfigurací a vložením textových i obrázkových vodoznaků do Java aplikací. Na konci pochopíte, jak přizpůsobit neprůhlednost, pozici a stylování, a budete mít připravený spustitelný úryvek kódu, který můžete přizpůsobit svým projektům.
 
 ## Rychlé odpovědi
-- **Jaký je první řádek kódu pro přidání textového vodoznaku?**  
-  Vytvořte instanci `TextWatermark`, nastavte její vlastnosti a zavolejte `add()` na `Watermarker`.
-- **Který Maven artefakt potřebuji?**  
-  `com.groupdocs:groupdocs-watermark` verze 24.11 nebo novější.
-- **Mohu vodoznakovat PDF bez načtení celého souboru do paměti?**  
-  Ano, knihovna streamuje stránky, což vám umožní efektivně zpracovávat PDF s mnoha stovkami stran.
-- **Je pro produkční použití vyžadována licence?**  
-  Pro produkci je povinná komerční licence; pro vyhodnocení funguje bezplatná zkušební verze.
-- **Jaká verze Javy je podporována?**  
-  Java 8 a novější jsou plně podporovány.
+- **Jaký je nejjednodušší způsob, jak přidat textový vodoznak v Javě?** Vytvořte objekt `TextWatermark`, nakonfigurujte jeho vlastnosti a zavolejte `add()` na instanci `Watermarker`.  
+- **Která Maven závislost přidává GroupDocs.Watermark?** Přidejte položky `<groupId>com.groupdocs</groupId>` a `<artifactId>groupdocs-watermark</artifactId>` do souboru `pom.xml`.  
+- **Mohu řídit neprůhlednost vodoznaku?** Ano, použijte `setOpacity(double)`, kde 0 je zcela průhledné a 1 zcela neprůhledné.  
+- **Je pro produkci vyžadována licence?** Pro produkční použití je povinná komerční licence; k vyzkoušení je k dispozici bezplatná zkušební verze.  
+- **Jaké formáty souborů jsou podporovány?** Více než 30 formátů, včetně PDF, DOCX, XLSX, PPTX, PNG, JPEG a TIFF.  
 
-## Co je add text watermark java?
-`add text watermark java` odkazuje na proces programového vložení textového překrytí do dokumentu nebo obrázku pomocí Java kódu. GroupDocs.Watermark poskytuje plynulé API, které vám umožní definovat font, velikost, barvu, průhlednost a umístění během několika řádků.
+`TextWatermark` představuje textový vodoznak, který lze aplikovat na dokumenty.  
+`Watermarker` je hlavní třída používaná k načtení dokumentu a aplikaci vodoznaků.  
+`setOpacity(double)` nastavuje úroveň průhlednosti vodoznaku.
+
+## Co je přidání textového vodoznaku v Javě?
+Přidání textového vodoznaku v Javě znamená překrytí vlastního textu na dokument nebo obrázek během běhu aplikace pomocí API. GroupDocs.Watermark poskytuje plynulé Java rozhraní pro provedení tohoto úkolu bez nutnosti třetích stran. Vodoznak může obsahovat vlastní písma, barvy, rotaci a umístění, což vývojářům umožňuje programově značit nebo chránit obsah napříč mnoha typy souborů.
 
 ## Proč používat GroupDocs.Watermark pro Javu?
-GroupDocs.Watermark podporuje **více než 50 vstupních a výstupních formátů** – včetně PDF, DOCX, XLSX, PPTX, PNG, JPEG a TIFF – a může zpracovávat dokumenty až do **500 MB** bez načítání celého souboru do RAM. Knihovna běží na jakémkoli runtime Java 8+, nabízí operace bezpečné pro vlákna a obsahuje vestavěné kontroly souladu s PDF/A, což z ní činí připravenou volbu pro produkční nasazení ve vysokokapacitních dokumentových pipelinech.
-
-## Úvod
-
-Ochrana vašich digitálních aktiv je nezbytná, ať už jste poskytovatelem SaaS, právnickou firmou nebo marketingovým týmem. Přidání vodoznaků nejen odrazuje od neformálního kopírování, ale také posiluje identitu značky a právní vlastnictví. V tomto průvodci se naučíte, jak **add text watermark java** a také jak vložit obrazové vodoznaky pro loga nebo razítka. Na konci tutoriálu budete mít znovupoužitelný úryvek kódu, který lze vložit do jakékoli Java služby.
+GroupDocs.Watermark podporuje **30+ vstupních a výstupních formátů** a může zpracovávat soubory až do **500 MB** bez načítání celého dokumentu do paměti. Jeho API přidává vodoznaky za méně než **200 ms** pro typické 10‑stránkové PDF na standardním virtuálním stroji, což jej činí rychlým a paměťově úsporným pro služby s vysokou propustností.
 
 ## Předpoklady
 
-- **GroupDocs.Watermark Library** – verze 24.11 nebo novější (doporučuje se nejnovější stabilní vydání pro bezpečnostní opravy a podporu nových formátů).
-- **Java Development Kit** – Java 8, 11 nebo novější nainstalovaná na vašem počítači.
-- **Nástroj pro sestavení** – Maven je preferovaný pro správu závislostí, ale Gradle také funguje.
-- **IDE** – IntelliJ IDEA, Eclipse nebo jakýkoli editor, ve kterém se cítíte pohodlně.
-- **Základní znalost Javy** – měli byste být schopni vytvořit jednoduchou metodu `public static void main` a rozumět objektově orientovaným konceptům.
-- **Základy Maven** – znalost úpravy souborů `pom.xml`.
+Než začneme, ujistěte se, že máte následující:
+
+### Požadované knihovny, verze a závislosti
+- **Knihovna GroupDocs.Watermark**: Verze 24.11 nebo novější  
+- Java SE 8 nebo vyšší (knihovna je kompatibilní s Java 11, 17 a novějšími)
+
+### Požadavky na nastavení prostředí
+- IDE, jako je IntelliJ IDEA nebo Eclipse, pro psaní a spouštění vašeho Java kódu.  
+- Maven nainstalovaný ve vašem systému pro snadnou správu závislostí.
+
+### Předpoklady znalostí
+- Základní pochopení konceptů programování v Javě  
+- Znalost XML konfiguračních souborů, konkrétně pro Maven projekty  
+
+S předpoklady vyřízenými, pojďme nastavit GroupDocs.Watermark pro Javu.
 
 ## Nastavení GroupDocs.Watermark pro Javu
 
-Pro přidání GroupDocs.Watermark do vašeho projektu máte dvě běžné možnosti: Maven nebo přímé stažení. Vyberte přístup, který odpovídá vašemu build pipeline.
+Pro integraci GroupDocs.Watermark do vašeho projektu můžete použít Maven nebo si knihovnu stáhnout přímo. Zde je postup:
 
 ### Použití Maven
 
-Přidejte následující závislost do vašeho `pom.xml`. Tím se automaticky načte hlavní knihovna a všechny tranzitivní závislosti.
-
-```xml
-<dependency>
-    <groupId>com.groupdocs</groupId>
-    <artifactId>groupdocs-watermark</artifactId>
-    <version>24.11.0</version>
-</dependency>
-```
-
-> **Tip:** Udržujte číslo verze v souladu s oficiálními poznámkami k vydání, abyste získali opravy chyb specifické pro formáty.
-
-### Přímé stažení
-
-Pokud dáváte přednost nepoužívat Maven, můžete získat soubor JAR z oficiální stránky vydání:
-
-[GroupDocs.Watermark for Java releases](https://releases.groupdocs.com/watermark/java/)
-
-#### Kroky získání licence
-
-1. **Free trial** – Stáhněte si zkušební balíček a prozkoumejte možnosti API bez licenčního klíče.
-2. **Temporary license** – Požádejte o 30‑denní evaluační licenci, pokud potřebujete prodloužené testování.
-3. **Commercial license** – Zakupte produkční licenci, která odstraní omezení zkušební verze a poskytne prioritní podporu.
-
-### Základní inicializace a nastavení
-
-První věc, kterou v jakémkoli Java programu uděláte, je vytvořit instanci `Watermarker`, která ukazuje na cílový soubor. Níže je kanonický vzor inicializace:
+Přidejte následující konfiguraci do souboru `pom.xml`, aby se GroupDocs.Watermark zahrnul do vašeho Maven‑based projektu:
 
 ```xml
 <repositories>
@@ -166,22 +152,19 @@ První věc, kterou v jakémkoli Java programu uděláte, je vytvořit instanci 
 </dependencies>
 ```
 
-> **Poznámka:** Třída `Watermarker` je vstupním bodem pro všechny operace s vodoznaky. Automaticky detekuje typ souboru a připraví interní model dokumentu.
+### Přímé stažení
 
-## Průvodce implementací
+Alternativně můžete stáhnout nejnovější verzi z [GroupDocs.Watermark for Java releases](https://releases.groupdocs.com/watermark/java/).
 
-### Přidání textových vodoznaků
+#### Kroky získání licence
 
-**Přehled:**  
-Vložení textového překrytí je nejčastější způsob, jak označit PDF, Word dokument nebo obrázek. GroupDocs.Watermark vám umožní kontrolovat každý vizuální aspekt, od rodiny fontu po úhel otočení.  
-`TextWatermark` představuje textové překrytí, které lze přidat do dokumentu.
+1. **Bezplatná zkušební verze** – Začněte stažením zkušební verze, abyste prozkoumali funkce knihovny.  
+2. **Dočasná licence** – Získejte dočasnou licenci, pokud během vývoje potřebujete rozšířený přístup.  
+3. **Nákup** – Pro dlouhodobé použití zakupte komerční licenci od GroupDocs.
 
-#### Kroky
+### Základní inicializace a nastavení
 
-1. **Vytvořte TextWatermark** – definujte textový řetězec a styl.
-2. **Nastavte vlastnosti** – nastavte průhlednost, rotaci, barvu a umístění.
-3. **Přidejte vodoznak** – aplikujte jej na požadované stránky nebo na celý dokument.
-4. **Uložte výstup** – zapište upravený soubor na disk nebo do proudu.
+Zde je návod, jak inicializovat GroupDocs.Watermark ve vaší Java aplikaci:
 
 ```java
 import com.groupdocs.watermark.Watermarker;
@@ -199,26 +182,19 @@ public class WatermarkSetup {
 }
 ```
 
-**Parametry a účel:**  
-- `TextWatermark` – představuje textové překrytí s možností přizpůsobení fontu, velikosti a barvy.  
-- `setOpacity()` – řídí průhlednost; hodnota `0.5` poskytuje 50 % průhledný vodoznak.
+Po dokončení nastavení přejděme k implementaci konkrétních funkcí vodoznakování.
 
-#### Tipy pro řešení problémů
-- Ověřte, že cesta k souboru, kterou předáváte `Watermarker`, existuje a je čitelná; jinak narazíte na `FileNotFoundException`.
-- Pokud zvolený font není nainstalován na serveru, knihovna přejde na výchozí sans‑serif font, což může změnit vizuální vzhled.
+## Průvodce implementací
 
-### Přidání obrazových vodoznaků
+### Přidávání textových vodoznaků
 
 **Přehled:**  
-Obrazové vodoznaky jsou ideální pro loga, pečeti nebo složité grafiky, které musí být zobrazeny přesně tak, jak jsou navrženy.  
-`ImageWatermark` zapouzdřuje obrázek, který bude překryt jako vodoznak na dokumentu.
+Vkládání textových vodoznaků do dokumentů je s GroupDocs.Watermark jednoduchý proces. Tato funkce vám umožní přidat přizpůsobené textové překrytí pro efektivní zabezpečení vašich digitálních aktiv.
 
 #### Kroky
-
-1. **Načtěte svůj obrázek** – poskytněte `File` nebo `InputStream` obsahující logo.
-2. **Vytvořte ImageWatermark** – nastavte velikost, rotaci a průhlednost.
-3. **Aplikujte na dokument** – použijte stejnou metodu `add()` jako u textu.
-4. **Uložte změny** – uložte soubor s vodoznakem.
+1. **Vytvořte textový vodoznak** – Definujte obsah a styl vodoznaku.  
+2. **Přidejte vodoznak do dokumentu** – Vložte vodoznak do vašeho dokumentu nebo obrázku.  
+3. **Uložte změny** – Ujistěte se, že jsou všechny změny uloženy a nový vodoznak se projevil.
 
 ```java
 import com.groupdocs.watermark.Watermarker;
@@ -250,25 +226,23 @@ public class AddTextWatermark {
 }
 ```
 
-**Parametry a účel:**  
-- `ImageWatermark` – zapouzdřuje data obrázku a vizuální nastavení.  
-- `setOpacity()` – určuje, jak průhledné logo bude; typické hodnoty jsou mezi `0.1` a `0.9`.
+**Parametry a účel**  
+- `TextWatermark` je třída představující textový překrytí s přizpůsobitelnými vlastnostmi, jako je písmo, barva a velikost.  
+- `setOpacity()` upravuje, jak průhledný nebo neprůhledný vodoznak je, přičemž přijímá hodnoty od 0 (zcela průhledný) do 1 (zcela neprůhledný).
 
 #### Tipy pro řešení problémů
-- Ujistěte se, že soubor obrázku je přístupný a ve podporovaném formátu (PNG, JPEG, BMP, GIF).
-- Velké obrázky mohou prodloužit dobu zpracování; zvažte jejich změnu velikosti na maximálně 300 KB před aplikací.
+- Ověřte, že cesta k dokumentu je správná, aby nedošlo k chybě *soubor nenalezen*.  
+- Ujistěte se, že požadované písmo (např. Arial) je nainstalováno na hostitelském počítači; jinak knihovna použije výchozí písmo.
 
-## Jak přidat textový vodoznak v Javě
+### Přidávání obrázkových vodoznaků
 
-Načtěte cílový dokument pomocí `Watermarker`, vytvořte objekt `TextWatermark`, nakonfigurujte jeho vizuální vlastnosti a zavolejte `add()` na `Watermarker`. Nakonec vyvolejte `save()`, aby se soubor s vodoznakem zapsal. Tento celý pracovní postup lze dokončit v méně než deseti řádcích Java kódu a funguje pro PDF, DOCX, PPTX a obrazové formáty.
+**Přehled:**  
+Obrázkové vodoznaky mohou přidat další vrstvu ochrany vložením log nebo vlastních obrázků do dokumentů. Tento oddíl vás provede procesem přidání obrázkových vodoznaků.
 
-### Postup krok za krokem
-
-1. **Instancujte watermarker** – nasměrujte jej na zdrojový soubor.  
-2. **Vytvořte textový vodoznak** – specifikujte řetězec, font, velikost a barvu.  
-3. **Upravte průhlednost a rotaci** – použijte `setOpacity()` a `setRotationAngle()` pro vizuální efekt.  
-4. **Přidejte vodoznak** – rozhodněte, zda jej aplikovat na všechny stránky nebo jen na podmnožinu.  
-5. **Uložte výsledek** – vyberte výstupní cestu nebo stream.
+#### Kroky
+1. **Načtěte svůj obrázek** – Připravte soubor obrázku, který bude použit jako vodoznak.  
+2. **Nakonfigurujte vlastnosti vodoznaku** – Nastavte vlastnosti jako pozice a neprůhlednost.  
+3. **Vložte vodoznak** – Přidejte obrázkový vodoznak do vašeho dokumentu.
 
 ```java
 import com.groupdocs.watermark.Watermarker;
@@ -298,59 +272,54 @@ public class AddImageWatermark {
 }
 ```
 
-> **Proč je to důležité:** Centralizací logiky vodoznaku v znovupoužitelné metodě můžete integrovat do úloh dávkového zpracování, REST API nebo pipeline generování dokumentů s minimální duplikací kódu.
+**Parametry a účel**  
+- `ImageWatermark` je třída představující obrázkové překrytí s možnostmi škálování, otáčení a umístění.  
+- `setOpacity()` funguje stejně jako u textových vodoznaků, umožňující vytvořit jemné nebo výrazné značení.
 
-## Jak vodoznakovat PDF v Javě
+#### Tipy pro řešení problémů
+- Potvrďte, že cesta k obrázku je správná a soubor je přístupný pro Java proces.  
+- Pokud se obrázek nezobrazí, zkontrolujte jeho rozměry a ujistěte se, že hodnota neprůhlednosti není nastavena na 0.
 
-Načtěte PDF pomocí `Watermarker`, vytvořte buď `TextWatermark` nebo `ImageWatermark`, nakonfigurujte možnosti rozsahu stránek a zavolejte `save()`, abyste vytvořili nový PDF, který zachová původní obsah a zobrazí vodoznak na každé stránce. Knihovna streamuje stránky, takže i 300‑stránkový PDF je zpracován bez vyčerpání paměti haldy.  
-PageLoadingMode řídí, jak jsou PDF stránky načítány, přičemž režim Stream načítá stránky na vyžádání.  
-PdfSaveOptions vám umožňuje specifikovat parametry ukládání PDF, jako je úroveň souladu.
+## Praktické aplikace
 
-### Praktické úvahy
-- **Výkon:** Pro PDF větší než 100 MB povolte `setPageLoadingMode(PageLoadingMode.Stream)`, aby se využití paměti udrželo pod 200 MB.  
-- **Soulad:** Použijte `PdfSaveOptions`, aby výstup splňoval PDF/A‑1b, pokud jsou požadovány archivní standardy.  
-- **Bezpečnost:** Můžete kombinovat vodoznakování s šifrováním voláním `setPassword()` na nastaveních ukládání.
+GroupDocs.Watermark lze použít v různých reálných scénářích:
 
-## Časté problémy a řešení
+1. **Ochrana dokumentů** – Zabezpečte citlivé PDF pomocí firemních log nebo oznámení o důvěrnosti před externím sdílením.  
+2. **Autorské právo k obrázkům** – Vložte informace o autorských právech do obrázků, aby se odradilo neoprávněné používání.  
+3. **Vzdělávací materiály** – Přidejte vodoznaky do digitálních učebnic nebo přednáškových materiálů, aby se zabránilo šíření bez povolení.  
+4. **Marketingové materiály** – Chraňte brožury a prezentace vložením značkových prvků jako vodoznaků.  
 
-| Problém | Příčina | Řešení |
-|-------|-------|----------|
-| Vodoznak není viditelný | Průhlednost je nastavena příliš nízko nebo barva odpovídá pozadí | Zvyšte průhlednost na ≥ 0.4 a zvolte kontrastní barvu |
-| Text je rozmazaný | Font není vložen nebo chybí na serveru | Použijte `setFont(new Font("Arial", FontStyle.BOLD, 36))` a vložte font |
-| Chyba nedostatku paměti u velkých PDF | Výchozí načítání stránek načítá celý dokument | Přepněte do režimu streamování, jak je popsáno výše |
-| Obrazový vodoznak je roztažený | Původní rozměry obrázku přesahují velikost stránky | Změňte velikost obrázku před vytvořením `ImageWatermark` nebo nastavte `setScaleFactor(0.5)` |
+Integrace s dalšími systémy, jako jsou CMS platformy nebo řešení pro správu dokumentů, může dále posílit bezpečnostní opatření napříč vašimi digitálními aktivy.
 
 ## Často kladené otázky
 
-**Q: Mohu přidat více vodoznaků do stejného dokumentu?**  
-A: Ano, můžete opakovaně volat `add()` s různými instancemi `TextWatermark` nebo `ImageWatermark` před uložením.
+**Q: Mohu přidat více vodoznaků do stejného dokumentu pomocí GroupDocs.Watermark?**  
+A: Ano, můžete přidat několik vodoznaků – textových i obrázkových – voláním metody `add()` opakovaně před uložením.
 
-**Q: Je možné odstranit existující vodoznak?**  
-A: GroupDocs.Watermark se zaměřuje na přidávání vodoznaků; odstranění vyžaduje buď opětovné vytvoření dokumentu bez překrytí, nebo použití specializovaného nástroje pro extrakci.
+**Q: Je možné odstranit existující vodoznaky z dokumentu pomocí GroupDocs.Watermark?**  
+A: GroupDocs.Watermark se primárně zaměřuje na přidávání vodoznaků. Pro odstranění nebo extrakci existujících vodoznaků budete potřebovat pokročilejší techniky nebo ruční úpravy, v závislosti na typu dokumentu.
 
-**Q: Podporuje knihovna vodoznakování Excel tabulek?**  
-A: Rozhodně. Formáty jako XLSX, XLS a CSV jsou podporovány a vodoznaky jsou aplikovány na každý tisknutelný list.
+**Q: Podporuje GroupDocs.Watermark vodoznakování pro všechny formáty souborů?**  
+A: Podporuje více než 30 populárních formátů, včetně PDF, DOCX, XLSX, PPTX, PNG, JPEG a TIFF. Vždy ověřte nejnovější dokumentaci pro případně nově přidané formáty.
 
-**Q: Jak aplikovat vodoznak pouze na liché stránky?**  
-`PageOptions` určuje cílové stránky pro vodoznak.  
-`PageNumberSelection` definuje kritéria jako Liché, Sudé nebo konkrétní čísla stránek.  
-A: Použijte `watermarker.add(watermark, new PageOptions(PageNumberSelection.Odd))` k cílení výhradně na liché stránky.
+**Q: Mohu automatizovat umístění a stylování vodoznaku na základě rozvržení stránky nebo obsahu?**  
+A: Ano, můžete programově řídit pozici, velikost a styl vodoznaku podle vlastní logiky, například rozměrů stránky nebo oblastí obsahu.
 
-**Q: Můžu automatizovat umístění vodoznaku na základě velikosti stránky?**  
-A: Ano, získejte `PageInfo` z `Watermarker` a dynamicky vypočítejte souřadnice před voláním `add()`.
+**Q: Existuje způsob, jak aplikovat průhledné nebo poloprůhledné vodoznaky v GroupDocs.Watermark?**  
+A: Rozhodně. Použijte metodu `setOpacity()` k úpravě úrovně průhlednosti, což umožní poloprůhledné vodoznaky pro jemnou ochranu.
 
-## Závěr
+## Závěr  
 
-Ovládnutí **add text watermark java** s GroupDocs.Watermark vás vybaví k ochraně PDF, Word souborů, tabulek a obrázků ve velkém měřítku. Dodržením kroků nastavení, využitím plynulého API a aplikací výše uvedených tipů na výkon můžete spolehlivě vložit značku, oznámení o důvěrnosti nebo copyrightové prohlášení napříč všemi hlavními formáty dokumentů. Integrujte znovupoužitelné úryvky kódu do vašich mikroservis, dávkových úloh nebo webových koncových bodů, abyste automatizovali ochranu dokumentů v celé organizaci.
+Ovládnutí GroupDocs.Watermark v Javě vám umožní snadno chránit a značit vaše digitální dokumenty a obrázky. Přizpůsobením textových a obrázkových vodoznaků můžete zvýšit bezpečnost, zabránit neoprávněnému použití a bez problémů posílit svou značku v rámci aplikací.
 
 ---
 
-**Poslední aktualizace:** 2026-12-10  
-**Testováno s:** GroupDocs.Watermark 24.11 for Java  
-**Autor:** GroupDocs
+**Last updated:** 2026-09-26  
+**Tested with:** GroupDocs.Watermark 24.11 for Java  
+**Author:** GroupDocs
 
 ## Související tutoriály
 
-- [Jak přidat textové vodoznaky do obrázků pomocí GroupDocs.Watermark pro Javu](/watermark/java/text-watermarks/add-text-watermarks-images-groupdocs-watermark-java/)
-- [Přidání a uzamčení textových vodoznaků v dokumentech Word pomocí Javy: Komplexní průvodce s GroupDocs.Watermark](/watermark/java/word-processing-document-watermarking/add-lock-text-watermark-word-java-groupdocs/)
-- [Generování náhledů dokumentů pomocí GroupDocs.Watermark v Javě – Pokročilý průvodce](/watermark/java/advanced-features/groupdocs-watermark-java-document-previews/)
+- [Java průvodce vodoznakováním: Zabezpečte dokumenty pomocí GroupDocs.Watermark API](/watermark/java/getting-started/java-watermark-groupdocs-guide/)
+- [Pokročilé tutoriály funkcí vodoznakování pro GroupDocs.Watermark Java](/watermark/java/advanced-features/)
+- [Jak přidat textový vodoznak do PDF pomocí GroupDocs.Watermark pro Java: Průvodce krok za krokem](/watermark/java/pdf-document-watermarking/add-text-watermark-pdf-groupdocs-java/)

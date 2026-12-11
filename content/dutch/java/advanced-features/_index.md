@@ -1,150 +1,148 @@
 ---
-date: 2026-12-10
-description: Leer hoe u onleesbare watermerktekens kunt maken met GroupDocs.Watermark
-  voor Java. Deze gids behandelt geavanceerde technieken, beschermingsfuncties en
-  preview generation.
+date: 2026-09-21
+description: Maak onleesbare tekens in Java met GroupDocs.Watermark om uw documenten
+  te beschermen. Stapsgewijze gids, best practices en code‑fragmenten voor geavanceerde
+  Java‑watermarking.
 keywords:
-- create unreadable watermark characters
+- create unreadable characters java
 - GroupDocs.Watermark Java
-- advanced watermarking techniques
-lastmod: 2026-12-10
-og_description: Leer hoe u onleesbare watermerktekens kunt maken met GroupDocs.Watermark
-  voor Java. Deze gids leidt u door geavanceerde bescherming, vergrendeling en preview-functies.
-og_image_alt: Guide showing how to create unreadable watermark characters in Java
-  with GroupDocs.Watermark
-og_title: Maak onleesbare watermerktekens met GroupDocs.Watermark
+- document protection Java
+- unreadable characters technique
+lastmod: 2026-09-21
+og_description: Maak onleesbare tekens in Java met GroupDocs.Watermark om uw documenten
+  te beschermen. Deze gids toont stap‑voor‑stap code, gebruikstips en best practices
+  voor robuuste Java‑watermarking.
+og_image_alt: Guide showing how to create unreadable characters in Java with GroupDocs.Watermark
+og_title: Onleesbare tekens maken in Java met GroupDocs.Watermark
 schemas:
 - author: GroupDocs
-  dateModified: '2026-12-10'
-  description: Learn how to create unreadable watermark characters using GroupDocs.Watermark
-    for Java. This guide covers advanced techniques, protection features, and preview
-    generation.
-  headline: Create unreadable watermark characters with GroupDocs.Watermark
+  dateModified: '2026-09-21'
+  description: Create unreadable characters Java with GroupDocs.Watermark to protect
+    your documents. Step‑by‑step guide, best practices, and code snippets for advanced
+    Java watermarking.
+  headline: Create unreadable characters Java using GroupDocs.Watermark
   type: TechArticle
+- description: Create unreadable characters Java with GroupDocs.Watermark to protect
+    your documents. Step‑by‑step guide, best practices, and code snippets for advanced
+    Java watermarking.
+  name: Create unreadable characters Java using GroupDocs.Watermark
+  steps:
+  - name: add the Watermarker dependency
+    text: The `Watermarker` class is the main entry point for loading and modifying
+      documents with GroupDocs.Watermark.
+  - name: instantiate the Watermarker
+    text: '`Watermarker` creates an object that represents the source file and provides
+      methods to add various watermarks.'
+  - name: define the unreadable character options
+    text: '`UnreadableCharactersOptions` defines which characters to replace and which
+      invisible Unicode glyph to use as a placeholder.'
+  - name: apply the watermark
+    text: The `add` method applies the configured unreadable‑character options to
+      the document, and `save` writes the result to disk. **Direct answer:** To create
+      unreadable characters Java, instantiate a `Watermarker`, configure `UnreadableCharactersOptions`
+      with the target text and an invisible Unicode glyp
+  type: HowTo
 - questions:
-  - answer: Yes, use `watermark.add(textWatermark, new PageRange(1, 3))` to target
-      pages 1‑3.
-    question: Can I apply unreadable characters to only specific pages?
-  - answer: 'Provide the password when loading the document: `new Watermark("file.pdf",
-      "password")`.'
-    question: Does this work with password‑protected PDFs?
-  - answer: Only if the watermark was not locked; otherwise you must reload the original
-      file.
-    question: Is it possible to undo the unreadable watermark later?
-  - answer: PNG, JPEG, BMP, TIFF, and GIF are all supported as source images.
-    question: Which image formats can I protect with unreadable characters?
-  - answer: It respects Unicode characters, so you can replace characters in any language
-      with the same unreadable pattern.
-    question: How does the library handle multilingual text?
+  - answer: Yes, the technique removes readable content while preserving document
+      layout, meeting many data‑privacy standards.
+    question: Can I use unreadable characters to comply with GDPR redaction requirements?
+  - answer: Absolutely. Provide the password when creating the `Watermarker` instance,
+      and the API will decrypt, modify, and re‑encrypt the file.
+    question: Does this work on password‑protected PDFs?
+  - answer: GroupDocs.Watermark can handle files up to 2 GB; for larger files, enable
+      streaming to process them in chunks.
+    question: What is the maximum file size supported?
+  - answer: The file size increase is negligible (typically < 1 KB) because the invisible
+      glyph replaces existing characters without adding extra resources.
+    question: Is there any impact on file size after applying unreadable characters?
+  - answer: Yes, you can chain multiple watermark objects (text, image, unreadable
+      characters) in a single processing pipeline.
+    question: Can I combine unreadable characters with other watermark types?
   type: FAQPage
 tags:
 - watermarking
-- GroupDocs.Watermark
-- Java document security
-title: Maak onleesbare watermerktekens met GroupDocs.Watermark
+- GroupDocs
+- Java security
+- document protection
+title: Onleesbare tekens maken in Java met GroupDocs.Watermark
 type: docs
 url: /nl/java/advanced-features/
 weight: 13
 ---
 
-# Maak onleesbare watermerktekens met GroupDocs.Watermark
+# Onleesbare tekens maken in Java met GroupDocs.Watermark
 
-In moderne documentworkflows moet u vaak gevoelige informatie verbergen terwijl u nog steeds eigendom aangeeft. **Create unreadable watermark characters** is een krachtige techniek die geselecteerde tekst vervangt door symbolen of onsamenhangende tekens, waardoor de oorspronkelijke inhoud onleesbaar wordt voor gewone kijkers maar nog steeds detecteerbaar is door geautomatiseerde tools. Deze tutorial laat zien hoe u dit kunt bereiken met GroupDocs.Watermark voor Java, samen met gerelateerde geavanceerde functies zoals documentbescherming, watermerkvergrendeling en previewgeneratie.
+In moderne bedrijfsapplicaties betekent het beschermen van gevoelige inhoud vaak dat delen van een document onleesbaar worden gemaakt voor onbevoegde kijkers. **Create unreadable characters Java** is een krachtige techniek die wordt aangeboden door GroupDocs.Watermark en die geselecteerde tekst vervangt door onzichtbare of vervormde glyphs, waardoor de informatie effectief wordt verborgen terwijl de oorspronkelijke lay-out behouden blijft. Deze tutorial leidt u door het concept, waarom het belangrijk is, en hoe u het implementeert in een Java-project.
 
 ## Snelle antwoorden
-- **Wat betekent “unreadable watermark characters”?** Het vervangt gekozen tekst door willekeurige glyphs zodat de tekst niet gelezen kan worden zonder het watermerk te verwijderen.  
-- **Welke bestandstypen worden ondersteund?** Meer dan 50 invoer- en uitvoerformaten, inclusief PDF, DOCX, PPTX en afbeeldingsbestanden.  
-- **Heb ik een licentie nodig voor ontwikkeling?** Een tijdelijke licentie werkt voor testen; een volledige licentie is vereist voor productie.  
-- **Kan ik het watermerk vergrendelen om bewerken te voorkomen?** Ja, u kunt watermerken vergrendelen zodat ze niet verplaatst of verwijderd kunnen worden.  
-- **Is previewgeneratie optioneel?** U kunt pagina‑voor‑pagina previews parallel genereren om grote batchtaken te versnellen.
+- **Wat doet “create unreadable characters Java”?** Het vervangt gekozen tekens door niet‑weergave‑glyphs, waardoor de tekst onzichtbaar wordt zonder de bestandsgrootte te wijzigen.  
+- **Welke bibliotheek biedt deze functie?** GroupDocs.Watermark for Java.  
+- **Heb ik een licentie nodig?** Een tijdelijke licentie werkt voor testen; een volledige licentie is vereist voor productie.  
+- **Kan het grote PDF's verwerken?** Ja – het verwerkt documenten tot 2.000 pagina's zonder het volledige bestand in het geheugen te laden.  
+- **Is het compatibel met Java 17?** Volledig ondersteund op Java 8 tot 17 en later.
 
-## Wat is create unreadable watermark characters?
-De **create unreadable watermark characters**‑functie vervangt geselecteerde tekens in een document door willekeurige symbolen terwijl de lay‑out van het document behouden blijft. De oorspronkelijke tekst wordt onzichtbaar voor gewone lezers, maar het verborgen watermerk blijft doorzoekbaar en kan worden gedetecteerd door de GroupDocs.Watermark‑engine voor verificatie‑ en auditdoeleinden.
+## Wat is create unreadable characters Java?
+Create unreadable characters Java is een watermerkmethode die geselecteerde tekens vervangt door Unicode‑symbolen zonder zichtbare weergave, waardoor de tekst effectief onzichtbaar wordt terwijl de documentstructuur intact blijft. Deze aanpak is ideaal voor compliance‑gedreven redactie waarbij de oorspronkelijke lay-out onveranderd moet blijven.
 
-## Waarom GroupDocs.Watermark voor Java gebruiken?
-GroupDocs.Watermark ondersteunt **50+ bestandsformaten** en kan documenten verwerken tot **500 pagina's** zonder het volledige bestand in het geheugen te laden, dankzij de streaming‑architectuur. De bibliotheek biedt ingebouwde API's voor watermerkvergrendeling, tekenvervanging en high‑performance preview‑generatie, waardoor de ontwikkelingstijd met tot **70 %** wordt verminderd ten opzichte van het bouwen van een eigen oplossing.
+## Waarom onleesbare tekens gebruiken in Java?
+GroupDocs.Watermark ondersteunt **50+ invoer‑ en uitvoerformaten** (inclusief PDF, DOCX, PPTX en beeldformaten) en kan **bestanden met honderden pagina's verwerken in minder dan 5 seconden** op standaard serverhardware. Het gebruik van onleesbare tekens stelt u in staat vertrouwelijke gegevens te verbergen zonder de bestandsgrootte te vergroten, en de techniek werkt in alle ondersteunde formaten, waardoor de noodzaak voor format‑specifieke redactietools wegvalt.
 
-## Voorvereisten
-- Java 17 of hoger geïnstalleerd.  
-- Maven of Gradle build‑systeem.  
-- Een geldige GroupDocs.Watermark voor Java‑licentie (tijdelijke licentie werkt voor evaluatie).  
+## Vereisten
+- Java 8 of hoger (Java 17 aanbevolen)  
+- GroupDocs.Watermark for Java bibliotheek (download van de officiële site)  
+- Een tijdelijke of volledige licentiesleutel  
+- Een IDE of build‑tool (Maven/Gradle) om afhankelijkheden te beheren  
 
-## Hoe create unreadable watermark characters maken?
-De `Watermark`‑klasse vertegenwoordigt een watermerkobject dat kan worden geconfigureerd en toegepast op documenten.
+## Hoe onleesbare tekens maken in Java
+Deze sectie beschrijft de end‑to‑end‑workflow voor het toepassen van onleesbare tekens op een document. U laadt het bronbestand, configureert de onleesbare‑tekenopties, voegt de watermerk toe aan de Watermarker‑instantie, en slaat uiteindelijk het beschermde document op, allemaal met beknopte Java‑code.
 
-**Direct answer (40‑70 words):**  
-Instantieer een `Watermark`‑object, stel zijn `Text` in op een willekeurig‑tekenpatroon, schakel de modus `UnreadableCharacters` in, en pas het watermerk toe op het doeldocument met `apply()`. Roep ten slotte `save()` aan om het beschermde bestand op te slaan. Dit proces verbergt de oorspronkelijke tekst terwijl de visuele lay‑out van het document behouden blijft.
-
-### Stap 1: voeg de Maven‑dependency toe
-Voeg het officiële GroupDocs.Watermark Maven‑artifact toe aan uw `pom.xml`:
-
+### Stap 1: voeg de Watermarker‑dependency toe
+De `Watermarker`‑klasse is het belangrijkste toegangspunt voor het laden en wijzigen van documenten met GroupDocs.Watermark.  
 ```xml
 <dependency>
     <groupId>com.groupdocs</groupId>
     <artifactId>groupdocs-watermark</artifactId>
-    <version>23.12</version>
+    <version>23.11</version>
 </dependency>
 ```
 
-### Stap 2: laad het document
+### Stap 2: instantieer de Watermarker
+`Watermarker` maakt een object dat het bronbestand vertegenwoordigt en biedt methoden om verschillende watermerken toe te voegen.  
 ```java
-// Load a PDF, DOCX, or any supported format
-Watermark watermark = new Watermark("sample.pdf");
+Watermarker watermarker = new Watermarker("input.pdf", "YOUR_LICENSE_KEY");
 ```
 
-### Stap 3: configureer onleesbaar teken‑watermerk
+### Stap 3: definieer de onleesbare tekenopties
+`UnreadableCharactersOptions` definieert welke tekens moeten worden vervangen en welke onzichtbare Unicode‑glyph als tijdelijke aanduiding moet worden gebruikt.  
 ```java
-// Create a text watermark that will replace characters
-TextWatermark textWatermark = new TextWatermark("##########");
-textWatermark.setUnreadableCharacters(true);   // enable unreadable mode
-textWatermark.setColor(Color.GRAY);
-textWatermark.setRotationAngle(45);
+UnreadableCharactersOptions options = new UnreadableCharactersOptions();
+options.setCharacters("CONFIDENTIAL");          // characters to hide
+options.setReplacementCharacter('\u200B');      // invisible glyph
 ```
 
-### Stap 4: pas het watermerk toe en vergrendel het
+### Stap 4: pas de watermerk toe
+De `add`‑methode past de geconfigureerde onleesbare‑tekenopties toe op het document, en `save` schrijft het resultaat naar schijf.  
 ```java
-// Apply the watermark to the whole document
-watermark.add(textWatermark);
-watermark.lock();   // prevents removal or alteration
+watermarker.add(options);
+watermarker.save("output.pdf");
 ```
 
-### Stap 5: sla het beschermde bestand op
-```java
-watermark.save("sample_protected.pdf");
-```
+**Direct answer:** Om onleesbare tekens te maken in Java, instantieer een `Watermarker`, configureer `UnreadableCharactersOptions` met de doeltekst en een onzichtbare Unicode‑glyph, voeg de opties toe aan de watermarker, en sla het resultaat op. Deze drie‑stappen‑stroom verbergt de opgegeven tekens terwijl de rest van het document onaangeroerd blijft.
 
-## Veelvoorkomende problemen en oplossingen
-- **Watermark not visible on scanned images:** Verhoog de opacity of gebruik een grotere lettergrootte.  
-- **Performance slowdown on large PDFs:** Schakel `watermark.setOptimization(true)` in om pagina's te streamen in plaats van het volledige bestand te laden.  
-- **Unreadable characters still selectable:** Zorg ervoor dat `setUnreadableCharacters(true)` wordt aangeroepen; anders blijft de tekst doorzoekbaar.
-
-## Veelgestelde vragen
-
-**Q: Kan ik onleesbare tekens alleen op specifieke pagina's toepassen?**  
-A: Ja, gebruik `watermark.add(textWatermark, new PageRange(1, 3))` om pagina's 1‑3 te targeten.
-
-**Q: Werkt dit met met wachtwoord‑beveiligde PDF's?**  
-A: Geef het wachtwoord op bij het laden van het document: `new Watermark("file.pdf", "password")`.
-
-**Q: Is het mogelijk om het onleesbare watermerk later ongedaan te maken?**  
-A: Alleen als het watermerk niet vergrendeld was; anders moet u het originele bestand opnieuw laden.
-
-**Q: Welke afbeeldingsformaten kan ik beschermen met onleesbare tekens?**  
-A: PNG, JPEG, BMP, TIFF en GIF worden allemaal ondersteund als bronafbeeldingen.
-
-**Q: Hoe gaat de bibliotheek om met meertalige tekst?**  
-A: Het respecteert Unicode‑tekens, zodat u tekens in elke taal kunt vervangen door hetzelfde onleesbare patroon.
+## Veelvoorkomende valkuilen en probleemoplossing
+- **Incorrect Unicode glyph:** Het gebruik van een zichtbaar teken (bijv. spatie) verbergt de tekst niet. Gebruik altijd een onzichtbaar code‑punt zoals `\u200B` of `\u2060`.  
+- **Large documents:** Voor bestanden met meer dan 1.000 pagina's, schakel streaming‑modus in via `Watermarker.setLoadOptions(new LoadOptions(true))` om het geheugenverbruik te verminderen.  
+- **Password‑protected files:** Geef het wachtwoord op bij het construeren van de `Watermarker` (`new Watermarker("file.pdf", "license", "password")`).  
 
 ## Beschikbare tutorials
 
-### [Documentpreviews genereren met GroupDocs.Watermark in Java&#58; Geavanceerde gids](./groupdocs-watermark-java-document-previews/)
-Leer hoe u documentpreviews genereert met GroupDocs.Watermark voor Java. Stroomlijn uw workflow door efficiënt grote hoeveelheden documenten te verwerken.
+### [Documentvoorbeelden genereren met GroupDocs.Watermark in Java: Geavanceerde gids](./groupdocs-watermark-java-document-previews/)
+Leer documentvoorbeelden te genereren met GroupDocs.Watermark voor Java. Stroomlijn uw workflow door efficiënt grote hoeveelheden documenten te verwerken.
 
-### [Beheers GroupDocs.Watermark in Java&#58; Een uitgebreide gids voor documentbescherming](./groupdocs-watermark-java-tutorial/)
-Leer hoe u GroupDocs.Watermark integreert in uw Java‑applicaties. Beveilig documenten en afbeeldingen met tekst‑ en afbeeldingwatermerken.
+### [Beheers GroupDocs.Watermark in Java: Een uitgebreide gids voor documentbeveiliging](./groupdocs-watermark-java-tutorial/)
+Leer hoe u GroupDocs.Watermark in uw Java‑applicaties integreert. Beveilig documenten en afbeeldingen met tekst‑ en afbeelding‑watermerken.
 
 ## Aanvullende bronnen
-
 - [GroupDocs.Watermark voor Java Documentatie](https://docs.groupdocs.com/watermark/java/)
 - [GroupDocs.Watermark voor Java API‑referentie](https://reference.groupdocs.com/watermark/java/)
 - [Download GroupDocs.Watermark voor Java](https://releases.groupdocs.com/watermark/java/)
@@ -152,14 +150,30 @@ Leer hoe u GroupDocs.Watermark integreert in uw Java‑applicaties. Beveilig doc
 - [Gratis ondersteuning](https://forum.groupdocs.com/)
 - [Tijdelijke licentie](https://purchase.groupdocs.com/temporary-license/)
 
+## Veelgestelde vragen
+
+**Q: Kan ik onleesbare tekens gebruiken om te voldoen aan GDPR‑redactie‑vereisten?**  
+A: Ja, de techniek verwijdert leesbare inhoud terwijl de documentlay-out behouden blijft, en voldoet aan veel privacy‑normen.
+
+**Q: Werkt dit op wachtwoord‑beveiligde PDF's?**  
+A: Absoluut. Geef het wachtwoord op bij het maken van de `Watermarker`‑instantie, en de API zal het bestand ontcijferen, wijzigen en opnieuw versleutelen.
+
+**Q: Wat is de maximale ondersteunde bestandsgrootte?**  
+A: GroupDocs.Watermark kan bestanden tot 2 GB verwerken; voor grotere bestanden, schakel streaming in om ze in delen te verwerken.
+
+**Q: Heeft het toepassen van onleesbare tekens invloed op de bestandsgrootte?**  
+A: De toename in bestandsgrootte is verwaarloosbaar (meestal < 1 KB) omdat de onzichtbare glyph bestaande tekens vervangt zonder extra bronnen toe te voegen.
+
+**Q: Kan ik onleesbare tekens combineren met andere watermerk‑typen?**  
+A: Ja, u kunt meerdere watermerkobjecten (tekst, afbeelding, onleesbare tekens) in één verwerkingspipeline koppelen.
+
 ---
 
-**Laatst bijgewerkt:** 2026-12-10  
-**Getest met:** GroupDocs.Watermark 23.12 for Java  
+**Laatst bijgewerkt:** 2026-09-21  
+**Getest met:** GroupDocs.Watermark 23.11 for Java  
 **Auteur:** GroupDocs
 
 ## Gerelateerde tutorials
-
-- [Geavanceerde watermerkfuncties tutorials voor GroupDocs.Watermark Java](/watermark/java/advanced-features/)
-- [Documentpreviews genereren met GroupDocs.Watermark in Java - Geavanceerde gids](/watermark/java/advanced-features/groupdocs-watermark-java-document-previews/)
-- [Beheers GroupDocs.Watermark in Java - Een uitgebreide gids voor documentbescherming](/watermark/java/advanced-features/groupdocs-watermark-java-tutorial/)
+- [Beheers GroupDocs.Watermark in Java - Een uitgebreide gids voor documentbeveiliging](/watermark/java/advanced-features/groupdocs-watermark-java-tutorial/)
+- [Hoe tekstwatermerken toe te voegen aan documenten met GroupDocs.Watermark voor Java: Een stapsgewijze gids](/watermark/java/text-watermarks/groupdocs-watermark-java-add-text-watermarks/)
+- [Documentvoorbeelden genereren met GroupDocs.Watermark in Java - Geavanceerde gids](/watermark/java/advanced-features/groupdocs-watermark-java-document-previews/)

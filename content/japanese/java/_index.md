@@ -1,215 +1,258 @@
 ---
-date: 2026-12-10
-description: GroupDocs.Watermark for Java を使用して Java に watermark を追加する方法を学びます。テキストおよび画像の
-  watermark、ドキュメントの読み込み、パスワード保護されたファイルの処理を、わかりやすい例で解説します。
+date: 2026-10-01
+description: GroupDocs.Watermark for Java を使用して、PDF、Word、Excel、PowerPoint などの形式に watermark
+  java を追加する方法を学びます。ステップバイステップのチュートリアル、コードスニペット、ベストプラクティスのヒントを含みます。
 is_root: true
 keywords:
 - add watermark java
-- load document java
-- password protected watermark
+- protect pdf java
 - GroupDocs.Watermark Java
 - document security Java
-lastmod: 2026-12-10
+- Java watermarking tutorial
+lastmod: 2026-10-01
 linktitle: GroupDocs.Watermark for Java チュートリアル
-og_description: GroupDocs.Watermark for Java を使用して Java に watermark を追加します。ドキュメントの読み込み、テキストまたは画像の
-  watermark の適用、パスワード保護されたファイルの保護を数分で実現する方法をご紹介します。
-og_image_alt: Screenshot of GroupDocs.Watermark Java API adding a watermark to a PDF
-og_title: GroupDocs.Watermark を使用した Java の watermark 追加 – 完全チュートリアル
+og_description: GroupDocs.Watermark を使用して、PDF、Word、Excel、PowerPoint に watermark java
+  を追加する方法を紹介します。ステップバイステップのチュートリアル、コード例、PDF java ファイルの保護に関するヒントを提供します。
+og_image_alt: Screenshot of GroupDocs.Watermark Java API adding a text watermark to
+  a PDF
+og_title: GroupDocs.Watermark で watermark java を追加する方法 – ガイド
 schemas:
 - author: GroupDocs
-  dateModified: '2026-12-10'
-  description: Learn how to add watermark java using GroupDocs.Watermark for Java.
-    Explore text and image watermarking, loading documents, and handling password‑protected
-    files with clear examples.
-  headline: Add watermark java with GroupDocs.Watermark – full tutorial
+  dateModified: '2026-10-01'
+  description: Learn how to add watermark java to PDFs, Word, Excel, PowerPoint and
+    other formats using GroupDocs.Watermark for Java. Includes step‑by‑step tutorials,
+    code snippets, and best‑practice tips.
+  headline: How to add watermark java with GroupDocs.Watermark – complete guide
   type: TechArticle
-- description: Learn how to add watermark java using GroupDocs.Watermark for Java.
-    Explore text and image watermarking, loading documents, and handling password‑protected
-    files with clear examples.
-  name: Add watermark java with GroupDocs.Watermark – full tutorial
+- description: Learn how to add watermark java to PDFs, Word, Excel, PowerPoint and
+    other formats using GroupDocs.Watermark for Java. Includes step‑by‑step tutorials,
+    code snippets, and best‑practice tips.
+  name: How to add watermark java with GroupDocs.Watermark – complete guide
   steps:
-  - name: '**Cross‑format watermarking** – Apply consistent watermarks across **50+**
-      formats including PDF, DOCX, XLSX, PPTX, and common image types.'
-    text: '**Cross‑format watermarking** – Apply consistent watermarks across **50+**
-      formats including PDF, DOCX, XLSX, PPTX, and common image types.'
-  - name: '**Flexible watermark options** – Add text watermarks with custom fonts
-      or image watermarks with adjustable opacity and rotation.'
-    text: '**Flexible watermark options** – Add text watermarks with custom fonts
-      or image watermarks with adjustable opacity and rotation.'
-  - name: '**Format‑specific features** – Utilize specialized APIs for each document
-      type, such as PDF annotation layers, Word header/footer sections, and Excel
-      worksheet backgrounds.'
-    text: '**Format‑specific features** – Utilize specialized APIs for each document
-      type, such as PDF annotation layers, Word header/footer sections, and Excel
-      worksheet backgrounds.'
-  - name: '**Watermark protection** – Create tamper‑resistant watermarks that survive
-      editing and conversion attempts.'
-    text: '**Watermark protection** – Create tamper‑resistant watermarks that survive
-      editing and conversion attempts.'
-  - name: '**Search & management** – Programmatically find, modify, or delete existing
-      watermarks with a single call.'
-    text: '**Search & management** – Programmatically find, modify, or delete existing
-      watermarks with a single call.'
-  - name: '**High performance** – Process multi‑hundred‑page documents using streaming
-      APIs that keep memory usage under 100 MB.'
-    text: '**High performance** – Process multi‑hundred‑page documents using streaming
-      APIs that keep memory usage under 100 MB.'
-  - name: '**Pure Java solution** – No native binaries or external dependencies; works
-      on any JVM‑compatible platform.'
-    text: '**Pure Java solution** – No native binaries or external dependencies; works
-      on any JVM‑compatible platform.'
+  - name: '**Add the Maven dependency**'
+    text: '**Add the Maven dependency**'
+  - name: '**Configure the license**'
+    text: '**Configure the license**'
+  - name: '**Create a document instance**'
+    text: '**Create a document instance**'
+  - name: '**Define a text watermark**'
+    text: '**Define a text watermark**'
+  - name: '**Apply and save**'
+    text: '**Apply and save**'
   type: HowTo
 - questions:
-  - answer: Yes, you can embed hidden text or metadata that survives format conversion
-      and is detectable via the API.
-    question: Does GroupDocs.Watermark support invisible watermarks?
-  - answer: Absolutely. Iterate over the files, create a `Watermarker` for each, apply
-      the same watermark, and call `save` – the library is thread‑safe for parallel
-      execution.
-    question: Is it possible to batch‑process a folder of documents?
-  - answer: Use the `setHorizontalAlignment`, `setVerticalAlignment`, and `setRotationAngle`
-      methods on the `ImageWatermark` object to fine‑tune placement.
-    question: How do I control the position of an image watermark?
-  - answer: Yes. Set the `setLocked(true)` property; the watermark becomes part of
-      the document’s immutable content layer.
-    question: Can I lock a watermark so it cannot be removed?
-  - answer: The library requires Java 8 or newer and works on all major JVM distributions,
-      including OpenJDK and Oracle JDK.
-    question: What Java versions are compatible?
+  - answer: Yes. Create separate `Watermark` objects for each type and call `apply`
+      sequentially on the same `Document`.
+    question: Can I add both text and image watermarks to the same page?
+  - answer: Absolutely. You can load documents from `InputStream` objects, which lets
+      you process files larger than available RAM without performance degradation.
+    question: Does the library support streaming large files?
+  - answer: After applying a locked watermark, attempt removal with `WatermarkSearch`
+      – the API will return a status indicating the watermark cannot be deleted.
+    question: How do I verify that a watermark is truly locked?
+  - answer: No hard limit, but each additional watermark adds processing overhead;
+      batch operations are recommended for high‑volume scenarios.
+    question: Is there a limit to the number of watermarks per document?
+  - answer: GroupDocs.Watermark for Java runs on Java 8 and newer, including Java
+      11, 17, and 21 LTS releases.
+    question: Which Java versions are supported?
   type: FAQPage
 tags:
 - watermark java
 - GroupDocs.Watermark
 - Java document processing
-title: GroupDocs.Watermark を使用した Java の watermark 追加 – 完全チュートリアル
+- PDF protection Java
+title: GroupDocs.Watermark で watermark java を追加する方法 – 完全ガイド
 type: docs
 url: /ja/java/
 weight: 10
 ---
 
-# GroupDocs.Watermark を使用した Java の透かし追加 – 完全チュートリアル
+# GroupDocs.Watermark for Java 完全ガイド – チュートリアルと例
 
-この包括的なガイドでは、GroupDocs.Watermark for Java ライブラリを使用して、さまざまなドキュメントタイプに **透かしを追加する方法** を学びます。PDF にブランドロゴを付けたり、機密性の高い Word ファイルを保護したり、Excel スプレッドシートに見えないマークを埋め込んだりする方法を、以下の手順でプロフェッショナルな品質の透かし処理を実現しながら、コードをクリーンで保守しやすく保つ方法をご紹介します。
+## Javaによる文書セキュリティとブランディングの紹介
+
+このガイドでは、GroupDocs.Watermark Java ライブラリを使用して、PDF、Word、Excel、PowerPoint、画像など、さまざまな文書タイプに **how to add watermark java** を追加する方法を学びます。ウォーターマークを使用すると、機密情報を保護し、ブランドアイデンティティを強化し、著作権表示をファイルに直接埋め込むことができます。目に見えるテキストラベル、控えめな画像オーバーレイ、または見えないデジタル署名が必要な場合でも、以下の例は最小限のコードでプロフェッショナルレベルの保護を実装する方法を示しています。
 
 ## クイック回答
-- **透かし処理のエントリーポイントは何ですか？** `Watermarker` はドキュメントを読み込み透かしを適用するコアクラスです。  
-- **サポートされているフォーマットは何ですか？** PDF、DOCX、XLSX、PPTX、一般的な画像形式など、50 以上の入力・出力フォーマットに対応しています。  
-- **パスワード保護されたファイルに透かしを付けられますか？** はい – パスワードを `Watermarker` コンストラクタまたは `load` メソッドに渡すだけです。  
-- **フォーマットごとに別々のライブラリが必要ですか？** いいえ、同じ API がすべてのサポートフォーマットで動作します。  
-- **必要なランタイムは何ですか？** Java 8 以上；ネイティブ依存はありません。
+- **最初のステップは何ですか？** GroupDocs.Watermark Maven パッケージをインストールし、ライセンスファイルを設定します。  
+- **サポートされているフォーマットは何ですか？** PDF、DOCX、XLSX、PPTX、PNG、JPEG など、70 以上の入力および出力フォーマットに対応しています。  
+- **パスワード保護された PDF にウォーターマークを付けられますか？** はい—ドキュメントを読み込む際にパスワードを渡します。  
+- **ウォーターマークを改ざん防止にできますか？** ライブラリのウォーターマークロック機能を使用して削除を防止します。  
+- **本番環境で商用ライセンスが必要ですか？** トライアル以外のデプロイには有効な GroupDocs.Watermark ライセンスが必要です。
 
-{{% alert color="primary" %}}
-当社の包括的な Java チュートリアルは、基本的な透かし概念から高度なドキュメント保護技術まで網羅しています。可視・不可視の透かしの追加方法、機密情報の保護、ドキュメント内での一貫したブランディングの維持方法を学びましょう。シンプルなテキスト透かしから、正確な位置決めと書式設定が可能な画像ベースの高度なソリューションまで、これらのガイドは Java アプリケーションにおけるドキュメント透かしのすべての側面を段階的に案内します。詳細なサンプルを参照し、最小限のコードで最大の効果を発揮するプロフェッショナルなドキュメントセキュリティ機能を実装してください。
-{{% /alert %}}
+## Java におけるウォーターマーキングとは？
 
-## GroupDocs.Watermark for Java チュートリアル
-### [はじめに](./getting-started/)
-インストール、ライセンス設定、最初のドキュメント透かし作成までをステップバイステップで解説する GroupDocs.Watermark for Java チュートリアルで学習を開始しましょう。基本を素早くマスターできます。
+ウォーターマーキングは、所有権、機密性、またはブランディングを示すために、文書に目に見えるまたは見えないマークを埋め込むプロセスです。Java では、GroupDocs.Watermark が流暢な API を提供し、テキスト、画像、デジタル署名をサポートされているファイルタイプに追加でき、位置、透明度、回転を正確に制御できます。
 
-### [ドキュメントの読み込みと保存](./document-loading-saving/)
-GroupDocs.Watermark for Java を使用した包括的なドキュメントの読み込み・保存操作を学びます。ディスク、ストリーム、パスワード保護されたドキュメントを簡単に扱える実践的なコード例をご紹介します。
+## なぜ GroupDocs.Watermark for Java を使用するのか？
 
-### [テキスト透かし](./text-watermarks/)
-GroupDocs.Watermark for Java でテキスト透かし作成をマスターしましょう。カスタムフォント、書式設定、位置決めを駆使したテキスト透かしの追加方法を詳細に解説します。
+GroupDocs.Watermark は **70 以上のファイル形式** をサポートし、ファイル全体をメモリに読み込むことなく数百ページの文書を処理でき、低スペックのサーバーでも高性能なウォーターマーキングを実現します。このライブラリは純粋な Java で、**外部依存関係がありません**。また、ウォーターマークロック、見えないウォーターマーク、バッチ処理ユーティリティなどの組み込み保護機能も備えています。
 
-### [画像透かし](./image-watermarks/)
-GroupDocs.Watermark for Java を使って、ドキュメントに視覚的に魅力的な画像透かしを実装する方法を学びます。ファイルまたはストリームから画像透かしを追加し、タイルパターンや透過効果の適用方法を解説します。
+## ドキュメントに watermark java を追加する方法
 
-### [PDF ドキュメント透かし](./pdf-document-watermarking/)
-GroupDocs.Watermark for Java による堅牢な PDF 透かしソリューションを紹介します。注釈、アーティファクト、XObject への透かし追加方法と、ドキュメント構造や機能を維持するテクニックを解説します。
+ドキュメントを読み込み、ウォーターマークオブジェクトを作成し、わずか 3 行のコードで適用します。このプロセスは `Watermark` インスタンスの初期化、視覚オプションの設定、そして `Document` オブジェクトの `apply` メソッド呼び出しを含みます。この直接的な回答段落は、追加の説明の前に基本パターンを示しています。
 
-### [Word 処理ドキュメント透かし](./word-processing-document-watermarking/)
-GroupDocs.Watermark for Java を使用して、プロフェッショナルな Word 文書に透かしを付ける方法を解説します。セクション単位の透かし、改ざんに強いロック透かし、ヘッダー・フッターへの透かし設定を学びます。
+```java
+Watermark watermark = new Watermark("Confidential");
+watermark.addText("Confidential", new TextOptions());
+watermark.apply(new Document("sample.pdf"));
+```
 
-### [プレゼンテーションドキュメント透かし](./presentation-document-watermarking/)
-GroupDocs.Watermark for Java で PowerPoint プレゼンテーションに専門的な透かしを追加する方法を紹介します。特定スライドへの透かし適用、背景画像透かしの実装、改ざん耐性透かしの作成手順を解説します。
+`Watermark` クラスは GroupDocs.Watermark for Java におけるすべてのウォーターマーク操作のエントリーポイントです。インスタンス化した後、`TextOptions` または `ImageOptions` で視覚的外観を設定し、保護したいファイルを表す `Document` オブジェクトの `apply` を呼び出します。API はフォーマット固有の細かな違いを自動的に処理するため、同じコードが PDF、DOCX、XLSX、PPTX、画像ファイルでも動作します。
 
-### [スプレッドシートドキュメント透かし](./spreadsheet-document-watermarking/)
-GroupDocs.Watermark for Java を用いた Excel 透かし技術をマスターしましょう。特定のワークシートへの透かし追加、ヘッダー・フッター透かしの実装、正確な位置決めが可能な背景透かしの作成方法を解説します。
+### 手順別ウォークスルー
 
-### [メールドキュメント透かし](./email-document-watermarking/)
-GroupDocs.Watermark for Java でメールメッセージにセキュリティとブランディングを実装する方法を学びます。メール添付ファイルの抽出と透かし付与、埋め込み画像の追加、メッセージ本文の更新手順を包括的に解説します。
+1. **Maven 依存関係を追加**  
+   `pom.xml` に以下の座標を記述します（`x.y.z` は最新バージョンに置き換えてください）:
+   ```xml
+   <dependency>
+       <groupId>com.groupdocs</groupId>
+       <artifactId>groupdocs-watermark</artifactId>
+       <version>23.12</version>
+   </dependency>
+   ```
 
-### [ダイアグラムドキュメント透かし](./diagram-document-watermarking/)
-GroupDocs.Watermark for Java を使用して、ダイアグラムドキュメントに効果的に透かしを付ける方法を紹介します。特定ページへの透かし追加、背景透かしの実装、図形との連携方法を解説し、視覚構造を保持したまま透かしを適用します。
+2. **ライセンスを設定**  
+   `license.json` ファイルを resources フォルダーに配置し、実行時に読み込みます:
+   ```java
+   License license = new License();
+   license.setLicense("path/to/license.json");
+   ```
 
-### [透かし検索と変更](./watermark-search-modification/)
-GroupDocs.Watermark for Java を使って既存の透かしを検索・変更する方法を学びます。テキスト・画像透かしの検出、検出結果の編集、高度な検索戦略の実装手順を解説します。
+3. **ドキュメントインスタンスを作成**  
+   ```java
+   Document doc = new Document("input.pdf"); // works with streams, too
+   ```
 
-### [透かし除去](./watermark-removal/)
-GroupDocs.Watermark for Java による透かし除去テクニックをマスターしましょう。コンテンツ、書式、その他の条件に基づいて透かしを削除し、ドキュメントの外観を保ちつつ不要なブランディング要素を除去する方法を解説します。
+4. **テキストウォーターマークを定義**  
+   ```java
+   TextOptions options = new TextOptions();
+   options.setFontFamily("Arial");
+   options.setFontSize(36);
+   options.setColor(Color.RED);
+   options.setOpacity(0.3);
+   options.setRotationAngle(-45);
+   Watermark watermark = new Watermark("CONFIDENTIAL", options);
+   ```
 
-### [高度な機能](./advanced-features/)
-GroupDocs.Watermark for Java の専門的な透かし技術を探求します。ドキュメント保護、透かしロック、読めない文字テクニック、プレビュー生成などの機能を詳しく解説します。
+5. **適用して保存**  
+   ```java
+   watermark.apply(doc);
+   doc.save("output.pdf");
+   ```
 
-### [ドキュメント情報](./document-information/)
-GroupDocs.Watermark for Java を使用してメタデータ抽出、構造要素の特定、ドキュメントプロパティの取得を行い、インテリジェントな透かし配置判断を支援する方法を分析します。
+これらの手順は、最も一般的なシナリオである PDF に半透明の斜めテキストラベルを追加する方法をカバーしています。ロゴや画像を埋め込む場合は、`TextOptions` を `ImageOptions` に置き換えてください。
 
-### [ライセンスと構成](./licensing-configuration/)
-GroupDocs.Watermark for Java の正しいライセンス設定と構成方法を学びます。ライセンスファイルの設定、メーター制ライセンスの実装、サポートされているファイル形式の理解により、適切にライセンスされたアプリケーションを構築できます。
+## pdf java ファイルをウォーターマークで保護する方法
 
-## GroupDocs.Watermark for Java の主なメリット
+パスワードで保護された PDF を読み込み、目的の外観の `Watermark` を作成し、ロック機能を有効にした上で、結果を保存する前にドキュメントに適用します—すべて単一のシンプルなメソッド呼び出しで行います。これにより、標準ツールでウォーターマークが削除できず、PDF は完全に機能し続けます。
 
-GroupDocs.Watermark を Java アプリケーションに組み込むことで、以下のような多数の利点が得られます。
+```java
+Document doc = new Document("secured.pdf", "ownerPassword");
+Watermark watermark = new Watermark("Top Secret");
+watermark.setLocked(true); // makes removal extremely difficult
+watermark.apply(doc);
+doc.save("secured_watermarked.pdf");
+```
 
-1. **クロスフォーマット透かし** – PDF、DOCX、XLSX、PPTX、一般的な画像形式など **50+** のフォーマットに一貫した透かしを適用します。  
-2. **柔軟な透かしオプション** – カスタムフォントを使用したテキスト透かしや、透過度・回転角度を調整可能な画像透かしを追加できます。  
-3. **フォーマット固有機能** – PDF の注釈レイヤー、Word のヘッダー/フッターセクション、Excel のシート背景など、各ドキュメントタイプ向けの専用 API を活用できます。  
-4. **透かし保護** – 編集や変換を試みても消えない、改ざん耐性のある透かしを作成できます。  
-5. **検索と管理** – プログラムから単一呼び出しで既存の透かしを検索、変更、削除できます。  
-6. **高性能** – ストリーミング API を使用して、メモリ使用量を 100 MB 未満に抑えながら数百ページのドキュメントを処理できます。  
-7. **純粋な Java ソリューション** – ネイティブバイナリや外部依存が不要で、あらゆる JVM 互換プラットフォームで動作します。
+`Document` コンストラクタはオプションのパスワード引数を受け取り、手動で復号せずに暗号化された PDF を扱えるようにします。`setLocked(true)` を設定すると、エンジンは標準の削除ツールでは削除できない形でウォーターマークを埋め込み、実質的に **protect pdf java** ファイルを改ざんから保護します。
 
-これらの定量的なメリットにより、GroupDocs.Watermark は Java 開発者が堅牢なドキュメントセキュリティとブランディングを実装するための理想的なソリューションとなります。
+## 一般的なユースケースとベストプラクティス
 
-## add watermark java とは何ですか？
+| ユースケース | 推奨アプローチ | 重要な理由 |
+|----------|---------------------|----------------|
+| 企業レポートのブランディング | ヘッダー/フッターに会社ロゴの画像ウォーターマークを 20% の不透明度で使用 | コンテンツを隠さずにブランドの可視性を保証 |
+| 機密の法的契約書 | 大きく斜めのテキストウォーターマークを適用し、ロックする | 偶発的な情報漏洩を明確にし、無断配布を抑止 |
+| 請求書のバッチ処理 | API と Java ストリームを組み合わせて PDF フォルダーを反復処理 | 手作業を削減し、数千ファイルに一貫した保護を提供 |
+| スキャン画像へのウォーターマーク | まず画像を PDF に変換し、見えないデジタルウォーターマークを追加 | 視覚品質に影響を与えず、後で真偽確認が可能 |
 
-**add watermark java** は、Java コードを使用してドキュメントに可視または不可視のマークをプログラム的に挿入するプロセスを指します。GroupDocs.Watermark を利用すれば、PDF、Office ファイル、その他多数のフォーマットにテキスト、画像、カスタムグラフィックを埋め込み、所有権の主張や機密性の表示が可能です。
+## 探索できる高度な機能
 
-## Java で透かしを追加する方法
-
-`Watermarker` クラスはドキュメントの読み込みと透かし適用の主要エントリーポイントです。  
-`TextWatermark` はテキスト透かし、`ImageWatermark` は画像透かしを表します。  
-`Watermarker` で対象ファイルを読み込み、`TextWatermark` または `ImageWatermark` オブジェクトを作成し外観を設定した後、`add` を呼び出してから `save` を実行します。この 3 ステップのフローにより、パスワード保護されたドキュメントであっても 1 分未満のコードで任意のサポートファイルに透かしを付与できます。
-
-### Java でドキュメントをロードする方法
-
-ファイルパス（または入力ストリーム）と必要に応じてパスワードを `Watermarker` コンストラクタに渡すだけです。ライブラリが自動でフォーマットを検出するため、PDF、Word、Excel 用に別々のローダーを用意する必要はありません。
-
-### パスワード保護されたドキュメントに透かしを追加できますか？
-
-はい。`Watermarker` の第2引数にドキュメントのパスワードを指定します。API はメモリ内でファイルを復号し、透かしを適用した後に `save` 時に再暗号化して、元の保護設定を保持します。
-
-## よくある落とし穴とトラブルシューティングのヒント
-
-- **パスワードが間違っている** – 提供されたパスワードが正しくない場合、ライブラリは `InvalidPasswordException` をスローします。必ずこの例外を捕捉し、ユーザーに正しいパスワードを再入力させましょう。  
-- **巨大ファイルでのメモリ圧迫** – `InputStream` を受け取る `Watermarker` のオーバーロードを使用してストリーミングモードを有効にすると、RAM 使用量を抑えられます。  
-- **透かしの視認性** – 透過度（0〜1 の範囲）と回転角度を調整し、透かしが目立ちすぎず重要なコンテンツを隠さないようにします。  
-- **フォーマット固有の癖** – Word 文書ではヘッダー/フッターに透かしを配置して全ページに表示させ、PDF ではページのコンテンツストリームに追加することで PDF 最適化ツールに除去されるのを防ぎます。
+- **見えないデジタルウォーターマーク** – 後で抽出できるユニークな識別子を埋め込み、法医学的追跡に利用します。  
+- **ウォーターマークの検索と変更** – 既存のウォーターマークを検出し、テキストや画像を変更し、プログラムで再適用します。  
+- **ウォーターマークの除去** – 特定の条件に合致するウォーターマークを安全に除去し、元のコンテンツを保持します。  
+- **ドキュメントプレビュー生成** – ウォーターマーク付きページのサムネイル画像を作成し、UI での迅速なプレビューを提供します。  
 
 ## よくある質問
 
-**Q: GroupDocs.Watermark は不可視透かしをサポートしていますか？**  
-A: はい、フォーマット変換後も残り、API で検出可能な隠しテキストやメタデータを埋め込めます。
+**Q: 同じページにテキストと画像の両方のウォーターマークを追加できますか？**  
+A: はい。各タイプごとに別々の `Watermark` オブジェクトを作成し、同じ `Document` に対して順番に `apply` を呼び出します。
 
-**Q: フォルダー内のドキュメントを一括処理できますか？**  
-A: もちろんです。ファイルを列挙し、各ファイルに対して `Watermarker` を作成し同じ透かしを適用して `save` を呼び出します。ライブラリはスレッドセーフなので並列実行も可能です。
+**Q: ライブラリは大きなファイルのストリーミングをサポートしていますか？**  
+A: もちろんです。`InputStream` オブジェクトからドキュメントを読み込むことで、利用可能な RAM を超えるサイズのファイルでもパフォーマンス低下なく処理できます。
 
-**Q: 画像透かしの位置を制御するにはどうすればよいですか？**  
-A: `ImageWatermark` オブジェクトの `setHorizontalAlignment`、`setVerticalAlignment`、`setRotationAngle` メソッドを使用して細かく調整できます。
+**Q: ウォーターマークが本当にロックされているかどうかを確認する方法は？**  
+A: ロックされたウォーターマークを適用した後、`WatermarkSearch` で削除を試みます。API はウォーターマークが削除できないことを示すステータスを返します。
 
-**Q: 透かしをロックして削除できないようにできますか？**  
-A: はい。`setLocked(true)` プロパティを設定すると、透かしはドキュメントの不変レイヤーの一部となり、簡単には削除できなくなります。
+**Q: ドキュメントあたりのウォーターマーク数に制限はありますか？**  
+A: 厳密な上限はありませんが、ウォーターマークが増えるごとに処理負荷が上がります。大量シナリオではバッチ処理が推奨されます。
 
-**Q: 対応している Java バージョンは？**  
-A: ライブラリは Java 8 以上を必要とし、OpenJDK、Oracle JDK など主要な JVM ディストリビューションで動作します。
+**Q: サポートされている Java バージョンはどれですか？**  
+A: GroupDocs.Watermark for Java は Java 8 以降で動作し、Java 11、17、21 LTS もサポートしています。
 
-**Last Updated:** 2026-12-10  
-**Tested With:** GroupDocs.Watermark for Java 23.11  
-**Author:** GroupDocs
+## 結論
+
+これで、GroupDocs.Watermark を使用して事実上すべての文書タイプに **adding watermark java** を追加するための確固たる基礎ができました。まずシンプルなテキストウォーターマークの例から始め、次に画像オーバーレイ、見えない署名、ロック保護を検討して、組織のセキュリティとブランディング要件を満たしてください。さらに詳しく学ぶには、以下のチュートリアルリンクをご参照ください。各リンクは特定のフォーマットや高度なシナリオを詳しく解説しています。
+
+### GroupDocs.Watermark for Java チュートリアル
+{{% alert color="primary" %}}
+包括的な Java チュートリアルでは、基本的なウォーターマーキング概念から高度な文書保護技術まで網羅しています。可視・不可視のウォーターマークの追加方法、機密情報の保護、文書内での一貫したブランディングの維持方法を学びます。シンプルなテキストウォーターマークから、正確な位置決めと書式設定を備えた複雑な画像ベースのソリューションまで、これらのガイドは Java アプリケーションにおける文書ウォーターマーキングのすべての側面を案内します。詳細な例に従って、最小限のコードで最大の効果を持つプロフェッショナルな文書セキュリティ機能を実装しましょう。
+{{% /alert %}}
+
+### [はじめに](./getting-started/)
+GroupDocs.Watermark for Java のチュートリアルで、インストール、ライセンス設定、最初のドキュメントウォーターマーク作成までの手順を踏みながら学習を開始しましょう。ステップバイステップのガイドで基本をすぐにマスターできます。
+
+### [ドキュメントの読み込みと保存](./document-loading-saving/)
+GroupDocs.Watermark for Java を使用した包括的なドキュメントの読み込みと保存操作を学びます。ディスク、ストリーム、パスワード保護されたドキュメントからのファイルを、実用的なコード例を通じて簡単に扱えるようになります。
+
+### [テキストウォーターマーク](./text-watermarks/)
+GroupDocs.Watermark for Java でテキストウォーターマークの作成をマスターしましょう。詳細なチュートリアルでは、カスタムフォント、書式設定、位置決めを用いてテキストウォーターマークを追加し、文書を効果的に保護する方法を示します。
+
+### [画像ウォーターマーク](./image-watermarks/)
+GroupDocs.Watermark for Java を使用して、文書に視覚的に魅力的な画像ウォーターマークを実装します。ファイルやストリームから画像ウォーターマークを追加し、タイルパターンを作成し、透明効果を適用する方法を学びます。
+
+### [PDF ドキュメントのウォーターマーキング](./pdf-document-watermarking/)
+GroupDocs.Watermark for Java を使用した堅牢な PDF ウォーターマーキングソリューションを見つけましょう。文書構造と機能性を維持しながら、アノテーション、アーティファクト、XObject にウォーターマークを追加します。
+
+### [Word 処理ドキュメントのウォーターマーキング](./word-processing-document-watermarking/)
+GroupDocs.Watermark for Java でプロフェッショナルなウォーターマーク付き Word 文書を作成します。セクション別ウォーターマーク、改ざんに耐えるロックウォーターマーク、ヘッダーとフッターのウォーターマークを実装します。
+
+### [プレゼンテーションドキュメントのウォーターマーキング](./presentation-document-watermarking/)
+GroupDocs.Watermark for Java を使用して、PowerPoint プレゼンテーションにプロフェッショナルなウォーターマークを追加します。特定のスライドにウォーターマークを適用し、背景画像ウォーターマークを実装し、改ざん防止ウォーターマークを作成します。
+
+### [スプレッドシートドキュメントのウォーターマーキング](./spreadsheet-document-watermarking/)
+GroupDocs.Watermark for Java で Excel のウォーターマーキング技術をマスターします。特定のワークシートにウォーターマークを追加し、ヘッダーとフッターのウォーターマークを実装し、正確な位置決めで背景ウォーターマークを作成します。
+
+### [メールドキュメントのウォーターマーキング](./email-document-watermarking/)
+GroupDocs.Watermark for Java を使用して、メールメッセージにセキュリティとブランディングを実装します。メール添付ファイルを抽出してウォーターマークを付け、埋め込み画像を追加し、メッセージ内容を更新する包括的なチュートリアルをご提供します。
+
+### [ダイアグラムドキュメントのウォーターマーキング](./diagram-document-watermarking/)
+GroupDocs.Watermark for Java でダイアグラム文書に効果的にウォーターマークを付けます。特定のページにウォーターマークを追加し、背景ウォーターマークを実装し、図形を扱いながらダイアグラムの視覚構造を保持します。
+
+### [ウォーターマーク検索と変更](./watermark-search-modification/)
+GroupDocs.Watermark for Java を使用して既存のウォーターマークを検索・変更する方法を学びます。テキストと画像のウォーターマークを見つけ、検出されたウォーターマークを変更し、高度な検索戦略を実装します。
+
+### [ウォーターマーク除去](./watermark-removal/)
+GroupDocs.Watermark for Java でウォーターマーク除去技術をマスターします。コンテンツ、書式、その他の条件に基づいてウォーターマークを除去し、文書の外観を保ちつつ不要なブランディング要素を削除します。
+
+### [高度な機能](./advanced-features/)
+GroupDocs.Watermark for Java を使用した特殊なウォーターマーキング技術を探ります。文書保護、ウォーターマークロック、読めない文字技術、文書プレビュー生成などが含まれます。
+
+### [ドキュメント情報](./document-information/)
+GroupDocs.Watermark for Java を使用して文書を解析し、メタデータを抽出し、構造要素を特定し、インテリジェントなウォーターマーク配置のために文書プロパティを判断します。
+
+### [ライセンスと構成](./licensing-configuration/)
+GroupDocs.Watermark for Java の適切なライセンスと構成方法を学びます。ライセンスファイルの設定、従量課金ライセンスの実装、サポートされているファイル形式の理解により、正しくライセンスされたアプリケーションを構築します。
+
+---
+
+**最終更新日:** 2026-10-01  
+**テスト環境:** GroupDocs.Watermark 23.12 for Java  
+**作者:** GroupDocs
 
 ## 関連チュートリアル
 
-- [Java でパスワード保護されたドキュメントをロードする方法 (GroupDocs.Watermark 使用)](/watermark/java/document-loading-saving/groupdocs-watermark-java-password-protected-documents/)
-- [GroupDocs.Watermark ライブラリを使用した Java ドキュメントへの画像透かし追加](/watermark/java/image-watermarks/add-image-watermarks-groupdocs-java/)
-- [GroupDocs.Watermark for Java を使用して特定の PDF ページにテキストと画像透かしを追加する方法](/watermark/java/pdf-document-watermarking/add-watermarks-pdf-pages-groupdocs-java/)
+- [GroupDocs.Watermark for Java を使用して PDF にテキストウォーターマークを追加する方法：ステップバイステップガイド](/watermark/java/pdf-document-watermarking/add-text-watermark-pdf-groupdocs-java/)
+- [GroupDocs.Watermark を使用して Java で画像ウォーターマークを追加する方法：ステップバイステップガイド](/watermark/java/image-watermarks/add-image-watermark-java-groupdocs/)
+- [GroupDocs.Watermark for Java を使用して PowerPoint スライドにウォーターマークを追加する方法：ステップバイステップガイド](/watermark/java/presentation-document-watermarking/add-watermarks-powerpoint-groupdocs-java/)

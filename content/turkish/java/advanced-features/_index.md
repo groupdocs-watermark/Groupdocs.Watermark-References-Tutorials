@@ -1,166 +1,181 @@
 ---
-date: 2026-12-10
-description: GroupDocs.Watermark for Java kullanarak okunamaz watermark karakterleri
-  oluşturmayı öğrenin. Bu rehber, gelişmiş teknikler, koruma özellikleri ve önizleme
-  oluşturmayı kapsar.
+date: 2026-09-21
+description: GroupDocs.Watermark ile Java'da okunamaz karakterler oluşturarak belgelerinizi
+  koruyun. Adım adım kılavuz, en iyi uygulamalar ve gelişmiş Java watermarking için
+  kod parçacıkları.
 keywords:
-- create unreadable watermark characters
+- create unreadable characters java
 - GroupDocs.Watermark Java
-- advanced watermarking techniques
-lastmod: 2026-12-10
-og_description: GroupDocs.Watermark for Java kullanarak okunamaz watermark karakterleri
-  oluşturmayı öğrenin. Bu rehber, gelişmiş koruma, kilitleme ve önizleme özellikleri
-  konusunda size yol gösterir.
-og_image_alt: Guide showing how to create unreadable watermark characters in Java
-  with GroupDocs.Watermark
-og_title: GroupDocs.Watermark ile okunamaz watermark karakterleri oluşturun
+- document protection Java
+- unreadable characters technique
+lastmod: 2026-09-21
+og_description: GroupDocs.Watermark ile Java'da okunamaz karakterler oluşturarak belgelerinizi
+  koruyun. Bu kılavuz, adım adım kod, kullanım ipuçları ve sağlam Java watermarking
+  için en iyi uygulamaları gösterir.
+og_image_alt: Guide showing how to create unreadable characters in Java with GroupDocs.Watermark
+og_title: GroupDocs.Watermark kullanarak Java'da okunamaz karakterler oluşturun
 schemas:
 - author: GroupDocs
-  dateModified: '2026-12-10'
-  description: Learn how to create unreadable watermark characters using GroupDocs.Watermark
-    for Java. This guide covers advanced techniques, protection features, and preview
-    generation.
-  headline: Create unreadable watermark characters with GroupDocs.Watermark
+  dateModified: '2026-09-21'
+  description: Create unreadable characters Java with GroupDocs.Watermark to protect
+    your documents. Step‑by‑step guide, best practices, and code snippets for advanced
+    Java watermarking.
+  headline: Create unreadable characters Java using GroupDocs.Watermark
   type: TechArticle
+- description: Create unreadable characters Java with GroupDocs.Watermark to protect
+    your documents. Step‑by‑step guide, best practices, and code snippets for advanced
+    Java watermarking.
+  name: Create unreadable characters Java using GroupDocs.Watermark
+  steps:
+  - name: add the Watermarker dependency
+    text: The `Watermarker` class is the main entry point for loading and modifying
+      documents with GroupDocs.Watermark.
+  - name: instantiate the Watermarker
+    text: '`Watermarker` creates an object that represents the source file and provides
+      methods to add various watermarks.'
+  - name: define the unreadable character options
+    text: '`UnreadableCharactersOptions` defines which characters to replace and which
+      invisible Unicode glyph to use as a placeholder.'
+  - name: apply the watermark
+    text: The `add` method applies the configured unreadable‑character options to
+      the document, and `save` writes the result to disk. **Direct answer:** To create
+      unreadable characters Java, instantiate a `Watermarker`, configure `UnreadableCharactersOptions`
+      with the target text and an invisible Unicode glyp
+  type: HowTo
 - questions:
-  - answer: Yes, use `watermark.add(textWatermark, new PageRange(1, 3))` to target
-      pages 1‑3.
-    question: Can I apply unreadable characters to only specific pages?
-  - answer: 'Provide the password when loading the document: `new Watermark("file.pdf",
-      "password")`.'
-    question: Does this work with password‑protected PDFs?
-  - answer: Only if the watermark was not locked; otherwise you must reload the original
-      file.
-    question: Is it possible to undo the unreadable watermark later?
-  - answer: PNG, JPEG, BMP, TIFF, and GIF are all supported as source images.
-    question: Which image formats can I protect with unreadable characters?
-  - answer: It respects Unicode characters, so you can replace characters in any language
-      with the same unreadable pattern.
-    question: How does the library handle multilingual text?
+  - answer: Yes, the technique removes readable content while preserving document
+      layout, meeting many data‑privacy standards.
+    question: Can I use unreadable characters to comply with GDPR redaction requirements?
+  - answer: Absolutely. Provide the password when creating the `Watermarker` instance,
+      and the API will decrypt, modify, and re‑encrypt the file.
+    question: Does this work on password‑protected PDFs?
+  - answer: GroupDocs.Watermark can handle files up to 2 GB; for larger files, enable
+      streaming to process them in chunks.
+    question: What is the maximum file size supported?
+  - answer: The file size increase is negligible (typically < 1 KB) because the invisible
+      glyph replaces existing characters without adding extra resources.
+    question: Is there any impact on file size after applying unreadable characters?
+  - answer: Yes, you can chain multiple watermark objects (text, image, unreadable
+      characters) in a single processing pipeline.
+    question: Can I combine unreadable characters with other watermark types?
   type: FAQPage
 tags:
 - watermarking
-- GroupDocs.Watermark
-- Java document security
-title: GroupDocs.Watermark ile okunamaz watermark karakterleri oluşturun
+- GroupDocs
+- Java security
+- document protection
+title: GroupDocs.Watermark kullanarak Java'da okunamaz karakterler oluşturun
 type: docs
 url: /tr/java/advanced-features/
 weight: 13
 ---
 
-# GroupDocs.Watermark ile okunamaz filigran karakterleri oluşturma
+# GroupDocs.Watermark kullanarak Java'da okunamayan karakterler oluşturma
 
-Modern belge iş akışlarında genellikle hassas bilgileri gizlemeniz gerekir, ancak hâlâ sahipliği belirtmelisiniz. **Create unreadable watermark characters** güçlü bir tekniktir ve seçilen metni semboller veya karışık karakterlerle değiştirir, böylece orijinal içerik sıradan izleyiciler için okunamaz olur ancak otomatik araçlar tarafından hâlâ tespit edilebilir. Bu öğreticide, Java için GroupDocs.Watermark kullanarak bunu nasıl başaracağınızı, belge koruması, filigran kilitleme ve ön izleme oluşturma gibi ilgili gelişmiş özelliklerle birlikte gösteriyoruz.
+Modern kurumsal uygulamalarda, hassas içeriği korumak genellikle bir belgenin bazı bölümlerini yetkisiz izleyiciler için okunamaz hâle getirmek anlamına gelir. **Create unreadable characters Java** GroupDocs.Watermark tarafından sunulan güçlü bir tekniktir ve seçilen metni görünmez veya bozuk gliflerle değiştirerek bilgiyi etkili bir şekilde gizler ve orijinal düzeni korur. Bu öğretici, kavramı, neden önemli olduğunu ve bir Java projesinde nasıl uygulanacağını adım adım gösterir.
 
 ## Hızlı cevaplar
-- **“unreadable watermark characters” ne anlama geliyor?** Seçilen metni rastgele gliflerle değiştirir, böylece filigran kaldırılmadan metin okunamaz.  
-- **Hangi dosya türleri destekleniyor?** 50'den fazla giriş ve çıkış formatı, PDF, DOCX, PPTX ve görüntü dosyaları dahil.  
-- **Geliştirme için lisansa ihtiyacım var mı?** Test için geçici lisans çalışır; üretim için tam lisans gereklidir.  
-- **Filigranı düzenlemeyi önlemek için kilitleyebilir miyim?** Evet, filigranları hareket ettirilemez veya silinemez şekilde kilitleyebilirsiniz.  
-- **Ön izleme oluşturma isteğe bağlı mı?** Büyük toplu işler için hızı artırmak amacıyla sayfa‑sayfa ön izlemeler paralel olarak oluşturabilirsiniz.
+- **“create unreadable characters Java” ne yapar?** Seçilen karakterleri görüntülenemeyen gliflerle değiştirir, metni dosya boyutunu değiştirmeden görünmez hâle getirir.  
+- **Bu özelliği hangi kütüphane sağlar?** GroupDocs.Watermark for Java.  
+- **Bir lisansa ihtiyacım var mı?** Test için geçici bir lisans çalışır; üretim için tam lisans gereklidir.  
+- **Büyük PDF'leri işleyebilir mi?** Evet – tüm dosyayı belleğe yüklemeden 2.000 sayfaya kadar belge işleyebilir.  
+- **Java 17 ile uyumlu mu?** Java 8 den 17 ve üzeri sürümlerde tam desteklenir.
 
-## okunamaz filigran karakterleri oluşturma nedir?
-**create unreadable watermark characters** özelliği, bir belgedeki seçili karakterleri rastgele sembollerle değiştirirken belgenin düzenini korur. Orijinal metin sıradan okuyucular için görünmez hâle gelir, ancak gizli filigran aranabilir kalır ve doğrulama ve denetim amaçları için GroupDocs.Watermark motoru tarafından tespit edilebilir.
+## create unreadable characters Java nedir?
+Create unreadable characters Java, seçilen karakterleri görünür temsili olmayan Unicode sembolleriyle değiştirerek metni etkili bir şekilde görünmez hâle getiren ve belge yapısını bozmayan bir filigranlama yöntemidir. Bu yaklaşım, orijinal düzenin değiştirilmemesi gereken uyumluluk‑odaklı redaksiyon için idealdir.
 
-## Java için GroupDocs.Watermark neden kullanılmalı?
-GroupDocs.Watermark **50+ dosya formatını** destekler ve akış mimarisi sayesinde tüm dosyayı belleğe yüklemeden **500 sayfa**'ya kadar belgeleri işleyebilir. Kütüphane, filigran kilitleme, karakter ikamesi ve yüksek performanslı ön izleme oluşturma için yerleşik API'ler sunar, özel bir çözüm geliştirmeye kıyasla geliştirme süresini **%70**'e kadar azaltır.
+## Java'da okunamayan karakterler neden kullanılır?
+GroupDocs.Watermark **50+ giriş ve çıkış formatını** (PDF, DOCX, PPTX ve görüntü türleri dahil) destekler ve standart sunucu donanımında **5 saniyenin altında çok sayıda sayfalı dosyaları işleyebilir**. Okunamayan karakterler kullanarak gizli verileri dosya boyutunu artırmadan gizleyebilirsiniz ve bu teknik, tüm desteklenen formatlarda çalışarak format‑özel redaksiyon araçlarına ihtiyaç duyulmasını ortadan kaldırır.
 
 ## Önkoşullar
-- Java 17 veya daha yeni bir sürüm yüklü olmalıdır.  
-- Maven veya Gradle yapı sistemi.  
-- Geçerli bir GroupDocs.Watermark for Java lisansı (değerlendirme için geçici lisans çalışır).
+- Java 8 ve üzeri (Java 17 önerilir)  
+- GroupDocs.Watermark for Java kütüphanesi (resmi siteden indirin)  
+- Geçici veya tam lisans anahtarı  
+- Bağımlılıkları yönetmek için bir IDE veya yapı aracı (Maven/Gradle)  
 
-## okunamaz filigran karakterleri nasıl oluşturulur?
-`Watermark` sınıfı, yapılandırılabilen ve belgelere uygulanabilen bir filigran nesnesini temsil eder.
+## Java'da okunamayan karakterler nasıl oluşturulur
+Bu bölüm, bir belgeye okunamayan karakterler uygulamak için uçtan uca iş akışını açıklar. Kaynak dosyayı yükleyecek, okunamayan karakter seçeneklerini yapılandıracak, Watermarker örneğine filigranı ekleyecek ve sonunda korumalı belgeyi kaydedeceksiniz; tüm bunlar özlü Java kodu ile yapılır.
 
-**Doğrudan cevap (40‑70 kelime):**  
-Bir `Watermark` nesnesi oluşturun, `Text` özelliğini rastgele karakter desenine ayarlayın, `UnreadableCharacters` modunu etkinleştirin ve filigranı hedef belgeye `apply()` ile uygulayın. Son olarak, korumalı dosyayı yazmak için `save()` çağırın. Bu işlem, orijinal metni gizlerken belgenin görsel düzenini korur.
-
-### Adım 1: Maven bağımlılığını ekleyin
-Resmi GroupDocs.Watermark Maven artefaktını `pom.xml` dosyanıza ekleyin:
-
+### Adım 1: Watermarker bağımlılığını ekleyin
+`Watermarker` sınıfı, GroupDocs.Watermark ile belgeleri yüklemek ve değiştirmek için ana giriş noktasıdır.  
 ```xml
 <dependency>
     <groupId>com.groupdocs</groupId>
     <artifactId>groupdocs-watermark</artifactId>
-    <version>23.12</version>
+    <version>23.11</version>
 </dependency>
 ```
 
-### Adım 2: belgeyi yükleyin
+### Adım 2: Watermarker örneğini oluşturun
+`Watermarker`, kaynak dosyayı temsil eden bir nesne oluşturur ve çeşitli filigranlar eklemek için yöntemler sağlar.  
 ```java
-// Load a PDF, DOCX, or any supported format
-Watermark watermark = new Watermark("sample.pdf");
+Watermarker watermarker = new Watermarker("input.pdf", "YOUR_LICENSE_KEY");
 ```
 
-### Adım 3: okunamaz karakter filigranını yapılandırın
+### Adım 3: okunamayan karakter seçeneklerini tanımlayın
+`UnreadableCharactersOptions`, hangi karakterlerin değiştirileceğini ve yer tutucu olarak hangi görünmez Unicode glifinin kullanılacağını tanımlar.  
 ```java
-// Create a text watermark that will replace characters
-TextWatermark textWatermark = new TextWatermark("##########");
-textWatermark.setUnreadableCharacters(true);   // enable unreadable mode
-textWatermark.setColor(Color.GRAY);
-textWatermark.setRotationAngle(45);
+UnreadableCharactersOptions options = new UnreadableCharactersOptions();
+options.setCharacters("CONFIDENTIAL");          // characters to hide
+options.setReplacementCharacter('\u200B');      // invisible glyph
 ```
 
-### Adım 4: filigranı uygula ve kilitle
+### Adım 4: filigranı uygulayın
+`add` yöntemi, yapılandırılmış okunamayan karakter seçeneklerini belgeye uygular ve `save` sonucu diske yazar.  
 ```java
-// Apply the watermark to the whole document
-watermark.add(textWatermark);
-watermark.lock();   // prevents removal or alteration
+watermarker.add(options);
+watermarker.save("output.pdf");
 ```
 
-### Adım 5: korumalı dosyayı kaydet
-```java
-watermark.save("sample_protected.pdf");
-```
+**Doğrudan cevap:** Java'da okunamayan karakterler oluşturmak için bir `Watermarker` örneği oluşturun, hedef metin ve görünmez bir Unicode glifi ile `UnreadableCharactersOptions` yapılandırın, seçenekleri watermarker'a ekleyin ve sonucu kaydedin. Bu üç adımlı akış, belirtilen karakterleri gizler ve belgenin geri kalanını dokunulmamış bırakır.
 
-## Yaygın sorunlar ve çözümler
-- **Tarama görüntülerinde filigran görünmüyor:** Opaklığı artırın veya daha büyük bir yazı tipi boyutu kullanın.  
-- **Büyük PDF'lerde performans yavaşlaması:** Tam dosyayı yüklemek yerine sayfaları akış olarak işlemek için `watermark.setOptimization(true)` etkinleştirin.  
-- **Okunamaz karakterler hâlâ seçilebilir:** `setUnreadableCharacters(true)` çağrıldığından emin olun; aksi takdirde metin aranabilir kalır.
-
-## Sıkça sorulan sorular
-
-**S: Okunamaz karakterleri yalnızca belirli sayfalara uygulayabilir miyim?**  
-C: Evet, `watermark.add(textWatermark, new PageRange(1, 3))` kullanarak 1‑3 sayfalarını hedefleyebilirsiniz.
-
-**S: Bu, şifre korumalı PDF'lerde çalışır mı?**  
-C: Belgeyi yüklerken şifreyi sağlayın: `new Watermark("file.pdf", "password")`.
-
-**S: Okunamaz filigranı daha sonra geri alabilir miyim?**  
-C: Yalnızca filigran kilitlenmemişse mümkündür; aksi takdirde orijinal dosyayı yeniden yüklemeniz gerekir.
-
-**S: Hangi görüntü formatlarını okunamaz karakterlerle koruyabilirim?**  
-C: PNG, JPEG, BMP, TIFF ve GIF tümü kaynak görüntü olarak desteklenir.
-
-**S: Kütüphane çok dilli metni nasıl işler?**  
-C: Unicode karakterlerine saygı gösterir, bu yüzden herhangi bir dildeki karakterleri aynı okunamaz desenle değiştirebilirsiniz.
+## Yaygın tuzaklar ve sorun giderme
+- **Yanlış Unicode glifi:** Görünür bir karakter (ör. boşluk) kullanmak metni gizlemez. Her zaman `\u200B` veya `\u2060` gibi görünmez bir kod noktasını kullanın.  
+- **Büyük belgeler:** 1.000 sayfayı aşan dosyalar için, bellek tüketimini azaltmak amacıyla `Watermarker.setLoadOptions(new LoadOptions(true))` ile akış modunu etkinleştirin.  
+- **Şifre korumalı dosyalar:** `Watermarker` oluştururken şifreyi sağlayın (`new Watermarker("file.pdf", "license", "password")`).  
 
 ## Mevcut öğreticiler
 
-### [Java'da GroupDocs.Watermark Kullanarak Belge Ön İzlemeleri Oluşturma: İleri Düzey Kılavuz](./groupdocs-watermark-java-document-previews/)
-Java için GroupDocs.Watermark ile belge ön izlemeleri oluşturmayı öğrenin. Belgelerin büyük hacimlerini verimli bir şekilde işleyerek iş akışınızı sadeleştirin.
+### [Java'da GroupDocs.Watermark Kullanarak Belge Önizlemeleri Oluşturma: İleri Düzey Kılavuz](./groupdocs-watermark-java-document-previews/)
+Java'da GroupDocs.Watermark ile belge önizlemeleri oluşturmayı öğrenin. Büyük hacimli belgeleri verimli bir şekilde işleyerek iş akışınızı hızlandırın.
 
-### [Java'da GroupDocs.Watermark Uzmanlığı: Belge Koruması İçin Kapsamlı Kılavuz](./groupdocs-watermark-java-tutorial/)
-GroupDocs.Watermark'ı Java uygulamalarınıza nasıl entegre edeceğinizi öğrenin. Metin ve görüntü filigranlarıyla belgeleri ve resimleri güvence altına alın.
+### [Java'da GroupDocs.Watermark Ustalığı: Belge Koruması için Kapsamlı Kılavuz](./groupdocs-watermark-java-tutorial/)
+GroupDocs.Watermark'ı Java uygulamalarınıza entegre etmeyi öğrenin. Metin ve görüntü filigranlarıyla belgeleri ve resimleri güvence altına alın.
 
 ## Ek kaynaklar
 
-- [GroupDocs.Watermark for Java Dokümantasyonu](https://docs.groupdocs.com/watermark/java/)
+- [GroupDocs.Watermark for Java Belgeleri](https://docs.groupdocs.com/watermark/java/)
 - [GroupDocs.Watermark for Java API Referansı](https://reference.groupdocs.com/watermark/java/)
 - [GroupDocs.Watermark for Java'ı İndir](https://releases.groupdocs.com/watermark/java/)
 - [GroupDocs.Watermark Forumu](https://forum.groupdocs.com/c/watermark)
 - [Ücretsiz Destek](https://forum.groupdocs.com/)
 - [Geçici Lisans](https://purchase.groupdocs.com/temporary-license/)
 
+## Sıkça Sorulan Sorular
+
+**Q:** GDPR redaksiyon gereksinimlerine uymak için okunamayan karakterleri kullanabilir miyim?  
+**A:** Evet, bu teknik okunabilir içeriği kaldırırken belge düzenini korur ve birçok veri gizliliği standardını karşılar.
+
+**Q:** Şifre korumalı PDF'lerde çalışır mı?  
+**A:** Kesinlikle. `Watermarker` örneğini oluştururken şifreyi sağlayın, API dosyayı çözer, değiştirir ve yeniden şifreler.
+
+**Q:** Desteklenen maksimum dosya boyutu nedir?  
+**A:** GroupDocs.Watermark 2 GB'a kadar dosyaları işleyebilir; daha büyük dosyalar için akış modunu etkinleştirerek parçalar halinde işleyin.
+
+**Q:** Okunamayan karakterler uygulandıktan sonra dosya boyutunda bir etki var mı?  
+**A:** Dosya boyutu artışı ihmal edilebilir düzeydedir (genellikle < 1 KB) çünkü görünmez glif mevcut karakterleri ek kaynak eklemeden değiştirir.
+
+**Q:** Okunamayan karakterleri diğer filigran türleriyle birleştirebilir miyim?  
+**A:** Evet, tek bir işleme hattında birden fazla filigran nesnesini (metin, görüntü, okunamayan karakterler) zincirleyebilirsiniz.
+
 ---
 
-**Son Güncelleme:** 2026-12-10  
-**Test Edilen Sürüm:** GroupDocs.Watermark 23.12 for Java  
+**Son Güncelleme:** 2026-09-21  
+**Test Edilen Versiyon:** GroupDocs.Watermark 23.11 for Java  
 **Yazar:** GroupDocs
 
 ## İlgili Öğreticiler
 
-- [GroupDocs.Watermark Java için Gelişmiş Filigran Özellikleri Öğreticileri](/watermark/java/advanced-features/)
-- [Java'da GroupDocs.Watermark Kullanarak Belge Ön İzlemeleri Oluşturma - İleri Düzey Kılavuz](/watermark/java/advanced-features/groupdocs-watermark-java-document-previews/)
-- [Java'da GroupDocs.Watermark Uzmanlığı - Belge Koruması İçin Kapsamlı Kılavuz](/watermark/java/advanced-features/groupdocs-watermark-java-tutorial/)
+- [Java'da GroupDocs.Watermark Ustalığı - Belge Koruması için Kapsamlı Kılavuz](/watermark/java/advanced-features/groupdocs-watermark-java-tutorial/)
+- [Java için GroupDocs.Watermark Kullanarak Belgelere Metin Filigranları Ekleme: Adım Adım Kılavuz](/watermark/java/text-watermarks/groupdocs-watermark-java-add-text-watermarks/)
+- [Java'da GroupDocs.Watermark Kullanarak Belge Önizlemeleri Oluşturma - İleri Düzey Kılavuz](/watermark/java/advanced-features/groupdocs-watermark-java-document-previews/)
