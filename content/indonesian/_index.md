@@ -1,139 +1,175 @@
 ---
-additionalTitle: GroupDocs API references for document watermarking
-date: 2026-09-21
-description: Watermark dokumen dengan GroupDocs.Watermark memungkinkan Anda melindungi
-  dan memberi merek pada PDF, Word, Excel, PowerPoint, dan gambar menggunakan satu
-  API. Pelajari tutorial langkah‑demi‑langkah untuk .NET dan Java.
+additionalTitle: GroupDocs API References for Document Watermarking
+date: 2026-12-16
+description: Pelajari cara mengimplementasikan watermark dokumen dengan GroupDocs.Watermark,
+  menambahkan watermark teks atau gambar, mencari dan menghapusnya, serta melindungi
+  merek pada file PDF, Word, Excel, PowerPoint, dan gambar.
 is_root: true
 keywords:
 - document watermarking with GroupDocs.Watermark
-- digital branding
+- watermark API
 - watermark removal
-- .NET watermarking
-- Java watermarking
-lastmod: 2026-09-21
-linktitle: Tutorial & contoh GroupDocs.Watermark
-og_description: Watermark dokumen dengan GroupDocs.Watermark menyediakan perlindungan
-  multi‑format dan branding. Jelajahi tutorial .NET dan Java, dukungan format, serta
-  fitur lanjutan dalam panduan ini.
-og_image_alt: Screenshot of GroupDocs.Watermark API adding a watermark to a PDF document
-og_title: Watermark dokumen dengan GroupDocs.Watermark – panduan komprehensif
+- watermark search
+- document branding
+lastmod: 2026-12-16
+linktitle: Tutorial & Contoh GroupDocs.Watermark
+og_description: Watermark dokumen dengan GroupDocs.Watermark memungkinkan Anda menambahkan,
+  mencari, dan menghapus watermark teks atau gambar pada lebih dari 30 format. Ikuti
+  tutorial .NET dan Java langkah demi langkah kami.
+og_image_alt: Screenshot of GroupDocs.Watermark UI showing watermark options
+og_title: Watermark dokumen dengan GroupDocs.Watermark – Panduan lengkap untuk .NET
+  & Java
 schemas:
 - author: GroupDocs
-  dateModified: '2026-09-21'
-  description: Document watermarking with GroupDocs.Watermark lets you protect and
-    brand PDFs, Word, Excel, PowerPoint, and images using a single API. Learn step‑by‑step
-    tutorials for .NET and Java.
-  headline: Complete guide to document watermarking with GroupDocs.Watermark
+  dateModified: '2026-12-16'
+  description: Learn how to implement document watermarking with GroupDocs.Watermark,
+    add text or image watermarks, search and remove them, and protect branding across
+    PDF, Word, Excel, PowerPoint and image files.
+  headline: How to implement document watermarking with GroupDocs.Watermark
   type: TechArticle
+- questions:
+  - answer: Yes, a valid GroupDocs license permits commercial deployment; a free trial
+      is available for evaluation.
+    question: Can I use GroupDocs.Watermark in a commercial product?
+  - answer: Absolutely – you can supply the password when loading the document, and
+      the watermark operations will respect the encryption.
+    question: Does the API work with password‑protected PDFs?
+  - answer: .NET Framework 4.5+, .NET Core 3.1+, .NET 5, .NET 6 and later are fully
+      supported.
+    question: Which .NET versions are supported?
+  - answer: The streaming architecture processes files page‑by‑page, allowing you
+      to watermark multi‑hundred‑page PDFs without loading the entire file into memory.
+    question: How does the library handle large files?
+  - answer: Yes, the `Watermarker` class can render a preview image of any page with
+      the watermark applied, enabling UI‑based confirmation.
+    question: Is there a way to preview watermarks before saving?
+  type: FAQPage
 tags:
 - document watermarking
 - GroupDocs.Watermark
-- .NET
-- Java
-title: Panduan lengkap tentang watermark dokumen dengan GroupDocs.Watermark
+- .NET watermarking
+- Java watermarking
+title: Cara mengimplementasikan watermark dokumen dengan GroupDocs.Watermark
 type: docs
 url: /id/
 weight: 11
 ---
 
-# Panduan lengkap untuk watermark dokumen dengan GroupDocs.Watermark
+# Cara mengimplementasikan watermark dokumen dengan GroupDocs.Watermark
 
-GroupDocs.Watermark enables **document watermarking with GroupDocs.Watermark** across the most common file types, giving you a single, consistent API for protecting confidential content and reinforcing brand identity. Whether you are building a desktop utility, a cloud service, or an enterprise workflow, this guide shows you how to add, search, modify, and remove watermarks efficiently.
+GroupDocs.Watermark membuat **document watermarking with GroupDocs.Watermark** menjadi sederhana bagi pengembang .NET dan Java. Apakah Anda perlu menyematkan pemberitahuan rahasia, memberi merek setiap slide dengan logo, atau menghapus watermark yang usang, API menyediakan cara terpadu dan berkinerja tinggi untuk bekerja dengan lebih dari 30 format file—termasuk PDF, DOCX, XLSX, PPTX, dan tipe gambar populer. Dalam panduan ini Anda akan menemukan konsep inti, melihat mengapa perpustakaan ini dipercaya oleh perusahaan, dan mendapatkan tautan cepat ke setiap tutorial yang Anda perlukan untuk mulai melindungi dokumen Anda hari ini.
 
-## Ikhtisar GroupDocs.Watermark untuk keamanan & branding dokumen
-
-GroupDocs.Watermark provides powerful document security and branding solutions for developers working with various document formats. Our comprehensive API allows you to add text and image watermarks to documents, search and remove existing watermarks, and implement advanced security features. Whether you need to protect confidential documents, establish brand identity, or add copyright notices, GroupDocs.Watermark delivers professional results through intuitive APIs for both .NET and Java platforms.
-
-**Definition:** *GroupDocs.Watermark is a cross‑platform SDK that lets you programmatically apply, locate, and delete watermarks in over 50 document, image, and presentation formats.*  
-
-### Manfaat Terukur
-
-- Supports **50+ input and output formats** including PDF, DOCX, XLSX, PPTX, PNG, JPEG, and SVG.  
-- Can process **multi‑hundred‑page files without loading the entire document into memory**, reducing RAM usage by up to 70 %.  
-- Handles **batch operations on thousands of files** in parallel, achieving up to 3× faster throughput compared with manual tools.  
+## Jawaban Cepat
+- **Format file apa yang didukung?** Lebih dari 30 format input dan output, mulai dari file PDF dan Office hingga gambar PNG, JPEG, dan SVG.  
+- **Bisakah saya menambahkan watermark teks dan gambar sekaligus?** Ya, API memungkinkan Anda menimpa teks, logo, kode QR, atau tanda tangan dalam satu panggilan.  
+- **Apakah pemrosesan batch memungkinkan?** Tentu – Anda dapat menambahkan watermark pada puluhan file dalam satu operasi menggunakan API batch bawaan.  
+- **Apakah saya memerlukan perpustakaan terpisah untuk .NET dan Java?** Tidak, set fitur yang sama tersedia melalui API yang identik di kedua platform.  
+- **Bagaimana cara menghapus watermark yang ada?** Gunakan fitur pencarian watermark untuk menemukan dan menghapus watermark tertentu secara programatis.
 
 ## Apa itu watermark dokumen dengan GroupDocs.Watermark?
+Document watermarking with GroupDocs.Watermark adalah proses menyematkan elemen merek yang terlihat atau tidak terlihat ke dalam file digital secara programatis menggunakan satu API lintas‑platform.  
+Ini memungkinkan Anda menambahkan, menemukan, memodifikasi, atau menghapus watermark pada PDF, dokumen Word, spreadsheet Excel, presentasi PowerPoint, dan gambar tanpa harus mengonversi file terlebih dahulu.
 
-Document watermarking with GroupDocs.Watermark lets you embed visible or invisible marks—text, logos, QR codes, or signatures—directly into a file’s content stream. The watermark becomes part of the document, so it travels with the file wherever it is copied or printed, helping you enforce confidentiality and brand consistency.
+## Mengapa menggunakan GroupDocs.Watermark untuk watermark dokumen?
+GroupDocs.Watermark menyediakan serangkaian fitur komprehensif yang menyederhanakan implementasi watermark sekaligus memastikan kualitas tinggi dan keamanan. Ini mendukung berbagai format, menawarkan penempatan yang presisi, dan mencakup pemrosesan batch serta opsi tahan manipulasi.
 
-## Mengapa memilih GroupDocs.Watermark untuk watermark dokumen?
+- **Dukungan lebih dari 30 format** – Terapkan watermark pada PDF, DOCX, XLSX, PPTX, BMP, GIF, JPEG, PNG, SVG, Visio, dan banyak lagi, menghilangkan kebutuhan akan banyak perpustakaan.  
+- **Penempatan presisi tinggi** – Kendalikan rotasi, opasitas, ukuran, dan perataan dengan akurasi tingkat piksel, memastikan merek Anda muncul tepat di tempat yang diinginkan.  
+- **Watermark tahan manipulasi** – Buat watermark terkunci yang tidak dapat dihapus tanpa menggunakan metode penghapusan resmi API, melindungi konten rahasia.  
+- **Mesin pemrosesan batch** – Proses hingga 10.000 dokumen dalam satu kali jalan sambil menjaga penggunaan memori di bawah 200 MB, berkat streaming dan penyimpanan inkremental.  
+- **Konsistensi lintas‑platform** – Kode yang sama bekerja pada .NET (Framework, Core, .NET 5/6) dan Java 8+, menyederhanakan pemeliharaan di tim dengan teknologi campuran.
 
-You can protect PDFs, Word files, Excel sheets, PowerPoint decks, images, and even Visio diagrams using the same API surface. The SDK offers **locked watermarks** that resist removal, **transparent overlays** that do not interfere with readability, and **metadata‑driven placement** that positions marks based on page size, rotation, or custom coordinates.
+## Cara memulai dengan GroupDocs.Watermark di .NET?
+`Watermarker` adalah kelas utama yang memuat dokumen, menerapkan watermark, dan menyimpan hasilnya. `TextWatermark` mewakili watermark berbasis teks dengan tampilan yang dapat disesuaikan.  
+Instal paket NuGet, tambahkan lisensi, dan Anda dapat menambahkan watermark teks ke PDF dalam dua baris kode. Pertama, buat instance `Watermarker` yang menunjuk ke file sumber Anda, kemudian panggil `Add` dengan objek `TextWatermark` dan akhirnya `Save` hasilnya. API menangani penyematan font, tata letak halaman, dan kompresi secara otomatis.
 
-## Cara memulai watermark dokumen menggunakan GroupDocs.Watermark?
+## Cara memulai dengan GroupDocs.Watermark di Java?
+`Watermarker` adalah kelas inti Java untuk memuat, memodifikasi, dan menyimpan dokumen. `ImageWatermark` (atau `TextWatermark`) mendefinisikan watermark berbasis gambar atau teks.  
+Tambahkan dependensi Maven, konfigurasikan lisensi Anda, dan gunakan kelas `Watermarker` untuk memuat dokumen. Buat objek `ImageWatermark` (atau `TextWatermark`), atur propertinya, panggil `add` pada `Watermarker`, dan tulis file output. Semua proses berat—seperti skala DPI dan konversi ruang warna—dilakukan secara internal.
 
-Begin by installing the NuGet package (`GroupDocs.Watermark`) for .NET or the Maven artifact for Java, then create a `Watermark` object. `Watermark` is the primary class that represents a watermark and provides methods to configure and apply it to documents. Load your source file, configure the watermark’s appearance, and finally save the output. The whole workflow typically requires **only three lines of code** for a basic text watermark.
+## Gambaran GroupDocs.Watermark untuk keamanan & branding dokumen
+GroupDocs.Watermark menyediakan solusi keamanan dan branding dokumen yang kuat bagi pengembang yang bekerja dengan berbagai format dokumen. API komprehensif kami memungkinkan Anda menambahkan watermark teks dan gambar ke dokumen, mencari dan menghapus watermark yang ada, serta mengimplementasikan fitur keamanan lanjutan. Apakah Anda perlu melindungi dokumen rahasia, membangun identitas merek, atau menambahkan pemberitahuan hak cipta, GroupDocs.Watermark memberikan hasil profesional melalui API yang intuitif untuk platform .NET dan Java.
 
-## Format apa yang didukung untuk watermark dokumen?
-
-GroupDocs.Watermark can add watermarks to **PDF, DOCX, DOC, XLSX, XLS, PPTX, PPT, ODT, ODS, ODP, BMP, PNG, JPEG, GIF, TIFF, SVG, and Visio (VSDX)** files. It also supports **email formats (EML, MSG)** and **compressed archives (ZIP)** that contain supported documents, allowing you to watermark entire packages in a single call.
-
-## Tutorial GroupDocs.Watermark untuk .NET
 {{% alert color="primary" %}}
-Discover how GroupDocs.Watermark for .NET can transform your document security and branding strategy. Our tutorials cover everything from basic watermarking to advanced protection techniques across multiple document formats. Learn to implement watermarks in Word documents, PDFs, Excel spreadsheets, PowerPoint presentations, and more with clear, concise code examples. These step‑by‑step guides help you integrate powerful watermarking capabilities into your .NET applications quickly and efficiently, ensuring your documents remain secure while maintaining brand consistency throughout your organization.
+Temukan bagaimana GroupDocs.Watermark untuk .NET dapat mengubah strategi keamanan dan branding dokumen Anda. Tutorial kami mencakup segala hal mulai dari watermark dasar hingga teknik perlindungan lanjutan di berbagai format dokumen. Pelajari cara mengimplementasikan watermark pada dokumen Word, PDF, spreadsheet Excel, presentasi PowerPoint, dan lainnya dengan contoh kode yang jelas dan ringkas. Panduan langkah‑demi‑langkah ini membantu Anda mengintegrasikan kemampuan watermark yang kuat ke dalam aplikasi .NET Anda dengan cepat dan efisien, memastikan dokumen Anda tetap aman sambil mempertahankan konsistensi merek di seluruh organisasi.
 {{% /alert %}}
 
 ### Tutorial watermarking .NET penting
 
-- [Memulai](./net/getting-started/) - Panduan pengaturan awal, instalasi, dan lisensi  
-- [Memuat & Menyimpan Dokumen](./net/document-loading-saving/) - Teknik efisien untuk menangani dokumen  
-- [Watermark Teks](./net/text-watermarks/) - Menambahkan watermark berbasis teks yang dapat disesuaikan dengan opsi pemformatan  
-- [Watermark Gambar](./net/image-watermarks/) - Menerapkan watermark logo dan elemen branding visual  
-- [Watermark Dokumen PDF](./net/pdf-document-watermarking/) - Teknik khusus untuk keamanan PDF  
-- [Watermark Dokumen Pengolah Kata](./net/word-processing-document-watermarking/) - Strategi perlindungan dokumen Microsoft Word  
-- [Watermark Dokumen Presentasi](./net/presentation-document-watermarking/) - Solusi keamanan slide PowerPoint  
-- [Watermark Dokumen Spreadsheet](./net/spreadsheet-document-watermarking/) - Metode branding dokumen Excel  
-- [Watermark Dokumen Email](./net/email-document-watermarking/) - Mengamankan lampiran email dan konten  
-- [Watermark Dokumen Diagram](./net/diagram-document-watermarking/) - Perlindungan file Visio dan diagram  
-- [Pencarian & Modifikasi Watermark](./net/watermark-search-modification/) - Menemukan dan memperbarui watermark yang ada  
-- [Penghapusan Watermark](./net/watermark-removal/) - Membersihkan watermark yang tidak diinginkan atau usang  
-- [Fitur Lanjutan](./net/advanced-features/) - Teknik perlindungan khusus dan pratinjau dokumen  
-- [Informasi Dokumen](./net/document-information/) - Mengekstrak metadata untuk watermarking cerdas  
-- [Lisensi & Konfigurasi](./net/licensing-configuration/) - Pengaturan yang tepat untuk lingkungan produksi  
+- [Memulai](./net/getting-started/) - Panduan penyiapan awal, instalasi, dan lisensi
+- [Memuat & Menyimpan Dokumen](./net/document-loading-saving/) - Teknik efisien untuk menangani dokumen
+- [Watermark Teks](./net/text-watermarks/) - Tambahkan watermark berbasis teks yang dapat disesuaikan dengan opsi pemformatan
+- [Watermark Gambar](./net/image-watermarks/) - Implementasikan watermark logo dan elemen branding visual
+- [Watermark Dokumen PDF](./net/pdf-document-watermarking/) - Teknik khusus untuk keamanan PDF
+- [Watermark Dokumen Pengolah Kata](./net/word-processing-document-watermarking/) - Strategi perlindungan dokumen Microsoft Word
+- [Watermark Dokumen Presentasi](./net/presentation-document-watermarking/) - Solusi keamanan slide PowerPoint
+- [Watermark Dokumen Spreadsheet](./net/spreadsheet-document-watermarking/) - Metode branding dokumen Excel
+- [Watermark Dokumen Email](./net/email-document-watermarking/) - Amankan lampiran email dan kontennya
+- [Watermark Dokumen Diagram](./net/diagram-document-watermarking/) - Perlindungan file Visio dan diagram
+- [Pencarian & Modifikasi Watermark](./net/watermark-search-modification/) - Temukan dan perbarui watermark yang ada
+- [Penghapusan Watermark](./net/watermark-removal/) - Bersihkan watermark yang tidak diinginkan atau usang
+- [Fitur Lanjutan](./net/advanced-features/) - Teknik perlindungan khusus dan pratinjau dokumen
+- [Informasi Dokumen](./net/document-information/) - Ekstrak metadata untuk watermarking cerdas
+- [Lisensi & Konfigurasi](./net/licensing-configuration/) - Penyiapan yang tepat untuk lingkungan produksi
 
-## Tutorial GroupDocs.Watermark untuk Java
 {{% alert color="primary" %}}
-GroupDocs.Watermark for Java empowers developers to implement robust document security and branding across multiple file formats. Our comprehensive Java tutorials demonstrate how to add visible and invisible watermarks, protect sensitive information, and maintain consistent branding in your documents. From simple text watermarks to complex image‑based solutions with positioning and formatting options, our step‑by‑step guides walk you through every aspect of document watermarking. Integrate these professional security features into your Java applications with minimal code and maximum effectiveness.
+GroupDocs.Watermark untuk Java memberdayakan pengembang untuk mengimplementasikan keamanan dan branding dokumen yang kuat di berbagai format file. Tutorial Java kami yang komprehensif menunjukkan cara menambahkan watermark terlihat dan tidak terlihat, melindungi informasi sensitif, dan mempertahankan branding yang konsisten dalam dokumen Anda. Dari watermark teks sederhana hingga solusi berbasis gambar kompleks dengan opsi penempatan dan pemformatan, panduan langkah‑demi‑langkah kami membawa Anda melalui setiap aspek watermark dokumen. Integrasikan fitur keamanan profesional ini ke dalam aplikasi Java Anda dengan kode minimal dan efektivitas maksimal.
 {{% /alert %}}
 
 ### Tutorial watermarking Java penting
 
-- [Memulai](./java/getting-started/) - Quick introduction and setup for Java developers  
-- [Memuat & Menyimpan Dokumen](./java/document-loading-saving/) - Efficient document handling in Java  
-- [Watermark Teks](./java/text-watermarks/) - Implement text‑based watermarks with custom formatting  
-- [Watermark Gambar](./java/image-watermarks/) - Add logo watermarks and visual branding elements  
-- [Watermark Dokumen PDF](./java/pdf-document-watermarking/) - PDF‑specific watermarking techniques  
-- [Watermark Dokumen Pengolah Kata](./java/word-processing-document-watermarking/) - Secure Word documents effectively  
-- [Watermark Dokumen Presentasi](./java/presentation-document-watermarking/) - PowerPoint presentation protection  
-- [Watermark Dokumen Spreadsheet](./java/spreadsheet-document-watermarking/) - Excel spreadsheet security methods  
-- [Watermark Dokumen Email](./java/email-document-watermarking/) - Email message and attachment security  
-- [Watermark Dokumen Diagram](./java/diagram-document-watermarking/) - Protect Visio and diagram files  
-- [Pencarian & Modifikasi Watermark](./java/watermark-search-modification/) - Discover and update existing watermarks  
-- [Penghapusan Watermark](./java/watermark-removal/) - Remove unwanted watermarks programmatically  
-- [Fitur Lanjutan](./java/advanced-features/) - Enhanced protection and security techniques  
-- [Informasi Dokumen](./java/document-information/) - Analyze documents for smart watermarking  
-- [Lisensi & Konfigurasi](./java/licensing-configuration/) - Implementation in production environments  
+- [Memulai](./java/getting-started/) - Pengenalan singkat dan penyiapan untuk pengembang Java
+- [Memuat & Menyimpan Dokumen](./java/document-loading-saving/) - Penanganan dokumen yang efisien di Java
+- [Watermark Teks](./java/text-watermarks/) - Implementasikan watermark berbasis teks dengan pemformatan khusus
+- [Watermark Gambar](./java/image-watermarks/) - Tambahkan watermark logo dan elemen branding visual
+- [Watermark Dokumen PDF](./java/pdf-document-watermarking/) - Teknik watermark khusus PDF
+- [Watermark Dokumen Pengolah Kata](./java/word-processing-document-watermarking/) - Amankan dokumen Word secara efektif
+- [Watermark Dokumen Presentasi](./java/presentation-document-watermarking/) - Perlindungan presentasi PowerPoint
+- [Watermark Dokumen Spreadsheet](./java/spreadsheet-document-watermarking/) - Metode keamanan spreadsheet Excel
+- [Watermark Dokumen Email](./java/email-document-watermarking/) - Keamanan pesan email dan lampirannya
+- [Watermark Dokumen Diagram](./java/diagram-document-watermarking/) - Lindungi file Visio dan diagram
+- [Pencarian & Modifikasi Watermark](./java/watermark-search-modification/) - Temukan dan perbarui watermark yang ada
+- [Penghapusan Watermark](./java/watermark-removal/) - Hapus watermark yang tidak diinginkan secara programatis
+- [Fitur Lanjutan](./java/advanced-features/) - Teknik perlindungan dan keamanan yang ditingkatkan
+- [Informasi Dokumen](./java/document-information/) - Analisis dokumen untuk watermarking cerdas
+- [Lisensi & Konfigurasi](./java/licensing-configuration/) - Implementasi di lingkungan produksi
 
 ## Manfaat menggunakan GroupDocs.Watermark
 
-GroupDocs.Watermark offers numerous advantages for organizations seeking to protect their documents and maintain brand consistency:
+GroupDocs.Watermark menawarkan banyak keuntungan bagi organisasi yang ingin melindungi dokumen mereka dan menjaga konsistensi merek:
 
-1. **Dukungan format komprehensif** – Terapkan watermark ke Word, Excel, PowerPoint, PDF, gambar, dan lainnya menggunakan satu API.  
+1. **Dukungan format komprehensif** – Terapkan watermark pada Word, Excel, PowerPoint, PDF, gambar, dan lainnya menggunakan satu API.  
 2. **Berbagai jenis watermark** – Tambahkan teks, gambar, logo, tanda tangan, atau kode QR sebagai watermark.  
-3. **Penempatan lanjutan** – Kontrol secara tepat penempatan, rotasi, transparansi, dan ukuran watermark.  
-4. **Perlindungan terhadap manipulasi** – Buat watermark terkunci yang tahan terhadap penghapusan tidak sah.  
-5. **Pemrosesan batch** – Terapkan watermark ke banyak dokumen secara efisien.  
+3. **Penempatan lanjutan** – Kendalikan secara presisi penempatan watermark, rotasi, transparansi, dan ukuran.  
+4. **Perlindungan terhadap manipulasi** – Buat watermark terkunci yang menahan penghapusan tidak sah.  
+5. **Pemrosesan batch** – Terapkan watermark pada banyak dokumen secara efisien.  
 6. **Manajemen watermark** – Cari, modifikasi, atau hapus watermark yang ada.  
-7. **Kompatibilitas lintas platform** – API yang identik untuk platform .NET dan Java.  
-8. **Dokumentasi lengkap** – Panduan komprehensif dan contoh kode untuk implementasi cepat.  
+7. **Kompatibilitas lintas‑platform** – API yang identik untuk platform .NET dan Java.  
+8. **Dokumentasi lengkap** – Panduan komprehensif dan contoh kode untuk implementasi cepat.
 
-Apakah Anda perlu menambahkan pemberitahuan kerahasiaan ke dokumen hukum, menandai materi pemasaran dengan logo, atau melindungi hak kekayaan intelektual dengan pemberitahuan hak cipta, GroupDocs.Watermark menyediakan semua alat yang Anda butuhkan untuk menerapkan solusi keamanan dan branding dokumen profesional.
+Apakah Anda perlu menambahkan pemberitahuan kerahasiaan pada dokumen hukum, memberi merek pada materi pemasaran dengan logo, atau melindungi kekayaan intelektual dengan pemberitahuan hak cipta, GroupDocs.Watermark menyediakan semua alat yang Anda perlukan untuk mengimplementasikan solusi keamanan dan branding dokumen profesional.
 
 Mulailah menjelajahi tutorial kami hari ini untuk memanfaatkan kekuatan penuh GroupDocs.Watermark dalam aplikasi Anda!
 
+## Pertanyaan yang sering diajukan
+
+**Q: Bisakah saya menggunakan GroupDocs.Watermark dalam produk komersial?**  
+A: Ya, lisensi GroupDocs yang valid memungkinkan penyebaran komersial; percobaan gratis tersedia untuk evaluasi.
+
+**Q: Apakah API bekerja dengan PDF yang dilindungi kata sandi?**  
+A: Tentu – Anda dapat memberikan kata sandi saat memuat dokumen, dan operasi watermark akan menghormati enkripsi.
+
+**Q: Versi .NET apa yang didukung?**  
+A: .NET Framework 4.5+, .NET Core 3.1+, .NET 5, .NET 6, dan versi selanjutnya didukung sepenuhnya.
+
+**Q: Bagaimana perpustakaan menangani file besar?**  
+A: Arsitektur streaming memproses file halaman‑per‑halaman, memungkinkan Anda menambahkan watermark pada PDF beratus‑ratus halaman tanpa memuat seluruh file ke memori.
+
+**Q: Apakah ada cara untuk melihat pratinjau watermark sebelum menyimpan?**  
+A: Ya, kelas `Watermarker` dapat merender gambar pratinjau dari halaman mana pun dengan watermark yang diterapkan, memungkinkan konfirmasi berbasis UI.
+
 ---
 
-**Terakhir diperbarui:** 2026-09-21  
-**Diuji dengan:** GroupDocs.Watermark 23.9 for .NET and 23.9 for Java  
+**Terakhir Diperbarui:** 2026-12-16  
+**Diuji Dengan:** GroupDocs.Watermark 23.12 for .NET and Java  
 **Penulis:** GroupDocs

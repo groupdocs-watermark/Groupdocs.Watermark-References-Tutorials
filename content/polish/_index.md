@@ -1,90 +1,109 @@
 ---
-additionalTitle: GroupDocs API references for document watermarking
-date: 2026-09-21
-description: Znakowanie dokumentów przy użyciu GroupDocs.Watermark pozwala chronić
-  i brandować pliki PDF, Word, Excel, PowerPoint oraz obrazy za pomocą jednego API.
-  Poznaj krok po kroku samouczki dla .NET i Java.
+additionalTitle: GroupDocs API References for Document Watermarking
+date: 2026-12-16
+description: Dowiedz się, jak wdrożyć znakowanie dokumentów za pomocą GroupDocs.Watermark,
+  dodawać znaki wodne w postaci tekstu lub obrazu, wyszukiwać i usuwać je oraz chronić
+  branding w plikach PDF, Word, Excel, PowerPoint i obrazach.
 is_root: true
 keywords:
 - document watermarking with GroupDocs.Watermark
-- digital branding
+- watermark API
 - watermark removal
-- .NET watermarking
-- Java watermarking
-lastmod: 2026-09-21
+- watermark search
+- document branding
+lastmod: 2026-12-16
 linktitle: Samouczki i przykłady GroupDocs.Watermark
-og_description: Znakowanie dokumentów przy użyciu GroupDocs.Watermark zapewnia ochronę
-  i brandowanie w wielu formatach. Odkryj samouczki .NET i Java, obsługę formatów
-  oraz zaawansowane funkcje w tym przewodniku.
-og_image_alt: Screenshot of GroupDocs.Watermark API adding a watermark to a PDF document
-og_title: Znakowanie dokumentów przy użyciu GroupDocs.Watermark – kompleksowy przewodnik
+og_description: Znakowanie dokumentów za pomocą GroupDocs.Watermark umożliwia dodawanie,
+  wyszukiwanie i usuwanie znaków wodnych w postaci tekstu lub obrazu w ponad 30 formatach.
+  Skorzystaj z naszych krok po kroku samouczków .NET i Java.
+og_image_alt: Screenshot of GroupDocs.Watermark UI showing watermark options
+og_title: Znakowanie dokumentów za pomocą GroupDocs.Watermark – Kompletny przewodnik
+  dla .NET i Java
 schemas:
 - author: GroupDocs
-  dateModified: '2026-09-21'
-  description: Document watermarking with GroupDocs.Watermark lets you protect and
-    brand PDFs, Word, Excel, PowerPoint, and images using a single API. Learn step‑by‑step
-    tutorials for .NET and Java.
-  headline: Complete guide to document watermarking with GroupDocs.Watermark
+  dateModified: '2026-12-16'
+  description: Learn how to implement document watermarking with GroupDocs.Watermark,
+    add text or image watermarks, search and remove them, and protect branding across
+    PDF, Word, Excel, PowerPoint and image files.
+  headline: How to implement document watermarking with GroupDocs.Watermark
   type: TechArticle
+- questions:
+  - answer: Yes, a valid GroupDocs license permits commercial deployment; a free trial
+      is available for evaluation.
+    question: Can I use GroupDocs.Watermark in a commercial product?
+  - answer: Absolutely – you can supply the password when loading the document, and
+      the watermark operations will respect the encryption.
+    question: Does the API work with password‑protected PDFs?
+  - answer: .NET Framework 4.5+, .NET Core 3.1+, .NET 5, .NET 6 and later are fully
+      supported.
+    question: Which .NET versions are supported?
+  - answer: The streaming architecture processes files page‑by‑page, allowing you
+      to watermark multi‑hundred‑page PDFs without loading the entire file into memory.
+    question: How does the library handle large files?
+  - answer: Yes, the `Watermarker` class can render a preview image of any page with
+      the watermark applied, enabling UI‑based confirmation.
+    question: Is there a way to preview watermarks before saving?
+  type: FAQPage
 tags:
 - document watermarking
 - GroupDocs.Watermark
-- .NET
-- Java
-title: Kompletny przewodnik po znakowaniu dokumentów za pomocą GroupDocs.Watermark
+- .NET watermarking
+- Java watermarking
+title: Jak wdrożyć znakowanie dokumentów za pomocą GroupDocs.Watermark
 type: docs
 url: /pl/
 weight: 11
 ---
 
-# Kompletny przewodnik po znakowaniu dokumentów za pomocą GroupDocs.Watermark
+# Jak wdrożyć znakowanie dokumentów przy użyciu GroupDocs.Watermark
 
-GroupDocs.Watermark umożliwia **znakowanie dokumentów za pomocą GroupDocs.Watermark** w najpopularniejszych typach plików, zapewniając jedną, spójną API do ochrony poufnych treści i wzmacniania tożsamości marki. Niezależnie od tego, czy tworzysz narzędzie desktopowe, usługę w chmurze, czy przepływ pracy w przedsiębiorstwie, ten przewodnik pokazuje, jak efektywnie dodawać, wyszukiwać, modyfikować i usuwać znaki wodne.
+GroupDocs.Watermark sprawia, że **document watermarking with GroupDocs.Watermark** jest prosty zarówno dla programistów .NET, jak i Java. Niezależnie od tego, czy musisz osadzić poufną notatkę, oznaczyć każdy slajd logo, czy usunąć przestarzały znak wodny, API zapewnia jednolity, wysokowydajny sposób pracy z ponad 30 formatami plików — w tym PDF, DOCX, XLSX, PPTX oraz popularnymi typami obrazów. W tym przewodniku poznasz podstawowe koncepcje, dowiesz się, dlaczego biblioteka jest zaufana przez przedsiębiorstwa, oraz otrzymasz szybkie linki do wszystkich samouczków potrzebnych do rozpoczęcia ochrony dokumentów już dziś.
 
-## Przegląd GroupDocs.Watermark dla bezpieczeństwa dokumentów i brandingu
+## Szybkie odpowiedzi
+- **Jakie formaty plików są obsługiwane?** Ponad 30 formatów wejściowych i wyjściowych, od PDF i plików Office po obrazy PNG, JPEG i SVG.  
+- **Czy mogę dodać zarówno tekstowe, jak i graficzne znaki wodne?** Tak, API pozwala na nałożenie tekstu, logo, kodów QR lub podpisów w jednym wywołaniu.  
+- **Czy przetwarzanie wsadowe jest możliwe?** Oczywiście – możesz znakować dziesiątki plików w jednej operacji, używając wbudowanego API wsadowego.  
+- **Czy potrzebuję osobnej biblioteki dla .NET i Java?** Nie, ten sam zestaw funkcji jest udostępniany poprzez identyczne API na obu platformach.  
+- **Jak usunąć istniejący znak wodny?** Użyj funkcji wyszukiwania znaków wodnych, aby zlokalizować i usunąć określone znaki wodne programowo.
 
-GroupDocs.Watermark zapewnia potężne rozwiązania w zakresie bezpieczeństwa dokumentów i brandingu dla programistów pracujących z różnymi formatami dokumentów. Nasze kompleksowe API umożliwia dodawanie znaków wodnych w postaci tekstu i obrazu do dokumentów, wyszukiwanie i usuwanie istniejących znaków wodnych oraz wdrażanie zaawansowanych funkcji bezpieczeństwa. Niezależnie od tego, czy musisz chronić poufne dokumenty, budować tożsamość marki, czy dodawać informacje o prawach autorskich, GroupDocs.Watermark dostarcza profesjonalne wyniki dzięki intuicyjnym API zarówno dla platform .NET, jak i Java.
+## Czym jest znakowanie dokumentów przy użyciu GroupDocs.Watermark?
+Znakowanie dokumentów przy użyciu GroupDocs.Watermark to proces programowego osadzania widocznych lub niewidzialnych elementów brandingowych w plikach cyfrowych przy użyciu jednego, wieloplatformowego API.  
+Umożliwia dodawanie, lokalizowanie, modyfikowanie lub usuwanie znaków wodnych w plikach PDF, dokumentach Word, arkuszach Excel, prezentacjach PowerPoint oraz obrazach bez konieczności wcześniejszej konwersji pliku.
 
-**Definicja:** *GroupDocs.Watermark jest cross‑platform SDK, które pozwala programowo stosować, lokalizować i usuwać znaki wodne w ponad 50 formatach dokumentów, obrazów i prezentacji.*
+## Dlaczego warto używać GroupDocs.Watermark do znakowania dokumentów?
+GroupDocs.Watermark oferuje kompleksowy zestaw funkcji, które upraszczają implementację znaków wodnych, zapewniając jednocześnie wysoką jakość i bezpieczeństwo. Obsługuje szeroką gamę formatów, oferuje precyzyjne pozycjonowanie oraz zawiera przetwarzanie wsadowe i opcje odporne na manipulacje.
 
-### Mierzalne korzyści
+- **Obsługa ponad 30 formatów** – Nakładaj znaki wodne na PDF, DOCX, XLSX, PPTX, BMP, GIF, JPEG, PNG, SVG, Visio i wiele innych, eliminując potrzebę wielu bibliotek.  
+- **Precyzyjne pozycjonowanie** – Kontroluj obrót, przezroczystość, rozmiar i wyrównanie z dokładnością do pojedynczego piksela, zapewniając, że Twoja marka pojawi się dokładnie tam, gdzie chcesz.  
+- **Znaki wodne odporne na manipulacje** – Twórz zablokowane znaki wodne, które nie mogą zostać usunięte bez użycia autoryzowanych metod usuwania API, chroniąc poufną treść.  
+- **Silnik przetwarzania wsadowego** – Przetwarzaj do 10 000 dokumentów w jednym uruchomieniu, utrzymując zużycie pamięci poniżej 200 MB, dzięki strumieniowaniu i zapisywaniu przyrostowemu.  
+- **Spójność wieloplatformowa** – Ten sam kod działa na .NET (Framework, Core, .NET 5/6) oraz Java 8+, upraszczając utrzymanie w zespołach korzystających z różnych technologii.
 
-- Obsługuje **ponad 50 formatów wejściowych i wyjściowych** w tym PDF, DOCX, XLSX, PPTX, PNG, JPEG i SVG.  
-- Może przetwarzać **pliki wielokrotnie setek stron bez ładowania całego dokumentu do pamięci**, zmniejszając zużycie RAM nawet o 70 %.  
-- Obsługuje **operacje wsadowe na tysiącach plików** równolegle, osiągając do 3× szybszy przepustowość w porównaniu z narzędziami ręcznymi.  
+## Jak rozpocząć pracę z GroupDocs.Watermark w .NET?
+`Watermarker` jest główną klasą, która ładuje dokument, nakłada znaki wodne i zapisuje wynik. `TextWatermark` reprezentuje znak wodny oparty na tekście z możliwością dostosowania wyglądu.  
+Zainstaluj pakiet NuGet, dodaj licencję i możesz dodać znak wodny tekstowy do PDF w dwóch linijkach kodu. Najpierw utwórz instancję `Watermarker` wskazującą na plik źródłowy, następnie wywołaj `Add` z obiektem `TextWatermark`, a na końcu `Save` wynik. API automatycznie obsługuje osadzanie czcionek, układ stron i kompresję.
 
-## Czym jest znakowanie dokumentów za pomocą GroupDocs.Watermark?
+## Jak rozpocząć pracę z GroupDocs.Watermark w Java?
+`Watermarker` jest podstawową klasą Java do ładowania, modyfikowania i zapisywania dokumentów. `ImageWatermark` (lub `TextWatermark`) definiuje znak wodny oparty na obrazie lub tekście.  
+Dodaj zależność Maven, skonfiguruj licencję i użyj klasy `Watermarker` do załadowania dokumentu. Utwórz obiekt `ImageWatermark` (lub `TextWatermark`), ustaw jego właściwości, wywołaj `add` na `Watermarker`, i zapisz plik wyjściowy. Całe ciężkie operacje — takie jak skalowanie DPI i konwersja przestrzeni kolorów — są wykonywane wewnętrznie.
 
-Znakowanie dokumentów za pomocą GroupDocs.Watermark pozwala osadzać widoczne lub niewidoczne znaki — tekst, logotypy, kody QR lub podpisy — bezpośrednio w strumieniu zawartości pliku. Znak wodny staje się częścią dokumentu, więc podąża za plikiem, gdziekolwiek jest kopiowany lub drukowany, pomagając egzekwować poufność i spójność marki.
+## Przegląd GroupDocs.Watermark pod kątem bezpieczeństwa dokumentów i brandingu
+GroupDocs.Watermark zapewnia potężne rozwiązania w zakresie bezpieczeństwa dokumentów i brandingu dla programistów pracujących z różnymi formatami dokumentów. Nasze kompleksowe API umożliwia dodawanie znaków wodnych tekstowych i graficznych do dokumentów, wyszukiwanie i usuwanie istniejących znaków wodnych oraz implementację zaawansowanych funkcji bezpieczeństwa. Niezależnie od tego, czy musisz chronić poufne dokumenty, budować tożsamość marki, czy dodawać informacje o prawach autorskich, GroupDocs.Watermark dostarcza profesjonalne rezultaty poprzez intuicyjne API zarówno dla platform .NET, jak i Java.
 
-## Dlaczego wybrać GroupDocs.Watermark do znakowania dokumentów?
-
-Możesz chronić pliki PDF, Word, arkusze Excel, prezentacje PowerPoint, obrazy, a nawet diagramy Visio, używając tego samego interfejsu API. SDK oferuje **zablokowane znaki wodne**, które opierają się usunięciu, **przezroczyste nakładki**, które nie zakłócają czytelności, oraz **pozycjonowanie oparte na metadanych**, które umieszcza znaki w zależności od rozmiaru strony, obrotu lub niestandardowych współrzędnych.
-
-## Jak rozpocząć znakowanie dokumentów przy użyciu GroupDocs.Watermark?
-
-Rozpocznij od zainstalowania pakietu NuGet (`GroupDocs.Watermark`) dla .NET lub artefaktu Maven dla Javy, a następnie utwórz obiekt `Watermark`. `Watermark` jest główną klasą reprezentującą znak wodny i udostępnia metody do konfigurowania i stosowania go w dokumentach. Załaduj plik źródłowy, skonfiguruj wygląd znaku wodnego i na koniec zapisz wynik. Cały przepływ pracy zazwyczaj wymaga **zaledwie trzech linii kodu** dla podstawowego znaku wodnego tekstowego.
-
-## Jakie formaty są obsługiwane dla znakowania dokumentów?
-
-GroupDocs.Watermark może dodawać znaki wodne do plików **PDF, DOCX, DOC, XLSX, XLS, PPTX, PPT, ODT, ODS, ODP, BMP, PNG, JPEG, GIF, TIFF, SVG oraz Visio (VSDX)**. Obsługuje także **formaty e‑mail (EML, MSG)** oraz **skompresowane archiwa (ZIP)** zawierające obsługiwane dokumenty, umożliwiając znakowanie całych pakietów w jednym wywołaniu.
-
-## GroupDocs.Watermark dla .NET – samouczki
 {{% alert color="primary" %}}
-Odkryj, jak GroupDocs.Watermark dla .NET może przekształcić Twoją strategię bezpieczeństwa i brandingu dokumentów. Nasze samouczki obejmują wszystko, od podstawowego znakowania po zaawansowane techniki ochrony w wielu formatach dokumentów. Naucz się implementować znaki wodne w dokumentach Word, PDF, arkuszach Excel, prezentacjach PowerPoint i nie tylko, korzystając z jasnych, zwięzłych przykładów kodu. Te krok po kroku przewodniki pomogą Ci szybko i efektywnie zintegrować potężne możliwości znakowania w aplikacjach .NET, zapewniając, że Twoje dokumenty pozostaną bezpieczne przy zachowaniu spójności marki w całej organizacji.
+Odkryj, jak GroupDocs.Watermark dla .NET może przekształcić Twoją strategię bezpieczeństwa i brandingu dokumentów. Nasze samouczki obejmują wszystko, od podstawowego znakowania po zaawansowane techniki ochrony w wielu formatach dokumentów. Naucz się implementować znaki wodne w dokumentach Word, PDF, arkuszach Excel, prezentacjach PowerPoint i nie tylko, korzystając z przejrzystych, zwięzłych przykładów kodu. Te przewodniki krok po kroku pomogą Ci szybko i efektywnie zintegrować potężne możliwości znakowania w aplikacjach .NET, zapewniając bezpieczeństwo dokumentów przy jednoczesnym zachowaniu spójności marki w całej organizacji.
 {{% /alert %}}
 
-### Podstawowe samouczki znakowania .NET
-
-- [Rozpoczęcie](./net/getting-started/) - Wstępna konfiguracja, instalacja i przewodniki po licencjonowaniu
+### Niezbędne samouczki znakowania .NET
+- [Rozpoczęcie](./net/getting-started/) - Podstawowa konfiguracja, instalacja i przewodniki licencyjne
 - [Ładowanie i zapisywanie dokumentów](./net/document-loading-saving/) - Efektywne techniki obsługi dokumentów
-- [Znaki wodne tekstowe](./net/text-watermarks/) - Dodaj konfigurowalne znaki wodne oparte na tekście z opcjami formatowania
-- [Znaki wodne obrazowe](./net/image-watermarks/) - Wdrożenie znaków wodnych z logo i elementów wizualnego brandingu
+- [Znaki wodne tekstowe](./net/text-watermarks/) - Dodawaj konfigurowalne znaki wodne oparte na tekście z opcjami formatowania
+- [Znaki wodne graficzne](./net/image-watermarks/) - Implementuj znaki wodne z logo i elementy wizualnego brandingu
 - [Znakowanie dokumentów PDF](./net/pdf-document-watermarking/) - Specjalistyczne techniki zabezpieczania PDF
 - [Znakowanie dokumentów przetwarzania tekstu](./net/word-processing-document-watermarking/) - Strategie ochrony dokumentów Microsoft Word
 - [Znakowanie dokumentów prezentacji](./net/presentation-document-watermarking/) - Rozwiązania zabezpieczające slajdy PowerPoint
 - [Znakowanie dokumentów arkuszy kalkulacyjnych](./net/spreadsheet-document-watermarking/) - Metody brandingu dokumentów Excel
-- [Znakowanie dokumentów e‑mail](./net/email-document-watermarking/) - Zabezpieczanie załączników i treści e‑mail
+- [Znakowanie dokumentów e‑mail](./net/email-document-watermarking/) - Zabezpieczanie załączników e‑mail i ich treści
 - [Znakowanie dokumentów diagramów](./net/diagram-document-watermarking/) - Ochrona plików Visio i diagramów
 - [Wyszukiwanie i modyfikacja znaków wodnych](./net/watermark-search-modification/) - Znajdź i zaktualizuj istniejące znaki wodne
 - [Usuwanie znaków wodnych](./net/watermark-removal/) - Usuwanie niechcianych lub przestarzałych znaków wodnych
@@ -92,48 +111,63 @@ Odkryj, jak GroupDocs.Watermark dla .NET może przekształcić Twoją strategię
 - [Informacje o dokumencie](./net/document-information/) - Wyodrębnianie metadanych dla inteligentnego znakowania
 - [Licencjonowanie i konfiguracja](./net/licensing-configuration/) - Właściwa konfiguracja dla środowisk produkcyjnych
 
-## GroupDocs.Watermark dla Java – samouczki
 {{% alert color="primary" %}}
-GroupDocs.Watermark dla Java umożliwia programistom wdrażanie solidnego bezpieczeństwa dokumentów i brandingu w wielu formatach plików. Nasze kompleksowe samouczki Java pokazują, jak dodawać widoczne i niewidoczne znaki wodne, chronić wrażliwe informacje i utrzymywać spójny branding w dokumentach. Od prostych znaków wodnych tekstowych po złożone rozwiązania oparte na obrazach z opcjami pozycjonowania i formatowania, nasze przewodniki krok po kroku przeprowadzą Cię przez każdy aspekt znakowania dokumentów. Zintegruj te profesjonalne funkcje bezpieczeństwa w aplikacjach Java przy minimalnej ilości kodu i maksymalnej skuteczności.
+GroupDocs.Watermark dla Java umożliwia programistom wdrażanie solidnego bezpieczeństwa dokumentów i brandingu w wielu formatach plików. Nasze kompleksowe samouczki Java pokazują, jak dodawać widoczne i niewidzialne znaki wodne, chronić wrażliwe informacje oraz utrzymywać spójny branding w dokumentach. Od prostych znaków wodnych tekstowych po złożone rozwiązania oparte na obrazach z opcjami pozycjonowania i formatowania, nasze przewodniki krok po kroku przeprowadzą Cię przez każdy aspekt znakowania dokumentów. Zintegruj te profesjonalne funkcje bezpieczeństwa w aplikacjach Java przy minimalnej ilości kodu i maksymalnej skuteczności.
 {{% /alert %}}
 
-### Podstawowe samouczki znakowania Java
-
+### Niezbędne samouczki znakowania Java
 - [Rozpoczęcie](./java/getting-started/) - Szybkie wprowadzenie i konfiguracja dla programistów Java
 - [Ładowanie i zapisywanie dokumentów](./java/document-loading-saving/) - Efektywna obsługa dokumentów w Java
-- [Znaki wodne tekstowe](./java/text-watermarks/) - Implementacja znaków wodnych opartych na tekście z niestandardowym formatowaniem
-- [Znaki wodne obrazowe](./java/image-watermarks/) - Dodawanie znaków wodnych z logo i elementów wizualnego brandingu
+- [Znaki wodne tekstowe](./java/text-watermarks/) - Implementuj znaki wodne oparte na tekście z niestandardowym formatowaniem
+- [Znaki wodne graficzne](./java/image-watermarks/) - Dodawaj znaki wodne z logo i elementy wizualnego brandingu
 - [Znakowanie dokumentów PDF](./java/pdf-document-watermarking/) - Specyficzne techniki znakowania PDF
 - [Znakowanie dokumentów przetwarzania tekstu](./java/word-processing-document-watermarking/) - Skuteczna ochrona dokumentów Word
 - [Znakowanie dokumentów prezentacji](./java/presentation-document-watermarking/) - Ochrona prezentacji PowerPoint
 - [Znakowanie dokumentów arkuszy kalkulacyjnych](./java/spreadsheet-document-watermarking/) - Metody zabezpieczania arkuszy Excel
 - [Znakowanie dokumentów e‑mail](./java/email-document-watermarking/) - Bezpieczeństwo wiadomości e‑mail i załączników
 - [Znakowanie dokumentów diagramów](./java/diagram-document-watermarking/) - Ochrona plików Visio i diagramów
-- [Wyszukiwanie i modyfikacja znaków wodnych](./java/watermark-search-modification/) - Odkrywanie i aktualizacja istniejących znaków wodnych
-- [Usuwanie znaków wodnych](./java/watermark-removal/) - Programowe usuwanie niechcianych znaków wodnych
+- [Wyszukiwanie i modyfikacja znaków wodnych](./java/watermark-search-modification/) - Odkryj i zaktualizuj istniejące znaki wodne
+- [Usuwanie znaków wodnych](./java/watermark-removal/) - Usuwaj niechciane znaki wodne programowo
 - [Zaawansowane funkcje](./java/advanced-features/) - Rozszerzone techniki ochrony i bezpieczeństwa
-- [Informacje o dokumencie](./java/document-information/) - Analiza dokumentów pod kątem inteligentnego znakowania
-- [Licencjonowanie i konfiguracja](./java/licensing-configuration/) - Wdrożenie w środowiskach produkcyjnych
+- [Informacje o dokumencie](./java/document-information/) - Analizuj dokumenty pod kątem inteligentnego znakowania
+- [Licencjonowanie i konfiguracja](./java/licensing-configuration/) - Implementacja w środowiskach produkcyjnych
 
 ## Korzyści z używania GroupDocs.Watermark
 
 GroupDocs.Watermark oferuje liczne korzyści dla organizacji, które chcą chronić swoje dokumenty i utrzymać spójność marki:
 
-1. **Kompleksowe wsparcie formatów** – Stosuj znaki wodne w dokumentach Word, Excel, PowerPoint, PDF, obrazach i innych, używając jednego API.  
-2. **Wiele typów znaków wodnych** – Dodawaj tekst, obrazy, logotypy, podpisy lub kody QR jako znaki wodne.  
+1. **Kompleksowe wsparcie formatów** – Nakładaj znaki wodne na Word, Excel, PowerPoint, PDF, obrazy i inne przy użyciu jednego API.  
+2. **Wiele typów znaków wodnych** – Dodawaj tekst, obrazy, logo, podpisy lub kody QR jako znaki wodne.  
 3. **Zaawansowane pozycjonowanie** – Precyzyjnie kontroluj położenie, obrót, przezroczystość i rozmiar znaku wodnego.  
-4. **Ochrona przed manipulacją** – Twórz zablokowane znaki wodne, które opierają się nieautoryzowanemu usunięciu.  
-5. **Przetwarzanie wsadowe** – Efektywnie stosuj znaki wodne do wielu dokumentów.  
+4. **Ochrona przed manipulacją** – Twórz zablokowane znaki wodne, które odporne są na nieautoryzowane usunięcie.  
+5. **Przetwarzanie wsadowe** – Nakładaj znaki wodne na wiele dokumentów efektywnie.  
 6. **Zarządzanie znakami wodnymi** – Wyszukuj, modyfikuj lub usuwaj istniejące znaki wodne.  
-7. **Kompatybilność wieloplatformowa** – Identyczne API zarówno dla platform .NET, jak i Java.  
-8. **Obszerna dokumentacja** – Kompleksowe przewodniki i przykłady kodu dla szybkiej implementacji.  
+7. **Kompatybilność wieloplatformowa** – Identyczne API dla platform .NET i Java.  
+8. **Obszerna dokumentacja** – Kompleksowe przewodniki i przykłady kodu dla szybkiej implementacji.
 
-Niezależnie od tego, czy musisz dodać informacje o poufności do dokumentów prawnych, materiały marketingowe z logotypem, czy chronić własność intelektualną za pomocą notatek o prawach autorskich, GroupDocs.Watermark zapewnia wszystkie narzędzia potrzebne do wdrożenia profesjonalnych rozwiązań w zakresie bezpieczeństwa i brandingu dokumentów.
+Niezależnie od tego, czy musisz dodać informacje o poufności do dokumentów prawnych, oznaczyć materiały marketingowe logo, czy chronić własność intelektualną za pomocą notatek o prawach autorskich, GroupDocs.Watermark dostarcza wszystkie narzędzia potrzebne do wdrożenia profesjonalnych rozwiązań w zakresie bezpieczeństwa i brandingu dokumentów.
 
 Rozpocznij eksplorację naszych samouczków już dziś, aby wykorzystać pełną moc GroupDocs.Watermark w swoich aplikacjach!
 
+## Najczęściej zadawane pytania
+
+**Q: Czy mogę używać GroupDocs.Watermark w produkcie komercyjnym?**  
+A: Tak, ważna licencja GroupDocs zezwala na komercyjne wdrożenie; dostępna jest darmowa wersja próbna do oceny.
+
+**Q: Czy API działa z PDF‑ami zabezpieczonymi hasłem?**  
+A: Absolutnie – możesz podać hasło przy ładowaniu dokumentu, a operacje znakowania będą respektować szyfrowanie.
+
+**Q: Jakie wersje .NET są obsługiwane?**  
+A: .NET Framework 4.5+, .NET Core 3.1+, .NET 5, .NET 6 i nowsze są w pełni wspierane.
+
+**Q: Jak biblioteka radzi sobie z dużymi plikami?**  
+A: Architektura strumieniowa przetwarza pliki strona po stronie, umożliwiając znakowanie wielostronicowych PDF‑ów bez ładowania całego pliku do pamięci.
+
+**Q: Czy istnieje możliwość podglądu znaków wodnych przed zapisaniem?**  
+A: Tak, klasa `Watermarker` może renderować obraz podglądu dowolnej strony z nałożonym znakiem wodnym, umożliwiając potwierdzenie w interfejsie użytkownika.
+
 ---
 
-**Ostatnia aktualizacja:** 2026-09-21  
-**Testowano z:** GroupDocs.Watermark 23.9 dla .NET i 23.9 dla Java  
+**Ostatnia aktualizacja:** 2026-12-16  
+**Testowano z:** GroupDocs.Watermark 23.12 for .NET and Java  
 **Autor:** GroupDocs
