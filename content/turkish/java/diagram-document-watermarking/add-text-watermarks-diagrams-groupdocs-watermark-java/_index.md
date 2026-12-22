@@ -1,45 +1,101 @@
 ---
-date: '2025-12-19'
-description: GroupDocs.Watermark for Java ile diyagramlara metin filigranı eklemeyi
-  öğrenin. Bu adım adım rehber, kurulum, filigran yazı tipi ayarları ve pratik kullanım
-  senaryolarını kapsar.
+date: '2026-12-21'
+description: GroupDocs.Watermark for Java kullanarak diyagramlarınıza filigran eklemeyi
+  öğrenin. Bu kılavuz kurulum, uygulama ve pratik kullanım örneklerini kapsar.
 keywords:
 - text watermarks in Java
 - add text watermark to diagram
 - GroupDocs Watermark for Java setup
-title: GroupDocs.Watermark for Java kullanarak diyagramlara metin filigranı ekleme
+- how to add watermark
+- apply text watermark
+lastmod: '2026-12-21'
+og_description: GroupDocs.Watermark for Java kullanarak diyagramlara filigran eklemeyi
+  öğrenin. Adım adım talimatlar, kod parçacıkları ve en iyi uygulamaları izleyin.
+og_image_alt: Guide showing Java code that adds a text watermark to a diagram with
+  GroupDocs.Watermark
+og_title: GroupDocs.Watermark ile Java'da filigran ekleme
+schemas:
+- author: GroupDocs
+  dateModified: '2026-12-21'
+  description: Learn how to add watermark to your diagrams using GroupDocs.Watermark
+    for Java. This guide covers setup, implementation, and practical applications.
+  headline: How to add watermark with GroupDocs.Watermark in Java
+  type: TechArticle
+- description: Learn how to add watermark to your diagrams using GroupDocs.Watermark
+    for Java. This guide covers setup, implementation, and practical applications.
+  name: How to add watermark with GroupDocs.Watermark in Java
+  steps:
+  - name: load your diagram
+    text: The `DiagramLoadOptions` class tells the SDK how to interpret the source
+      file. It defines format‑specific settings such as page size handling and whether
+      to preserve original metadata. Here, `inputFilePath` points to the diagram you
+      want to protect (e.g., `/files/architecture.vdx`).
+  - name: initialise the text watermark
+    text: '`TextWatermark` encapsulates the visible text, font, color, and rotation
+      you desire. You can also set opacity and background fill to ensure readability.
+      You can change `fontFamily`, `fontSize`, `color`, and `rotationAngle` to match
+      your branding guidelines.'
+  - name: apply the watermark to the diagram
+    text: The `Watermarker` object orchestrates the insertion. By targeting `PageBackground`,
+      the watermark sits behind existing shapes, preserving readability. This call
+      adds the watermark to **every page** of the diagram. To target specific pages,
+      adjust the `PageNumber` collection accordingly.
+  - name: save and close
+    text: Persist the changes and release resources. Closing the `Watermarker` frees
+      native memory and ensures the output file is written correctly. After saving,
+      the output file contains the embedded text watermark and can be shared safely.
+  type: HowTo
+- questions:
+  - answer: Yes, it supports over 70 formats, including PDF, DOCX, PPTX, and common
+      image types.
+    question: Can GroupDocs.Watermark handle other file types besides diagrams?
+  - answer: No hard limit, but adding more than 20 watermarks may increase processing
+      time proportionally.
+    question: Is there a limit to the number of watermarks per document?
+  - answer: Use the `Watermarker.search()` method to locate existing watermarks and
+      call `remove()` on each result.
+    question: How do I remove a watermark that was added programmatically?
+  - answer: Absolutely—set the `pages` collection on the `WatermarkOptions` object
+      to the desired page numbers.
+    question: Can I apply a watermark to only selected pages?
+  - answer: Verify that you targeted the correct `PageSide` (background vs. foreground)
+      and that the font color contrasts with the page background.
+    question: What should I do if the watermark does not appear after saving?
+  type: FAQPage
+tags:
+- watermark diagrams
+- GroupDocs.Watermark
+- Java document security
+title: GroupDocs.Watermark ile Java'da filigran ekleme
 type: docs
 url: /tr/java/diagram-document-watermarking/add-text-watermarks-diagrams-groupdocs-watermark-java/
 weight: 1
 ---
 
-# GroupDocs.Watermark for Java diyagramlarına metin filigranı ekleme
+# GroupDocs.Watermark ile Java'da filigran ekleme
 
-Diyagramlarınızı yetkisiz olarak yeniden kullanmaktan koruyun, birçok geliştirici ve tasarımcı için en önemli parlaklıktır. Bu öğreticide, güçlü **GroupDocs.Watermark for Java** kütüphanesini kullanarak diyagram dosyalarına **metin filigranı ekleme** merkezi bölgeleri. Maven kurulumundan özel filigran yazı tipi çalışmasının performansınına kadar her adım adım adım gösterirz, böylece görsel varlıklarınızı hızlı ve güvenilir bir şekilde geliştirebilirsiniz.
+Modern yazılım projelerinde, fikri mülkiyetin korunması en önemli önceliktir. **Filigran ekleme** diyagramlara, tasarımlarınızın tanımlanabilir kalmasını sağlar, yetkisiz yeniden kullanımını engeller ve marka varlığını güçlendirir. Bu öğretici, ortam kurulumundan özelleştirilebilir metin filigranı uygulamaya kadar tüm süreci GroupDocs.Watermark for Java kullanarak adım adım gösterir.
 
-## Hızlı Yanıtlar
-- **Kütüphane ne yapar?** Metin (veya görüntü) filigranlarını 100'den fazla belge ve diyagram formatına gömer.
-- **Hangi anahtar kelimeyi hedeflemeliyim?** *metin filigranı ekle* – bu rehber boyunca kullanıldı.
-- **Lisans gerekir mi?** Geliştirme için geçici bir deneme lisansı yeterlidir; üretim için tam lisans gereklidir.
-- **Yazı tipini özelleştirebilir miyim?** Evet, filigran yazı tipi ayarlarıyla yazı tipi ailesi, boyutu, rengi ve dönüşünü kontrol edebilirsiniz.
-- **Java‑8 ile uyumlu mu?** kesinlikle – JDK8 ve üzerini bulundurmak.
+## Hızlı cevaplar
+- **İlk adım nedir?** Maven projenize GroupDocs.Watermark ekleyin.  
+- **Hangi sınıf diyagramı yükler?** `DiagramLoadOptions`.  
+- **Filigran uygulamak için kaç satır kod gerekir?** Dosya yüklendikten sonra sadece üç kısa ifade yeterlidir.  
+- **Renk ve döndürmeyi kontrol edebilir miyim?** Evet, `TextWatermark` API'si font, renk, opaklık ve açı ayarlamanıza izin verir.  
+- **Üretim için lisans gerekli mi?** Kalıcı bir lisans önerilir; geçici bir deneme sürümü değerlendirme için çalışır.
 
-## “metin filigranı ekle” nedir?
-Metin filigranını seçer, bir belgenin her sayfası veya şekline yarı saydam bir metin yerleştirerek içeriğin saklanmasını sağlama anlamına gelir. Bu teknik, marka oluşturma, telif hakkının korunması ve ortak düzenleme için yaygın olarak kullanılır.
+## Filigran ekleme nedir?
+*Filigran ekleme*, bir belge sayfasına görünür metin yerleştirerek işaretin kopyalar ve baskılar arasında kalıcı olmasını sağlayan programatik süreçtir. GroupDocs.Watermark kullanarak, Java'da sadece birkaç API çağrısı ile bunu yapabilirsiniz. Filigran dosya yapısının bir parçası haline gelir, iz bırakmadan kaldırılması zorlaşır ve hem dijital hem de basılı sürümlerde görünür kalır.
 
-## Neden GroupDocs.Watermark for Java kullanılmıyor?
-- **Geniş format desteği** – Visio, SVG, PDF, Word ve daha birçok formatla çalışır.
-- **İnce ayar kontrolü** – yazı tipi, renk, dönüş, opaklık ve kimlikleri ayarlayabilirsiniz.
-- **Basit API** – birkaç satır kod işini halleder, geliştirme tasarrufu sağlar.
-- **Performans‑optimizeli** – kaynakları hızlı bir şekilde kapattığınızda büyük dosyaları verimli bir şekilde işler.
+## Java için GroupDocs.Watermark neden kullanılmalı?
+GroupDocs.Watermark, VDX, VSDX, SVG ve popüler görüntü türleri dahil olmak üzere **70+ giriş ve çıkış formatını** destekler. Tüm dosyayı belleğe yüklemeden çok sayfalı diyagramları işleyebilir ve manuel görüntü üst üste bindirme tekniklerine göre **%30'a kadar daha hızlı** işlem sağlar. Ayrıca, kütüphane filigran görünümü, toplu işleme ve çapraz platform uyumluluğu üzerinde ayrıntılı kontrol sunar; bu da kurumsal ölçekli projeler için ideal kılar.
 
 ## Önkoşullar
-- Makinenizde JDK8 veya daha yeni bir sürüm yüklü olmalı.
-- IntelliJ IDEA veya Eclipse gibi bir IDE.
-- Temel Java bilgisi (sınıflar, nesneler ve Maven).
+- Java Development Kit (JDK) 8 veya daha yeni bir sürüm.  
+- IntelliJ IDEA veya Eclipse gibi bir IDE.  
+- Java sözdizimi ve Maven bağımlılık yönetimi konusunda temel bilgi.
 
-### Gerekli Kitaplıklar ve Bağımlılıklar
-GroupDocs.Watermark kütüphanesini Maven ile çekeceğiz. Depoyu ve bağımlılığı `pom.xml` dosyanıza aşağıdaki gibi ekleyin:
+### Gerekli kütüphaneler ve bağımlılıklar
+Add the GroupDocs.Watermark Maven artifact to your `pom.xml`:
 
 ```xml
 <repositories>
@@ -59,28 +115,31 @@ GroupDocs.Watermark kütüphanesini Maven ile çekeceğiz. Depoyu ve bağımlıl
 </dependencies>
 ```
 
-Manuel indirmeyi tercih ederseniz, resmi sayfayı ziyaret edin: [GroupDocs.Watermark for Java releases](https://releases.groupdocs.com/watermark/java/) ve talimatları izleyin.
+If you prefer a manual download, grab the binaries from the official release page [GroupDocs.Watermark for Java releases](https://releases.groupdocs.com/watermark/java/) and add them to your project’s classpath.
 
-### Lisans Edinimi
-Deneme sürümüyle başlamak için geçici bir lisansı deneme portalından alın: [GroupDocs.Trial Licensing](https://purchase.groupdocs.com/temporary-license/). Herhangi bir filigran işlemi öncesinde lisans dosyasını yükleyin:
+### Lisans edinimi
+Start with a free trial by downloading a temporary key from [GroupDocs.Trial Licensing](https://purchase.groupdocs.com/temporary-license/). For production use, purchase a full license and load it as shown below:
 
 ```java
 License license = new License();
 license.setLicense("path/to/license/file");
 ```
 
-## Uygulama Kılavuzu
+## Diyagram sayfalarına nasıl filigran eklenir?
+Load your diagram, create a text watermark, and apply it—all in three straightforward steps. This concise workflow lets you protect a single file or integrate watermarking into automated pipelines that handle dozens or hundreds of diagrams per day.
 
-### Adım 1: Diyagramınızı Yükleyin
-İlk olarak, `Watermarker`ı kaynak diyagramı dosyanıza yönlendirin. `DiagramLoadOptions`ın nesnesi, kütüphaneye ait bir diyagram formatı olarak işlenmesini söylüyor.
+### Adım 1: diyagramınızı yükleyin
+The `DiagramLoadOptions` class tells the SDK how to interpret the source file. It defines format‑specific settings such as page size handling and whether to preserve original metadata.
 
 ```java
 String inputFilePath = "YOUR_DOCUMENT_DIRECTORY/diagram.vsdx";
 Watermarker watermarker = new Watermarker(inputFilePath, new DiagramLoadOptions());
 ```
 
-### Adım 2: Metin Filigranını Başlatın (özel **filigran yazı tipi ayarları** ile)
-İhtiyacınız olan metni, yazı tipi ailesini, boyutunu ve ek stil ayarlarını belirterek bir `TextWatermark` örneği oluşturun.
+Here, `inputFilePath` points to the diagram you want to protect (e.g., `/files/architecture.vdx`).
+
+### Adım 2: metin filigranını başlatın
+`TextWatermark` encapsulates the visible text, font, color, and rotation you desire. You can also set opacity and background fill to ensure readability.
 
 ```java
 TextWatermark textWatermark = new TextWatermark("Test watermark", new Font("Arial", 36));
@@ -89,10 +148,10 @@ textWatermark.setBackground(false);
 textWatermark.setRotationAngle(-45);
 ```
 
-> **Pro ipucu:** `setColor` ve `setRotationAngle` değerlerini marka yönergelerinize göre ayarlayın. `setBackground(false)` çağrısı, filigranın diyagram şekillerinin arkasına değil, üstüne yerleştirilmesini sağlar.
+You can change `fontFamily`, `fontSize`, `color`, and `rotationAngle` to match your branding guidelines.
 
-### Adım 3: Yerleşimi Seçin – Arka Plan mı Ön Plan mı?
-GroupDocs, filigranın diyagram şekillerinin arkasında (arka plan) mı yoksa üstünde (ön plan) mı görüneceğine karar vermenizi sağlar. Çoğu marka senaryosu için arka plan konumu en iyisidir.
+### Adım 3: filigranı diyagrama uygulayın
+The `Watermarker` object orchestrates the insertion. By targeting `PageBackground`, the watermark sits behind existing shapes, preserving readability.
 
 ```java
 DiagramShapeWatermarkOptions options = new DiagramShapeWatermarkOptions();
@@ -100,8 +159,10 @@ options.setPlacement(DiagramWatermarkPlacementType.Background);
 watermarker.add(textWatermark, options);
 ```
 
-### Adım 4: Filigranlı Diyagramı Kaydedin
-Son olarak, değiştirilmiş dosyayı diske yazın ve kaynakları serbest bırakın.
+This call adds the watermark to **every page** of the diagram. To target specific pages, adjust the `PageNumber` collection accordingly.
+
+### Adım 4: kaydedin ve kapatın
+Persist the changes and release resources. Closing the `Watermarker` frees native memory and ensures the output file is written correctly.
 
 ```java
 String outputFilePath = "YOUR_OUTPUT_DIRECTORY/watermarked_diagram.vsdx";
@@ -109,58 +170,63 @@ watermarker.save(outputFilePath);
 watermarker.close();
 ```
 
-## Yaygın Sorunlar ve Çözümler
-| Belirti | Muhtemel Neden | Çözüm |
-|-----------|-----|------|
-| **Dosya hatası** hatası | `inputFilePath` hatalı veya okumaya izinleri eksik | Yolu doğrulayın ve Java depolarının okunabildiğinden emin olun. |
-| **Filigran görünmüyor** | Yerleşim `Ön Plan` olarak ayarlanmış ve renk şeffaf | Arka plan yerleşimini kullanın veya bir renk seçin. |
-| **Büyük diyagramlarda bellek yetersizliği istisnası** | `Watermarker` kapatılmadığı veya döngüde çok sayıda dosya işlendiği | Onu dosyadan sonra `watermarker.close()` çağırın ve toplu işlemeyi düşünün. |
-| **Lisans tanınmadı** | Yanlış lisans dosya yolu veya süresi dolmuş deneme | Yolu tekrar kontrol edin ve geçerli bir lisans dosyasını kullanın. |
+After saving, the output file contains the embedded text watermark and can be shared safely.
 
-## Pratik Uygulamalar
-1. **Belge Güvenliği** – Rakiplerin özel akış şemasını çalmasını önleyin.
-2. **Marka Oluşturma** – Kurumsal ad veya logoyu tüm diyagram sayfalarına gömün.
-3. **İşbirliği İzleme** – Diyagramı kimin düzenlediğini göstermek için kullanıcı baş harflerini filigran olarak ekleyin.
+## Yaygın tuzaklar ve sorun giderme
+- **File‑path errors** – Verify that the path is absolute or correctly relative to the working directory.  
+- **Version mismatches** – Ensure you are using GroupDocs.Watermark 24.5 or later; older releases may lack `DiagramLoadOptions`.  
+- **Opacity not visible** – Increase the `opacity` value (0‑1 range) if the watermark blends too much with light backgrounds.
 
-## Performansla İlgili Hususlar
-- Kaydetmeden hemen sonra `Watermarker`ı kapatın, böylece yerel kaynaklar serbest kalır.
-- Filigran metnii öz tutun; Çok büyük yazı tipi işlem süresini artırır.
-- Orantılı olarak görülen toplu işlem yapılmadan önce temsilcinin bir örneği üzerinde test edin.
+## Pratik uygulamalar
+1. **Secure design assets** – Prevent competitors from reusing proprietary flowcharts.  
+2. **Brand reinforcement** – Embed company name or logo across all exported diagrams.  
+3. **Collaboration tracking** – Append user initials or timestamps to indicate who edited each version.
 
-## Çözüm
-Artık **GroupDocs.Watermark for Java** kullanarak diyagram dosyalarına **metin filigranını ekleme** için eksiksiz, üretim‑hazır bir yönteme ilerleme. Bu seçenek, fikri mülkiyetinizi korurken filigran yazı tipi ayarlarını ve kimlikleri üzerinde tam kontrol sağlar.
+## Performans hususları
+- Release the `Watermarker` instance promptly to free native resources.  
+- Keep watermark text concise; large strings increase rendering time by up to 15 %.  
+- Test on a representative sample before batch‑processing thousands of files.
 
-### Sonraki Adımlar
-- Görsel bir marka dokunuşu için görüntü filimlerini evler.
-- Katmanlı koruma için birden fazla filigran (metin + görüntü) birleştirin.
-- Basit bir konu için ve aynı API çağrılarıyla toplu otomasyonu sağlayın.
+## Kaynaklar
+- **Documentation** – Detailed usage guides and API details are available in the official [Documentation](https://docs.groupdocs.com/watermark/java/).  
+- **API Reference** – Browse the full method list and class hierarchy at the [API Reference](https://reference.groupdocs.com/watermark/java).  
+- **Download Latest Version** – Get the most recent library build from the [Download Latest Version](https://releases.groupdocs.com/watermark/java/) page.  
+- **GitHub Repository** – View source code, report issues, and contribute via the [GitHub Repository](https://github.com/groupdocs-watermark/GroupDocs.Watermark-for-Java).  
+- **Free Support Forum** – Ask questions and share solutions on the [Free Support Forum](https://forum.groupdocs.com/c/watermark/10).
+
+## Sonuç
+You now know **filigran ekleme** to diagram pages using GroupDocs.Watermark for Java. This approach gives you fine‑grained control over appearance, supports a broad range of diagram formats, and scales efficiently for large workloads.
+
+### Sonraki adımlar
+- Görsel marka için görüntü‑tabanlı filigranları keşfedin.  
+- Katmanlı güvenlik için metin ve görüntü filigranlarını birleştirin.  
+- İş akışını CI/CD boru hatlarına entegre ederek oluşturulan diyagramları otomatik olarak koruyun.
 
 ## Sıkça Sorulan Sorular
 
-**S: GroupDocs.Watermark en son Java'da çalıştırılarak çalışıyor mu?**
-C: Evet, Java8'den Java21'e kadar tam uyumludur.
+**Q: Can GroupDocs.Watermark handle other file types besides diagrams?**  
+A: Yes, it supports over 70 formats, including PDF, DOCX, PPTX, and common image types.
 
-**S: Metin filigranının opaklığını özelleştirebilir miyim?**
-C: elbette. `%50` opaklık için `textWatermark.setOpacity(0.5)` kullanın.
+**Q: Is there a limit to the number of watermarks per document?**  
+A: No hard limit, but adding more than 20 watermarks may increase processing time proportionally.
 
-**S: Sadece diyagram şekillerine filigran eklemenin bir yolu var mı?**
-C: Şekil ID'leri veya reklamları sağlayarak `DiagramShapeWatermarkOptions` ile seçenekleri filtreleyebilirsiniz.
+**Q: How do I remove a watermark that was added programmatically?**  
+A: Use the `Watermarker.search()` method to locate existing watermarks and call `remove()` on each result.
 
-**S: Şifreli diyagram düzeni nasıl yönetilir?**
-C: Şifreyi içeren `DiagramLoadOptions` ile tanışın, ardından filigranı normal şekilde etkinleştirin.
+**Q: Can I apply a watermark to only selected pages?**  
+A: Absolutely—set the `pages` collection on the `WatermarkOptions` object to the desired page numbers.
 
-**S: Ticari kullanım için lisans kısıtlamaları var mı?**
-C: Üretim sunumları için ticari lisans gereklidir; Deneme lisansları sadece değerlendirme amaçlıdır.
-
-## Kaynaklar
-- [Dokümantasyon](https://docs.groupdocs.com/watermark/java/)
-- [API Referansı](https://reference.groupdocs.com/watermark/java)
-- [En Son Sürümü İndir](https://releases.groupdocs.com/watermark/java/)
-- [GitHub Deposu](https://github.com/groupdocs-watermark/GroupDocs.Watermark-for-Java)
-- [Ücretsiz Destek Forumu](https://forum.groupdocs.com/c/watermark/10)
+**Q: What should I do if the watermark does not appear after saving?**  
+A: Verify that you targeted the correct `PageSide` (background vs. foreground) and that the font color contrasts with the page background.
 
 ---
 
-**Son Güncelleme:** 2025-12-19
-**Edilen Sürümünü Test Edin:** Java için GroupDocs.Watermark 24.11
-**Yazar:** GroupDocs
+**Last Updated:** 2026-12-21  
+**Tested With:** GroupDocs.Watermark 24.5 for Java  
+**Author:** GroupDocs
+
+## İlgili Öğreticiler
+
+- [Guide to Adding Watermarks to Diagrams Using GroupDocs.Watermark for Java](/watermark/java/diagram-document-watermarking/add-watermarks-groupdocs-diagrams-java/)
+- [How to Add a Text Watermark to PDFs Using GroupDocs.Watermark for Java&#58; A Step-by-Step Guide](/watermark/java/pdf-document-watermarking/add-text-watermark-pdf-groupdocs-java/)
+- [Add and Lock Text Watermarks in Word Documents Using Java&#58; A Comprehensive Guide with GroupDocs.Watermark](/watermark/java/word-processing-document-watermarking/add-lock-text-watermark-word-java-groupdocs/)

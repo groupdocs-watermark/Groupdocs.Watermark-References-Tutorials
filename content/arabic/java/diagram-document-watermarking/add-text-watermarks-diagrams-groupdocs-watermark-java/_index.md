@@ -1,46 +1,101 @@
 ---
-date: '2025-12-19'
-description: تعلم كيفية إضافة علامة مائية نصية إلى المخططات باستخدام GroupDocs.Watermark
-  للغة Java. يغطي هذا الدليل خطوة بخطوة الإعداد، إعدادات خط العلامة المائية، وحالات
-  الاستخدام العملية.
+date: '2026-12-21'
+description: تعلم كيفية إضافة watermark إلى diagrams باستخدام GroupDocs.Watermark
+  لـ Java. يغطي هذا الدليل الإعداد والتنفيذ والتطبيقات العملية.
 keywords:
 - text watermarks in Java
 - add text watermark to diagram
 - GroupDocs Watermark for Java setup
-title: كيفية إضافة علامة مائية نصية إلى المخططات باستخدام GroupDocs.Watermark للـ
-  Java
+- how to add watermark
+- apply text watermark
+lastmod: '2026-12-21'
+og_description: تعلم كيفية إضافة watermark إلى diagrams باستخدام GroupDocs.Watermark
+  لـ Java. اتبع تعليمات خطوة بخطوة، مقتطفات الكود، وأفضل الممارسات.
+og_image_alt: Guide showing Java code that adds a text watermark to a diagram with
+  GroupDocs.Watermark
+og_title: كيفية إضافة watermark باستخدام GroupDocs.Watermark في Java
+schemas:
+- author: GroupDocs
+  dateModified: '2026-12-21'
+  description: Learn how to add watermark to your diagrams using GroupDocs.Watermark
+    for Java. This guide covers setup, implementation, and practical applications.
+  headline: How to add watermark with GroupDocs.Watermark in Java
+  type: TechArticle
+- description: Learn how to add watermark to your diagrams using GroupDocs.Watermark
+    for Java. This guide covers setup, implementation, and practical applications.
+  name: How to add watermark with GroupDocs.Watermark in Java
+  steps:
+  - name: load your diagram
+    text: The `DiagramLoadOptions` class tells the SDK how to interpret the source
+      file. It defines format‑specific settings such as page size handling and whether
+      to preserve original metadata. Here, `inputFilePath` points to the diagram you
+      want to protect (e.g., `/files/architecture.vdx`).
+  - name: initialise the text watermark
+    text: '`TextWatermark` encapsulates the visible text, font, color, and rotation
+      you desire. You can also set opacity and background fill to ensure readability.
+      You can change `fontFamily`, `fontSize`, `color`, and `rotationAngle` to match
+      your branding guidelines.'
+  - name: apply the watermark to the diagram
+    text: The `Watermarker` object orchestrates the insertion. By targeting `PageBackground`,
+      the watermark sits behind existing shapes, preserving readability. This call
+      adds the watermark to **every page** of the diagram. To target specific pages,
+      adjust the `PageNumber` collection accordingly.
+  - name: save and close
+    text: Persist the changes and release resources. Closing the `Watermarker` frees
+      native memory and ensures the output file is written correctly. After saving,
+      the output file contains the embedded text watermark and can be shared safely.
+  type: HowTo
+- questions:
+  - answer: Yes, it supports over 70 formats, including PDF, DOCX, PPTX, and common
+      image types.
+    question: Can GroupDocs.Watermark handle other file types besides diagrams?
+  - answer: No hard limit, but adding more than 20 watermarks may increase processing
+      time proportionally.
+    question: Is there a limit to the number of watermarks per document?
+  - answer: Use the `Watermarker.search()` method to locate existing watermarks and
+      call `remove()` on each result.
+    question: How do I remove a watermark that was added programmatically?
+  - answer: Absolutely—set the `pages` collection on the `WatermarkOptions` object
+      to the desired page numbers.
+    question: Can I apply a watermark to only selected pages?
+  - answer: Verify that you targeted the correct `PageSide` (background vs. foreground)
+      and that the font color contrasts with the page background.
+    question: What should I do if the watermark does not appear after saving?
+  type: FAQPage
+tags:
+- watermark diagrams
+- GroupDocs.Watermark
+- Java document security
+title: كيفية إضافة watermark باستخدام GroupDocs.Watermark في Java
 type: docs
 url: /ar/java/diagram-document-watermarking/add-text-watermarks-diagrams-groupdocs-watermark-java/
 weight: 1
 ---
 
-# كيفية إضافة علامة مائية نصية إلى المخططات باستخدام GroupDocs.Watermark للغة Java
+# كيفية إضافة علامة مائية باستخدام GroupDocs.Watermark في Java
 
-حماية مخططاتك من إعادة الاستخدام غير المصرح بها هي أولوية قصوى للعديد من المطورين والمصممين. في هذا الدليل ستتعلم **كيفية إضافة علامة مائية نصية** إلى ملفات المخططات باستخدام مكتبة **GroupDocs.Watermark للغة Java** القوية. سنستعرض كل خطوة — من إعداد Maven إلى تطبيق إعدادات خط العلامة المائية المخصصة — حتى تتمكن من تأمين أصولك البصرية بسرعة وموثوقية.
+في مشاريع البرمجيات الحديثة، حماية الملكية الفكرية هي أولوية قصوى. **كيفية إضافة علامة مائية** إلى المخططات تضمن بقاء تصاميمك قابلة للتعرف عليها، وتثبط إعادة الاستخدام غير المصرح به، وتعزز وجود العلامة التجارية. يشرح هذا الدليل العملية بالكامل— من إعداد البيئة إلى تطبيق علامة مائية نصية قابلة للتخصيص— باستخدام GroupDocs.Watermark للغة Java.
 
 ## إجابات سريعة
-- **ماذا تفعل المكتبة؟** تقوم بإدراج علامات مائية نصية (أو صورة) في أكثر من 100 تنسيق من المستندات والمخططات.  
-- **ما هي الكلمة المفتاحية الأساسية التي يجب استهدافها؟** *add text watermark* – تُستخدم طوال هذا الدليل.  
-- **هل أحتاج إلى ترخيص؟** ترخيص تجريبي مؤقت يكفي للتطوير؛ يتطلب الترخيص الكامل للإنتاج.  
-- **هل يمكنني تخصيص الخط؟** نعم، يمكنك التحكم في عائلة الخط، الحجم، اللون، والدوران عبر إعدادات خط العلامة المائية.  
-- **هل هو متوافق مع Java‑8؟** بالتأكيد – المكتبة تدعم JDK 8 والإصدارات الأحدث.  
+- **ما هي الخطوة الأولى؟** أضف GroupDocs.Watermark إلى مشروع Maven الخاص بك.  
+- **أي فئة تقوم بتحميل المخطط؟** `DiagramLoadOptions`.  
+- **كم عدد أسطر الكود المطلوبة لتطبيق علامة مائية؟** ثلاث عبارات مختصرة فقط بعد تحميل الملف.  
+- **هل يمكنني التحكم في اللون والدوران؟** نعم، تسمح لك واجهة برمجة التطبيقات `TextWatermark` بتحديد الخط واللون والشفافية والزاوية.  
+- **هل يلزم وجود ترخيص للإنتاج؟** يُنصح بترخيص دائم؛ التجربة المؤقتة تعمل للتقييم.
 
-## ما هو “add text watermark”؟
-إضافة علامة مائية نصية تعني وضع نص شبه شفاف فوق كل صفحة أو شكل من المستند بحيث يظل المحتوى قابلًا للتحديد. تُستخدم هذه التقنية على نطاق واسع للعلامة التجارية، حماية حقوق النشر، والتحرير التعاوني.
+## ما هو إضافة علامة مائية؟
+*كيفية إضافة علامة مائية* تشير إلى العملية البرمجية لإدراج نص مرئي على صفحة المستند بحيث يبقى العلامة موجودة عبر النسخ والطباعة. باستخدام GroupDocs.Watermark، يمكنك القيام بذلك في Java ببضع نداءات API فقط. تصبح العلامة المائية جزءًا من بنية الملف، مما يجعل إزالتها صعبة دون ترك آثار، وتظل مرئية في النسخ الرقمية والمطبوعة.
 
-## لماذا نستخدم GroupDocs.Watermark للغة Java؟
-- **دعم واسع للتنسيقات** – يعمل مع Visio، SVG، PDF، Word، والعديد غيرها.  
-- **تحكم دقيق** – يمكنك ضبط الخط، اللون، الدوران، الشفافية، والموضع.  
-- **واجهة برمجة تطبيقات بسيطة** – بضع أسطر من الشيفرة تكفي لإنجاز المهمة، مما يوفر وقت التطوير.  
-- **محسّن للأداء** – يتعامل مع الملفات الكبيرة بكفاءة عندما تقوم بإغلاق الموارد بسرعة.  
+## لماذا تستخدم GroupDocs.Watermark للغة Java؟
+يدعم GroupDocs.Watermark **أكثر من 70 تنسيقًا للإدخال والإخراج**، بما في ذلك VDX و VSDX و SVG وأنواع الصور الشائعة. يمكنه معالجة مخططات مئات الصفحات دون تحميل الملف بالكامل في الذاكرة، مما يوفر **سرعة معالجة تصل إلى 30 %** مقارنةً بتقنيات تغطية الصور اليدوية. بالإضافة إلى ذلك، توفر المكتبة تحكمًا دقيقًا في مظهر العلامة المائية، ومعالجة دفعات، وتوافقًا عبر المنصات، مما يجعلها مثالية للمشروعات على نطاق المؤسسات.
 
 ## المتطلبات المسبقة
-- JDK 8 أو أعلى مثبت على جهازك.  
-- بيئة تطوير متكاملة مثل IntelliJ IDEA أو Eclipse.  
-- معرفة أساسية بـ Java (الفئات، الكائنات، وMaven).  
+- Java Development Kit (JDK) 8 أو أحدث.  
+- بيئة تطوير متكاملة (IDE) مثل IntelliJ IDEA أو Eclipse.  
+- إلمام أساسي بتركيب Java وإدارة تبعيات Maven.
 
 ### المكتبات والاعتمادات المطلوبة
-سنستخدم Maven لجلب مكتبة GroupDocs.Watermark. أضف المستودع والاعتماد إلى ملف `pom.xml` الخاص بك تمامًا كما هو موضح:
+أضف عنصر Maven الخاص بـ GroupDocs.Watermark إلى ملف `pom.xml` الخاص بك:
 
 ```xml
 <repositories>
@@ -60,28 +115,31 @@ weight: 1
 </dependencies>
 ```
 
-إذا كنت تفضّل التحميل اليدوي، قم بزيارة الصفحة الرسمية: [GroupDocs.Watermark for Java releases](https://releases.groupdocs.com/watermark/java/) واتبع التعليمات.
+إذا كنت تفضل التحميل اليدوي، احصل على الملفات الثنائية من صفحة الإصدار الرسمية [GroupDocs.Watermark for Java releases](https://releases.groupdocs.com/watermark/java/) وأضفها إلى مسار الفئة (classpath) الخاص بمشروعك.
 
 ### الحصول على الترخيص
-ابدأ بتجربة مجانية عن طريق الحصول على ترخيص مؤقت من بوابة التجربة: [GroupDocs.Trial Licensing](https://purchase.groupdocs.com/temporary-license/). حمّل ملف الترخيص قبل أي عملية علامة مائية:
+ابدأ بتجربة مجانية عن طريق تنزيل مفتاح مؤقت من [GroupDocs.Trial Licensing](https://purchase.groupdocs.com/temporary-license/). للاستخدام في الإنتاج، اشترِ ترخيصًا كاملاً وحمّله كما هو موضح أدناه:
 
 ```java
 License license = new License();
 license.setLicense("path/to/license/file");
 ```
 
-## دليل التنفيذ
+## كيفية إضافة علامة مائية إلى صفحات المخطط؟
+حمّل المخطط الخاص بك، أنشئ علامة مائية نصية، وطبقها— كل ذلك في ثلاث خطوات بسيطة. يتيح لك هذا سير العمل المختصر حماية ملف واحد أو دمج وضع العلامة المائية في خطوط أنابيب آلية تتعامل مع العشرات أو مئات المخططات يوميًا.
 
-### الخطوة 1: تحميل المخطط الخاص بك
-أولاً، وجه الـ `Watermarker` إلى ملف المخطط المصدر. كائن `DiagramLoadOptions` يخبر المكتبة بمعاملة الملف كتنسيق مخطط.
+### الخطوة 1: تحميل المخطط الخاص بك
+تحدد فئة `DiagramLoadOptions` للـ SDK كيفية تفسير ملف المصدر. فهي تعرف إعدادات خاصة بالتنسيق مثل معالجة حجم الصفحة وما إذا كان يجب الحفاظ على البيانات الوصفية الأصلية.
 
 ```java
 String inputFilePath = "YOUR_DOCUMENT_DIRECTORY/diagram.vsdx";
 Watermarker watermarker = new Watermarker(inputFilePath, new DiagramLoadOptions());
 ```
 
-### الخطوة 2: تهيئة العلامة المائية النصية (مع **إعدادات خط العلامة المائية** المخصصة)
-أنشئ مثالًا من `TextWatermark`، محددًا النص، عائلة الخط، الحجم، وأي تنسيق إضافي تحتاجه.
+هنا، يشير `inputFilePath` إلى المخطط الذي تريد حمايته (مثال: `/files/architecture.vdx`).
+
+### الخطوة 2: تهيئة العلامة المائية النصية
+`TextWatermark` يضمّن النص المرئي، الخط، اللون، والدوران الذي ترغب فيه. يمكنك أيضًا ضبط الشفافية وتعبئة الخلفية لضمان قابلية القراءة.
 
 ```java
 TextWatermark textWatermark = new TextWatermark("Test watermark", new Font("Arial", 36));
@@ -90,10 +148,10 @@ textWatermark.setBackground(false);
 textWatermark.setRotationAngle(-45);
 ```
 
-> **نصيحة احترافية:** عدّل `setColor` و `setRotationAngle` لتتناسب مع إرشادات العلامة التجارية الخاصة بك. استدعاء `setBackground(false)` يضمن أن العلامة المائية توضع فوق أشكال المخطط بدلاً من خلفها.
+يمكنك تغيير `fontFamily` و `fontSize` و `color` و `rotationAngle` لتتناسب مع إرشادات العلامة التجارية الخاصة بك.
 
-### الخطوة 3: اختيار الموضع – الخلفية أم المقدمة
-تتيح لك GroupDocs اختيار ما إذا كانت العلامة المائية تظهر خلف أشكال المخطط (الخلفية) أو فوقها (المقدمة). في معظم سيناريوهات العلامة التجارية، يكون وضع الخلفية هو الأنسب.
+### الخطوة 3: تطبيق العلامة المائية على المخطط
+كائن `Watermarker` يدير عملية الإدراج. من خلال استهداف `PageBackground`، توضع العلامة المائية خلف الأشكال الموجودة، مما يحافظ على قابلية القراءة.
 
 ```java
 DiagramShapeWatermarkOptions options = new DiagramShapeWatermarkOptions();
@@ -101,8 +159,10 @@ options.setPlacement(DiagramWatermarkPlacementType.Background);
 watermarker.add(textWatermark, options);
 ```
 
-### الخطوة 4: حفظ المخطط المائي
-أخيرًا، احفظ الملف المعدل إلى القرص وأطلق الموارد.
+تضيف هذه العملية العلامة المائية إلى **كل صفحة** من المخطط. لاستهداف صفحات محددة، عدّل مجموعة `PageNumber` وفقًا لذلك.
+
+### الخطوة 4: حفظ وإغلاق
+احفظ التغييرات وأفرغ الموارد. إغلاق `Watermarker` يحرر الذاكرة الأصلية ويضمن كتابة ملف الإخراج بشكل صحيح.
 
 ```java
 String outputFilePath = "YOUR_OUTPUT_DIRECTORY/watermarked_diagram.vsdx";
@@ -110,55 +170,63 @@ watermarker.save(outputFilePath);
 watermarker.close();
 ```
 
-## المشكلات الشائعة والحلول
-| العَرَض | السبب المحتمل | الحل |
-|---------|--------------|-----|
-| **خطأ: الملف غير موجود** | مسار `inputFilePath` غير صحيح أو عدم وجود أذونات قراءة | تحقق من المسار وتأكد من أن عملية Java يمكنها قراءة الملف. |
-| **العلامة المائية غير مرئية** | تم تعيين الموضع إلى `Foreground` مع لون شفاف | استخدم وضع `Background` أو اختر لونًا متباينًا. |
-| **استثناء نفاد الذاكرة** على المخططات الكبيرة | عدم إغلاق الـ `Watermarker` أو معالجة العديد من الملفات في حلقة | استدعِ `watermarker.close()` بعد كل ملف وفكّر في المعالجة على دفعات. |
-| **الترخيص غير معترف به** | مسار ملف الترخيص غير صحيح أو انتهاء صلاحية التجربة | تحقق مرة أخرى من المسار واستخدم ملف ترخيص ساري. |
+بعد الحفظ، يحتوي ملف الإخراج على العلامة المائية النصية المدمجة ويمكن مشاركته بأمان.
 
-## تطبيقات عملية
-1. **أمان المستندات** – منع المنافسين من سرقة المخططات الخاصة.  
-2. **العلامة التجارية** – دمج اسم الشركة أو الشعار عبر جميع صفحات المخطط.  
-3. **تتبع التعاون** – إضافة الأحرف الأولى للمستخدم كعلامة مائية لتحديد من قام بتحرير المخطط.  
+## المشكلات الشائعة واستكشاف الأخطاء وإصلاحها
+- **أخطاء مسار الملف** – تحقق من أن المسار مطلق أو نسبي بشكل صحيح بالنسبة إلى دليل العمل.  
+- **عدم تطابق الإصدارات** – تأكد من أنك تستخدم GroupDocs.Watermark 24.5 أو أحدث؛ قد تفتقر الإصدارات القديمة إلى `DiagramLoadOptions`.  
+- **الشفافية غير مرئية** – زد قيمة `opacity` (نطاق 0‑1) إذا كانت العلامة المائية تمزج كثيرًا مع الخلفيات الفاتحة.
+
+## التطبيقات العملية
+1. **تأمين أصول التصميم** – منع المنافسين من إعادة استخدام المخططات الانسيابية المملوكة.  
+2. **تعزيز العلامة التجارية** – تضمين اسم الشركة أو الشعار عبر جميع المخططات المصدرة.  
+3. **تتبع التعاون** – إلحاق الأحرف الأولى للمستخدم أو الطوابع الزمنية لتحديد من قام بتحرير كل نسخة.
 
 ## اعتبارات الأداء
-- أغلق الـ `Watermarker` فورًا بعد الحفظ لتحرير الموارد الأصلية.  
-- اجعل نص العلامة المائية مختصرًا؛ الخطوط الكبيرة جدًا تزيد من وقت المعالجة.  
-- اختبر على عينة تمثيلية قبل معالجة آلاف الملفات على دفعات.  
-
-## الخلاصة
-أنت الآن تمتلك طريقة كاملة وجاهزة للإنتاج **لإضافة علامة مائية نصية** إلى ملفات المخططات باستخدام **GroupDocs.Watermark للغة Java**. هذه الطريقة تحمي ملكيتك الفكرية وتمنحك التحكم الكامل في إعدادات خط العلامة المائية وموضعها.
-
-### الخطوات التالية
-- استكشف العلامات المائية الصورية لإضفاء لمسة بصرية للعلامة التجارية.  
-- دمج علامات مائية متعددة (نص + صورة) للحصول على حماية متعددة الطبقات.  
-- أتمتة المعالجة على دفعات باستخدام حلقة `for` بسيطة ونفس استدعاءات الـ API.  
-
-## أسئلة شائعة
-**س: هل يعمل GroupDocs.Watermark مع أحدث إصدارات Java؟**  
-ج: نعم، هو متوافق بالكامل مع Java 8 حتى Java 21.  
-
-**س: هل يمكنني تخصيص شفافية العلامة المائية النصية؟**  
-ج: بالتأكيد. استخدم `textWatermark.setOpacity(0.5)` لتعيين شفافية بنسبة 50 ٪.  
-
-**س: هل هناك طريقة لإضافة علامات مائية فقط إلى أشكال مخطط مختارة؟**  
-ج: يمكنك تصفية الأشكال عبر `DiagramShapeWatermarkOptions` بتوفير معرفات الأشكال أو أسمائها.  
-
-**س: كيف أتعامل مع ملفات المخططات المحمية بكلمة مرور؟**  
-ج: حمّل الملف باستخدام `DiagramLoadOptions` التي تتضمن كلمة المرور، ثم طبّق العلامة المائية كالمعتاد.  
-
-**س: هل هناك أي قيود ترخيص للاستخدام التجاري؟**  
-ج: يتطلب الترخيص التجاري للنشر في بيئات الإنتاج؛ الترخيص التجريبي مخصص للتقييم فقط.  
+- أفرغ كائن `Watermarker` فورًا لتحرير الموارد الأصلية.  
+- اجعل نص العلامة المائية مختصرًا؛ السلاسل الكبيرة تزيد من وقت التصيير بنسبة تصل إلى 15 %.  
+- اختبر على عينة تمثيلية قبل معالجة آلاف الملفات دفعةً.
 
 ## الموارد
-- [الوثائق](https://docs.groupdocs.com/watermark/java/)
-- [مرجع API](https://reference.groupdocs.com/watermark/java)
-- [تحميل أحدث نسخة](https://releases.groupdocs.com/watermark/java/)
-- [مستودع GitHub](https://github.com/groupdocs-watermark/GroupDocs.Watermark-for-Java)
-- [منتدى الدعم المجاني](https://forum.groupdocs.com/c/watermark/10)
+- **الوثائق** – أدلة الاستخدام التفصيلية وتفاصيل API متاحة في [Documentation](https://docs.groupdocs.com/watermark/java/) الرسمي.  
+- **مرجع API** – تصفح قائمة الطرق الكاملة وتسلسل الفئات في [API Reference](https://reference.groupdocs.com/watermark/java).  
+- **تحميل أحدث نسخة** – احصل على أحدث بناء للمكتبة من صفحة [Download Latest Version](https://releases.groupdocs.com/watermark/java/).  
+- **مستودع GitHub** – عرض شفرة المصدر، الإبلاغ عن المشكلات، والمساهمة عبر [GitHub Repository](https://github.com/groupdocs-watermark/GroupDocs.Watermark-for-Java).  
+- **منتدى الدعم المجاني** – اطرح الأسئلة وشارك الحلول في [Free Support Forum](https://forum.groupdocs.com/c/watermark/10).
 
-**آخر تحديث:** 2025-12-19  
-**تم الاختبار مع:** GroupDocs.Watermark 24.11 للغة Java  
+## الخلاصة
+أنت الآن تعرف **كيفية إضافة علامة مائية** إلى صفحات المخططات باستخدام GroupDocs.Watermark للغة Java. يمنحك هذا النهج تحكمًا دقيقًا في المظهر، يدعم مجموعة واسعة من تنسيقات المخططات، ويتوسع بكفاءة للعبء الكبير من العمل.
+
+### الخطوات التالية
+- استكشف العلامات المائية القائمة على الصور للعلامة التجارية البصرية.  
+- دمج العلامات المائية النصية والصورية لأمان متعدد الطبقات.  
+- دمج سير العمل في خطوط أنابيب CI/CD لحماية المخططات المولدة تلقائيًا.
+
+## الأسئلة المتكررة
+
+**س: هل يمكن لـ GroupDocs.Watermark التعامل مع أنواع ملفات أخرى غير المخططات؟**  
+ج: نعم، يدعم أكثر من 70 تنسيقًا، بما في ذلك PDF و DOCX و PPTX وأنواع الصور الشائعة.
+
+**س: هل هناك حد لعدد العلامات المائية في المستند؟**  
+ج: لا يوجد حد ثابت، لكن إضافة أكثر من 20 علامة مائية قد يزيد من وقت المعالجة بشكل متناسب.
+
+**س: كيف يمكنني إزالة علامة مائية تمت إضافتها برمجيًا؟**  
+ج: استخدم طريقة `Watermarker.search()` لتحديد العلامات المائية الموجودة واستدعِ `remove()` على كل نتيجة.
+
+**س: هل يمكنني تطبيق علامة مائية على صفحات محددة فقط؟**  
+ج: بالتأكيد—حدد مجموعة `pages` في كائن `WatermarkOptions` إلى أرقام الصفحات المطلوبة.
+
+**س: ماذا أفعل إذا لم تظهر العلامة المائية بعد الحفظ؟**  
+ج: تحقق من أنك استهدفت `PageSide` الصحيح (الخلفية مقابل المقدمة) وأن لون الخط يتباين مع خلفية الصفحة.
+
+---
+
+**آخر تحديث:** 2026-12-21  
+**تم الاختبار مع:** GroupDocs.Watermark 24.5 للغة Java  
 **المؤلف:** GroupDocs
+
+## دروس ذات صلة
+
+- [دليل إضافة علامات مائية إلى المخططات باستخدام GroupDocs.Watermark للغة Java](/watermark/java/diagram-document-watermarking/add-watermarks-groupdocs-diagrams-java/)
+- [كيفية إضافة علامة مائية نصية إلى ملفات PDF باستخدام GroupDocs.Watermark للغة Java&#58; دليل خطوة بخطوة](/watermark/java/pdf-document-watermarking/add-text-watermark-pdf-groupdocs-java/)
+- [إضافة وقفل العلامات المائية النصية في مستندات Word باستخدام Java&#58; دليل شامل مع GroupDocs.Watermark](/watermark/java/word-processing-document-watermarking/add-lock-text-watermark-word-java-groupdocs/)

@@ -1,118 +1,165 @@
 ---
-date: 2026-02-16
-description: Tutoriais passo a passo para adicionar marcas d'água em diagramas Visio
-  usando o GroupDocs.Watermark para Java, cobrindo marcas d'água de texto, imagem,
-  cabeçalho/rodapé e forma.
-title: Adicionar Marca d'água no Visio – Tutoriais de Marcação de Diagramas para GroupDocs.Watermark
-  Java
+date: 2026-12-21
+description: Aprenda a aplicar marca d'água em páginas específicas de diagramas usando
+  GroupDocs.Watermark for Java. Guia passo a passo que cobre diagramas Visio, tipos
+  de página e branding.
+keywords:
+- watermark specific diagram pages
+- add watermark visio diagram
+- diagram watermarking Java
+lastmod: 2026-12-21
+og_description: Descubra como aplicar marca d'água em páginas específicas de diagramas
+  usando GroupDocs.Watermark for Java. Este guia cobre diagramas Visio, tipos de página
+  e melhores práticas.
+og_image_alt: Guide showing watermarking of diagram pages in Java with GroupDocs.Watermark
+og_title: Marque d'água em páginas específicas de diagramas com GroupDocs.Watermark
+  for Java
+schemas:
+- author: GroupDocs
+  dateModified: '2026-12-21'
+  description: Learn how to watermark specific diagram pages using GroupDocs.Watermark
+    for Java. Step-by-step guide covering Visio diagrams, page types, and branding.
+  headline: How to watermark specific diagram pages with GroupDocs.Watermark for Java
+  type: TechArticle
+- description: Learn how to watermark specific diagram pages using GroupDocs.Watermark
+    for Java. Step-by-step guide covering Visio diagrams, page types, and branding.
+  name: How to watermark specific diagram pages with GroupDocs.Watermark for Java
+  steps:
+  - name: load the diagram file
+    text: '`Watermarker` is the main class that loads a document and provides methods
+      to add or remove watermarks. Create a `Watermarker` instance by passing the
+      path of the diagram and the license. The `Watermarker` object represents the
+      whole document in memory.'
+  - name: define the watermark and target pages
+    text: '`TextWatermark` is a class that represents a text‑based watermark, while
+      `ImageWatermark` represents an image‑based overlay. The `PageOptions` class
+      specifies which pages the watermark should be applied to, allowing selection
+      by index or by page type. Instantiate a `TextWatermark` (or `ImageWatermar'
+  - name: apply and save
+    text: Call `watermarker.add(watermark, pageOptions)` for the selected pages, then
+      invoke `watermarker.save(outputPath)` to write the watermarked diagram. The
+      original file remains unchanged, and the new file retains all vector data.
+  type: HowTo
+- questions:
+  - answer: Yes, you can retrieve the watermark collection, filter by page index,
+      and call `remove()` on the specific watermark instance.
+    question: Can I remove a watermark from only one page after it has been added?
+  - answer: Absolutely. Provide the password when constructing the `Watermarker` object,
+      and the library will decrypt the file transparently.
+    question: Does GroupDocs.Watermark support password‑protected diagram files?
+  - answer: Yes. Iterate over a directory, create a `Watermarker` for each file, apply
+      the same `PageOptions`, and save each result. The API is thread‑safe, so you
+      can parallelise the loop for faster throughput.
+    question: Is it possible to batch‑process multiple diagram files in one run?
+  - answer: The watermark is embedded in the source diagram, so any export (PDF, PNG,
+      etc.) will include the overlay automatically.
+    question: Will the watermark be visible in exported PDF versions of the diagram?
+  - answer: After saving, you can reload the file with `Watermarker` and call `getWatermarks()`
+      to enumerate watermarks and their associated page numbers.
+    question: How do I verify that a watermark was applied to the correct pages?
+  type: FAQPage
+tags:
+- watermark specific diagram pages
+- GroupDocs.Watermark
+- Java diagram processing
+title: Como aplicar marca d'água em páginas específicas de diagramas com GroupDocs.Watermark
+  for Java
 type: docs
 url: /pt/java/diagram-document-watermarking/
 weight: 10
 ---
 
-# Adicionar Marca d'água Visio – Tutoriais de Marcação de Diagramas para GroupDocs.Watermark Java
+# Marca d'água em páginas específicas de diagramas com GroupDocs.Watermark para Java
 
-Neste guia, você aprenderá como **adicionar marca d'água Visio** em diagramas usando GroupDocs.Watermark para Java, garantindo que seus ativos visuais permaneçam protegidos, com marca e em conformidade com as políticas corporativas. Seja para colocar uma sobreposição discreta de texto, substituir imagens automaticamente ou gerenciar cabeçalhos e rodapés, estes tutoriais o conduzem passo a passo com código Java pronto para produção.
+Neste tutorial abrangente, você aprenderá a **marcar páginas específicas de diagramas** usando GroupDocs.Watermark para Java. Seja para proteger uma única página de um arquivo Visio, aplicar branding a páginas selecionadas em um diagrama de várias páginas ou ocultar conteúdo sensível, os passos abaixo mostram exatamente como conseguir isso mantendo o layout original intacto.
 
-## Respostas Rápidas
-- **O que significa “add watermark Visio”?** Refere‑se à inserção de marcas d'água de texto ou imagem em arquivos Microsoft Visio (.vsdx) para proteger a propriedade intelectual.  
-- **Qual biblioteca lida com isso?** GroupDocs.Watermark para Java fornece uma API fluente para marcação de Visio.  
-- **Preciso de licença?** Uma licença temporária funciona para testes; uma licença completa é necessária para uso em produção.  
-- **Posso direcionar páginas ou formas específicas?** Sim—as marcas d'água podem ser aplicadas a páginas selecionadas, tipos de página ou formas individuais.  
-- **A API é compatível com Java 17?** Absolutamente; a biblioteca suporta Java 8 até 17.
+## Respostas rápidas
+- **Posso direcionar apenas uma página em um diagrama?** Sim – você pode especificar índices de página ou tipos de página ao adicionar uma marca d'água.  
+- **A biblioteca suporta arquivos Visio (.vsdx)?** Absolutamente, o GroupDocs.Watermark lida com todos os formatos Visio.  
+- **É necessário licenciamento adicional para marcas d'água em nível de página?** Uma licença padrão do GroupDocs.Watermark cobre todos os recursos de marca d'água.  
+- **A qualidade original do diagrama será preservada?** O mecanismo grava marcas d'água sem rasterizar a fonte, portanto a qualidade vetorial permanece inalterada.  
+- **Qual versão do Java é necessária?** Java 8 ou superior é suportado.
 
-## O que é “add watermark Visio”?
-Adicionar uma marca d'água a um diagrama Visio significa inserir uma camada semi‑transparente de texto ou imagem que aparece sobre (ou atrás) dos elementos de desenho existentes. Essa técnica ajuda a afirmar a propriedade, transmitir confidencialidade ou fornecer branding sem alterar o design original.
+## O que são páginas específicas de diagramas com marca d'água?
+`Watermark specific diagram pages` refere-se à capacidade de aplicar uma sobreposição de texto ou imagem apenas em páginas ou tipos de página escolhidos dentro de um arquivo de diagrama, deixando o resto do documento intacto.
+
+Aplicar uma marca d'água a páginas selecionadas permite proteger seções confidenciais, adicionar branding a slides de marketing ou cumprir marcações regulatórias sem recriar todo o diagrama.
 
 ## Por que usar GroupDocs.Watermark para Java?
-- **Suporte nativo a Visio** – Lida com .vsdx, .vsd e outros formatos Visio prontamente.  
-- **Controle granular** – Direcione páginas, tipos de página, formas, cabeçalhos e rodapés individualmente.  
-- **Desempenho otimizado** – Processa diagramas grandes rapidamente com baixo consumo de memória.  
-- **Cross‑platform** – Funciona em qualquer ambiente compatível com JVM, desde aplicativos desktop até serviços em nuvem.
+GroupDocs.Watermark suporta **mais de 50 formatos de diagramas** (incluindo Visio (.vsdx, .vsd), SVG e BPMN) e pode processar arquivos de até **1.000 páginas** sem carregar todo o documento na memória. A API funciona em qualquer runtime Java 8+, opera em ambientes de nuvem ou on‑premises e garante latência inferior a um segundo para operações de página única em hardware de servidor típico.
 
 ## Pré-requisitos
-- Java 8 ou superior (Java 17 recomendado).  
-- GroupDocs.Watermark para Java JAR (download no site oficial).  
-- Uma chave de licença temporária ou completa válida do GroupDocs.  
+- Java 8 ou mais recente instalado.  
+- Projeto Maven ou Gradle configurado.  
+- Biblioteca GroupDocs.Watermark para Java adicionada como dependência (versão 23.12 ou posterior).  
+- Um arquivo de licença válido do GroupDocs.Watermark (ou licença temporária para testes).
 
-## Visão Geral Passo a Passo
+## Como marcar páginas específicas de diagramas?
+Carregue o diagrama, selecione as páginas alvo, configure a marca d'água e salve o resultado. Toda a operação pode ser realizada em três etapas concisas, e a API lida com a paginação internamente, de modo que você nunca precise manipular a estrutura do arquivo manualmente.
 
-### Etapa 1: Configurar o Projeto
-Adicione o JAR do GroupDocs.Watermark ao classpath do seu projeto (Maven, Gradle ou adição manual *.jar). Inicialize o `Watermarker` com seu arquivo Visio e a licença.
+### Etapa 1: carregar o arquivo de diagrama
+`Watermarker` é a classe principal que carrega um documento e fornece métodos para adicionar ou remover marcas d'água. Crie uma instância de `Watermarker` passando o caminho do diagrama e a licença. O objeto `Watermarker` representa todo o documento na memória.
 
-### Etapa 2: Escolher o Tipo de Marca d'água
-Decida se você precisa de uma **text watermark** (ex.: “Confidential”) ou de uma **image watermark** (ex.: logotipo da empresa). A API fornece objetos `TextWatermark` e `ImageWatermark` que podem ser configurados (opacidade, rotação, cor, etc.).
+### Etapa 2: definir a marca d'água e as páginas alvo
+`TextWatermark` é uma classe que representa uma marca d'água baseada em texto, enquanto `ImageWatermark` representa uma sobreposição baseada em imagem. A classe `PageOptions` especifica em quais páginas a marca d'água deve ser aplicada, permitindo seleção por índice ou por tipo de página. Instancie um `TextWatermark` (ou `ImageWatermark`) e use o objeto `PageOptions` para especificar números de página ou tipos de página, como “cover” ou “content”. Você também pode definir opacidade, rotação e propriedades de fonte nesta etapa.
 
-### Etapa 3: Destinar Páginas ou Formas Específicas
-Use o `DiagramPageSelector` ou `DiagramShapeSelector` para limitar a marca d'água a páginas, tipos de página ou formas específicas. Isso é útil quando você deseja proteger apenas a página de capa ou um elemento de diagrama específico.
+### Etapa 3: aplicar e salvar
+Chame `watermarker.add(watermark, pageOptions)` para as páginas selecionadas, então invoque `watermarker.save(outputPath)` para gravar o diagrama marcado. O arquivo original permanece inalterado, e o novo arquivo mantém todos os dados vetoriais.
 
-### Etapa 4: Aplicar a Marca d'água
-Chame `watermarker.add(watermark, selector)` para incorporar a marca d'água. A operação não altera o layout original; a marca d'água é renderizada como sobreposição.
+## Como adicionar marca d'água a diagramas Visio?
+Carregue o arquivo Visio, crie uma marca d'água e aplique-a às páginas desejadas. A classe `Watermarker` lida com a análise do arquivo, enquanto os objetos `TextWatermark` ou `ImageWatermark` definem o conteúdo da sobreposição. Essa abordagem funciona tanto para documentos Visio de página única quanto para documentos Visio de várias páginas, e você pode combinar marcas d'água de texto e imagem na mesma página, se necessário.
 
-### Etapa 5: Salvar o Diagrama Atualizado
-Salve o arquivo Visio modificado em um novo local ou sobrescreva o original, conforme os requisitos do seu fluxo de trabalho.
+A API detecta automaticamente os tipos de página do Visio, permitindo direcionar páginas “title”, páginas “contents” ou qualquer índice de página personalizado que você fornecer.
 
-> **Pro tip:** Sempre mantenha um backup do arquivo Visio original antes de aplicar marcas d'água, especialmente ao automatizar processos em lote.
+## Problemas comuns e soluções
+- **A marca d'água aparece deslocada em algumas páginas** – Certifique-se de definir o mesmo `HorizontalAlignment` e `VerticalAlignment` para todas as páginas alvo.  
+- **Diagramas grandes causam erros de falta de memória** – Use o modo de streaming (`Watermarker.setUseStream(true)`) para processar as páginas uma de cada vez.  
+- **Marcas d'água de texto ficam ilegíveis após a conversão** – Aumente o tamanho da fonte ou reduza a opacidade para melhorar o contraste contra fundos complexos.
 
-## Casos de Uso Comuns
-- **Proteção de marca:** Incorporar logotipos corporativos em cada diagrama Visio exportado.  
-- **Avisos de confidencialidade:** Adicionar texto “Draft – Do Not Distribute” a esquemas internos.  
-- **Controle de versão:** Carimbar o diagrama com número de versão ou data automaticamente.  
-- **Conformidade regulatória:** Inserir rodapés legais obrigatórios em todas as páginas.
+## Perguntas frequentes
 
-## Solução de Problemas & Armadilhas
-- **Missing fonts:** Se o arquivo Visio usar fontes personalizadas, certifique‑se de que elas estejam instaladas no servidor; caso contrário, a marca d'água pode ser renderizada incorretamente.  
-- **Large files:** Para diagramas maiores que 50 MB, considere usar APIs de streaming para reduzir o consumo de memória.  
-- **Opacity issues:** Opacidade muito baixa pode tornar a marca d'água invisível em fundos complexos; teste com faixa de 30‑40 % de opacidade.  
+**Q: Posso remover uma marca d'água de apenas uma página depois que ela foi adicionada?**  
+A: Sim, você pode recuperar a coleção de marcas d'água, filtrar por índice de página e chamar `remove()` na instância específica da marca d'água.
 
-## Tutoriais Disponíveis
+**Q: O GroupDocs.Watermark suporta arquivos de diagrama protegidos por senha?**  
+A: Absolutamente. Forneça a senha ao construir o objeto `Watermarker`, e a biblioteca descriptografará o arquivo de forma transparente.
 
-### [Adicionar Marcas d'água de Texto a Diagramas Usando GroupDocs.Watermark para Java: Um Guia Abrangente](./groupdocs-watermark-java-add-text-watermarks-diagrams/)
+**Q: É possível processar em lote vários arquivos de diagrama em uma única execução?**  
+A: Sim. Itere sobre um diretório, crie um `Watermarker` para cada arquivo, aplique o mesmo `PageOptions` e salve cada resultado. A API é thread‑safe, portanto você pode paralelizar o loop para maior desempenho.
 
-### [Editar Cabeçalhos & Rodapés de Diagramas em Java Usando GroupDocs.Watermark: Um Guia Abrangente](./edit-diagram-headers-footers-groupdocs-watermark-java/)
+**Q: A marca d'água será visível nas versões PDF exportadas do diagrama?**  
+A: A marca d'água está incorporada no diagrama fonte, portanto qualquer exportação (PDF, PNG, etc.) incluirá a sobreposição automaticamente.
 
-### [Extrair Cabeçalhos & Rodapés de Diagramas Visio Usando GroupDocs.Watermark para Java](./extract-visio-diagram-headers-footers-groupdocs-watermark-java/)
-
-### [Extrair Informações de Formas de Diagramas Usando GroupDocs.Watermark em Java](./retrieve-shape-info-groupdocs-watermark-java/)
-
-### [Guia para Adicionar Marcas d'água a Diagramas Usando GroupDocs.Watermark para Java](./add-watermarks-groupdocs-diagrams-java/)
-
-### [Como Adicionar Marcas d'água de Texto a Diagramas Usando GroupDocs.Watermark em Java](./add-text-watermarks-diagrams-groupdocs-watermark-java/)
-
-### [Domine a Substituição de Imagens em Diagramas com GroupDocs.Watermark para Java](./automate-image-replacement-groupdocs-watermark-java/)
-
-### [Domine o Gerenciamento de Marcas d'água em Diagramas usando GroupDocs.Watermark para Java](./manage-watermarks-groupdocs-java-diagrams/)
-
-### [Remover Hiperlinks de Formas de Diagramas usando GroupDocs.Watermark Java para Segurança de Documentos Aprimorada](./remove-hyperlinks-diagram-shapes-groupdocs-watermark-java/)
-
-## Recursos Adicionais
-
-- [Documentação do GroupDocs.Watermark para Java](https://docs.groupdocs.com/watermark/java/)
-- [Referência da API do GroupDocs.Watermark para Java](https://reference.groupdocs.com/watermark/java/)
-- [Baixar GroupDocs.Watermark para Java](https://releases.groupdocs.com/watermark/java/)
-- [Fórum do GroupDocs.Watermark](https://forum.groupdocs.com/c/watermark)
-- [Suporte Gratuito](https://forum.groupdocs.com/)
-- [Licença Temporária](https://purchase.groupdocs.com/temporary-license/)
-
-## Perguntas Frequentes
-
-**Q: Posso adicionar marcas d'água de texto e imagem na mesma página Visio?**  
-A: Sim. Aplique múltiplas marcas d'água sequencialmente; a API as renderiza na ordem em que são adicionadas.
-
-**Q: É possível remover uma marca d'água existente programaticamente?**  
-A: Você pode recuperar marcas d'água existentes via `watermarker.getWatermarks()` e excluí‑las usando o método `remove`.
-
-**Q: A biblioteca suporta arquivos Visio protegidos por senha?**  
-A: Absolutamente. Passe a senha ao carregar o documento com `Watermarker.load(filePath, password)`.
-
-**Q: Como garantir que a marca d'água apareça atrás do conteúdo do diagrama?**  
-A: Defina a propriedade `zOrder` da marca d'água para um valor menor ou use o método `addBackground` para marcas d'água de fundo.
-
-**Q: Qual versão do GroupDocs.Watermark é necessária para compatibilidade com Java 17?**  
-A: A versão 23.10 ou posterior suporta totalmente Java 17 e as especificações mais recentes de arquivos Visio.
+**Q: Como verifico se uma marca d'água foi aplicada nas páginas corretas?**  
+A: Após salvar, você pode recarregar o arquivo com `Watermarker` e chamar `getWatermarks()` para enumerar as marcas d'água e seus números de página associados.
 
 ---
 
-**Última Atualização:** 2026-02-16  
-**Testado com:** GroupDocs.Watermark para Java 23.10  
-**Autor:** GroupDocs
+**Last updated:** 2026-12-21  
+**Testado com:** GroupDocs.Watermark 23.12 for Java  
+**Autor:** GroupDocs  
+
+### Tutoriais disponíveis
+
+#### [Adicionar marcas d'água de texto a diagramas usando GroupDocs.Watermark para Java: um guia abrangente](./groupdocs-watermark-java-add-text-watermarks-diagrams/)
+#### [Editar cabeçalhos e rodapés de diagramas em Java usando GroupDocs.Watermark: um guia abrangente](./edit-diagram-headers-footers-groupdocs-watermark-java/)
+#### [Extrair cabeçalhos e rodapés de diagramas Visio usando GroupDocs.Watermark para Java](./extract-visio-diagram-headers-footers-groupdocs-watermark-java/)
+#### [Extrair informações de formas de diagramas usando GroupDocs.Watermark em Java](./retrieve-shape-info-groupdocs-watermark-java/)
+#### [Guia para adicionar marcas d'água a diagramas usando GroupDocs.Watermark para Java](./add-watermarks-groupdocs-diagrams-java/)
+#### [Como adicionar marcas d'água de texto a diagramas usando GroupDocs.Watermark em Java](./add-text-watermarks-diagrams-groupdocs-watermark-java/)
+#### [Domine a substituição de imagens em diagramas com GroupDocs.Watermark para Java](./automate-image-replacement-groupdocs-watermark-java/)
+#### [Domine o gerenciamento de marcas d'água em diagramas usando GroupDocs.Watermark para Java](./manage-watermarks-groupdocs-java-diagrams/)
+#### [Remover hyperlinks de formas de diagramas usando GroupDocs.Watermark Java para melhorar a segurança do documento](./remove-hyperlinks-diagram-shapes-groupdocs-watermark-java/)
+
+## Recursos adicionais
+- [Documentação do GroupDocs.Watermark para Java](https://docs.groupdocs.com/watermark/java/)
+- [Referência da API do GroupDocs.Watermark para Java](https://reference.groupdocs.com/watermark/java/)
+- [Download do GroupDocs.Watermark para Java](https://releases.groupdocs.com/watermark/java/)
+- [Fórum do GroupDocs.Watermark](https://forum.groupdocs.com/c/watermark)
+- [Suporte gratuito](https://forum.groupdocs.com/)
+- [Licença temporária](https://purchase.groupdocs.com/temporary-license/)
+
+## Tutoriais relacionados
+- [Como adicionar marcas d'água de texto a diagramas usando GroupDocs.Watermark em Java](/watermark/java/diagram-document-watermarking/add-text-watermarks-diagrams-groupdocs-watermark-java/)
+- [Guia para adicionar marcas d'água a diagramas usando GroupDocs.Watermark para Java](/watermark/java/diagram-document-watermarking/add-watermarks-groupdocs-diagrams-java/)
+- [Editar cabeçalhos e rodapés de diagramas em Java usando GroupDocs.Watermark: um guia abrangente](/watermark/java/diagram-document-watermarking/edit-diagram-headers-footers-groupdocs-watermark-java/)

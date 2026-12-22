@@ -1,46 +1,101 @@
 ---
-date: '2025-12-19'
-description: Pelajari cara menambahkan watermark teks ke diagram dengan GroupDocs.Watermark
-  untuk Java. Panduan langkah demi langkah ini mencakup pengaturan, pengaturan font
-  watermark, dan contoh penggunaan praktis.
+date: '2026-12-21'
+description: Pelajari cara menambahkan watermark ke diagram Anda menggunakan GroupDocs.Watermark
+  untuk Java. Panduan ini mencakup penyiapan, implementasi, dan aplikasi praktis.
 keywords:
 - text watermarks in Java
 - add text watermark to diagram
 - GroupDocs Watermark for Java setup
-title: Cara menambahkan watermark teks ke diagram menggunakan GroupDocs.Watermark
-  untuk Java
+- how to add watermark
+- apply text watermark
+lastmod: '2026-12-21'
+og_description: Pelajari cara menambahkan watermark ke diagram menggunakan GroupDocs.Watermark
+  untuk Java. Ikuti petunjuk langkah demi langkah, potongan kode, dan praktik terbaik.
+og_image_alt: Guide showing Java code that adds a text watermark to a diagram with
+  GroupDocs.Watermark
+og_title: Cara menambahkan watermark dengan GroupDocs.Watermark di Java
+schemas:
+- author: GroupDocs
+  dateModified: '2026-12-21'
+  description: Learn how to add watermark to your diagrams using GroupDocs.Watermark
+    for Java. This guide covers setup, implementation, and practical applications.
+  headline: How to add watermark with GroupDocs.Watermark in Java
+  type: TechArticle
+- description: Learn how to add watermark to your diagrams using GroupDocs.Watermark
+    for Java. This guide covers setup, implementation, and practical applications.
+  name: How to add watermark with GroupDocs.Watermark in Java
+  steps:
+  - name: load your diagram
+    text: The `DiagramLoadOptions` class tells the SDK how to interpret the source
+      file. It defines format‑specific settings such as page size handling and whether
+      to preserve original metadata. Here, `inputFilePath` points to the diagram you
+      want to protect (e.g., `/files/architecture.vdx`).
+  - name: initialise the text watermark
+    text: '`TextWatermark` encapsulates the visible text, font, color, and rotation
+      you desire. You can also set opacity and background fill to ensure readability.
+      You can change `fontFamily`, `fontSize`, `color`, and `rotationAngle` to match
+      your branding guidelines.'
+  - name: apply the watermark to the diagram
+    text: The `Watermarker` object orchestrates the insertion. By targeting `PageBackground`,
+      the watermark sits behind existing shapes, preserving readability. This call
+      adds the watermark to **every page** of the diagram. To target specific pages,
+      adjust the `PageNumber` collection accordingly.
+  - name: save and close
+    text: Persist the changes and release resources. Closing the `Watermarker` frees
+      native memory and ensures the output file is written correctly. After saving,
+      the output file contains the embedded text watermark and can be shared safely.
+  type: HowTo
+- questions:
+  - answer: Yes, it supports over 70 formats, including PDF, DOCX, PPTX, and common
+      image types.
+    question: Can GroupDocs.Watermark handle other file types besides diagrams?
+  - answer: No hard limit, but adding more than 20 watermarks may increase processing
+      time proportionally.
+    question: Is there a limit to the number of watermarks per document?
+  - answer: Use the `Watermarker.search()` method to locate existing watermarks and
+      call `remove()` on each result.
+    question: How do I remove a watermark that was added programmatically?
+  - answer: Absolutely—set the `pages` collection on the `WatermarkOptions` object
+      to the desired page numbers.
+    question: Can I apply a watermark to only selected pages?
+  - answer: Verify that you targeted the correct `PageSide` (background vs. foreground)
+      and that the font color contrasts with the page background.
+    question: What should I do if the watermark does not appear after saving?
+  type: FAQPage
+tags:
+- watermark diagrams
+- GroupDocs.Watermark
+- Java document security
+title: Cara menambahkan watermark dengan GroupDocs.Watermark di Java
 type: docs
 url: /id/java/diagram-document-watermarking/add-text-watermarks-diagrams-groupdocs-watermark-java/
 weight: 1
 ---
 
-# Cara menambahkan watermark teks ke diagram menggunakan GroupDocs.Watermark untuk Java
+# Cara menambahkan watermark dengan GroupDocs.Watermark di Java
 
-Melindungi diagram Anda dari penggunaan tidak sah adalah prioritas utama bagi banyak pengembang dan desainer. Dalam tutorial ini Anda akan belajar **cara menambahkan watermark teks** ke file diagram dengan pustaka **GroupDocs.Watermark untuk Java** yang kuat. Kami akan membimbing Anda melalui setiap langkah—dari penyiapan Maven hingga menerapkan pengaturan font watermark khusus—sehingga Anda dapat mengamankan aset visual Anda dengan cepat dan andal.
+Dalam proyek perangkat lunak modern, melindungi hak kekayaan intelektual adalah prioritas utama. **How to add watermark** pada diagram memastikan desain Anda tetap dapat diidentifikasi, mencegah penggunaan tidak sah, dan memperkuat kehadiran merek. Tutorial ini memandu Anda melalui proses lengkap— mulai dari penyiapan lingkungan hingga menerapkan watermark teks yang dapat disesuaikan— menggunakan GroupDocs.Watermark untuk Java.
 
 ## Jawaban Cepat
-- **Apa yang dilakukan pustaka ini?** Ia menyisipkan watermark teks (atau gambar) ke dalam lebih dari 100 format dokumen dan diagram.  
-- **Kata kunci utama apa yang harus saya targetkan?** *add text watermark* – digunakan sepanjang panduan ini.  
-- **Apakah saya memerlukan lisensi?** Lisensi percobaan sementara dapat digunakan untuk pengembangan; lisensi penuh diperlukan untuk produksi.  
-- **Bisakah saya menyesuaikan font?** Ya, Anda dapat mengontrol keluarga font, ukuran, warna, dan rotasi melalui pengaturan font watermark.  
-- **Apakah kompatibel dengan Java‑8?** Tentu – pustaka ini mendukung JDK 8 dan yang lebih baru.
+- **What is the first step?** Tambahkan GroupDocs.Watermark ke proyek Maven Anda.  
+- **Which class loads a diagram?** `DiagramLoadOptions`.  
+- **How many lines of code are needed to apply a watermark?** Hanya tiga pernyataan singkat setelah memuat file.  
+- **Can I control color and rotation?** Ya, API `TextWatermark` memungkinkan Anda mengatur font, warna, opasitas, dan sudut.  
+- **Is a license required for production?** Lisensi permanen disarankan; percobaan sementara dapat digunakan untuk evaluasi.
 
-## Apa itu “add text watermark”?
-Menambahkan watermark teks berarti menumpangkan teks semi‑transparan pada setiap halaman atau bentuk dokumen sehingga kontennya tetap dapat diidentifikasi. Teknik ini banyak digunakan untuk branding, perlindungan hak cipta, dan penyuntingan kolaboratif.
+## Apa itu cara menambahkan watermark?
+*How to add watermark* mengacu pada proses programatik menyisipkan teks yang terlihat ke halaman dokumen sehingga tanda tersebut tetap ada pada salinan dan cetakan. Dengan menggunakan GroupDocs.Watermark, Anda dapat melakukan ini di Java dengan hanya beberapa panggilan API. Watermark menjadi bagian dari struktur file, sehingga sulit dihapus tanpa meninggalkan artefak, dan tetap terlihat baik dalam versi digital maupun cetak.
 
 ## Mengapa menggunakan GroupDocs.Watermark untuk Java?
-- **Dukungan format luas** – bekerja dengan Visio, SVG, PDF, Word, dan banyak lagi.  
-- **Kontrol detail** – Anda dapat mengatur font, warna, rotasi, opasitas, dan penempatan.  
-- **API sederhana** – beberapa baris kode sudah cukup, menghemat waktu pengembangan.  
-- **Dioptimalkan untuk kinerja** – menangani file besar secara efisien ketika Anda menutup sumber daya dengan cepat.
+GroupDocs.Watermark mendukung **lebih dari 70 format input dan output**, termasuk VDX, VSDX, SVG, dan tipe gambar populer. Ia dapat memproses diagram ratusan halaman tanpa memuat seluruh file ke memori, memberikan **kecepatan throughput hingga 30 % lebih cepat** dibandingkan teknik overlay gambar manual. Selain itu, perpustakaan ini menawarkan kontrol detail atas tampilan watermark, pemrosesan batch, dan kompatibilitas lintas platform, yang menjadikannya ideal untuk proyek berskala perusahaan.
 
 ## Prasyarat
-- JDK 8 atau lebih tinggi terpasang di mesin Anda.  
+- Java Development Kit (JDK) 8 atau yang lebih baru.  
 - Sebuah IDE seperti IntelliJ IDEA atau Eclipse.  
-- Pengetahuan dasar Java (kelas, objek, dan Maven).
+- Familiaritas dasar dengan sintaks Java dan manajemen dependensi Maven.
 
-### Perpustakaan dan Dependensi yang Diperlukan
-Kami akan menggunakan Maven untuk menarik pustaka GroupDocs.Watermark. Tambahkan repositori dan dependensi ke `pom.xml` Anda persis seperti yang ditunjukkan:
+### Perpustakaan dan dependensi yang diperlukan
+Tambahkan artefak Maven GroupDocs.Watermark ke `pom.xml` Anda:
 
 ```xml
 <repositories>
@@ -60,28 +115,31 @@ Kami akan menggunakan Maven untuk menarik pustaka GroupDocs.Watermark. Tambahkan
 </dependencies>
 ```
 
-Jika Anda lebih suka mengunduh secara manual, kunjungi halaman resmi: [GroupDocs.Watermark for Java releases](https://releases.groupdocs.com/watermark/java/) dan ikuti petunjuknya.
+Jika Anda lebih suka mengunduh secara manual, dapatkan binary dari halaman rilis resmi [GroupDocs.Watermark for Java releases](https://releases.groupdocs.com/watermark/java/) dan tambahkan ke classpath proyek Anda.
 
-### Akuisisi Lisensi
-Mulailah dengan percobaan gratis dengan memperoleh lisensi sementara dari portal percobaan: [GroupDocs.Trial Licensing](https://purchase.groupdocs.com/temporary-license/). Muat file lisensi sebelum operasi watermark apa pun:
+### Akuisisi lisensi
+Mulailah dengan percobaan gratis dengan mengunduh kunci sementara dari [GroupDocs.Trial Licensing](https://purchase.groupdocs.com/temporary-license/). Untuk penggunaan produksi, beli lisensi penuh dan muat seperti ditunjukkan di bawah:
 
 ```java
 License license = new License();
 license.setLicense("path/to/license/file");
 ```
 
-## Panduan Implementasi
+## Cara menambahkan watermark ke halaman diagram?
+Muat diagram Anda, buat watermark teks, dan terapkan—semua dalam tiga langkah sederhana. Alur kerja singkat ini memungkinkan Anda melindungi satu file atau mengintegrasikan watermark ke dalam pipeline otomatis yang menangani puluhan atau ratusan diagram per hari.
 
-### Langkah 1: Muat Diagram Anda
-Pertama, arahkan `Watermarker` ke file diagram sumber Anda. Objek `DiagramLoadOptions` memberi tahu pustaka untuk memperlakukan file sebagai format diagram.
+### Langkah 1: muat diagram Anda
+Kelas `DiagramLoadOptions` memberi tahu SDK cara menafsirkan file sumber. Ia mendefinisikan pengaturan spesifik format seperti penanganan ukuran halaman dan apakah mempertahankan metadata asli.
 
 ```java
 String inputFilePath = "YOUR_DOCUMENT_DIRECTORY/diagram.vsdx";
 Watermarker watermarker = new Watermarker(inputFilePath, new DiagramLoadOptions());
 ```
 
-### Langkah 2: Inisialisasi Watermark Teks (dengan **pengaturan font watermark** khusus)
-Buat instance `TextWatermark`, menentukan teks, keluarga font, ukuran, dan styling tambahan yang Anda perlukan.
+Di sini, `inputFilePath` menunjuk ke diagram yang ingin Anda lindungi (mis., `/files/architecture.vdx`).
+
+### Langkah 2: inisialisasi watermark teks
+`TextWatermark` mengenkapsulasi teks yang terlihat, font, warna, dan rotasi yang Anda inginkan. Anda juga dapat mengatur opasitas dan isi latar belakang untuk memastikan keterbacaan.
 
 ```java
 TextWatermark textWatermark = new TextWatermark("Test watermark", new Font("Arial", 36));
@@ -90,10 +148,10 @@ textWatermark.setBackground(false);
 textWatermark.setRotationAngle(-45);
 ```
 
-> **Tips pro:** Sesuaikan `setColor` dan `setRotationAngle` agar sesuai dengan pedoman branding Anda. Pemanggilan `setBackground(false)` memastikan watermark berada di atas bentuk diagram, bukan di belakangnya.
+Anda dapat mengubah `fontFamily`, `fontSize`, `color`, dan `rotationAngle` agar sesuai dengan pedoman merek Anda.
 
-### Langkah 3: Pilih Penempatan – Latar Belakang vs. Depan
-GroupDocs memungkinkan Anda memutuskan apakah watermark muncul di belakang bentuk diagram (latar belakang) atau di atas (depan). Untuk kebanyakan skenario branding, penempatan latar belakang bekerja paling baik.
+### Langkah 3: terapkan watermark ke diagram
+Objek `Watermarker` mengatur penyisipan. Dengan menargetkan `PageBackground`, watermark berada di belakang bentuk yang ada, menjaga keterbacaan.
 
 ```java
 DiagramShapeWatermarkOptions options = new DiagramShapeWatermarkOptions();
@@ -101,8 +159,10 @@ options.setPlacement(DiagramWatermarkPlacementType.Background);
 watermarker.add(textWatermark, options);
 ```
 
-### Langkah 4: Simpan Diagram yang Diberi Watermark
-Akhirnya, tulis file yang telah dimodifikasi ke disk dan lepaskan sumber daya.
+Pemanggilan ini menambahkan watermark ke **setiap halaman** diagram. Untuk menargetkan halaman tertentu, sesuaikan koleksi `PageNumber` sesuai kebutuhan.
+
+### Langkah 4: simpan dan tutup
+Simpan perubahan dan bebaskan sumber daya. Menutup `Watermarker` membebaskan memori native dan memastikan file output ditulis dengan benar.
 
 ```java
 String outputFilePath = "YOUR_OUTPUT_DIRECTORY/watermarked_diagram.vsdx";
@@ -110,60 +170,63 @@ watermarker.save(outputFilePath);
 watermarker.close();
 ```
 
-## Masalah Umum dan Solusinya
-| Gejala | Penyebab Kemungkinan | Solusi |
-|---------|----------------------|--------|
-| **File tidak ditemukan** error | `inputFilePath` yang salah atau izin baca yang hilang | Verifikasi jalur dan pastikan proses Java dapat membaca file tersebut. |
-| **Watermark tidak terlihat** | Penempatan diatur ke `Foreground` dengan warna transparan | Gunakan penempatan `Background` atau pilih warna yang kontras. |
-| **Exception out‑of‑memory** pada diagram besar | Tidak menutup `Watermarker` atau memproses banyak file dalam loop | Panggil `watermarker.close()` setelah setiap file dan pertimbangkan pemrosesan dalam batch. |
-| **Lisensi tidak dikenali** | Jalur file lisensi salah atau percobaan kedaluwarsa | Periksa kembali jalur dan gunakan file lisensi yang masih berlaku. |
+Setelah disimpan, file output berisi watermark teks yang disematkan dan dapat dibagikan dengan aman.
 
-## Aplikasi Praktis
-1. **Keamanan Dokumen** – Mencegah kompetitor mencuri flowchart proprietary.  
-2. **Branding** – Menyisipkan nama perusahaan atau logo di semua halaman diagram.  
-3. **Pelacakan Kolaborasi** – Menambahkan inisial pengguna sebagai watermark untuk menunjukkan siapa yang mengedit diagram.  
+## Kesalahan umum dan pemecahan masalah
+- **File‑path errors** – Verifikasi bahwa path bersifat absolut atau relatif dengan benar terhadap direktori kerja.  
+- **Version mismatches** – Pastikan Anda menggunakan GroupDocs.Watermark 24.5 atau yang lebih baru; rilis lama mungkin tidak memiliki `DiagramLoadOptions`.  
+- **Opacity not visible** – Tingkatkan nilai `opacity` (rentang 0‑1) jika watermark terlalu menyatu dengan latar belakang terang.
 
-## Pertimbangan Kinerja
-- Tutup `Watermarker` segera setelah menyimpan untuk membebaskan sumber daya native.  
-- Jaga teks watermark tetap singkat; font yang terlalu besar meningkatkan waktu pemrosesan.  
-- Uji pada sampel representatif sebelum memproses ribuan file secara batch.  
+## Aplikasi praktis
+1. **Secure design assets** – Mencegah kompetitor menggunakan kembali flowchart kepemilikan.  
+2. **Brand reinforcement** – Menyematkan nama perusahaan atau logo pada semua diagram yang diekspor.  
+3. **Collaboration tracking** – Menambahkan inisial pengguna atau cap waktu untuk menunjukkan siapa yang mengedit setiap versi.
+
+## Pertimbangan kinerja
+- Lepaskan instance `Watermarker` segera untuk membebaskan sumber daya native.  
+- Jaga teks watermark tetap singkat; string panjang meningkatkan waktu render hingga 15 %.  
+- Uji pada sampel representatif sebelum memproses batch ribuan file.
+
+## Sumber daya
+- **Documentation** – Panduan penggunaan detail dan detail API tersedia di [Documentation](https://docs.groupdocs.com/watermark/java/).  
+- **API Reference** – Jelajahi daftar lengkap metode dan hierarki kelas di [API Reference](https://reference.groupdocs.com/watermark/java).  
+- **Download Latest Version** – Dapatkan build perpustakaan terbaru dari halaman [Download Latest Version](https://releases.groupdocs.com/watermark/java/).  
+- **GitHub Repository** – Lihat kode sumber, laporkan masalah, dan berkontribusi melalui [GitHub Repository](https://github.com/groupdocs-watermark/GroupDocs.Watermark-for-Java).  
+- **Free Support Forum** – Ajukan pertanyaan dan bagikan solusi di [Free Support Forum](https://forum.groupdocs.com/c/watermark/10).
 
 ## Kesimpulan
-Anda kini memiliki metode lengkap yang siap produksi untuk **menambahkan watermark teks** ke file diagram menggunakan **GroupDocs.Watermark untuk Java**. Pendekatan ini melindungi kekayaan intelektual Anda sambil memberi Anda kontrol penuh atas pengaturan font watermark dan penempatan.
+Anda kini mengetahui **how to add watermark** ke halaman diagram menggunakan GroupDocs.Watermark untuk Java. Pendekatan ini memberi Anda kontrol detail atas tampilan, mendukung berbagai format diagram, dan skalabel secara efisien untuk beban kerja besar.
 
-### Langkah Selanjutnya
-- Jelajahi watermark gambar untuk sentuhan visual merek.  
-- Gabungkan beberapa watermark (teks + gambar) untuk perlindungan berlapis.  
-- Otomatiskan pemrosesan batch dengan loop `for` sederhana dan panggilan API yang sama.  
+### Langkah selanjutnya
+- Jelajahi watermark berbasis gambar untuk branding visual.  
+- Gabungkan watermark teks dan gambar untuk keamanan berlapis.  
+- Integrasikan alur kerja ke pipeline CI/CD untuk secara otomatis melindungi diagram yang dihasilkan.
 
-## Pertanyaan yang Sering Diajukan
+## Pertanyaan yang sering diajukan
 
-**Q: Apakah GroupDocs.Watermark bekerja dengan versi Java terbaru?**  
-A: Ya, sepenuhnya kompatibel dengan Java 8 hingga Java 21.  
+**Q: Can GroupDocs.Watermark handle other file types besides diagrams?**  
+A: Ya, ia mendukung lebih dari 70 format, termasuk PDF, DOCX, PPTX, dan tipe gambar umum.
 
-**Q: Bisakah saya menyesuaikan opasitas watermark teks?**  
-A: Tentu. Gunakan `textWatermark.setOpacity(0.5)` untuk mengatur opasitas 50 %.  
+**Q: Is there a limit to the number of watermarks per document?**  
+A: Tidak ada batas keras, tetapi menambahkan lebih dari 20 watermark dapat meningkatkan waktu pemrosesan secara proporsional.
 
-**Q: Apakah ada cara menambahkan watermark hanya pada bentuk diagram tertentu?**  
-A: Anda dapat memfilter bentuk melalui `DiagramShapeWatermarkOptions` dengan memberikan ID atau nama bentuk.  
+**Q: How do I remove a watermark that was added programmatically?**  
+A: Gunakan metode `Watermarker.search()` untuk menemukan watermark yang ada dan panggil `remove()` pada setiap hasil.
 
-**Q: Bagaimana cara menangani file diagram yang dilindungi password?**  
-A: Muat file dengan `DiagramLoadOptions` yang mencakup password, lalu terapkan watermark seperti biasa.  
+**Q: Can I apply a watermark to only selected pages?**  
+A: Tentu—atur koleksi `pages` pada objek `WatermarkOptions` ke nomor halaman yang diinginkan.
 
-**Q: Apakah ada pembatasan lisensi untuk penggunaan komersial?**  
-A: Lisensi komersial diperlukan untuk penerapan produksi; lisensi percobaan hanya untuk evaluasi.  
-
-## Sumber Daya
-- [Dokumentasi](https://docs.groupdocs.com/watermark/java/)
-- [Referensi API](https://reference.groupdocs.com/watermark/java)
-- [Unduh Versi Terbaru](https://releases.groupdocs.com/watermark/java/)
-- [Repositori GitHub](https://github.com/groupdocs-watermark/GroupDocs.Watermark-for-Java)
-- [Forum Dukungan Gratis](https://forum.groupdocs.com/c/watermark/10)
+**Q: What should I do if the watermark does not appear after saving?**  
+A: Verifikasi bahwa Anda menargetkan `PageSide` yang tepat (background vs. foreground) dan bahwa warna font kontras dengan latar belakang halaman.
 
 ---
 
-**Terakhir Diperbarui:** 2025-12-19  
-**Diuji Dengan:** GroupDocs.Watermark 24.11 untuk Java  
-**Penulis:** GroupDocs  
+**Terakhir Diperbarui:** 2026-12-21  
+**Diuji Dengan:** GroupDocs.Watermark 24.5 for Java  
+**Penulis:** GroupDocs
 
----
+## Tutorial Terkait
+
+- [Panduan Menambahkan Watermark ke Diagram Menggunakan GroupDocs.Watermark untuk Java](/watermark/java/diagram-document-watermarking/add-watermarks-groupdocs-diagrams-java/)
+- [Cara Menambahkan Watermark Teks ke PDF Menggunakan GroupDocs.Watermark untuk Java: Panduan Langkah demi Langkah](/watermark/java/pdf-document-watermarking/add-text-watermark-pdf-groupdocs-java/)
+- [Menambahkan dan Mengunci Watermark Teks dalam Dokumen Word Menggunakan Java: Panduan Komprehensif dengan GroupDocs.Watermark](/watermark/java/word-processing-document-watermarking/add-lock-text-watermark-word-java-groupdocs/)

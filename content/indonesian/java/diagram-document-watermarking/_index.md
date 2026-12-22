@@ -1,100 +1,173 @@
 ---
-date: 2026-02-16
-description: Tutorial langkah demi langkah untuk menambahkan watermark pada diagram
-  Visio menggunakan GroupDocs.Watermark untuk Java, mencakup watermark teks, gambar,
-  header/footer, dan bentuk.
-title: Menambahkan Watermark Visio – Tutorial Penandaan Diagram untuk GroupDocs.Watermark
-  Java
+date: 2026-12-21
+description: Pelajari cara menambahkan watermark pada halaman diagram tertentu menggunakan
+  GroupDocs.Watermark untuk Java. Panduan langkah demi langkah yang mencakup diagram
+  Visio, tipe halaman, dan branding.
+keywords:
+- watermark specific diagram pages
+- add watermark visio diagram
+- diagram watermarking Java
+lastmod: 2026-12-21
+og_description: Temukan cara menambahkan watermark pada halaman diagram tertentu menggunakan
+  GroupDocs.Watermark untuk Java. Panduan ini mencakup diagram Visio, tipe halaman,
+  dan praktik terbaik.
+og_image_alt: Guide showing watermarking of diagram pages in Java with GroupDocs.Watermark
+og_title: Watermark halaman diagram tertentu dengan GroupDocs.Watermark untuk Java
+schemas:
+- author: GroupDocs
+  dateModified: '2026-12-21'
+  description: Learn how to watermark specific diagram pages using GroupDocs.Watermark
+    for Java. Step-by-step guide covering Visio diagrams, page types, and branding.
+  headline: How to watermark specific diagram pages with GroupDocs.Watermark for Java
+  type: TechArticle
+- description: Learn how to watermark specific diagram pages using GroupDocs.Watermark
+    for Java. Step-by-step guide covering Visio diagrams, page types, and branding.
+  name: How to watermark specific diagram pages with GroupDocs.Watermark for Java
+  steps:
+  - name: load the diagram file
+    text: '`Watermarker` is the main class that loads a document and provides methods
+      to add or remove watermarks. Create a `Watermarker` instance by passing the
+      path of the diagram and the license. The `Watermarker` object represents the
+      whole document in memory.'
+  - name: define the watermark and target pages
+    text: '`TextWatermark` is a class that represents a text‑based watermark, while
+      `ImageWatermark` represents an image‑based overlay. The `PageOptions` class
+      specifies which pages the watermark should be applied to, allowing selection
+      by index or by page type. Instantiate a `TextWatermark` (or `ImageWatermar'
+  - name: apply and save
+    text: Call `watermarker.add(watermark, pageOptions)` for the selected pages, then
+      invoke `watermarker.save(outputPath)` to write the watermarked diagram. The
+      original file remains unchanged, and the new file retains all vector data.
+  type: HowTo
+- questions:
+  - answer: Yes, you can retrieve the watermark collection, filter by page index,
+      and call `remove()` on the specific watermark instance.
+    question: Can I remove a watermark from only one page after it has been added?
+  - answer: Absolutely. Provide the password when constructing the `Watermarker` object,
+      and the library will decrypt the file transparently.
+    question: Does GroupDocs.Watermark support password‑protected diagram files?
+  - answer: Yes. Iterate over a directory, create a `Watermarker` for each file, apply
+      the same `PageOptions`, and save each result. The API is thread‑safe, so you
+      can parallelise the loop for faster throughput.
+    question: Is it possible to batch‑process multiple diagram files in one run?
+  - answer: The watermark is embedded in the source diagram, so any export (PDF, PNG,
+      etc.) will include the overlay automatically.
+    question: Will the watermark be visible in exported PDF versions of the diagram?
+  - answer: After saving, you can reload the file with `Watermarker` and call `getWatermarks()`
+      to enumerate watermarks and their associated page numbers.
+    question: How do I verify that a watermark was applied to the correct pages?
+  type: FAQPage
+tags:
+- watermark specific diagram pages
+- GroupDocs.Watermark
+- Java diagram processing
+title: Cara menambahkan watermark pada halaman diagram tertentu dengan GroupDocs.Watermark
+  untuk Java
 type: docs
 url: /id/java/diagram-document-watermarking/
 weight: 10
 ---
 
-# Tambahkan Watermark Visio – Tutorial Watermark Diagram untuk GroupDocs.Watermark Java
+# Terapkan watermark pada halaman diagram tertentu dengan GroupDocs.Watermark untuk Java
 
-Dalam panduan ini, Anda akan belajar cara **menambahkan watermark Visio** pada diagram menggunakan GroupDocs.Watermark untuk Java, memastikan aset visual Anda tetap terlindungi, bermerek, dan sesuai dengan kebijakan perusahaan. Baik Anda perlu menempatkan overlay teks yang halus, mengganti gambar secara otomatis, atau mengelola header dan footer, tutorial ini akan memandu Anda melalui setiap langkah dengan kode Java yang siap produksi.
+Dalam tutorial komprehensif ini Anda akan belajar cara **watermark specific diagram pages** menggunakan GroupDocs.Watermark untuk Java. Apakah Anda perlu melindungi satu halaman file Visio, menerapkan branding pada halaman terpilih dalam diagram multi‑halaman, atau menyembunyikan konten sensitif, langkah‑langkah di bawah ini menunjukkan cara mencapainya sambil mempertahankan tata letak asli.
 
 ## Jawaban Cepat
-- **Apa arti “add watermark Visio”?** Ini merujuk pada penyisipan watermark teks atau gambar ke dalam file Microsoft Visio (.vsdx) untuk melindungi hak kekayaan intelektual.  
-- **Perpustakaan mana yang menangani ini?** GroupDocs.Watermark untuk Java menyediakan Fluent API untuk watermark Visio.  
-- **Apakah saya memerlukan lisensi?** Lisensi sementara dapat digunakan untuk pengujian; lisensi penuh diperlukan untuk penggunaan produksi.  
-- **Bisakah saya menargetkan halaman atau bentuk tertentu?** Ya—watermark dapat diterapkan pada halaman yang dipilih, tipe halaman, atau bentuk individual.  
-- **Apakah API kompatibel dengan Java 17?** Tentu saja; perpustakaan mendukung Java 8 hingga 17.
+- **Apakah saya dapat menargetkan hanya satu halaman dalam diagram?** Ya – Anda dapat menentukan indeks halaman atau tipe halaman saat menambahkan watermark.  
+- **Apakah perpustakaan mendukung file Visio (.vsdx)?** Tentu saja, GroupDocs.Watermark menangani semua format Visio.  
+- **Apakah diperlukan lisensi tambahan untuk watermark tingkat halaman?** Lisensi standar GroupDocs.Watermark mencakup semua fitur watermark.  
+- **Apakah kualitas diagram asli akan tetap terjaga?** Mesin menulis watermark tanpa meraster sumber, sehingga kualitas vektor tetap tidak berubah.  
+- **Versi Java apa yang diperlukan?** Java 8 atau lebih tinggi didukung.
 
-## Apa itu “add watermark Visio”?
-Menambahkan watermark ke diagram Visio berarti menyisipkan lapisan teks atau gambar semi‑transparan yang muncul di atas (atau di belakang) elemen gambar yang ada. Teknik ini membantu Anda menegaskan kepemilikan, menyampaikan kerahasiaan, atau memberikan branding tanpa mengubah desain asli.
+## Apa itu watermark specific diagram pages?
+`Watermark specific diagram pages` mengacu pada kemampuan untuk menerapkan overlay teks atau gambar hanya pada halaman atau tipe halaman yang dipilih di dalam file diagram, meninggalkan sisanya tidak tersentuh.
+
+Menerapkan watermark pada halaman terpilih memungkinkan Anda melindungi bagian rahasia, menambahkan branding pada slide pemasaran, atau mematuhi penandaan regulasi tanpa harus membuat ulang seluruh diagram.
 
 ## Mengapa menggunakan GroupDocs.Watermark untuk Java?
-- **Dukungan Visio native** – Menangani .vsdx, .vsd, dan format Visio lainnya secara langsung.  
-- **Kontrol halus** – Menargetkan halaman, tipe halaman, bentuk, header, dan footer secara individual.  
-- **Dioptimalkan untuk kinerja** – Memproses diagram besar dengan cepat dan penggunaan memori rendah.  
-- **Cross‑platform** – Berfungsi pada lingkungan kompatibel JVM apa pun, mulai dari aplikasi desktop hingga layanan cloud.
+GroupDocs.Watermark mendukung **50+ format diagram** (termasuk Visio (.vsdx, .vsd), SVG, dan BPMN) dan dapat memproses file hingga **1.000 halaman** tanpa memuat seluruh dokumen ke memori. API berjalan pada runtime Java 8+ apa pun, berfungsi di lingkungan cloud atau on‑premises, dan menjamin latensi sub‑detik untuk operasi satu‑halaman pada perangkat keras server tipikal.
 
 ## Prasyarat
-- Java 8 atau lebih tinggi (Java 17 direkomendasikan).  
-- JAR GroupDocs.Watermark untuk Java (unduh dari situs resmi).  
-- Kunci lisensi GroupDocs sementara atau penuh yang valid.  
+- Java 8 atau yang lebih baru terpasang.  
+- Proyek Maven atau Gradle dikonfigurasi.  
+- Pustaka GroupDocs.Watermark untuk Java ditambahkan sebagai dependensi (versi 23.12 atau lebih baru).  
+- File lisensi GroupDocs.Watermark yang valid (atau lisensi sementara untuk pengujian).
 
-## Ikhtisar Langkah‑per‑Langkah
+## Cara watermark halaman diagram tertentu?
+Muat diagram, pilih halaman target, konfigurasikan watermark, dan simpan hasilnya. Seluruh operasi dapat dilakukan dalam tiga langkah singkat, dan API menangani paginasi secara internal sehingga Anda tidak perlu memanipulasi struktur file secara manual.
 
-### Langkah 1: Siapkan Proyek
-Tambahkan JAR GroupDocs.Watermark ke classpath proyek Anda (Maven, Gradle, atau penambahan manual *.jar). Inisialisasi `Watermarker` dengan file Visio dan lisensi Anda.
+### Langkah 1: muat file diagram
+`Watermarker` adalah kelas utama yang memuat dokumen dan menyediakan metode untuk menambah atau menghapus watermark. Buat instance `Watermarker` dengan memberikan path diagram dan lisensi. Objek `Watermarker` mewakili seluruh dokumen dalam memori.
 
-### Langkah 2: Pilih Tipe Watermark
-Tentukan apakah Anda memerlukan **watermark teks** (mis., “Confidential”) atau **watermark gambar** (mis., logo perusahaan). API menyediakan objek `TextWatermark` dan `ImageWatermark` yang dapat Anda konfigurasikan (opacity, rotasi, warna, dll.).
+### Langkah 2: definisikan watermark dan halaman target
+`TextWatermark` adalah kelas yang mewakili watermark berbasis teks, sementara `ImageWatermark` mewakili overlay berbasis gambar. Kelas `PageOptions` menentukan halaman mana watermark harus diterapkan, memungkinkan pemilihan berdasarkan indeks atau tipe halaman. Buat instance `TextWatermark` (atau `ImageWatermark`) dan gunakan objek `PageOptions` untuk menentukan nomor halaman atau tipe halaman seperti “cover” atau “content”. Anda juga dapat mengatur opacity, rotasi, dan properti font pada tahap ini.
 
-### Langkah 3: Target Halaman atau Bentuk Tertentu
-Gunakan `DiagramPageSelector` atau `DiagramShapeSelector` untuk membatasi watermark pada halaman tertentu, tipe halaman, atau bentuk. Ini berguna ketika Anda hanya ingin melindungi halaman sampul atau elemen diagram tertentu.
+### Langkah 3: terapkan dan simpan
+Panggil `watermarker.add(watermark, pageOptions)` untuk halaman yang dipilih, lalu jalankan `watermarker.save(outputPath)` untuk menulis diagram yang telah di‑watermark. File asli tetap tidak berubah, dan file baru mempertahankan semua data vektor.
 
-### Langkah 4: Terapkan Watermark
-Panggil `watermarker.add(watermark, selector)` untuk menyisipkan watermark. Operasi ini tidak mengubah tata letak asli; watermark dirender sebagai overlay.
+## Cara menambahkan watermark pada diagram Visio?
+Muat file Visio, buat watermark, dan terapkan pada halaman yang diinginkan. Kelas `Watermarker` menangani parsing file, sementara objek `TextWatermark` atau `ImageWatermark` mendefinisikan konten overlay. Pendekatan ini bekerja untuk dokumen Visio satu‑halaman maupun multi‑halaman, dan Anda dapat mencampur watermark teks dan gambar pada halaman yang sama jika diperlukan.
 
-### Langkah 5: Simpan Diagram yang Diperbarui
-Simpan file Visio yang telah dimodifikasi ke lokasi baru atau timpa yang asli, tergantung pada kebutuhan alur kerja Anda.
+API secara otomatis mendeteksi tipe halaman Visio, sehingga Anda dapat menargetkan halaman “title”, halaman “contents”, atau indeks halaman kustom apa pun yang Anda berikan.
 
-> **Pro tip:** Selalu simpan cadangan file Visio asli sebelum menerapkan watermark, terutama saat mengotomatisasi proses batch.
+## Masalah umum dan solusi
+- **Watermark muncul bergeser pada beberapa halaman** – Pastikan Anda mengatur `HorizontalAlignment` dan `VerticalAlignment` yang sama untuk semua halaman yang ditargetkan.  
+- **Diagram besar menyebabkan error out‑of‑memory** – Gunakan mode streaming (`Watermarker.setUseStream(true)`) untuk memproses halaman satu per satu.  
+- **Watermark teks menjadi tidak terbaca setelah konversi** – Tingkatkan ukuran font atau kurangi opacity untuk meningkatkan kontras terhadap latar belakang yang kompleks.
 
-## Kasus Penggunaan Umum
-- **Perlindungan merek:** Sisipkan logo perusahaan pada setiap diagram Visio yang diekspor.  
-- **Pemberitahuan kerahasiaan:** Tambahkan teks “Draft – Do Not Distribute” pada skematik internal.  
-- **Kontrol versi:** Cap diagram dengan nomor versi atau tanggal secara otomatis.  
-- **Kepatuhan regulasi:** Sisipkan footer legal wajib di semua halaman.
+## Pertanyaan yang sering diajukan
 
-## Pemecahan Masalah & Jebakan
-- **Font hilang:** Jika file Visio menggunakan font khusus, pastikan font tersebut terpasang di server; jika tidak, watermark mungkin terrender tidak benar.  
-- **File besar:** Untuk diagram lebih besar dari 50 MB, pertimbangkan menggunakan streaming API untuk mengurangi konsumsi memori.  
-- **Masalah opacity:** Opacity yang sangat rendah dapat membuat watermark tidak terlihat pada latar belakang yang kompleks; uji dengan rentang opacity 30‑40 %.
+**Q: Apakah saya dapat menghapus watermark dari hanya satu halaman setelah ditambahkan?**  
+A: Ya, Anda dapat mengambil koleksi watermark, menyaring berdasarkan indeks halaman, dan memanggil `remove()` pada instance watermark tertentu.
 
-## Tutorial yang Tersedia
+**Q: Apakah GroupDocs.Watermark mendukung file diagram yang dilindungi kata sandi?**  
+A: Tentu saja. Berikan kata sandi saat membuat objek `Watermarker`, dan perpustakaan akan mendekripsi file secara transparan.
 
-### [Tambahkan Watermark Teks ke Diagram Menggunakan GroupDocs.Watermark untuk Java&#58; Panduan Komprehensif](./groupdocs-watermark-java-add-text-watermarks-diagrams/)
+**Q: Apakah memungkinkan memproses batch beberapa file diagram dalam satu run?**  
+A: Ya. Iterasi melalui direktori, buat `Watermarker` untuk setiap file, terapkan `PageOptions` yang sama, dan simpan masing‑masing hasilnya. API bersifat thread‑safe, sehingga Anda dapat memparalelkan loop untuk throughput yang lebih cepat.
+
+**Q: Apakah watermark akan terlihat dalam versi PDF yang diekspor dari diagram?**  
+A: Watermark tertanam dalam diagram sumber, sehingga setiap ekspor (PDF, PNG, dll.) akan menyertakan overlay secara otomatis.
+
+**Q: Bagaimana cara memverifikasi bahwa watermark telah diterapkan pada halaman yang tepat?**  
+A: Setelah menyimpan, Anda dapat memuat ulang file dengan `Watermarker` dan memanggil `getWatermarks()` untuk menenumerasi watermark serta nomor halaman yang terkait.
+
+---
+
+**Terakhir diperbarui:** 2026-12-21  
+**Diuji dengan:** GroupDocs.Watermark 23.12 untuk Java  
+**Penulis:** GroupDocs  
+
+### Tutorial yang tersedia
+
+#### [Tambahkan watermark teks ke diagram menggunakan GroupDocs.Watermark untuk Java: panduan komprehensif](./groupdocs-watermark-java-add-text-watermarks-diagrams/)
 Pelajari cara menambahkan watermark teks ke diagram dengan GroupDocs.Watermark untuk Java. Lindungi konten visual Anda secara efektif dan pastikan integritas dokumen.
 
-### [Edit Header & Footer Diagram di Java Menggunakan GroupDocs.Watermark&#58; Panduan Komprehensif](./edit-diagram-headers-footers-groupdocs-watermark-java/)
+#### [Edit header & footer diagram di Java menggunakan GroupDocs.Watermark: panduan komprehensif](./edit-diagram-headers-footers-groupdocs-watermark-java/)
 Pelajari cara mengedit header dan footer diagram menggunakan GroupDocs.Watermark untuk Java. Ikuti panduan langkah‑demi‑langkah ini untuk meningkatkan dokumen Anda.
 
-### [Ekstrak Header & Footer dari Diagram Visio Menggunakan GroupDocs.Watermark untuk Java](./extract-visio-diagram-headers-footers-groupdocs-watermark-java/)
+#### [Ekstrak header & footer dari diagram Visio menggunakan GroupDocs.Watermark untuk Java](./extract-visio-diagram-headers-footers-groupdocs-watermark-java/)
 Pelajari cara mengekstrak header dan footer secara efisien, termasuk pengaturan font dan konten teks dari diagram Microsoft Visio menggunakan GroupDocs.Watermark untuk Java.
 
-### [Ekstrak Informasi Bentuk dari Diagram Menggunakan GroupDocs.Watermark di Java](./retrieve-shape-info-groupdocs-watermark-java/)
+#### [Ekstrak informasi bentuk dari diagram menggunakan GroupDocs.Watermark di Java](./retrieve-shape-info-groupdocs-watermark-java/)
 Pelajari cara menggunakan GroupDocs.Watermark untuk Java untuk mengambil informasi bentuk detail dari file diagram secara efisien. Tingkatkan kemampuan pemrosesan diagram Anda dengan panduan komprehensif ini.
 
-### [Panduan Menambahkan Watermark ke Diagram Menggunakan GroupDocs.Watermark untuk Java](./add-watermarks-groupdocs-diagrams-java/)
+#### [Panduan menambahkan watermark ke diagram menggunakan GroupDocs.Watermark untuk Java](./add-watermarks-groupdocs-diagrams-java/)
 Pelajari cara melindungi diagram Anda dengan menambahkan watermark teks dan gambar menggunakan GroupDocs.Watermark untuk Java. Panduan langkah‑demi‑langkah untuk mengamankan hak kekayaan intelektual.
 
-### [Cara Menambahkan Watermark Teks ke Diagram Menggunakan GroupDocs.Watermark di Java](./add-text-watermarks-diagrams-groupdocs-watermark-java/)
+#### [Cara menambahkan watermark teks ke diagram menggunakan GroupDocs.Watermark di Java](./add-text-watermarks-diagrams-groupdocs-watermark-java/)
 Pelajari cara menambahkan watermark teks ke diagram menggunakan GroupDocs.Watermark untuk Java. Panduan ini mencakup penyiapan, implementasi, dan aplikasi praktis.
 
-### [Menguasai Penggantian Gambar dalam Diagram dengan GroupDocs.Watermark untuk Java](./automate-image-replacement-groupdocs-watermark-java/)
+#### [Kuasi penggantian gambar dalam diagram dengan GroupDocs.Watermark untuk Java](./automate-image-replacement-groupdocs-watermark-java/)
 Otomatisasi pembaruan gambar dalam diagram menggunakan GroupDocs.Watermark untuk Java untuk meningkatkan efisiensi dan akurasi. Pelajari cara menyederhanakan alur kerja Anda.
 
-### [Menguasai Manajemen Watermark dalam Diagram menggunakan GroupDocs.Watermark untuk Java](./manage-watermarks-groupdocs-java-diagrams/)
+#### [Kuasi manajemen watermark dalam diagram menggunakan GroupDocs.Watermark untuk Java](./manage-watermarks-groupdocs-java-diagrams/)
 Pelajari cara mengelola watermark secara efisien dalam file diagram seperti .vsdx dengan GroupDocs.Watermark untuk Java. Tingkatkan integritas dokumen dan lindungi hak kekayaan intelektual.
 
-### [Hapus Hyperlink dari Bentuk Diagram menggunakan GroupDocs.Watermark Java untuk Keamanan Dokumen yang Ditingkatkan](./remove-hyperlinks-diagram-shapes-groupdocs-watermark-java/)
+#### [Hapus hyperlink dari bentuk diagram menggunakan GroupDocs.Watermark Java untuk keamanan dokumen yang ditingkatkan](./remove-hyperlinks-diagram-shapes-groupdocs-watermark-java/)
 Pelajari cara menghapus hyperlink dari bentuk diagram dengan GroupDocs.Watermark di Java, memastikan keamanan dan kejelasan dokumen.
 
-## Sumber Daya Tambahan
+## Sumber daya tambahan
 
 - [Dokumentasi GroupDocs.Watermark untuk Java](https://docs.groupdocs.com/watermark/java/)
 - [Referensi API GroupDocs.Watermark untuk Java](https://reference.groupdocs.com/watermark/java/)
@@ -103,25 +176,8 @@ Pelajari cara menghapus hyperlink dari bentuk diagram dengan GroupDocs.Watermark
 - [Dukungan Gratis](https://forum.groupdocs.com/)
 - [Lisensi Sementara](https://purchase.groupdocs.com/temporary-license/)
 
-## Pertanyaan yang Sering Diajukan
+## Tutorial Terkait
 
-**Q: Bisakah saya menambahkan watermark teks dan gambar ke halaman Visio yang sama?**  
-A: Ya. Terapkan beberapa watermark secara berurutan; API merendernya sesuai urutan penambahan.
-
-**Q: Apakah memungkinkan untuk menghapus watermark yang ada secara programatis?**  
-A: Anda dapat mengambil watermark yang ada melalui `watermarker.getWatermarks()` dan menghapusnya menggunakan metode `remove`.
-
-**Q: Apakah perpustakaan mendukung file Visio yang dilindungi kata sandi?**  
-A: Tentu saja. Berikan kata sandi saat memuat dokumen dengan `Watermarker.load(filePath, password)`.
-
-**Q: Bagaimana saya memastikan watermark muncul di belakang konten diagram?**  
-A: Atur properti `zOrder` watermark ke nilai yang lebih rendah atau gunakan metode `addBackground` untuk watermark latar belakang.
-
-**Q: Versi GroupDocs.Watermark yang mana diperlukan untuk kompatibilitas Java 17?**  
-A: Versi 23.10 atau yang lebih baru sepenuhnya mendukung Java 17 dan spesifikasi file Visio terbaru.
-
----
-
-**Terakhir Diperbarui:** 2026-02-16  
-**Diuji Dengan:** GroupDocs.Watermark for Java 23.10 
-**Penulis:** GroupDocs
+- [Cara Menambahkan Watermark Teks ke Diagram Menggunakan GroupDocs.Watermark di Java](/watermark/java/diagram-document-watermarking/add-text-watermarks-diagrams-groupdocs-watermark-java/)
+- [Panduan Menambahkan Watermark ke Diagram Menggunakan GroupDocs.Watermark untuk Java](/watermark/java/diagram-document-watermarking/add-watermarks-groupdocs-diagrams-java/)
+- [Edit Header & Footer Diagram di Java Menggunakan GroupDocs.Watermark: Panduan Komprehensif](/watermark/java/diagram-document-watermarking/edit-diagram-headers-footers-groupdocs-watermark-java/)

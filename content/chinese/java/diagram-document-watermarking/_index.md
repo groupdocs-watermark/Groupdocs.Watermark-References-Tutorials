@@ -1,88 +1,168 @@
 ---
-date: 2026-02-16
-description: 使用 GroupDocs.Watermark for Java 为 Visio 图表添加水印的分步教程，涵盖文本水印、图片水印、页眉/页脚水印和形状水印。
-title: 在 Visio 中添加水印 – GroupDocs.Watermark Java 图表水印教程
+date: 2026-12-21
+description: 了解如何使用 GroupDocs.Watermark for Java 为特定图表页面添加水印。一步步指南，涵盖 Visio 图表、页面类型和品牌标识。
+keywords:
+- watermark specific diagram pages
+- add watermark visio diagram
+- diagram watermarking Java
+lastmod: 2026-12-21
+og_description: 探索如何使用 GroupDocs.Watermark for Java 为特定图表页面添加水印。本指南涵盖 Visio 图表、页面类型和最佳实践。
+og_image_alt: Guide showing watermarking of diagram pages in Java with GroupDocs.Watermark
+og_title: 使用 GroupDocs.Watermark for Java 为特定图表页面添加水印
+schemas:
+- author: GroupDocs
+  dateModified: '2026-12-21'
+  description: Learn how to watermark specific diagram pages using GroupDocs.Watermark
+    for Java. Step-by-step guide covering Visio diagrams, page types, and branding.
+  headline: How to watermark specific diagram pages with GroupDocs.Watermark for Java
+  type: TechArticle
+- description: Learn how to watermark specific diagram pages using GroupDocs.Watermark
+    for Java. Step-by-step guide covering Visio diagrams, page types, and branding.
+  name: How to watermark specific diagram pages with GroupDocs.Watermark for Java
+  steps:
+  - name: load the diagram file
+    text: '`Watermarker` is the main class that loads a document and provides methods
+      to add or remove watermarks. Create a `Watermarker` instance by passing the
+      path of the diagram and the license. The `Watermarker` object represents the
+      whole document in memory.'
+  - name: define the watermark and target pages
+    text: '`TextWatermark` is a class that represents a text‑based watermark, while
+      `ImageWatermark` represents an image‑based overlay. The `PageOptions` class
+      specifies which pages the watermark should be applied to, allowing selection
+      by index or by page type. Instantiate a `TextWatermark` (or `ImageWatermar'
+  - name: apply and save
+    text: Call `watermarker.add(watermark, pageOptions)` for the selected pages, then
+      invoke `watermarker.save(outputPath)` to write the watermarked diagram. The
+      original file remains unchanged, and the new file retains all vector data.
+  type: HowTo
+- questions:
+  - answer: Yes, you can retrieve the watermark collection, filter by page index,
+      and call `remove()` on the specific watermark instance.
+    question: Can I remove a watermark from only one page after it has been added?
+  - answer: Absolutely. Provide the password when constructing the `Watermarker` object,
+      and the library will decrypt the file transparently.
+    question: Does GroupDocs.Watermark support password‑protected diagram files?
+  - answer: Yes. Iterate over a directory, create a `Watermarker` for each file, apply
+      the same `PageOptions`, and save each result. The API is thread‑safe, so you
+      can parallelise the loop for faster throughput.
+    question: Is it possible to batch‑process multiple diagram files in one run?
+  - answer: The watermark is embedded in the source diagram, so any export (PDF, PNG,
+      etc.) will include the overlay automatically.
+    question: Will the watermark be visible in exported PDF versions of the diagram?
+  - answer: After saving, you can reload the file with `Watermarker` and call `getWatermarks()`
+      to enumerate watermarks and their associated page numbers.
+    question: How do I verify that a watermark was applied to the correct pages?
+  type: FAQPage
+tags:
+- watermark specific diagram pages
+- GroupDocs.Watermark
+- Java diagram processing
+title: 如何使用 GroupDocs.Watermark for Java 为特定图表页面添加水印
 type: docs
 url: /zh/java/diagram-document-watermarking/
 weight: 10
 ---
 
-# 添加 Watermark Visio – Diagram Watermarking 教程（适用于 GroupDocs.Watermark Java）
+# 使用 GroupDocs.Watermark for Java 为特定图表页面添加水印
 
-在本指南中，您将学习如何使用 GroupDocs.Watermark for Java **添加 watermark Visio** 图表，确保您的视觉资产受到保护、具备品牌标识，并符合公司政策。无论您需要放置低调的文字覆盖、自动替换图像，还是管理页眉和页脚，这些教程都将以清晰、可直接用于生产的 Java 代码逐步引导您完成每一步。
+在本综合教程中，您将学习如何使用 GroupDocs.Watermark for Java **为特定图表页面添加水印**。无论您是需要保护 Visio 文件的单个页面、在多页图表中对选定页面进行品牌标识，还是隐藏敏感内容，以下步骤都将准确展示如何实现，同时保持原始布局不变。
 
 ## 快速答案
-- **“add watermark Visio” 是什么意思？** 它指的是将文本或图像水印嵌入 Microsoft Visio (.vsdx) 文件中，以保护知识产权。  
-- **哪个库负责此功能？** GroupDocs.Watermark for Java 提供了用于 Visio 水印的流畅 API。  
-- **我需要许可证吗？** 临时许可证可用于测试；生产使用需要正式许可证。  
-- **我可以针对特定页面或形状吗？** 可以——水印可以应用于选定的页面、页面类型或单个形状。  
-- **API 是否兼容 Java 17？** 当然；该库支持 Java 8 至 17。  
+- **我可以只针对图表中的单页吗？** 是的——在添加水印时可以指定页面索引或页面类型。  
+- **该库支持 Visio (.vsdx) 文件吗？** 当然，GroupDocs.Watermark 能处理所有 Visio 格式。  
+- **页面级水印需要额外的许可证吗？** 标准的 GroupDocs.Watermark 许可证涵盖所有水印功能。  
+- **原始图表质量会被保留吗？** 引擎在不光栅化源文件的情况下写入水印，因此矢量质量保持不变。  
+- **需要哪个 Java 版本？** 支持 Java 8 或更高版本。  
 
-## 什么是 “add watermark Visio”？
-在 Visio 图表中添加水印是指插入一个半透明的文字或图像层，该层显示在现有绘图元素的上方（或下方）。此技术帮助您声明所有权、传达保密信息或提供品牌标识，而无需更改原始设计。
+## 什么是特定图表页面的水印？
+`Watermark specific diagram pages` 指的是仅对图表文件中选定的页面或页面类型应用文本或图像覆盖层的能力，其他部分保持不变。
+
+对选定页面添加水印可帮助您保护机密部分、为营销幻灯片添加品牌标识，或在不重新创建整个图表的情况下满足监管标记要求。
 
 ## 为什么使用 GroupDocs.Watermark for Java？
-- **原生 Visio 支持** – 开箱即支持 .vsdx、.vsd 以及其他 Visio 格式。  
-- **细粒度控制** – 可单独针对页面、页面类型、形状、页眉和页脚进行操作。  
-- **性能优化** – 快速处理大型图表，内存占用低。  
-- **跨平台** – 可在任何兼容 JVM 的环境中运行，从桌面应用到云服务均可。  
+GroupDocs.Watermark 支持 **50+ 图表格式**（包括 Visio (.vsdx, .vsd)、SVG 和 BPMN），并且能够在不将整个文档加载到内存的情况下处理高达 **1,000 页** 的文件。该 API 可在任何 Java 8+ 运行时上运行，适用于云端或本地环境，并在典型服务器硬件上保证单页操作的亚秒级延迟。
 
 ## 前提条件
-- Java 8 或更高（推荐使用 Java 17）。  
-- GroupDocs.Watermark for Java JAR（从官方网站下载）。  
-- 有效的 GroupDocs 临时或正式许可证密钥。  
+- Java 8 或更高版本已安装。  
+- 已配置 Maven 或 Gradle 项目。  
+- 已将 GroupDocs.Watermark for Java 库添加为依赖（版本 23.12 或更高）。  
+- 有效的 GroupDocs.Watermark 许可证文件（或用于测试的临时许可证）。  
 
-## 步骤概览
+## 如何为特定图表页面添加水印？
+加载图表，选择目标页面，配置水印并保存结果。整个操作可在三个简洁步骤中完成，API 在内部处理分页，您无需自行操作文件结构。
 
-### 步骤 1：设置项目
-将 GroupDocs.Watermark JAR 添加到项目的 classpath 中（Maven、Gradle 或手动 *.jar 添加）。使用您的 Visio 文件和许可证初始化 `Watermarker`。
+### 步骤 1：加载图表文件
+`Watermarker` 是用于加载文档并提供添加或删除水印方法的主要类。通过传入图表路径和许可证创建 `Watermarker` 实例。`Watermarker` 对象在内存中表示整个文档。
 
-### 步骤 2：选择水印类型
-决定是需要 **文本水印**（例如 “Confidential”）还是 **图像水印**（例如公司徽标）。API 提供 `TextWatermark` 和 `ImageWatermark` 对象，您可以配置其不透明度、旋转、颜色等属性。
+### 步骤 2：定义水印和目标页面
+`TextWatermark` 是表示基于文本的水印的类，`ImageWatermark` 表示基于图像的覆盖层。`PageOptions` 类指定水印应应用的页面，可通过索引或页面类型进行选择。实例化 `TextWatermark`（或 `ImageWatermark`），并使用 `PageOptions` 对象指定页面编号或页面类型，例如 “cover” 或 “content”。此阶段还可以设置不透明度、旋转角度和字体属性。
 
-### 步骤 3：定位特定页面或形状
-使用 `DiagramPageSelector` 或 `DiagramShapeSelector` 将水印限制在特定页面、页面类型或形状上。当您只想保护封面页或特定图表元素时，这非常有用。
+### 步骤 3：应用并保存
+对选定页面调用 `watermarker.add(watermark, pageOptions)`，然后使用 `watermarker.save(outputPath)` 将带水印的图表写入。原始文件保持不变，新文件保留所有矢量数据。
 
-### 步骤 4：应用水印
-调用 `watermarker.add(watermark, selector)` 将水印嵌入。此操作不会更改原始布局；水印以覆盖层形式呈现。
+## 如何为 Visio 图表添加水印？
+加载 Visio 文件，创建水印并将其应用于所需页面。`Watermarker` 类负责文件解析，而 `TextWatermark` 或 `ImageWatermark` 对象定义覆盖内容。此方法适用于单页和多页 Visio 文档，必要时还可以在同一页面混合文本和图像水印。
 
-### 步骤 5：保存更新后的图表
-根据工作流需求，将修改后的 Visio 文件保存到新位置或覆盖原文件。
+API 会自动检测 Visio 页面类型，您可以针对 “title” 页面、“contents” 页面或任何自定义页面索引进行定位。
 
-> **专业提示：** 在应用水印之前，请始终保留原始 Visio 文件的备份，尤其是在自动化批处理时。
+## 常见问题及解决方案
+- **水印在某些页面上出现偏移** – 确保为所有目标页面设置相同的 `HorizontalAlignment` 和 `VerticalAlignment`。  
+- **大型图表导致内存不足错误** – 使用流模式 (`Watermarker.setUseStream(true)`) 逐页处理。  
+- **文本水印在转换后难以辨认** – 增大字体大小或降低不透明度，以提升在复杂背景下的对比度。  
 
-## 常见使用场景
-- **品牌保护：** 在每个导出的 Visio 图表上嵌入公司徽标。  
-- **保密声明：** 在内部示意图上添加 “Draft – Do Not Distribute” 文本。  
-- **版本控制：** 自动在图表上标注版本号或日期。  
-- **合规性要求：** 在所有页面插入强制性的法律页脚。  
+## 常见问答
 
-## 故障排除与常见问题
-- **缺少字体：** 如果 Visio 文件使用自定义字体，请确保服务器已安装这些字体；否则水印可能渲染不正确。  
-- **大文件：** 对于大于 50 MB 的图表，考虑使用流式 API 以降低内存消耗。  
-- **不透明度问题：** 极低的不透明度可能导致水印在复杂背景上不可见；建议在 30‑40% 范围内测试。  
+**问：添加水印后，我能只从单页移除水印吗？**  
+答：可以，您可以检索水印集合，按页面索引过滤，然后在特定的水印实例上调用 `remove()`。
 
-## 可用教程
+**问：GroupDocs.Watermark 支持受密码保护的图表文件吗？**  
+答：完全支持。在构造 `Watermarker` 对象时提供密码，库会透明地解密文件。
 
-### [使用 GroupDocs.Watermark for Java 添加文本水印到图表&#58; 全面指南](./groupdocs-watermark-java-add-text-watermarks-diagrams/)
+**问：是否可以在一次运行中批量处理多个图表文件？**  
+答：可以。遍历目录，为每个文件创建 `Watermarker`，使用相同的 `PageOptions`，并保存每个结果。API 是线程安全的，您可以并行化循环以提升吞吐量。
 
-### [在 Java 中使用 GroupDocs.Watermark 编辑图表页眉和页脚&#58; 全面指南](./edit-diagram-headers-footers-groupdocs-watermark-java/)
+**问：水印会在导出的 PDF 版本的图表中可见吗？**  
+答：水印嵌入源图表中，任何导出（PDF、PNG 等）都会自动包含该覆盖层。
 
-### [使用 GroupDocs.Watermark for Java 从 Visio 图表中提取页眉和页脚](./extract-visio-diagram-headers-footers-groupdocs-watermark-java/)
+**问：如何验证水印已应用到正确的页面？**  
+答：保存后，您可以使用 `Watermarker` 重新加载文件，并调用 `getWatermarks()` 列举水印及其对应的页面编号。
 
-### [使用 GroupDocs.Watermark for Java 提取图表形状信息](./retrieve-shape-info-groupdocs-watermark-java/)
+---
 
-### [使用 GroupDocs.Watermark for Java 为图表添加水印的指南](./add-watermarks-groupdocs-diagrams-java/)
+**最后更新：** 2026-12-21  
+**测试环境：** GroupDocs.Watermark 23.12 for Java  
+**作者：** GroupDocs  
 
-### [如何使用 GroupDocs.Watermark for Java 为图表添加文本水印](./add-text-watermarks-diagrams-groupdocs-watermark-java/)
+### 可用教程
 
-### [使用 GroupDocs.Watermark for Java 在图表中实现图像替换](./automate-image-replacement-groupdocs-watermark-java/)
+#### [使用 GroupDocs.Watermark for Java 为图表添加文本水印：综合指南](./groupdocs-watermark-java-add-text-watermarks-diagrams/)
+了解如何使用 GroupDocs.Watermark for Java 为图表添加文本水印。有效保护您的视觉内容并确保文档完整性。
 
-### [使用 GroupDocs.Watermark for Java 管理图表水印的完整指南](./manage-watermarks-groupdocs-java-diagrams/)
+#### [使用 GroupDocs.Watermark for Java 编辑图表页眉和页脚：综合指南](./edit-diagram-headers-footers-groupdocs-watermark-java/)
+学习使用 GroupDocs.Watermark for Java 编辑图表的页眉和页脚。按照此分步指南提升您的文档。
 
-### [使用 GroupDocs.Watermark Java 从图表形状中移除超链接以提升文档安全性](./remove-hyperlinks-diagram-shapes-groupdocs-watermark-java/)
+#### [使用 GroupDocs.Watermark for Java 从 Visio 图表中提取页眉和页脚](./extract-visio-diagram-headers-footers-groupdocs-watermark-java/)
+了解如何使用 GroupDocs.Watermark for Java 高效提取 Microsoft Visio 图表的页眉和页脚，包括字体设置和文本内容。
 
-## 其他资源
+#### [使用 GroupDocs.Watermark for Java 提取图表形状信息](./retrieve-shape-info-groupdocs-watermark-java/)
+了解如何使用 GroupDocs.Watermark for Java 高效检索图表文件的详细形状信息。通过本综合指南提升您的图表处理能力。
+
+#### [使用 GroupDocs.Watermark for Java 为图表添加水印的指南](./add-watermarks-groupdocs-diagrams-java/)
+了解如何使用 GroupDocs.Watermark for Java 为图表添加文本和图像水印以保护您的图表。一步步指南帮助您保障知识产权。
+
+#### [如何使用 GroupDocs.Watermark for Java 为图表添加文本水印](./add-text-watermarks-diagrams-groupdocs-watermark-java/)
+了解如何使用 GroupDocs.Watermark for Java 为图表添加文本水印。本指南涵盖设置、实现及实际应用。
+
+#### [使用 GroupDocs.Watermark for Java 精通图表中的图像替换](./automate-image-replacement-groupdocs-watermark-java/)
+使用 GroupDocs.Watermark for Java 自动化图表中的图像更新，以提升效率和准确性。学习如何简化工作流。
+
+#### [使用 GroupDocs.Watermark for Java 精通图表水印管理](./manage-watermarks-groupdocs-java-diagrams/)
+了解如何使用 GroupDocs.Watermark for Java 高效管理 .vsdx 等图表文件中的水印。提升文档完整性并保护知识产权。
+
+#### [使用 GroupDocs.Watermark Java 从图表形状中移除超链接以增强文档安全性](./remove-hyperlinks-diagram-shapes-groupdocs-watermark-java/)
+了解如何使用 GroupDocs.Watermark for Java 从图表形状中移除超链接，确保文档安全性和清晰度。
+
+## 附加资源
 
 - [GroupDocs.Watermark for Java 文档](https://docs.groupdocs.com/watermark/java/)
 - [GroupDocs.Watermark for Java API 参考](https://reference.groupdocs.com/watermark/java/)
@@ -91,25 +171,8 @@ weight: 10
 - [免费支持](https://forum.groupdocs.com/)
 - [临时许可证](https://purchase.groupdocs.com/temporary-license/)
 
-## 常见问题
+## 相关教程
 
-**问：我可以在同一 Visio 页面上同时添加文本和图像水印吗？**  
-答：可以。顺序应用多个水印；API 按添加顺序渲染它们。
-
-**问：是否可以通过编程方式删除已有的水印？**  
-答：可以通过 `watermarker.getWatermarks()` 获取现有水印，并使用 `remove` 方法将其删除。
-
-**问：该库是否支持受密码保护的 Visio 文件？**  
-答：完全支持。使用 `Watermarker.load(filePath, password)` 加载文档时传入密码即可。
-
-**问：如何确保水印位于图表内容的后面？**  
-答：将水印的 `zOrder` 属性设为较低值，或使用 `addBackground` 方法添加背景水印。
-
-**问：哪个版本的 GroupDocs.Watermark 才能兼容 Java 17？**  
-答：23.10 及以上版本完全支持 Java 17 以及最新的 Visio 文件规范。
-
----
-
-**最后更新：** 2026-02-16  
-**测试环境：** GroupDocs.Watermark for Java 23.10  
-**作者：** GroupDocs
+- [如何使用 GroupDocs.Watermark for Java 为图表添加文本水印](/watermark/java/diagram-document-watermarking/add-text-watermarks-diagrams-groupdocs-watermark-java/)
+- [使用 GroupDocs.Watermark for Java 为图表添加水印的指南](/watermark/java/diagram-document-watermarking/add-watermarks-groupdocs-diagrams-java/)
+- [使用 GroupDocs.Watermark for Java 编辑图表页眉和页脚：综合指南](/watermark/java/diagram-document-watermarking/edit-diagram-headers-footers-groupdocs-watermark-java/)

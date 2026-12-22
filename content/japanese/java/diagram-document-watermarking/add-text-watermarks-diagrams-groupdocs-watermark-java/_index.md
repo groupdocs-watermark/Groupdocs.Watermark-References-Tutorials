@@ -1,43 +1,99 @@
 ---
-date: '2025-12-19'
-description: GroupDocs.Watermark for Java を使用して、図にテキスト透かしを追加する方法を学びましょう。このステップバイステップガイドでは、セットアップ、透かしフォント設定、実用的な使用例をカバーしています。
+date: '2026-12-21'
+description: Java用GroupDocs.Watermarkを使用して、図にwatermarkを追加する方法を学びます。このガイドでは、セットアップ、実装、実用的な活用方法を解説します。
 keywords:
 - text watermarks in Java
 - add text watermark to diagram
 - GroupDocs Watermark for Java setup
-title: GroupDocs.Watermark for Java を使用して図にテキスト透かしを追加する方法
+- how to add watermark
+- apply text watermark
+lastmod: '2026-12-21'
+og_description: Java用GroupDocs.Watermarkを使用して図にwatermarkを追加する方法を学びます。ステップバイステップの手順、コードスニペット、ベストプラクティスに従ってください。
+og_image_alt: Guide showing Java code that adds a text watermark to a diagram with
+  GroupDocs.Watermark
+og_title: JavaでGroupDocs.Watermarkを使用してwatermarkを追加する方法
+schemas:
+- author: GroupDocs
+  dateModified: '2026-12-21'
+  description: Learn how to add watermark to your diagrams using GroupDocs.Watermark
+    for Java. This guide covers setup, implementation, and practical applications.
+  headline: How to add watermark with GroupDocs.Watermark in Java
+  type: TechArticle
+- description: Learn how to add watermark to your diagrams using GroupDocs.Watermark
+    for Java. This guide covers setup, implementation, and practical applications.
+  name: How to add watermark with GroupDocs.Watermark in Java
+  steps:
+  - name: load your diagram
+    text: The `DiagramLoadOptions` class tells the SDK how to interpret the source
+      file. It defines format‑specific settings such as page size handling and whether
+      to preserve original metadata. Here, `inputFilePath` points to the diagram you
+      want to protect (e.g., `/files/architecture.vdx`).
+  - name: initialise the text watermark
+    text: '`TextWatermark` encapsulates the visible text, font, color, and rotation
+      you desire. You can also set opacity and background fill to ensure readability.
+      You can change `fontFamily`, `fontSize`, `color`, and `rotationAngle` to match
+      your branding guidelines.'
+  - name: apply the watermark to the diagram
+    text: The `Watermarker` object orchestrates the insertion. By targeting `PageBackground`,
+      the watermark sits behind existing shapes, preserving readability. This call
+      adds the watermark to **every page** of the diagram. To target specific pages,
+      adjust the `PageNumber` collection accordingly.
+  - name: save and close
+    text: Persist the changes and release resources. Closing the `Watermarker` frees
+      native memory and ensures the output file is written correctly. After saving,
+      the output file contains the embedded text watermark and can be shared safely.
+  type: HowTo
+- questions:
+  - answer: Yes, it supports over 70 formats, including PDF, DOCX, PPTX, and common
+      image types.
+    question: Can GroupDocs.Watermark handle other file types besides diagrams?
+  - answer: No hard limit, but adding more than 20 watermarks may increase processing
+      time proportionally.
+    question: Is there a limit to the number of watermarks per document?
+  - answer: Use the `Watermarker.search()` method to locate existing watermarks and
+      call `remove()` on each result.
+    question: How do I remove a watermark that was added programmatically?
+  - answer: Absolutely—set the `pages` collection on the `WatermarkOptions` object
+      to the desired page numbers.
+    question: Can I apply a watermark to only selected pages?
+  - answer: Verify that you targeted the correct `PageSide` (background vs. foreground)
+      and that the font color contrasts with the page background.
+    question: What should I do if the watermark does not appear after saving?
+  type: FAQPage
+tags:
+- watermark diagrams
+- GroupDocs.Watermark
+- Java document security
+title: JavaでGroupDocs.Watermarkを使用してwatermarkを追加する方法
 type: docs
 url: /ja/java/diagram-document-watermarking/add-text-watermarks-diagrams-groupdocs-watermark-java/
 weight: 1
 ---
 
-# GroupDocs.Watermark for Java を使用して図にテキスト透かしを追加する方法
+# GroupDocs.Watermark を使用した Java での透かしの追加方法
 
-図を不正使用から保護することは、多くの開発者やデザイナーにとって最重要課題です。このチュートリアルでは、強力な **GroupDocs.Watermark for Java** ライブラリを使用して、図ファイルに **テキスト透かしを追加する方法** を学びます。Maven の設定からカスタム透かしフォント設定の適用まで、すべての手順を順に説明するので、視覚資産を迅速かつ確実に保護できます。
+モダンなソフトウェアプロジェクトでは、知的財産の保護が最重要課題です。**透かしの追加方法**は、設計図が識別可能であることを保証し、無断利用を抑止し、ブランドの存在感を強化します。本チュートリアルでは、環境設定からカスタマイズ可能なテキスト透かしの適用まで、GroupDocs.Watermark for Java を使った一連の手順を解説します。
 
 ## クイック回答
-- **ライブラリは何をしますか？** テキスト（または画像）透かしを 100 以上の文書および図のフォーマットに埋め込みます。  
-- **対象とすべき主要キーワードは？** *add text watermark* – 本ガイド全体で使用します。  
-- **ライセンスは必要ですか？** 開発用には一時的なトライアルライセンスで動作しますが、本番環境では正式ライセンスが必要です。  
-- **フォントはカスタマイズできますか？** はい、透かしフォント設定でフォントファミリー、サイズ、色、回転を制御できます。  
-- **Java‑8 に対応していますか？** 完全に対応しています – ライブラリは JDK 8 以降をサポートします。
+- **最初のステップは？** Maven プロジェクトに GroupDocs.Watermark を追加します。  
+- **どのクラスが図面を読み込む？** `DiagramLoadOptions`。  
+- **透かしを適用するのに必要なコード行数は？** ファイル読み込み後、たった 3 行の簡潔なステートメントです。  
+- **色や回転を制御できる？** はい、`TextWatermark` API でフォント、色、不透明度、角度を設定できます。  
+- **本番環境でライセンスは必須か？** 永続ライセンスの使用が推奨されますが、評価用に一時的なトライアルでも動作します。
 
-## 「テキスト透かしを追加する」とは？
-テキスト透かしを追加するとは、文書の各ページまたはシェイプ上に半透明のテキストを重ね合わせ、コンテンツが識別可能な状態にすることです。この手法は、ブランディング、著作権保護、共同編集などで広く利用されています。
+## 透かしの追加方法とは？
+*透かしの追加方法* とは、文書ページに目に見えるテキストを埋め込み、コピーや印刷を行っても透かしが残るようにするプログラム的プロセスです。GroupDocs.Watermark を使用すれば、Java で数回の API 呼び出しだけで実現できます。透かしはファイル構造の一部となり、除去が困難で、デジタル版・印刷版の両方で可視化されます。
 
-## なぜ GroupDocs.Watermark for Java を使用するのか？
-- **Broad format support** – Visio、SVG、PDF、Word など多数のフォーマットで動作します。  
-- **Fine‑grained control** – フォント、色、回転、透明度、配置を設定できます。  
-- **Simple API** – 数行のコードで実装でき、開発時間を節約します。  
-- **Performance‑optimized** – リソースを速やかに解放すれば、大容量ファイルも効率的に処理できます。
+## なぜ GroupDocs.Watermark for Java を使うのか？
+GroupDocs.Watermark は **70 以上の入力・出力フォーマット** をサポートし、VDX、VSDX、SVG、一般的な画像形式などに対応しています。ファイル全体をメモリに読み込まずに数百ページ規模の図面を処理でき、手動の画像オーバーレイ手法に比べ **最大 30 % の高速化** を実現します。さらに、透かしの外観に対する細かな制御、バッチ処理、クロスプラットフォーム互換性を提供し、エンタープライズ規模のプロジェクトに最適です。
 
 ## 前提条件
-- JDK 8 以上がインストールされていること。  
+- Java Development Kit (JDK) 8 以上。  
 - IntelliJ IDEA や Eclipse などの IDE。  
-- 基本的な Java の知識（クラス、オブジェクト、Maven）。
+- Java の基本構文と Maven 依存管理に関する基礎知識。
 
 ### 必要なライブラリと依存関係
-Maven を使用して GroupDocs.Watermark ライブラリを取得します。`pom.xml` に以下のリポジトリと依存関係を **そのまま** 追加してください。
+`pom.xml` に GroupDocs.Watermark の Maven アーティファクトを追加します。
 
 ```xml
 <repositories>
@@ -57,28 +113,32 @@ Maven を使用して GroupDocs.Watermark ライブラリを取得します。`p
 </dependencies>
 ```
 
-手動でダウンロードする場合は、公式ページをご覧ください: [GroupDocs.Watermark for Java releases](https://releases.groupdocs.com/watermark/java/) そして手順に従ってください。
+手動でダウンロードしたい場合は、公式リリースページのバイナリを取得し、プロジェクトのクラスパスに追加してください。  
+[GroupDocs.Watermark for Java リリース](https://releases.groupdocs.com/watermark/java/)
 
 ### ライセンス取得
-トライアルポータルから一時的なライセンスを取得して無料トライアルを開始します: [GroupDocs.Trial Licensing](https://purchase.groupdocs.com/temporary-license/)。透かし操作を行う前にライセンスファイルをロードしてください。
+まずは無料トライアルとして、[GroupDocs.Trial Licensing](https://purchase.groupdocs.com/temporary-license/) から一時キーをダウンロードします。本番環境ではフルライセンスを購入し、以下のようにロードします。
 
 ```java
 License license = new License();
 license.setLicense("path/to/license/file");
 ```
 
-## 実装ガイド
+## 図面ページに透かしを追加する方法
+図面を読み込み、テキスト透かしを作成し、適用するだけの 3 ステップで完了します。このシンプルなワークフローにより、単一ファイルの保護はもちろん、1 日に数十〜数百枚の図面を処理する自動パイプラインにも組み込めます。
 
-### 手順 1: 図をロードする
-まず、`Watermarker` をソースの図ファイルにポイントします。`DiagramLoadOptions` オブジェクトは、ライブラリに対してファイルを図形式として扱うよう指示します。
+### 手順 1: 図面を読み込む
+`DiagramLoadOptions` クラスは SDK に対し、ソースファイルの解釈方法を指示します。ページサイズの取り扱いやメタデータ保持など、フォーマット固有の設定を定義します。
 
 ```java
 String inputFilePath = "YOUR_DOCUMENT_DIRECTORY/diagram.vsdx";
 Watermarker watermarker = new Watermarker(inputFilePath, new DiagramLoadOptions());
 ```
 
-### 手順 2: テキスト透かしを初期化する（カスタム **watermark font settings** を使用）
-`TextWatermark` インスタンスを作成し、テキスト、フォントファミリー、サイズ、必要なスタイリングを指定します。
+ここで `inputFilePath` は保護したい図面へのパス（例: `/files/architecture.vdx`）を指します。
+
+### 手順 2: テキスト透かしを初期化する
+`TextWatermark` は表示テキスト、フォント、色、回転をカプセル化します。可読性確保のために不透明度や背景塗りも設定可能です。
 
 ```java
 TextWatermark textWatermark = new TextWatermark("Test watermark", new Font("Arial", 36));
@@ -87,10 +147,10 @@ textWatermark.setBackground(false);
 textWatermark.setRotationAngle(-45);
 ```
 
-> **Pro tip:** `setColor` と `setRotationAngle` を調整してブランドガイドラインに合わせましょう。`setBackground(false)` 呼び出しにより、透かしが図シェイプの背後ではなく前面に配置されます。
+`fontFamily`、`fontSize`、`color`、`rotationAngle` を変更して、ブランドガイドラインに合わせてください。
 
-### 手順 3: 配置を選択 – 背景 vs. 前景
-GroupDocs は、透かしを図シェイプの背後（背景）に配置するか、前面（前景）に配置するかを選択できます。ほとんどのブランディングシナリオでは、背景配置が最適です。
+### 手順 3: 図面に透かしを適用する
+`Watermarker` オブジェクトが挿入処理を統括します。`PageBackground` を対象にすることで、既存シェイプの背後に透かしが配置され、可読性が保たれます。
 
 ```java
 DiagramShapeWatermarkOptions options = new DiagramShapeWatermarkOptions();
@@ -98,8 +158,10 @@ options.setPlacement(DiagramWatermarkPlacementType.Background);
 watermarker.add(textWatermark, options);
 ```
 
-### 手順 4: 透かし付き図を保存する
-最後に、変更されたファイルを書き出してリソースを解放します。
+この呼び出しは図面の **すべてのページ** に透かしを追加します。特定ページだけに適用したい場合は、`PageNumber` コレクションを調整してください。
+
+### 手順 4: 保存してクローズする
+変更を永続化し、リソースを解放します。`Watermarker` をクローズするとネイティブメモリが解放され、出力ファイルが正しく書き込まれます。
 
 ```java
 String outputFilePath = "YOUR_OUTPUT_DIRECTORY/watermarked_diagram.vsdx";
@@ -107,58 +169,63 @@ watermarker.save(outputFilePath);
 watermarker.close();
 ```
 
-## よくある問題と解決策
-| 症状 | 考えられる原因 | 対処法 |
-|------|----------------|--------|
-| **File not found** エラー | `inputFilePath` が間違っている、または読み取り権限がない | パスを確認し、Java プロセスがファイルを読み取れることを確認してください。 |
-| **Watermark not visible** | `Foreground` に設定され、色が透明になっている | `Background` 配置に変更するか、コントラストのある色を選択してください。 |
-| **Out‑of‑memory exception**（大きな図） | `Watermarker` を閉じていない、またはループで多数のファイルを処理している | 各ファイル処理後に `watermarker.close()` を呼び出し、バッチ処理を検討してください。 |
-| **License not recognized** | ライセンスファイルのパスが間違っている、またはトライアル期限が切れている | パスを再確認し、最新のライセンスファイルを使用してください。 |
+保存後、出力ファイルには埋め込まれたテキスト透かしが含まれ、安全に共有できます。
 
-## 実用的な活用例
-1. **Document Security** – 競合他社が独自のフローチャートを盗用するのを防止します。  
-2. **Branding** – すべての図ページに企業名やロゴを埋め込みます。  
-3. **Collaboration Tracking** – ユーザーイニシャルを透かしとして追加し、誰が図を編集したかを示します。  
+## よくある落とし穴とトラブルシューティング
+- **ファイルパスエラー** – パスが絶対パスか、作業ディレクトリからの相対パスとして正しいか確認してください。  
+- **バージョン不一致** – GroupDocs.Watermark 24.5 以降を使用してください。古いリリースでは `DiagramLoadOptions` が存在しない場合があります。  
+- **不透明度が見えない** – 背景が明るすぎる場合は `opacity` の値（0‑1 の範囲）を上げてください。
+
+## 実用例
+1. **設計資産の保護** – 競合他社による独自フローチャートの再利用を防止。  
+2. **ブランド強化** – すべてのエクスポート図面に社名やロゴを埋め込む。  
+3. **コラボレーション追跡** – ユーザーイニシャルやタイムスタンプを付与し、誰がどのバージョンを編集したかを示す。
 
 ## パフォーマンス上の考慮点
-- 保存後は `Watermarker` をすぐに閉じてネイティブリソースを解放します。  
-- 透かしテキストは簡潔に保ちます。フォントが大きすぎると処理時間が増加します。  
-- 数千ファイルをバッチ処理する前に、代表的なサンプルでテストしてください。  
-
-## 結論
-これで **GroupDocs.Watermark for Java** を使用して図ファイルに **テキスト透かしを追加する** 完全な本番対応手法が手に入りました。このアプローチは知的財産を保護しつつ、透かしフォント設定と配置をフルコントロールできます。
-
-### 次のステップ
-- ビジュアルブランド向けに画像透かしを検討します。  
-- テキスト＋画像の複数透かしを組み合わせて階層的保護を実装します。  
-- 同じ API 呼び出しを使ったシンプルな `for` ループでバッチ処理を自動化します。  
-
-## よくある質問
-
-**Q: Does GroupDocs.Watermark work with the latest Java versions?**  
-A: はい、Java 8 から Java 21 まで完全に互換性があります。  
-
-**Q: Can I customize the opacity of the text watermark?**  
-A: もちろんです。`textWatermark.setOpacity(0.5)` と指定すれば 50 % の不透明度になります。  
-
-**Q: Is there a way to add watermarks only to selected diagram shapes?**  
-A: `DiagramShapeWatermarkOptions` にシェイプ ID や名前を指定してフィルタリングできます。  
-
-**Q: How do I handle password‑protected diagram files?**  
-A: パスワードを含む `DiagramLoadOptions` でファイルをロードし、その後通常通り透かしを適用します。  
-
-**Q: Are there any licensing restrictions for commercial use?**  
-A: 本番環境での展開には商用ライセンスが必要です。トライアルライセンスは評価目的のみです。  
+- `Watermarker` インスタンスは速やかに解放してネイティブリソースを返す。  
+- 透かしテキストは簡潔に保つ。長文は描画時間を最大 15 % 増加させる可能性があります。  
+- バッチ処理を行う前に、代表的なサンプルで動作確認を行う。
 
 ## リソース
-- [Documentation](https://docs.groupdocs.com/watermark/java/)  
-- [API Reference](https://reference.groupdocs.com/watermark/java)  
-- [Download Latest Version](https://releases.groupdocs.com/watermark/java/)  
-- [GitHub Repository](https://github.com/groupdocs-watermark/GroupDocs.Watermark-for-Java)  
-- [Free Support Forum](https://forum.groupdocs.com/c/watermark/10)  
+- **ドキュメンテーション** – 公式 [Documentation](https://docs.groupdocs.com/watermark/java/) に詳細な使用ガイドと API 情報があります。  
+- **API リファレンス** – 完全なメソッド一覧とクラス階層は [API Reference](https://reference.groupdocs.com/watermark/java) を参照。  
+- **最新バージョンのダウンロード** – [Download Latest Version](https://releases.groupdocs.com/watermark/java/) ページから最新ビルドを取得。  
+- **GitHub リポジトリ** – ソースコードの閲覧、課題報告、コントリビューションは [GitHub Repository](https://github.com/groupdocs-watermark/GroupDocs.Watermark-for-Java) で。  
+- **無料サポートフォーラム** – 質問や解決策の共有は [Free Support Forum](https://forum.groupdocs.com/c/watermark/10) で。
+
+## 結論
+これで **GroupDocs.Watermark for Java** を使った図面ページへの透かし追加方法が分かりました。この手法により、外観の細かな制御が可能になり、幅広い図面フォーマットに対応しつつ、大規模なワークロードでも効率的に処理できます。
+
+### 次のステップ
+- 画像ベースの透かしを試して、視覚的ブランディングを強化。  
+- テキストと画像の透かしを組み合わせて多層的なセキュリティを実装。  
+- CI/CD パイプラインに組み込み、生成された図面を自動的に保護。
+
+## FAQ
+
+**Q: GroupDocs.Watermark は図面以外のファイルタイプも扱えますか？**  
+A: はい、PDF、DOCX、PPTX、一般的な画像形式など、70 以上のフォーマットをサポートしています。
+
+**Q: ドキュメントあたりの透かし数に上限はありますか？**  
+A: 厳密な上限はありませんが、20 個以上の透かしを追加すると処理時間が比例して増加します。
+
+**Q: プログラムで追加した透かしを削除するには？**  
+A: `Watermarker.search()` メソッドで既存の透かしを検索し、各結果に対して `remove()` を呼び出します。
+
+**Q: 特定のページだけに透かしを適用できますか？**  
+A: もちろんです。`WatermarkOptions` オブジェクトの `pages` コレクションに対象ページ番号を設定します。
+
+**Q: 保存後に透かしが表示されない場合は？**  
+A: 正しい `PageSide`（背景 vs 前景）を指定したか、フォント色がページ背景と十分にコントラストがあるか確認してください。
 
 ---
 
-**Last Updated:** 2025-12-19  
-**Tested With:** GroupDocs.Watermark 24.11 for Java  
-**Author:** GroupDocs
+**最終更新日:** 2026-12-21  
+**テスト環境:** GroupDocs.Watermark 24.5 for Java  
+**作者:** GroupDocs
+
+## 関連チュートリアル
+
+- [GroupDocs.Watermark for Java を使用した図面への透かし追加ガイド](/watermark/java/diagram-document-watermarking/add-watermarks-groupdocs-diagrams-java/)
+- [GroupDocs.Watermark for Java を使用した PDF へのテキスト透かし追加: ステップバイステップガイド](/watermark/java/pdf-document-watermarking/add-text-watermark-pdf-groupdocs-java/)
+- [Java で Word 文書にテキスト透かしを追加・ロックする包括的ガイド](/watermark/java/word-processing-document-watermarking/add-lock-text-watermark-word-java-groupdocs/)

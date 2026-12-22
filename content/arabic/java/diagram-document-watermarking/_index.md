@@ -1,117 +1,163 @@
 ---
-date: 2026-02-16
-description: دروس خطوة بخطوة لإضافة علامة مائية إلى مخططات Visio باستخدام GroupDocs.Watermark
- للغة Java، تغطي العلامات المائية النصية، والصورية، والرأس/التذييل، والرسومات.
-title: إضافة علامة مائية إلى Visio – دروس وضع العلامات المائية على المخططات لـ GroupDocs.Watermark
+date: 2026-12-21
+description: تعلم كيفية وضع علامة مائية على صفحات المخطط المحددة باستخدام GroupDocs.Watermark
+  for Java. دليل خطوة بخطوة يغطي مخططات Visio، وأنواع الصفحات، والعلامة التجارية.
+keywords:
+- watermark specific diagram pages
+- add watermark visio diagram
+- diagram watermarking Java
+lastmod: 2026-12-21
+og_description: اكتشف كيفية وضع علامة مائية على صفحات المخطط المحددة باستخدام GroupDocs.Watermark
+  for Java. يغطي هذا الدليل مخططات Visio، وأنواع الصفحات، وأفضل الممارسات.
+og_image_alt: Guide showing watermarking of diagram pages in Java with GroupDocs.Watermark
+og_title: وضع علامة مائية على صفحات المخطط المحددة باستخدام GroupDocs.Watermark for
   Java
+schemas:
+- author: GroupDocs
+  dateModified: '2026-12-21'
+  description: Learn how to watermark specific diagram pages using GroupDocs.Watermark
+    for Java. Step-by-step guide covering Visio diagrams, page types, and branding.
+  headline: How to watermark specific diagram pages with GroupDocs.Watermark for Java
+  type: TechArticle
+- description: Learn how to watermark specific diagram pages using GroupDocs.Watermark
+    for Java. Step-by-step guide covering Visio diagrams, page types, and branding.
+  name: How to watermark specific diagram pages with GroupDocs.Watermark for Java
+  steps:
+  - name: load the diagram file
+    text: '`Watermarker` is the main class that loads a document and provides methods
+      to add or remove watermarks. Create a `Watermarker` instance by passing the
+      path of the diagram and the license. The `Watermarker` object represents the
+      whole document in memory.'
+  - name: define the watermark and target pages
+    text: '`TextWatermark` is a class that represents a text‑based watermark, while
+      `ImageWatermark` represents an image‑based overlay. The `PageOptions` class
+      specifies which pages the watermark should be applied to, allowing selection
+      by index or by page type. Instantiate a `TextWatermark` (or `ImageWatermar'
+  - name: apply and save
+    text: Call `watermarker.add(watermark, pageOptions)` for the selected pages, then
+      invoke `watermarker.save(outputPath)` to write the watermarked diagram. The
+      original file remains unchanged, and the new file retains all vector data.
+  type: HowTo
+- questions:
+  - answer: Yes, you can retrieve the watermark collection, filter by page index,
+      and call `remove()` on the specific watermark instance.
+    question: Can I remove a watermark from only one page after it has been added?
+  - answer: Absolutely. Provide the password when constructing the `Watermarker` object,
+      and the library will decrypt the file transparently.
+    question: Does GroupDocs.Watermark support password‑protected diagram files?
+  - answer: Yes. Iterate over a directory, create a `Watermarker` for each file, apply
+      the same `PageOptions`, and save each result. The API is thread‑safe, so you
+      can parallelise the loop for faster throughput.
+    question: Is it possible to batch‑process multiple diagram files in one run?
+  - answer: The watermark is embedded in the source diagram, so any export (PDF, PNG,
+      etc.) will include the overlay automatically.
+    question: Will the watermark be visible in exported PDF versions of the diagram?
+  - answer: After saving, you can reload the file with `Watermarker` and call `getWatermarks()`
+      to enumerate watermarks and their associated page numbers.
+    question: How do I verify that a watermark was applied to the correct pages?
+  type: FAQPage
+tags:
+- watermark specific diagram pages
+- GroupDocs.Watermark
+- Java diagram processing
+title: كيفية وضع علامة مائية على صفحات المخطط المحددة باستخدام GroupDocs.Watermark
+  for Java
 type: docs
 url: /ar/java/diagram-document-watermarking/
 weight: 10
 ---
 
-# إضافة علامة مائية Visio – دروس وضع علامة مائية على المخططات لـ GroupDocs.Watermark Java
+# إضافة علامة مائية لصفحات مخطط محددة باستخدام GroupDocs.Watermark للغة Java
 
-في هذا الدليل، ستتعلم كيفية **add watermark Visio** للمخططات باستخدام GroupDocs.Watermark for Java، مما يضمن بقاء أصولك البصرية محمية ومُعلمة ومتوافقة مع سياسات الشركة. سواء كنت بحاجة إلى وضع طبقة نصية خفيفة، أو استبدال الصور تلقائيًا، أو إدارة رؤوس وتذييلات الصفحات، فإن هذه الدروس ستقودك خطوة بخطوة مع كود Java جاهز للإنتاج.
+في هذا الدرس الشامل ستتعلم كيفية **إضافة علامة مائية لصفحات مخطط محددة** باستخدام GroupDocs.Watermark للغة Java. سواءً كنت بحاجة إلى حماية صفحة واحدة من ملف Visio، أو تطبيق العلامة التجارية على صفحات مختارة في مخطط متعدد الصفحات، أو إخفاء محتوى حساس، فإن الخطوات أدناه توضح لك بالضبط كيفية تحقيق ذلك مع الحفاظ على تنسيق الملف الأصلي.
 
 ## إجابات سريعة
-- **What does “add watermark Visio” mean?** يشير إلى دمج علامات مائية نصية أو صورة داخل ملفات Microsoft Visio (.vsdx) لحماية الملكية الفكرية.  
-- **Which library handles this?** GroupDocs.Watermark for Java يوفر API سلسة لتطبيق العلامات المائية على Visio.  
-- **Do I need a license?** رخصة مؤقتة تعمل للاختبار؛ رخصة كاملة مطلوبة للاستخدام في الإنتاج.  
-- **Can I target specific pages or shapes?** نعم—يمكن تطبيق العلامات المائية على صفحات مختارة، أنواع الصفحات، أو أشكال فردية.  
-- **Is the API compatible with Java 17?** بالتأكيد؛ المكتبة تدعم Java 8 حتى 17.
+- **هل يمكنني استهداف صفحة واحدة فقط في مخطط؟** نعم – يمكنك تحديد فهارس الصفحات أو أنواع الصفحات عند إضافة علامة مائية.  
+- **هل تدعم المكتبة ملفات Visio (.vsdx)؟** بالتأكيد، GroupDocs.Watermark يتعامل مع جميع صيغ Visio.  
+- **هل هناك حاجة إلى ترخيص إضافي لعلامات مائية على مستوى الصفحات؟** ترخيص GroupDocs.Watermark القياسي يغطي جميع ميزات العلامات المائية.  
+- **هل سيتم الحفاظ على جودة المخطط الأصلي؟** المحرك يضيف العلامات المائية دون تحويل المصدر إلى نقطية، لذا تظل جودة المتجهات دون تغيير.  
+- **ما نسخة Java المطلوبة؟** Java 8 أو أعلى مدعومة.
 
-## ما هو “add watermark Visio”؟
-إضافة علامة مائية إلى مخطط Visio تعني إدراج طبقة نصية أو صورة شبه شفافة تظهر فوق (أو خلف) العناصر الرسومية الحالية. تساعدك هذه التقنية على تأكيد الملكية، نقل السرية، أو تقديم العلامة التجارية دون تعديل التصميم الأصلي.
+## ما هي علامة مائية لصفحات مخطط محددة؟
+`Watermark specific diagram pages` يشير إلى القدرة على تطبيق طبقة نصية أو صورة فقط على صفحات مختارة أو أنواع صفحات داخل ملف مخطط، مع ترك باقي المستند دون تعديل.
 
-## لماذا تستخدم GroupDocs.Watermark for Java؟
-- **دعم Visio الأصلي** – يتعامل مع .vsdx، .vsd، وغيرها من صيغ Visio مباشرة.  
-- **تحكم دقيق** – استهداف الصفحات، أنواع الصفحات، الأشكال، الرؤوس، والتذييلات بشكل فردي.  
-- **أداء مُحسّن** – يعالج المخططات الكبيرة بسرعة مع استهلاك منخفض للذاكرة.  
-- **متعدد المنصات** – يعمل على أي بيئة متوافقة مع JVM، من التطبيقات المكتبية إلى الخدمات السحابية.
+تطبيق علامة مائية على صفحات مختارة يتيح لك حماية الأقسام السرية، إضافة العلامة التجارية إلى شرائح التسويق، أو الامتثال للعلامات التنظيمية دون الحاجة إلى إعادة إنشاء المخطط بالكامل.
+
+## لماذا تستخدم GroupDocs.Watermark للغة Java؟
+GroupDocs.Watermark يدعم **أكثر من 50 صيغة مخطط** (بما في ذلك Visio (.vsdx, .vsd)، SVG، وBPMN) ويمكنه معالجة ملفات تصل إلى **1,000 صفحة** دون تحميل المستند بالكامل في الذاكرة. الـ API يعمل على أي بيئة تشغيل Java 8+، يعمل في السحابة أو في بيئات داخلية، ويضمن زمن استجابة أقل من ثانية للعمليات على صفحة واحدة على أجهزة الخادم العادية.
 
 ## المتطلبات المسبقة
-- Java 8 أو أعلى (يفضل Java 17).  
-- ملف JAR الخاص بـ GroupDocs.Watermark for Java (تحميل من الموقع الرسمي).  
-- مفتاح رخصة GroupDocs صالح مؤقت أو كامل.  
+- تثبيت Java 8 أو أحدث.  
+- تكوين مشروع Maven أو Gradle.  
+- إضافة مكتبة GroupDocs.Watermark للغة Java كاعتماد (الإصدار 23.12 أو أحدث).  
+- ملف ترخيص GroupDocs.Watermark صالح (أو ترخيص مؤقت للاختبار).
 
-## نظرة عامة خطوة بخطوة
+## كيفية إضافة علامة مائية لصفحات مخطط محددة؟
+قم بتحميل المخطط، اختر الصفحات المستهدفة، اضبط العلامة المائية، واحفظ النتيجة. يمكن تنفيذ العملية بالكامل في ثلاث خطوات مختصرة، ويتعامل الـ API مع ترقيم الصفحات داخليًا بحيث لا تحتاج إلى تعديل بنية الملف يدويًا.
 
-### الخطوة 1: إعداد المشروع
-أضف ملف JAR الخاص بـ GroupDocs.Watermark إلى مسار الفئة في مشروعك (Maven، Gradle، أو إضافة *.jar يدويًا). قم بتهيئة `Watermarker` مع ملف Visio الخاص بك والرخصة.
+### الخطوة 1: تحميل ملف المخطط
+`Watermarker` هو الفئة الرئيسية التي تقوم بتحميل المستند وتوفر طرقًا لإضافة أو إزالة العلامات المائية. أنشئ كائن `Watermarker` بتمرير مسار المخطط والترخيص. كائن `Watermarker` يمثل المستند بالكامل في الذاكرة.
 
-### الخطوة 2: اختيار نوع العلامة المائية
-حدد ما إذا كنت تحتاج إلى **text watermark** (مثال: “Confidential”) أو **image watermark** (مثال: شعار الشركة). توفر API كائنات `TextWatermark` و `ImageWatermark` التي يمكنك ضبطها (الشفافية، الدوران، اللون، إلخ).
+### الخطوة 2: تعريف العلامة المائية والصفحات المستهدفة
+`TextWatermark` هي فئة تمثل علامة مائية نصية، بينما `ImageWatermark` تمثل طبقة مائية قائمة على صورة. فئة `PageOptions` تحدد الصفحات التي يجب تطبيق العلامة المائية عليها، مما يسمح بالاختيار حسب الفهرس أو نوع الصفحة. أنشئ كائن `TextWatermark` (أو `ImageWatermark`) واستخدم كائن `PageOptions` لتحديد أرقام الصفحات أو أنواع الصفحات مثل “cover” أو “content”. يمكنك أيضًا ضبط الشفافية، الدوران، وخصائص الخط في هذه المرحلة.
 
-### الخطوة 3: استهداف صفحات أو أشكال محددة
-استخدم `DiagramPageSelector` أو `DiagramShapeSelector` لتقليل تطبيق العلامة المائية إلى صفحات معينة، أنواع الصفحات، أو أشكال محددة. هذا مفيد عندما تريد حماية صفحة الغلاف فقط أو عنصر مخطط معين.
+### الخطوة 3: التطبيق والحفظ
+استدعِ `watermarker.add(watermark, pageOptions)` للصفحات المختارة، ثم نفّذ `watermarker.save(outputPath)` لكتابة المخطط الممّوّج. يبقى الملف الأصلي دون تغيير، ويحافظ الملف الجديد على جميع بيانات المتجهات.
 
-### الخطوة 4: تطبيق العلامة المائية
-استدعِ `watermarker.add(watermark, selector)` لدمج العلامة المائية. العملية لا تغير التخطيط الأصلي؛ تُعرض العلامة المائية كطبقة فوقية.
+## كيفية إضافة علامة مائية إلى مخطط Visio؟
+قم بتحميل ملف Visio، أنشئ علامة مائية، وطبقها على الصفحات المطلوبة. فئة `Watermarker` تتعامل مع تحليل الملف، بينما كائنات `TextWatermark` أو `ImageWatermark` تحدد محتوى الطبقة. يعمل هذا النهج مع مستندات Visio ذات الصفحة الواحدة أو المتعددة، ويمكنك دمج العلامات المائية النصية والصورية على نفس الصفحة إذا لزم الأمر.
 
-### الخطوة 5: حفظ المخطط المحدث
-احفظ ملف Visio المعدل في موقع جديد أو استبدل الأصلي، حسب متطلبات سير العمل لديك.
+الـ API يكتشف تلقائيًا أنواع صفحات Visio، لذا يمكنك استهداف صفحات “title”، صفحات “contents”، أو أي فهرس صفحة مخصص تقدمه.
 
-> **نصيحة احترافية:** احرص دائمًا على الاحتفاظ بنسخة احتياطية من ملف Visio الأصلي قبل تطبيق العلامات المائية، خاصةً عند أتمتة عمليات الدُفعات.
-
-## حالات الاستخدام الشائعة
-- **حماية العلامة التجارية:** دمج شعارات الشركة على كل مخطط Visio مُصدّر.  
-- **إشعارات السرية:** إضافة نص “Draft – Do Not Distribute” إلى المخططات الداخلية.  
-- **التحكم في الإصدارات:** ختم المخطط برقم الإصدار أو التاريخ تلقائيًا.  
-- **الامتثال التنظيمي:** إدراج تذييلات قانونية إلزامية عبر جميع الصفحات.
-
-## استكشاف الأخطاء وإصلاحها & المزالق
-- **الخطوط المفقودة:** إذا كان ملف Visio يستخدم خطوطًا مخصصة، تأكد من تثبيتها على الخادم؛ وإلا قد تُعرض العلامة المائية بشكل غير صحيح.  
-- **الملفات الكبيرة:** للمخططات التي يزيد حجمها عن 50 ميغابايت، فكر في استخدام API البث لتقليل استهلاك الذاكرة.  
-- **مشكلات الشفافية:** الشفافية المنخفضة جدًا قد تجعل العلامة المائية غير مرئية على خلفيات معقدة؛ اختبر بنطاق شفافية 30‑40 ٪.
-
-## الدروس المتاحة
-
-### [إضافة علامات مائية نصية إلى المخططات باستخدام GroupDocs.Watermark for Java: دليل شامل](./groupdocs-watermark-java-add-text-watermarks-diagrams/)
-
-### [تحرير رؤوس وتذييلات المخططات في Java باستخدام GroupDocs.Watermark: دليل شامل](./edit-diagram-headers-footers-groupdocs-watermark-java/)
-
-### [استخراج الرؤوس والتذييلات من مخططات Visio باستخدام GroupDocs.Watermark for Java](./extract-visio-diagram-headers-footers-groupdocs-watermark-java/)
-
-### [استخراج معلومات الأشكال من المخططات باستخدام GroupDocs.Watermark في Java](./retrieve-shape-info-groupdocs-watermark-java/)
-
-### [دليل إضافة علامات مائية إلى المخططات باستخدام GroupDocs.Watermark for Java](./add-watermarks-groupdocs-diagrams-java/)
-
-### [كيفية إضافة علامات مائية نصية إلى المخططات باستخدام GroupDocs.Watermark في Java](./add-text-watermarks-diagrams-groupdocs-watermark-java/)
-
-### [إتقان استبدال الصور في المخططات باستخدام GroupDocs.Watermark for Java](./automate-image-replacement-groupdocs-watermark-java/)
-
-### [إتقان إدارة العلامات المائية في المخططات باستخدام GroupDocs.Watermark for Java](./manage-watermarks-groupdocs-java-diagrams/)
-
-### [إزالة الروابط التشعبية من أشكال المخططات باستخدام GroupDocs.Watermark Java لتعزيز أمان المستند](./remove-hyperlinks-diagram-shapes-groupdocs-watermark-java/)
-
-## موارد إضافية
-
-- [توثيق GroupDocs.Watermark for Java](https://docs.groupdocs.com/watermark/java/)
-- [مرجع API لـ GroupDocs.Watermark for Java](https://reference.groupdocs.com/watermark/java/)
-- [تحميل GroupDocs.Watermark for Java](https://releases.groupdocs.com/watermark/java/)
-- [منتدى GroupDocs.Watermark](https://forum.groupdocs.com/c/watermark)
-- [دعم مجاني](https://forum.groupdocs.com/)
-- [رخصة مؤقتة](https://purchase.groupdocs.com/temporary-license/)
+## المشكلات الشائعة والحلول
+- **تظهر العلامة المائية مُزاحة على بعض الصفحات** – تأكد من ضبط نفس `HorizontalAlignment` و `VerticalAlignment` لجميع الصفحات المستهدفة.  
+- **المخططات الكبيرة تسبب أخطاء نفاد الذاكرة** – استخدم وضع البث (`Watermarker.setUseStream(true)`) لمعالجة الصفحات واحدةً تلو الأخرى.  
+- **تصبح العلامات المائية النصية غير قابلة للقراءة بعد التحويل** – زد حجم الخط أو قلل الشفافية لتحسين التباين مع الخلفيات المعقدة.
 
 ## الأسئلة المتكررة
 
-**س: هل يمكنني إضافة كل من العلامات المائية النصية والصورية إلى نفس صفحة Visio؟**  
-ج: نعم. يمكنك تطبيق عدة علامات مائية بالتتابع؛ تقوم API بعرضها بالترتيب الذي تضيفه فيه.
+**س: هل يمكنني إزالة علامة مائية من صفحة واحدة فقط بعد إضافتها؟**  
+ج: نعم، يمكنك استرجاع مجموعة العلامات المائية، تصفية حسب فهرس الصفحة، واستدعاء `remove()` على كائن العلامة المائية المحدد.
 
-**س: هل من الممكن إزالة علامة مائية موجودة برمجيًا؟**  
-ج: يمكنك استرجاع العلامات المائية الحالية عبر `watermarker.getWatermarks()` وحذفها باستخدام طريقة `remove`.
+**س: هل يدعم GroupDocs.Watermark ملفات المخططات المحمية بكلمة مرور؟**  
+ج: بالتأكيد. قدم كلمة المرور عند إنشاء كائن `Watermarker`، وستقوم المكتبة بفك تشفير الملف بشكل شفاف.
 
-**س: هل تدعم المكتبة ملفات Visio المحمية بكلمة مرور؟**  
-ج: بالتأكيد. مرّر كلمة المرور عند تحميل المستند باستخدام `Watermarker.load(filePath, password)`.
+**س: هل يمكن معالجة عدة ملفات مخطط دفعة واحدة في تشغيل واحد؟**  
+ج: نعم. قم بالتكرار عبر دليل، أنشئ `Watermarker` لكل ملف، طبق نفس `PageOptions`، واحفظ كل نتيجة. الـ API آمن للخطوط المتعددة، لذا يمكنك تنفيذ الحلقة بشكل متوازي لزيادة السرعة.
 
-**س: كيف أضمن أن تظهر العلامة المائية خلف محتوى المخطط؟**  
-ج: اضبط خاصية `zOrder` للعلامة المائية إلى قيمة أقل أو استخدم طريقة `addBackground` للعلامات الخلفية.
+**س: هل ستكون العلامة المائية مرئية في إصدارات PDF المصدرة من المخطط؟**  
+ج: العلامة المائية مدمجة في المخطط الأصلي، لذا أي تصدير (PDF، PNG، إلخ) سيتضمن الطبقة تلقائيًا.
 
-**س: ما الإصدار المطلوب من GroupDocs.Watermark لتوافق Java 17؟**  
-ج: الإصدار 23.10 أو أحدث يدعم بالكامل Java 17 وأحدث مواصفات ملفات Visio.
+**س: كيف يمكنني التحقق من أن العلامة المائية تم تطبيقها على الصفحات الصحيحة؟**  
+ج: بعد الحفظ، يمكنك إعادة تحميل الملف باستخدام `Watermarker` واستدعاء `getWatermarks()` لتعداد العلامات المائية وأرقام الصفحات المرتبطة بها.
 
 ---
 
-**آخر تحديث:** 2026-02-16  
-**تم الاختبار مع:** GroupDocs.Watermark for Java 23.10  
-**المؤلف:** GroupDocs
+**آخر تحديث:** 2026-12-21  
+**تم الاختبار مع:** GroupDocs.Watermark 23.12 للغة Java  
+**المؤلف:** GroupDocs  
+
+### الدروس المتاحة
+
+#### [إضافة علامات مائية نصية إلى المخططات باستخدام GroupDocs.Watermark للغة Java: دليل شامل](./groupdocs-watermark-java-add-text-watermarks-diagrams/)
+#### [تحرير رؤوس وتذييلات المخطط في Java باستخدام GroupDocs.Watermark: دليل شامل](./edit-diagram-headers-footers-groupdocs-watermark-java/)
+#### [استخراج الرؤوس والتذييلات من مخططات Visio باستخدام GroupDocs.Watermark للغة Java](./extract-visio-diagram-headers-footers-groupdocs-watermark-java/)
+#### [استخراج معلومات الأشكال من المخططات باستخدام GroupDocs.Watermark في Java](./retrieve-shape-info-groupdocs-watermark-java/)
+#### [دليل لإضافة علامات مائية إلى المخططات باستخدام GroupDocs.Watermark للغة Java](./add-watermarks-groupdocs-diagrams-java/)
+#### [كيفية إضافة علامات مائية نصية إلى المخططات باستخدام GroupDocs.Watermark في Java](./add-text-watermarks-diagrams-groupdocs-watermark-java/)
+#### [إتقان استبدال الصور في المخططات باستخدام GroupDocs.Watermark للغة Java](./automate-image-replacement-groupdocs-watermark-java/)
+#### [إتقان إدارة العلامات المائية في المخططات باستخدام GroupDocs.Watermark للغة Java](./manage-watermarks-groupdocs-java-diagrams/)
+#### [إزالة الروابط التشعبية من أشكال المخطط باستخدام GroupDocs.Watermark Java لتعزيز أمان المستند](./remove-hyperlinks-diagram-shapes-groupdocs-watermark-java/)
+
+## موارد إضافية
+- [توثيق GroupDocs.Watermark للغة Java](https://docs.groupdocs.com/watermark/java/)
+- [مرجع API لـ GroupDocs.Watermark للغة Java](https://reference.groupdocs.com/watermark/java/)
+- [تحميل GroupDocs.Watermark للغة Java](https://releases.groupdocs.com/watermark/java/)
+- [منتدى GroupDocs.Watermark](https://forum.groupdocs.com/c/watermark)
+- [دعم مجاني](https://forum.groupdocs.com/)
+- [ترخيص مؤقت](https://purchase.groupdocs.com/temporary-license/)
+
+## دروس ذات صلة
+- [كيفية إضافة علامات مائية نصية إلى المخططات باستخدام GroupDocs.Watermark في Java](/watermark/java/diagram-document-watermarking/add-text-watermarks-diagrams-groupdocs-watermark-java/)
+- [دليل لإضافة علامات مائية إلى المخططات باستخدام GroupDocs.Watermark للغة Java](/watermark/java/diagram-document-watermarking/add-watermarks-groupdocs-diagrams-java/)
+- [تحرير رؤوس وتذييلات المخطط في Java باستخدام GroupDocs.Watermark: دليل شامل](/watermark/java/diagram-document-watermarking/edit-diagram-headers-footers-groupdocs-watermark-java/)

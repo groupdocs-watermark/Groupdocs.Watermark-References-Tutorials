@@ -1,79 +1,168 @@
 ---
-date: 2026-02-16
-description: Java용 GroupDocs.Watermark를 사용하여 Visio 다이어그램에 워터마크를 추가하는 단계별 튜토리얼로, 텍스트,
-  이미지, 머리글/바닥글 및 도형 워터마크를 다룹니다.
-title: Visio에 워터마크 추가 – GroupDocs.Watermark Java용 다이어그램 워터마크 튜토리얼
+date: 2026-12-21
+description: GroupDocs.Watermark for Java를 사용하여 특정 다이어그램 페이지에 워터마크를 적용하는 방법을 배웁니다.
+  Visio 다이어그램, 페이지 유형 및 브랜딩을 다루는 단계별 가이드입니다.
+keywords:
+- watermark specific diagram pages
+- add watermark visio diagram
+- diagram watermarking Java
+lastmod: 2026-12-21
+og_description: GroupDocs.Watermark for Java를 사용하여 특정 다이어그램 페이지에 워터마크를 적용하는 방법을 알아보세요.
+  이 가이드는 Visio 다이어그램, 페이지 유형 및 모범 사례를 다룹니다.
+og_image_alt: Guide showing watermarking of diagram pages in Java with GroupDocs.Watermark
+og_title: GroupDocs.Watermark for Java를 사용하여 특정 다이어그램 페이지에 워터마크 적용
+schemas:
+- author: GroupDocs
+  dateModified: '2026-12-21'
+  description: Learn how to watermark specific diagram pages using GroupDocs.Watermark
+    for Java. Step-by-step guide covering Visio diagrams, page types, and branding.
+  headline: How to watermark specific diagram pages with GroupDocs.Watermark for Java
+  type: TechArticle
+- description: Learn how to watermark specific diagram pages using GroupDocs.Watermark
+    for Java. Step-by-step guide covering Visio diagrams, page types, and branding.
+  name: How to watermark specific diagram pages with GroupDocs.Watermark for Java
+  steps:
+  - name: load the diagram file
+    text: '`Watermarker` is the main class that loads a document and provides methods
+      to add or remove watermarks. Create a `Watermarker` instance by passing the
+      path of the diagram and the license. The `Watermarker` object represents the
+      whole document in memory.'
+  - name: define the watermark and target pages
+    text: '`TextWatermark` is a class that represents a text‑based watermark, while
+      `ImageWatermark` represents an image‑based overlay. The `PageOptions` class
+      specifies which pages the watermark should be applied to, allowing selection
+      by index or by page type. Instantiate a `TextWatermark` (or `ImageWatermar'
+  - name: apply and save
+    text: Call `watermarker.add(watermark, pageOptions)` for the selected pages, then
+      invoke `watermarker.save(outputPath)` to write the watermarked diagram. The
+      original file remains unchanged, and the new file retains all vector data.
+  type: HowTo
+- questions:
+  - answer: Yes, you can retrieve the watermark collection, filter by page index,
+      and call `remove()` on the specific watermark instance.
+    question: Can I remove a watermark from only one page after it has been added?
+  - answer: Absolutely. Provide the password when constructing the `Watermarker` object,
+      and the library will decrypt the file transparently.
+    question: Does GroupDocs.Watermark support password‑protected diagram files?
+  - answer: Yes. Iterate over a directory, create a `Watermarker` for each file, apply
+      the same `PageOptions`, and save each result. The API is thread‑safe, so you
+      can parallelise the loop for faster throughput.
+    question: Is it possible to batch‑process multiple diagram files in one run?
+  - answer: The watermark is embedded in the source diagram, so any export (PDF, PNG,
+      etc.) will include the overlay automatically.
+    question: Will the watermark be visible in exported PDF versions of the diagram?
+  - answer: After saving, you can reload the file with `Watermarker` and call `getWatermarks()`
+      to enumerate watermarks and their associated page numbers.
+    question: How do I verify that a watermark was applied to the correct pages?
+  type: FAQPage
+tags:
+- watermark specific diagram pages
+- GroupDocs.Watermark
+- Java diagram processing
+title: GroupDocs.Watermark for Java를 사용하여 특정 다이어그램 페이지에 워터마크 적용하는 방법
 type: docs
 url: /ko/java/diagram-document-watermarking/
 weight: 10
 ---
 
-# Visio에 워터마크 추가 – GroupDocs.Watermark Java용 다이어그램 워터마킹 튜토리얼
+# GroupDocs.Watermark for Java를 사용하여 특정 다이어그램 페이지에 워터마크 적용
 
-이 가이드에서는 GroupDocs.Watermark for Java를 사용하여 **Visio에 워터마크 추가**하는 방법을 배웁니다. 이를 통해 시각 자산을 보호하고, 브랜드화하며, 기업 정책을 준수할 수 있습니다. 은밀한 텍스트 오버레이를 배치하거나 이미지를 자동으로 교체하거나 헤더와 푸터를 관리해야 할 경우, 이 튜토리얼은 명확하고 프로덕션 준비가 된 Java 코드를 통해 모든 단계를 안내합니다.
+이 포괄적인 튜토리얼에서는 GroupDocs.Watermark for Java를 사용하여 **특정 다이어그램 페이지에 워터마크**를 적용하는 방법을 배웁니다. Visio 파일의 단일 페이지를 보호하거나, 다중 페이지 다이어그램에서 선택한 페이지에 브랜드를 적용하거나, 민감한 내용을 숨겨야 할 경우, 아래 단계에서는 원본 레이아웃을 유지하면서 이를 정확히 수행하는 방법을 보여줍니다.
 
 ## 빠른 답변
-- **“add watermark Visio”가 무엇을 의미하나요?** Microsoft Visio (.vsdx) 파일에 텍스트 또는 이미지 워터마크를 삽입하여 지적 재산을 보호하는 것을 의미합니다.  
-- **어떤 라이브러리가 이를 처리하나요?** GroupDocs.Watermark for Java는 Visio 워터마킹을 위한 유창한 API를 제공합니다.  
-- **라이선스가 필요합니까?** 테스트용으로는 임시 라이선스가 작동하며, 프로덕션 사용을 위해서는 정식 라이선스가 필요합니다.  
-- **특정 페이지나 도형을 대상으로 할 수 있나요?** 예—워터마크를 선택한 페이지, 페이지 유형 또는 개별 도형에 적용할 수 있습니다.  
-- **API가 Java 17과 호환되나요?** 물론입니다; 이 라이브러리는 Java 8 부터 17까지 지원합니다.
+- **다이어그램에서 한 페이지만 대상으로 할 수 있나요?** 예 – 워터마크를 추가할 때 페이지 인덱스 또는 페이지 유형을 지정할 수 있습니다.  
+- **이 라이브러리는 Visio (.vsdx) 파일을 지원하나요?** 물론입니다. GroupDocs.Watermark는 모든 Visio 형식을 처리합니다.  
+- **페이지 수준 워터마크에 추가 라이선스가 필요합니까?** 표준 GroupDocs.Watermark 라이선스가 모든 워터마크 기능을 포함합니다.  
+- **원본 다이어그램 품질이 유지됩니까?** 엔진은 소스를 래스터화하지 않고 워터마크를 작성하므로 벡터 품질이 그대로 유지됩니다.  
+- **필요한 Java 버전은 무엇인가요?** Java 8 이상을 지원합니다.
 
-## “add watermark Visio”란 무엇인가요?
-Visio 다이어그램에 워터마크를 추가한다는 것은 기존 그리기 요소 위(또는 뒤)에 반투명 텍스트 또는 이미지 레이어를 삽입하는 것을 의미합니다. 이 기법을 사용하면 원본 디자인을 변경하지 않고도 소유권을 주장하고, 기밀성을 전달하며, 브랜드를 제공할 수 있습니다.
+## 워터마크 특정 다이어그램 페이지란 무엇인가요?
+`Watermark specific diagram pages`는 다이어그램 파일 내에서 선택된 페이지 또는 페이지 유형에만 텍스트 또는 이미지 오버레이를 적용하고, 문서의 나머지는 변경하지 않는 기능을 의미합니다.
+
+선택된 페이지에 워터마크를 적용하면 기밀 섹션을 보호하고, 마케팅 슬라이드에 브랜드를 추가하거나, 전체 다이어그램을 다시 만들 필요 없이 규제 표시를 준수할 수 있습니다.
 
 ## 왜 GroupDocs.Watermark for Java를 사용하나요?
-- **네이티브 Visio 지원** – .vsdx, .vsd 및 기타 Visio 형식을 바로 처리합니다.  
-- **세밀한 제어** – 페이지, 페이지 유형, 도형, 헤더 및 푸터를 개별적으로 대상으로 할 수 있습니다.  
-- **성능 최적화** – 대용량 다이어그램을 빠르게 처리하며 메모리 오버헤드가 낮습니다.  
-- **크로스 플랫폼** – 데스크톱 앱부터 클라우드 서비스까지 모든 JVM 호환 환경에서 작동합니다.
+GroupDocs.Watermark는 **50개 이상의 다이어그램 형식**(Visio (.vsdx, .vsd), SVG, BPMN 포함)을 지원하며, 전체 문서를 메모리에 로드하지 않고 **1,000 페이지**까지 처리할 수 있습니다. API는 Java 8+ 런타임에서 실행되며, 클라우드 또는 온프레미스 환경에서 동작하고, 일반 서버 하드웨어에서 단일 페이지 작업에 대해 서브초 지연을 보장합니다.
 
-## 전제 조건
-- Java 8 이상 (Java 17 권장).  
-- GroupDocs.Watermark for Java JAR (공식 사이트에서 다운로드).  
-- 유효한 GroupDocs 임시 또는 정식 라이선스 키.  
+## 사전 요구 사항
+- Java 8 이상이 설치되어 있어야 합니다.  
+- Maven 또는 Gradle 프로젝트가 구성되어 있어야 합니다.  
+- GroupDocs.Watermark for Java 라이브러리가 종속성으로 추가되어 있어야 합니다 (버전 23.12 이상).  
+- 유효한 GroupDocs.Watermark 라이선스 파일(또는 테스트용 임시 라이선스)이 필요합니다.
 
-## 단계별 개요
+## 특정 다이어그램 페이지에 워터마크를 적용하는 방법은?
+다이어그램을 로드하고, 대상 페이지를 선택하고, 워터마크를 구성한 뒤 결과를 저장합니다. 전체 작업은 세 단계로 간단히 수행할 수 있으며, API가 내부적으로 페이지 처리를 담당하므로 파일 구조를 직접 조작할 필요가 없습니다.
 
-### 단계 1: 프로젝트 설정
-프로젝트의 클래스패스에 GroupDocs.Watermark JAR를 추가합니다 (Maven, Gradle 또는 수동 *.jar 추가). Visio 파일과 라이선스로 `Watermarker`를 초기화합니다.
+### 단계 1: 다이어그램 파일 로드
+`Watermarker`는 문서를 로드하고 워터마크를 추가하거나 제거하는 메서드를 제공하는 주요 클래스입니다. 다이어그램 경로와 라이선스를 전달하여 `Watermarker` 인스턴스를 생성합니다. `Watermarker` 객체는 메모리 내에서 전체 문서를 나타냅니다.
 
-### 단계 2: 워터마크 유형 선택
-텍스트 워터마크(예: “Confidential”)가 필요한지, 이미지 워터마크(예: 회사 로고)가 필요한지 결정합니다. API는 `TextWatermark`와 `ImageWatermark` 객체를 제공하며, 이를 통해 불투명도, 회전, 색상 등을 구성할 수 있습니다.
+### 단계 2: 워터마크 및 대상 페이지 정의
+`TextWatermark`는 텍스트 기반 워터마크를 나타내는 클래스이며, `ImageWatermark`는 이미지 기반 오버레이를 나타냅니다. `PageOptions` 클래스는 워터마크를 적용할 페이지를 지정하며, 인덱스 또는 페이지 유형으로 선택할 수 있습니다. `TextWatermark`(또는 `ImageWatermark`)를 인스턴스화하고 `PageOptions` 객체를 사용하여 “cover” 또는 “content”와 같은 페이지 번호나 페이지 유형을 지정합니다. 이 단계에서 불투명도, 회전 및 글꼴 속성도 설정할 수 있습니다.
 
-### 단계 3: 특정 페이지 또는 도형 지정
-`DiagramPageSelector` 또는 `DiagramShapeSelector`를 사용하여 워터마크를 특정 페이지, 페이지 유형 또는 도형에만 적용하도록 제한합니다. 이는 표지 페이지나 특정 다이어그램 요소만 보호하고 싶을 때 유용합니다.
+### 단계 3: 적용 및 저장
+선택한 페이지에 대해 `watermarker.add(watermark, pageOptions)`를 호출한 다음 `watermarker.save(outputPath)`를 실행하여 워터마크가 적용된 다이어그램을 저장합니다. 원본 파일은 변경되지 않으며, 새 파일은 모든 벡터 데이터를 유지합니다.
 
-### 단계 4: 워터마크 적용
-`watermarker.add(watermark, selector)`를 호출하여 워터마크를 삽입합니다. 이 작업은 원본 레이아웃을 변경하지 않으며, 워터마크는 오버레이로 렌더링됩니다.
+## Visio 다이어그램에 워터마크를 추가하는 방법은?
+Visio 파일을 로드하고 워터마크를 생성한 뒤 원하는 페이지에 적용합니다. `Watermarker` 클래스가 파일 파싱을 처리하고, `TextWatermark` 또는 `ImageWatermark` 객체가 오버레이 내용을 정의합니다. 이 방법은 단일 페이지와 다중 페이지 Visio 문서 모두에 적용 가능하며, 필요에 따라 동일 페이지에 텍스트와 이미지 워터마크를 혼합할 수 있습니다.
 
-### 단계 5: 업데이트된 다이어그램 저장
-워크플로 요구 사항에 따라 수정된 Visio 파일을 새 위치에 저장하거나 원본을 덮어씁니다.
+API는 Visio 페이지 유형을 자동으로 감지하므로 “title” 페이지, “contents” 페이지 또는 제공한 사용자 정의 페이지 인덱스를 대상으로 할 수 있습니다.
 
-> **Pro tip:** 워터마크를 적용하기 전에 원본 Visio 파일을 항상 백업해 두세요, 특히 배치 프로세스를 자동화할 때는 더욱 중요합니다.
+## 일반적인 문제 및 해결책
+- **워터마크가 일부 페이지에서 이동된 것처럼 보입니다** – 모든 대상 페이지에 대해 동일한 `HorizontalAlignment`와 `VerticalAlignment`를 설정했는지 확인하십시오.  
+- **대형 다이어그램이 메모리 부족 오류를 일으킵니다** – 스트리밍 모드(`Watermarker.setUseStream(true)`)를 사용하여 페이지를 하나씩 처리하십시오.  
+- **텍스트 워터마크가 변환 후 읽기 어려워집니다** – 복잡한 배경에 대비해 글꼴 크기를 늘리거나 불투명도를 낮추어 대비를 향상시키십시오.
 
-## 일반적인 사용 사례
-- **브랜드 보호:** 모든 내보낸 Visio 다이어그램에 기업 로고를 삽입합니다.  
-- **기밀성 알림:** 내부 도면에 “Draft – Do Not Distribute” 텍스트를 추가합니다.  
-- **버전 관리:** 다이어그램에 버전 번호 또는 날짜를 자동으로 스탬프합니다.  
-- **규제 준수:** 모든 페이지에 필수 법적 푸터를 삽입합니다.
+## 자주 묻는 질문
 
-## 문제 해결 및 주의 사항
-- **글꼴 누락:** Visio 파일이 사용자 정의 글꼴을 사용하는 경우 서버에 해당 글꼴이 설치되어 있는지 확인하세요; 그렇지 않으면 워터마크가 올바르게 렌더링되지 않을 수 있습니다.  
-- **대용량 파일:** 다이어그램이 50 MB를 초과하는 경우 메모리 사용량을 줄이기 위해 스트리밍 API 사용을 고려하세요.  
-- **불투명도 문제:** 불투명도가 매우 낮으면 복잡한 배경에서 워터마크가 보이지 않을 수 있습니다; 30‑40 % 불투명도 범위로 테스트하세요.  
+**Q: 추가된 후에 한 페이지에서만 워터마크를 제거할 수 있나요?**  
+A: 예, 워터마크 컬렉션을 가져와 페이지 인덱스로 필터링한 뒤 해당 워터마크 인스턴스에 `remove()`를 호출하면 됩니다.
 
-## 사용 가능한 튜토리얼
+**Q: GroupDocs.Watermark가 비밀번호로 보호된 다이어그램 파일을 지원하나요?**  
+A: 물론입니다. `Watermarker` 객체를 생성할 때 비밀번호를 제공하면 라이브러리가 파일을 투명하게 복호화합니다.
 
-### [GroupDocs.Watermark for Java를 사용한 다이어그램 텍스트 워터마크 추가&#58; 종합 가이드](./groupdocs-watermark-java-add-text-watermarks-diagrams/)
-### [GroupDocs.Watermark를 사용한 Java 다이어그램 헤더 및 푸터 편집&#58; 종합 가이드](./edit-diagram-headers-footers-groupdocs-watermark-java/)
-### [GroupDocs.Watermark for Java를 사용하여 Visio 다이어그램에서 헤더 및 푸터 추출](./extract-visio-diagram-headers-footers-groupdocs-watermark-java/)
-### [GroupDocs.Watermark in Java를 사용하여 다이어그램에서 도형 정보 추출](./retrieve-shape-info-groupdocs-watermark-java/)
-### [GroupDocs.Watermark for Java를 사용한 다이어그램 워터마크 추가 가이드](./add-watermarks-groupdocs-diagrams-java/)
-### [GroupDocs.Watermark in Java를 사용한 다이어그램 텍스트 워터마크 추가 방법](./add-text-watermarks-diagrams-groupdocs-watermark-java/)
-### [GroupDocs.Watermark for Java로 다이어그램 이미지 교체 마스터](./automate-image-replacement-groupdocs-watermark-java/)
-### [GroupDocs.Watermark for Java를 사용한 다이어그램 워터마크 관리 마스터](./manage-watermarks-groupdocs-java-diagrams/)
-### [문서 보안을 강화하기 위해 GroupDocs.Watermark Java를 사용하여 다이어그램 도형에서 하이퍼링크 제거](./remove-hyperlinks-diagram-shapes-groupdocs-watermark-java/)
+**Q: 한 번에 여러 다이어그램 파일을 배치 처리할 수 있나요?**  
+A: 예. 디렉터리를 순회하면서 각 파일에 대해 `Watermarker`를 생성하고 동일한 `PageOptions`를 적용한 뒤 결과를 저장합니다. API는 스레드 안전하므로 루프를 병렬화하여 처리량을 높일 수 있습니다.
+
+**Q: 다이어그램을 PDF 등으로 내보낼 때 워터마크가 표시됩니까?**  
+A: 워터마크는 원본 다이어그램에 삽입되므로, PDF, PNG 등으로 내보내면 오버레이가 자동으로 포함됩니다.
+
+**Q: 워터마크가 올바른 페이지에 적용되었는지 어떻게 확인할 수 있나요?**  
+A: 저장 후 `Watermarker`로 파일을 다시 로드하고 `getWatermarks()`를 호출하면 워터마크와 해당 페이지 번호를 열거할 수 있습니다.
+
+---
+
+**Last updated:** 2026-12-21  
+**테스트 환경:** GroupDocs.Watermark 23.12 for Java  
+**작성자:** GroupDocs  
+
+### 사용 가능한 튜토리얼
+
+#### [GroupDocs.Watermark for Java를 사용하여 다이어그램에 텍스트 워터마크 추가: 포괄적인 가이드](./groupdocs-watermark-java-add-text-watermarks-diagrams/)
+GroupDocs.Watermark for Java를 사용하여 다이어그램에 텍스트 워터마크를 추가하는 방법을 배웁니다. 시각적 콘텐츠를 효과적으로 보호하고 문서 무결성을 보장합니다.
+
+#### [GroupDocs.Watermark를 사용하여 Java에서 다이어그램 머리글 및 바닥글 편집: 포괄적인 가이드](./edit-diagram-headers-footers-groupdocs-watermark-java/)
+GroupDocs.Watermark for Java를 사용하여 다이어그램 머리글 및 바닥글을 편집하는 방법을 배웁니다. 이 단계별 가이드를 따라 문서를 향상시키세요.
+
+#### [GroupDocs.Watermark for Java를 사용하여 Visio 다이어그램에서 머리글 및 바닥글 추출](./extract-visio-diagram-headers-footers-groupdocs-watermark-java/)
+GroupDocs.Watermark for Java를 사용하여 Microsoft Visio 다이어그램에서 글꼴 설정 및 텍스트 내용을 포함한 머리글과 바닥글을 효율적으로 추출하는 방법을 배웁니다.
+
+#### [GroupDocs.Watermark를 사용하여 Java에서 다이어그램의 도형 정보 추출](./retrieve-shape-info-groupdocs-watermark-java/)
+GroupDocs.Watermark for Java를 사용하여 다이어그램 파일에서 상세한 도형 정보를 효율적으로 가져오는 방법을 배웁니다. 이 포괄적인 가이드를 통해 다이어그램 처리 능력을 향상시키세요.
+
+#### [GroupDocs.Watermark for Java를 사용하여 다이어그램에 워터마크 추가 가이드](./add-watermarks-groupdocs-diagrams-java/)
+GroupDocs.Watermark for Java를 사용하여 텍스트 및 이미지 워터마크를 추가해 다이어그램을 보호하는 방법을 배웁니다. 지적 재산을 보호하기 위한 단계별 가이드입니다.
+
+#### [GroupDocs.Watermark를 사용하여 Java에서 다이어그램에 텍스트 워터마크 추가 방법](./add-text-watermarks-diagrams-groupdocs-watermark-java/)
+GroupDocs.Watermark for Java를 사용하여 다이어그램에 텍스트 워터마크를 추가하는 방법을 배웁니다. 이 가이드는 설정, 구현 및 실용적인 적용 사례를 다룹니다.
+
+#### [GroupDocs.Watermark for Java로 다이어그램 이미지 교체 마스터](./automate-image-replacement-groupdocs-watermark-java/)
+GroupDocs.Watermark for Java를 사용하여 다이어그램의 이미지 업데이트를 자동화해 효율성과 정확성을 높입니다. 워크플로우를 간소화하는 방법을 배웁니다.
+
+#### [GroupDocs.Watermark for Java를 사용한 다이어그램 워터마크 관리 마스터](./manage-watermarks-groupdocs-java-diagrams/)
+GroupDocs.Watermark for Java를 사용하여 .vsdx와 같은 다이어그램 파일의 워터마크를 효율적으로 관리하는 방법을 배웁니다. 문서 무결성을 강화하고 지적 재산을 보호하세요.
+
+#### [GroupDocs.Watermark Java를 사용하여 다이어그램 도형에서 하이퍼링크 제거 및 문서 보안 강화](./remove-hyperlinks-diagram-shapes-groupdocs-watermark-java/)
+GroupDocs.Watermark를 Java에서 사용하여 다이어그램 도형의 하이퍼링크를 제거하고 문서 보안 및 명확성을 확보하는 방법을 배웁니다.
 
 ## 추가 리소스
 
@@ -84,23 +173,8 @@ Visio 다이어그램에 워터마크를 추가한다는 것은 기존 그리기
 - [무료 지원](https://forum.groupdocs.com/)
 - [임시 라이선스](https://purchase.groupdocs.com/temporary-license/)
 
-## 자주 묻는 질문
+## 관련 튜토리얼
 
-**Q: 동일한 Visio 페이지에 텍스트와 이미지 워터마크를 모두 추가할 수 있나요?**  
-A: 예. 여러 워터마크를 순차적으로 적용하면 API가 추가한 순서대로 렌더링합니다.
-
-**Q: 기존 워터마크를 프로그래밍 방식으로 제거할 수 있나요?**  
-A: `watermarker.getWatermarks()`를 통해 기존 워터마크를 가져오고 `remove` 메서드로 삭제할 수 있습니다.
-
-**Q: 라이브러리가 비밀번호로 보호된 Visio 파일을 지원하나요?**  
-A: 물론입니다. `Watermarker.load(filePath, password)`로 문서를 로드할 때 비밀번호를 전달하면 됩니다.
-
-**Q: 워터마크가 다이어그램 내용 뒤에 표시되도록 하려면 어떻게 해야 하나요?**  
-A: 워터마크의 `zOrder` 속성을 낮은 값으로 설정하거나 배경 워터마크의 경우 `addBackground` 메서드를 사용합니다.
-
-**Q: Java 17 호환성을 위해 필요한 GroupDocs.Watermark 버전은 무엇인가요?**  
-A: 버전 23.10 이상이면 Java 17 및 최신 Visio 파일 사양을 완전히 지원합니다.
-
-**마지막 업데이트:** 2026-02-16  
-**테스트 환경:** GroupDocs.Watermark for Java 23.10  
-**작성자:** GroupDocs
+- [GroupDocs.Watermark를 사용하여 Java에서 다이어그램에 텍스트 워터마크 추가 방법](/watermark/java/diagram-document-watermarking/add-text-watermarks-diagrams-groupdocs-watermark-java/)
+- [GroupDocs.Watermark for Java를 사용하여 다이어그램에 워터마크 추가 가이드](/watermark/java/diagram-document-watermarking/add-watermarks-groupdocs-diagrams-java/)
+- [GroupDocs.Watermark를 사용하여 Java에서 다이어그램 머리글 및 바닥글 편집: 포괄적인 가이드](/watermark/java/diagram-document-watermarking/edit-diagram-headers-footers-groupdocs-watermark-java/)

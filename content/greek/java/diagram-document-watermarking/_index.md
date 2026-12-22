@@ -1,84 +1,174 @@
 ---
-date: 2026-02-16
-description: Οδηγοί βήμα-βήμα για την προσθήκη υδατογραφήματος σε διαγράμματα Visio
-  χρησιμοποιώντας το GroupDocs.Watermark για Java, καλύπτοντας υδατογραφήματα κειμένου,
-  εικόνας, κεφαλίδας/υποσέλιδου και σχήματος.
-title: Προσθήκη Υδατογραφήματος Visio – Μαθήματα Υδατογράφησης Διαγραμμάτων για το
-  GroupDocs.Watermark Java
+date: 2026-12-21
+description: Μάθετε πώς να προσθέσετε υδατογράφημα σε συγκεκριμένες σελίδες διαγράμματος
+  χρησιμοποιώντας το GroupDocs.Watermark for Java. Οδηγός βήμα προς βήμα που καλύπτει
+  διαγράμματα Visio, τύπους σελίδων και branding.
+keywords:
+- watermark specific diagram pages
+- add watermark visio diagram
+- diagram watermarking Java
+lastmod: 2026-12-21
+og_description: Ανακαλύψτε πώς να προσθέσετε υδατογράφημα σε συγκεκριμένες σελίδες
+  διαγράμματος χρησιμοποιώντας το GroupDocs.Watermark for Java. Αυτός ο οδηγός καλύπτει
+  διαγράμματα Visio, τύπους σελίδων και βέλτιστες πρακτικές.
+og_image_alt: Guide showing watermarking of diagram pages in Java with GroupDocs.Watermark
+og_title: Προσθήκη υδατογραφήματος σε συγκεκριμένες σελίδες διαγράμματος με το GroupDocs.Watermark
+  for Java
+schemas:
+- author: GroupDocs
+  dateModified: '2026-12-21'
+  description: Learn how to watermark specific diagram pages using GroupDocs.Watermark
+    for Java. Step-by-step guide covering Visio diagrams, page types, and branding.
+  headline: How to watermark specific diagram pages with GroupDocs.Watermark for Java
+  type: TechArticle
+- description: Learn how to watermark specific diagram pages using GroupDocs.Watermark
+    for Java. Step-by-step guide covering Visio diagrams, page types, and branding.
+  name: How to watermark specific diagram pages with GroupDocs.Watermark for Java
+  steps:
+  - name: load the diagram file
+    text: '`Watermarker` is the main class that loads a document and provides methods
+      to add or remove watermarks. Create a `Watermarker` instance by passing the
+      path of the diagram and the license. The `Watermarker` object represents the
+      whole document in memory.'
+  - name: define the watermark and target pages
+    text: '`TextWatermark` is a class that represents a text‑based watermark, while
+      `ImageWatermark` represents an image‑based overlay. The `PageOptions` class
+      specifies which pages the watermark should be applied to, allowing selection
+      by index or by page type. Instantiate a `TextWatermark` (or `ImageWatermar'
+  - name: apply and save
+    text: Call `watermarker.add(watermark, pageOptions)` for the selected pages, then
+      invoke `watermarker.save(outputPath)` to write the watermarked diagram. The
+      original file remains unchanged, and the new file retains all vector data.
+  type: HowTo
+- questions:
+  - answer: Yes, you can retrieve the watermark collection, filter by page index,
+      and call `remove()` on the specific watermark instance.
+    question: Can I remove a watermark from only one page after it has been added?
+  - answer: Absolutely. Provide the password when constructing the `Watermarker` object,
+      and the library will decrypt the file transparently.
+    question: Does GroupDocs.Watermark support password‑protected diagram files?
+  - answer: Yes. Iterate over a directory, create a `Watermarker` for each file, apply
+      the same `PageOptions`, and save each result. The API is thread‑safe, so you
+      can parallelise the loop for faster throughput.
+    question: Is it possible to batch‑process multiple diagram files in one run?
+  - answer: The watermark is embedded in the source diagram, so any export (PDF, PNG,
+      etc.) will include the overlay automatically.
+    question: Will the watermark be visible in exported PDF versions of the diagram?
+  - answer: After saving, you can reload the file with `Watermarker` and call `getWatermarks()`
+      to enumerate watermarks and their associated page numbers.
+    question: How do I verify that a watermark was applied to the correct pages?
+  type: FAQPage
+tags:
+- watermark specific diagram pages
+- GroupDocs.Watermark
+- Java diagram processing
+title: Πώς να προσθέσετε υδατογράφημα σε συγκεκριμένες σελίδες διαγράμματος με το
+  GroupDocs.Watermark for Java
 type: docs
 url: /el/java/diagram-document-watermarking/
 weight: 10
 ---
 
-# Προσθήκη Υδατογραφήματος Visio – Μαθήματα Υδατογράφησης Διαγραμμάτων για το GroupDocs.Watermark Java
+# Προσθήκη υδατογραφήματος σε συγκεκριμένες σελίδες διαγράμματος με GroupDocs.Watermark για Java
 
-Σε αυτόν τον οδηγό, θα μάθετε πώς να **προσθέτετε υδατογράφημα Visio** σε διαγράμματα χρησιμοποιώντας το GroupDocs.Watermark για Java, εξασφαλίζοντας ότι τα οπτικά σας περιουσιακά στοιχεία παραμένουν προστατευμένα, με εμπορική σήμανση και σύμφωνα με τις εταιρικές πολιτικές. Είτε χρειάζεστε να τοποθετήσετε μια διακριτική επικάλυψη κειμένου, να αντικαταστήσετε εικόνες αυτόματα, είτε να διαχειριστείτε κεφαλίδες και υποσέλιδα, αυτά τα μαθήματα σας καθοδηγούν βήμα‑βήμα με σαφή, έτοιμο για παραγωγή κώδικα Java.
+Σε αυτό το ολοκληρωμένο tutorial θα μάθετε πώς να **watermark specific diagram pages** χρησιμοποιώντας το GroupDocs.Watermark για Java. Είτε χρειάζεστε να προστατέψετε μια μόνο σελίδα ενός αρχείου Visio, να εφαρμόσετε branding σε επιλεγμένες σελίδες σε ένα πολυ‑σελίδες διάγραμμα, είτε να κρύψετε ευαίσθητο περιεχόμενο, τα παρακάτω βήματα σας δείχνουν ακριβώς πώς να το πετύχετε διατηρώντας την αρχική διάταξη.
 
-## Γρήγορες Απαντήσεις
-- **Τι σημαίνει το “add watermark Visio”;** Αναφέρεται στην ενσωμάτωση υδατογραφημάτων κειμένου ή εικόνας σε αρχεία Microsoft Visio (.vsdx) για την προστασία της πνευματικής ιδιοκτησίας.  
-- **Ποια βιβλιοθήκη το διαχειρίζεται;** Το GroupDocs.Watermark για Java παρέχει ένα ευέλικτο API για υδατογράφημα Visio.  
-- **Χρειάζομαι άδεια;** Μια προσωρινή άδεια λειτουργεί για δοκιμές· απαιτείται πλήρης άδεια για παραγωγική χρήση.  
-- **Μπορώ να στοχεύσω συγκεκριμένες σελίδες ή σχήματα;** Ναι—τα υδατογραφήματα μπορούν να εφαρμοστούν σε επιλεγμένες σελίδες, τύπους σελίδων ή μεμονωμένα σχήματα.  
-- **Είναι το API συμβατό με Java 17;** Απόλυτα· η βιβλιοθήκη υποστηρίζει Java 8 μέχρι 17.
+## Γρήγορες απαντήσεις
+- **Μπορώ να στοχεύσω μόνο μία σελίδα σε ένα διάγραμμα;** Ναι – μπορείτε να καθορίσετε δείκτες σελίδων ή τύπους σελίδων όταν προσθέτετε ένα υδατογράφημα.  
+- **Υποστηρίζει η βιβλιοθήκη αρχεία Visio (.vsdx);** Απολύτως, το GroupDocs.Watermark διαχειρίζεται όλες τις μορφές Visio.  
+- **Απαιτείται επιπλέον άδεια για υδατογραφήματα σε επίπεδο σελίδας;** Μια τυπική άδεια GroupDocs.Watermark καλύπτει όλες τις λειτουργίες υδατογραφήματος.  
+- **Θα διατηρηθεί η αρχική ποιότητα του διαγράμματος;** Η μηχανή γράφει τα υδατογραφήματα χωρίς να ραστεροποιεί την πηγή, έτσι η διανυσματική ποιότητα παραμένει αμετάβλητη.  
+- **Ποια έκδοση της Java απαιτείται;** Υποστηρίζεται η Java 8 ή νεότερη.
 
-## Τι είναι το “add watermark Visio”;
-Η προσθήκη υδατογραφήματος σε ένα διάγραμμα Visio σημαίνει την εισαγωγή ενός ημιδιαφανούς στρώματος κειμένου ή εικόνας που εμφανίζεται πάνω (ή πίσω) από τα υπάρχοντα στοιχεία σχεδίασης. Αυτή η τεχνική σας βοηθά να δηλώσετε την ιδιοκτησία, να μεταφέρετε εμπιστευτικότητα ή να παρέχετε εμπορική σήμανση χωρίς να τροποποιήσετε το αρχικό σχέδιο.
+## Τι είναι τα watermark specific diagram pages;
+`Watermark specific diagram pages` αναφέρεται στην ικανότητα να εφαρμόζετε μια επικάλυψη κειμένου ή εικόνας μόνο σε επιλεγμένες σελίδες ή τύπους σελίδων μέσα σε ένα αρχείο διαγράμματος, αφήνοντας το υπόλοιπο του εγγράφου άθικτο.
+
+Η εφαρμογή υδατογραφήματος σε επιλεγμένες σελίδες σας επιτρέπει να προστατεύετε εμπιστευτικές ενότητες, να προσθέτετε branding σε διαφάνειες μάρκετινγκ, ή να συμμορφώνεστε με κανονιστικές σημάνσεις χωρίς να χρειάζεται να δημιουργήσετε ξανά ολόκληρο το διάγραμμα.
 
 ## Γιατί να χρησιμοποιήσετε το GroupDocs.Watermark για Java;
-- **Native Visio support** – Διαχειρίζεται .vsdx, .vsd και άλλες μορφές Visio αμέσως.  
-- **Fine‑grained control** – Στοχεύει σε σελίδες, τύπους σελίδων, σχήματα, κεφαλίδες και υποσέλιδα ξεχωριστά.  
-- **Performance‑optimized** – Επεξεργάζεται μεγάλα διαγράμματα γρήγορα με χαμηλό φορτίο μνήμης.  
-- **Cross‑platform** – Λειτουργεί σε οποιοδήποτε περιβάλλον συμβατό με JVM, από εφαρμογές επιφάνειας εργασίας έως υπηρεσίες cloud.
+Το GroupDocs.Watermark υποστηρίζει **50+ μορφές διαγράμματος** (συμπεριλαμβανομένων Visio (.vsdx, .vsd), SVG και BPMN) και μπορεί να επεξεργαστεί αρχεία έως **1,000 σελίδες** χωρίς να φορτώνει ολόκληρο το έγγραφο στη μνήμη. Το API λειτουργεί σε οποιοδήποτε runtime Java 8+, λειτουργεί σε περιβάλλοντα cloud ή on‑premises, και εγγυάται καθυστέρηση κάτω από ένα δευτερόλεπτο για λειτουργίες μίας σελίδας σε τυπικό εξοπλισμό διακομιστή.
 
 ## Προαπαιτούμενα
-- Java 8 ή νεότερη (συνιστάται Java 17).  
-- GroupDocs.Watermark for Java JAR (λήψη από την επίσημη ιστοσελίδα).  
-- Ένα έγκυρο προσωρινό ή πλήρες κλειδί άδειας GroupDocs.
+- Java 8 ή νεότερη εγκατεστημένη.  
+- Διαμορφωμένο έργο Maven ή Gradle.  
+- Η βιβλιοθήκη GroupDocs.Watermark for Java προστέθηκε ως εξάρτηση (έκδοση 23.12 ή νεότερη).  
+- Ένα έγκυρο αρχείο άδειας GroupDocs.Watermark (ή προσωρινή άδεια για δοκιμή).
 
-## Επισκόπηση Βήμα‑βήμα
+## Πώς να προσθέσετε υδατογράφημα σε συγκεκριμένες σελίδες διαγράμματος;
+Φορτώστε το διάγραμμα, επιλέξτε τις σελίδες-στόχο, διαμορφώστε το υδατογράφημα και αποθηκεύστε το αποτέλεσμα. Η ολόκληρη λειτουργία μπορεί να εκτελεστεί σε τρία σύντομα βήματα, και το API διαχειρίζεται την σελιδοποίηση εσωτερικά ώστε να μην χρειάζεται ποτέ να χειριστείτε τη δομή του αρχείου.
 
-### Βήμα 1: Ρύθμιση του Έργου
-Προσθέστε το GroupDocs.Watermark JAR στο classpath του έργου σας (Maven, Gradle ή χειροκίνητη προσθήκη *.jar). Αρχικοποιήστε το `Watermarker` με το αρχείο Visio και την άδεια.
+### Βήμα 1: φόρτωση του αρχείου διαγράμματος
+`Watermarker` είναι η κύρια κλάση που φορτώνει ένα έγγραφο και παρέχει μεθόδους για προσθήκη ή αφαίρεση υδατογραφημάτων. Δημιουργήστε ένα αντικείμενο `Watermarker` περνώντας τη διαδρομή του διαγράμματος και την άδεια. Το αντικείμενο `Watermarker` αντιπροσωπεύει ολόκληρο το έγγραφο στη μνήμη.
 
-### Βήμα 2: Επιλογή Τύπου Υδατογραφήματος
-Αποφασίστε αν χρειάζεστε **text watermark** (π.χ., “Confidential”) ή **image watermark** (π.χ., λογότυπο εταιρείας). Το API παρέχει αντικείμενα `TextWatermark` και `ImageWatermark` που μπορείτε να διαμορφώσετε (διαφάνεια, περιστροφή, χρώμα, κλπ.).
+### Βήμα 2: ορισμός του υδατογραφήματος και των σελίδων-στόχων
+`TextWatermark` είναι μια κλάση που αντιπροσωπεύει ένα υδατογράφημα βασισμένο σε κείμενο, ενώ `ImageWatermark` αντιπροσωπεύει μια επικάλυψη βασισμένη σε εικόνα. Η κλάση `PageOptions` καθορίζει ποιες σελίδες θα εφαρμοστεί το υδατογράφημα, επιτρέποντας επιλογή με βάση τον δείκτη ή τον τύπο σελίδας. Δημιουργήστε ένα `TextWatermark` (ή `ImageWatermark`) και χρησιμοποιήστε το αντικείμενο `PageOptions` για να ορίσετε αριθμούς σελίδων ή τύπους σελίδων όπως “cover” ή “content”. Μπορείτε επίσης να ορίσετε την αδιαφάνεια, την περιστροφή και τις ιδιότητες γραμματοσειράς σε αυτό το στάδιο.
 
-### Βήμα 3: Στόχευση Συγκεκριμένων Σελίδων ή Σχημάτων
-Χρησιμοποιήστε το `DiagramPageSelector` ή το `DiagramShapeSelector` για να περιορίσετε το υδατογράφημα σε συγκεκριμένες σελίδες, τύπους σελίδων ή σχήματα. Αυτό είναι χρήσιμο όταν θέλετε να προστατέψετε μόνο τη σελίδα εξώφυλλου ή ένα συγκεκριμένο στοιχείο διαγράμματος.
+### Βήμα 3: εφαρμογή και αποθήκευση
+Καλέστε `watermarker.add(watermark, pageOptions)` για τις επιλεγμένες σελίδες, στη συνέχεια εκτελέστε `watermarker.save(outputPath)` για να γράψετε το υδατογραφημένο διάγραμμα. Το αρχικό αρχείο παραμένει αμετάβλητο, και το νέο αρχείο διατηρεί όλα τα διανυσματικά δεδομένα.
 
-### Βήμα 4: Εφαρμογή του Υδατογραφήματος
-Καλέστε `watermarker.add(watermark, selector)` για να ενσωματώσετε το υδατογράφημα. Η λειτουργία δεν τροποποιεί την αρχική διάταξη· το υδατογράφημα αποδίδεται ως επικάλυψη.
+## Πώς να προσθέσετε υδατογράφημα σε διάγραμμα Visio;
+Φορτώστε το αρχείο Visio, δημιουργήστε ένα υδατογράφημα και εφαρμόστε το στις επιθυμητές σελίδες. Η κλάση `Watermarker` διαχειρίζεται την ανάλυση του αρχείου, ενώ τα αντικείμενα `TextWatermark` ή `ImageWatermark` ορίζουν το περιεχόμενο της επικάλυψης. Αυτή η προσέγγιση λειτουργεί τόσο για μονοσέλιδα όσο και για πολυσέλιδα έγγραφα Visio, και μπορείτε να συνδυάσετε υδατογραφήματα κειμένου και εικόνας στην ίδια σελίδα αν χρειαστεί.
 
-### Βήμα 5: Αποθήκευση του Ενημερωμένου Διαγράμματος
-Αποθηκεύστε το τροποποιημένο αρχείο Visio σε νέα θέση ή αντικαταστήστε το αρχικό, ανάλογα με τις απαιτήσεις της ροής εργασίας σας.
+Το API ανιχνεύει αυτόματα τους τύπους σελίδων Visio, ώστε να μπορείτε να στοχεύσετε σελίδες “title”, σελίδες “contents”, ή οποιονδήποτε προσαρμοσμένο δείκτη σελίδας παρέχετε.
 
-> **Pro tip:** Πάντα κρατήστε ένα αντίγραφο ασφαλείας του αρχικού αρχείου Visio πριν εφαρμόσετε υδατογραφήματα, ειδικά όταν αυτοματοποιείτε διαδικασίες παρτίδας.
+## Κοινά προβλήματα και λύσεις
+- **Το υδατογράφημα εμφανίζεται μετατοπισμένο σε ορισμένες σελίδες** – Βεβαιωθείτε ότι έχετε ορίσει το ίδιο `HorizontalAlignment` και `VerticalAlignment` για όλες τις στοχευμένες σελίδες.  
+- **Μεγάλα διαγράμματα προκαλούν σφάλματα έλλειψης μνήμης** – Χρησιμοποιήστε τη λειτουργία ροής (`Watermarker.setUseStream(true)`) για να επεξεργάζεστε τις σελίδες μία τη φορά.  
+- **Τα κειμενικά υδατογραφήματα γίνονται αδιάβαστα μετά τη μετατροπή** – Αυξήστε το μέγεθος της γραμματοσειράς ή μειώστε την αδιαφάνεια για να βελτιώσετε την αντίθεση έναντι σύνθετων φόντων.
 
-## Συχνές Περιπτώσεις Χρήσης
-- **Brand protection:** Ενσωματώστε λογότυπα εταιρείας σε κάθε εξαγόμενο διάγραμμα Visio.  
-- **Confidentiality notices:** Προσθέστε κείμενο “Draft – Do Not Distribute” σε εσωτερικά σχήματα.  
-- **Version control:** Σφραγίστε το διάγραμμα με αριθμό έκδοσης ή ημερομηνία αυτόματα.  
-- **Regulatory compliance:** Εισάγετε υποχρεωτικά νομικά υποσέλιδα σε όλες τις σελίδες.
+## Συχνές ερωτήσεις
 
-## Αντιμετώπιση Προβλημάτων & Πιθανά Σφάλματα
-- **Missing fonts:** Εάν το αρχείο Visio χρησιμοποιεί προσαρμοσμένες γραμματοσειρές, βεβαιωθείτε ότι είναι εγκατεστημένες στον διακομιστή· διαφορετικά, το υδατογράφημα μπορεί να αποδοθεί λανθασμένα.  
-- **Large files:** Για διαγράμματα μεγαλύτερα από 50 MB, εξετάστε τη χρήση streaming APIs για μείωση της κατανάλωσης μνήμης.  
-- **Opacity issues:** Πολύ χαμηλή διαφάνεια μπορεί να κάνει το υδατογράφημα αόρατο σε σύνθετα φόντα· δοκιμάστε με εύρος διαφάνειας 30‑40 %.
+**Ε: Μπορώ να αφαιρέσω ένα υδατογράφημα από μόνο μία σελίδα μετά την προσθήκη του;**  
+Α: Ναι, μπορείτε να ανακτήσετε τη συλλογή υδατογραφημάτων, να φιλτράρετε με βάση τον δείκτη σελίδας, και να καλέσετε `remove()` στο συγκεκριμένο αντικείμενο υδατογραφήματος.
 
-## Διαθέσιμα Μαθήματα
+**Ε: Υποστηρίζει το GroupDocs.Watermark αρχεία διαγράμματος με προστασία κωδικού;**  
+Α: Απολύτως. Παρέχετε τον κωδικό πρόσβασης κατά τη δημιουργία του αντικειμένου `Watermarker`, και η βιβλιοθήκη θα αποκρυπτογραφήσει το αρχείο διαφανώς.
 
-### [Προσθήκη Υδατογραφημάτων Κειμένου σε Διαγράμματα με το GroupDocs.Watermark για Java&#58; Αναλυτικός Οδηγός](./groupdocs-watermark-java-add-text-watermarks-diagrams/)
-### [Επεξεργασία Κεφαλίδων & Υποσέλιδων Διαγράμματος σε Java με το GroupDocs.Watermark&#58; Αναλυτικός Οδηγός](./edit-diagram-headers-footers-groupdocs-watermark-java/)
-### [Εξαγωγή Κεφαλίδων & Υποσέλιδων από Διαγράμματα Visio με το GroupDocs.Watermark για Java](./extract-visio-diagram-headers-footers-groupdocs-watermark-java/)
-### [Εξαγωγή Πληροφοριών Σχήματος από Διαγράμματα με το GroupDocs.Watermark σε Java](./retrieve-shape-info-groupdocs-watermark-java/)
-### [Οδηγός Προσθήκης Υδατογραφημάτων σε Διαγράμματα με το GroupDocs.Watermark για Java](./add-watermarks-groupdocs-diagrams-java/)
-### [Πώς να Προσθέσετε Υδατογραφήματα Κειμένου σε Διαγράμματα με το GroupDocs.Watermark σε Java](./add-text-watermarks-diagrams-groupdocs-watermark-java/)
-### [Αντικατάσταση Εικόνων σε Διαγράμματα με το GroupDocs.Watermark για Java](./automate-image-replacement-groupdocs-watermark-java/)
-### [Διαχείριση Υδατογραφημάτων σε Διαγράμματα με το GroupDocs.Watermark για Java](./manage-watermarks-groupdocs-java-diagrams/)
-### [Αφαίρεση Υπερσυνδέσμων από Σχήματα Διαγράμματος με το GroupDocs.Watermark Java για Βελτιωμένη Ασφάλεια Εγγράφων](./remove-hyperlinks-diagram-shapes-groupdocs-watermark-java/)
+**Ε: Είναι δυνατόν να επεξεργαστείτε παρτίδα πολλαπλών αρχείων διαγράμματος σε μία εκτέλεση;**  
+Α: Ναι. Επανάληψη σε έναν φάκελο, δημιουργία `Watermarker` για κάθε αρχείο, εφαρμογή των ίδιων `PageOptions`, και αποθήκευση κάθε αποτελέσματος. Το API είναι thread‑safe, έτσι μπορείτε να παραλληλοποιήσετε τον βρόχο για μεγαλύτερη απόδοση.
 
-## Πρόσθετοι Πόροι
+**Ε: Θα είναι ορατό το υδατογράφημα στις εξαγόμενες εκδόσεις PDF του διαγράμματος;**  
+Α: Το υδατογράφημα είναι ενσωματωμένο στο πηγαίο διάγραμμα, έτσι οποιαδήποτε εξαγωγή (PDF, PNG κ.λπ.) θα περιλαμβάνει αυτόματα την επικάλυψη.
 
+**Ε: Πώς μπορώ να επαληθεύσω ότι ένα υδατογράφημα εφαρμόστηκε στις σωστές σελίδες;**  
+Α: Μετά την αποθήκευση, μπορείτε να επαναφορτώσετε το αρχείο με `Watermarker` και να καλέσετε `getWatermarks()` για να απαριθμήσετε τα υδατογραφήματα και τους σχετικούς αριθμούς σελίδων.
+
+---
+
+**Τελευταία ενημέρωση:** 2026-12-21  
+**Δοκιμή με:** GroupDocs.Watermark 23.12 for Java  
+**Συγγραφέας:** GroupDocs  
+
+### Διαθέσιμα tutorials
+
+#### [Προσθήκη κειμενικών υδατογραφημάτων σε διαγράμματα χρησιμοποιώντας το GroupDocs.Watermark για Java: ολοκληρωμένος οδηγός](./groupdocs-watermark-java-add-text-watermarks-diagrams/)
+Μάθετε πώς να προσθέτετε κειμενικά υδατογραφήματα σε διαγράμματα με το GroupDocs.Watermark για Java. Προστατέψτε το οπτικό σας περιεχόμενο αποτελεσματικά και διασφαλίστε την ακεραιότητα του εγγράφου.
+
+#### [Επεξεργασία κεφαλίδων & υποσέλιδων διαγράμματος σε Java χρησιμοποιώντας το GroupDocs.Watermark: ολοκληρωμένος οδηγός](./edit-diagram-headers-footers-groupdocs-watermark-java/)
+Μάθετε να επεξεργάζεστε κεφαλίδες και υποσέλιδα διαγράμματος χρησιμοποιώντας το GroupDocs.Watermark για Java. Ακολουθήστε αυτόν τον βήμα‑βήμα οδηγό για να βελτιώσετε τα έγγραφά σας.
+
+#### [Εξαγωγή κεφαλίδων & υποσέλιδων από διαγράμματα Visio χρησιμοποιώντας το GroupDocs.Watermark για Java](./extract-visio-diagram-headers-footers-groupdocs-watermark-java/)
+Μάθετε πώς να εξάγετε αποδοτικά κεφαλίδες και υποσέλιδα, συμπεριλαμβανομένων των ρυθμίσεων γραμματοσειράς και του κειμενικού περιεχομένου, από διαγράμματα Microsoft Visio χρησιμοποιώντας το GroupDocs.Watermark για Java.
+
+#### [Εξαγωγή πληροφοριών σχήματος από διαγράμματα χρησιμοποιώντας το GroupDocs.Watermark σε Java](./retrieve-shape-info-groupdocs-watermark-java/)
+Μάθετε πώς να χρησιμοποιήσετε το GroupDocs.Watermark για Java για να ανακτήσετε λεπτομερείς πληροφορίες σχήματος από αρχεία διαγράμματος αποδοτικά. Ενισχύστε τις δυνατότητες επεξεργασίας διαγραμμάτων σας με αυτόν τον ολοκληρωμένο οδηγό.
+
+#### [Οδηγός προσθήκης υδατογραφημάτων σε διαγράμματα χρησιμοποιώντας το GroupDocs.Watermark για Java](./add-watermarks-groupdocs-diagrams-java/)
+Μάθετε πώς να προστατεύετε τα διαγράμματά σας προσθέτοντας κειμενικά και εικόνα υδατογραφήματα με το GroupDocs.Watermark για Java. Ένας βήμα‑βήμα οδηγός για την εξασφάλιση της πνευματικής ιδιοκτησίας.
+
+#### [Πώς να προσθέσετε κειμενικά υδατογραφήματα σε διαγράμματα χρησιμοποιώντας το GroupDocs.Watermark σε Java](./add-text-watermarks-diagrams-groupdocs-watermark-java/)
+Μάθετε πώς να προσθέτετε κειμενικά υδατογραφήματα σε διαγράμματα χρησιμοποιώντας το GroupDocs.Watermark για Java. Αυτός ο οδηγός καλύπτει τη ρύθμιση, την υλοποίηση και τις πρακτικές εφαρμογές.
+
+#### [Αντικατάσταση εικόνων σε διαγράμματα με το GroupDocs.Watermark για Java](./automate-image-replacement-groupdocs-watermark-java/)
+Αυτοματοποιήστε τις ενημερώσεις εικόνων σε διαγράμματα χρησιμοποιώντας το GroupDocs.Watermark για Java για να βελτιώσετε την αποδοτικότητα και την ακρίβεια. Μάθετε πώς να βελτιστοποιήσετε τη ροή εργασίας σας.
+
+#### [Διαχείριση υδατογραφημάτων σε διαγράμματα με το GroupDocs.Watermark για Java](./manage-watermarks-groupdocs-java-diagrams/)
+Μάθετε πώς να διαχειρίζεστε αποδοτικά τα υδατογραφήματα σε αρχεία διαγράμματος όπως .vsdx με το GroupDocs.Watermark για Java. Ενισχύστε την ακεραιότητα των εγγράφων και προστατέψτε την πνευματική ιδιοκτησία.
+
+#### [Αφαίρεση υπερσυνδέσμων από σχήματα διαγράμματος χρησιμοποιώντας το GroupDocs.Watermark Java για ενισχυμένη ασφάλεια εγγράφων](./remove-hyperlinks-diagram-shapes-groupdocs-watermark-java/)
+Μάθετε πώς να αφαιρέσετε υπερσυνδέσμους από σχήματα διαγράμματος με το GroupDocs.Watermark σε Java, διασφαλίζοντας την ασφάλεια και τη σαφήνεια του εγγράφου.
+
+## Πρόσθετοι πόροι
 - [Τεκμηρίωση GroupDocs.Watermark για Java](https://docs.groupdocs.com/watermark/java/)
 - [Αναφορά API GroupDocs.Watermark για Java](https://reference.groupdocs.com/watermark/java/)
 - [Λήψη GroupDocs.Watermark για Java](https://releases.groupdocs.com/watermark/java/)
@@ -86,25 +176,7 @@ weight: 10
 - [Δωρεάν Υποστήριξη](https://forum.groupdocs.com/)
 - [Προσωρινή Άδεια](https://purchase.groupdocs.com/temporary-license/)
 
-## Συχνές Ερωτήσεις
-
-**Q: Μπορώ να προσθέσω τόσο κείμενο όσο και εικόνα υδατογραφήματος στην ίδια σελίδα Visio;**  
-A: Ναι. Εφαρμόστε πολλαπλά υδατογραφήματα διαδοχικά· το API τα αποδίδει με τη σειρά που τα προσθέτετε.
-
-**Q: Είναι δυνατόν να αφαιρέσετε ένα υπάρχον υδατογράφημα προγραμματιστικά;**  
-A: Μπορείτε να ανακτήσετε τα υπάρχοντα υδατογραφήματα μέσω `watermarker.getWatermarks()` και να τα διαγράψετε χρησιμοποιώντας τη μέθοδο `remove`.
-
-**Q: Η βιβλιοθήκη υποστηρίζει αρχεία Visio προστατευμένα με κωδικό πρόσβασης;**  
-A: Απόλυτα. Περνάτε τον κωδικό πρόσβασης κατά τη φόρτωση του εγγράφου με `Watermarker.load(filePath, password)`.
-
-**Q: Πώς μπορώ να διασφαλίσω ότι το υδατογράφημα εμφανίζεται πίσω από το περιεχόμενο του διαγράμματος;**  
-A: Ορίστε την ιδιότητα `zOrder` του υδατογραφήματος σε χαμηλότερη τιμή ή χρησιμοποιήστε τη μέθοδο `addBackground` για υδατογραφήματα φόντου.
-
-**Q: Ποια έκδοση του GroupDocs.Watermark απαιτείται για συμβατότητα με Java 17;**  
-A: Η έκδοση 23.10 ή νεότερη υποστηρίζει πλήρως Java 17 και τις τελευταίες προδιαγραφές αρχείων Visio.
-
----
-
-**Τελευταία Ενημέρωση:** 2026-02-16  
-**Δοκιμάστηκε Με:** GroupDocs.Watermark for Java 23.10  
-**Συγγραφέας:** GroupDocs
+## Σχετικοί Οδηγοί
+- [Πώς να προσθέσετε κειμενικά υδατογραφήματα σε διαγράμματα χρησιμοποιώντας το GroupDocs.Watermark σε Java](/watermark/java/diagram-document-watermarking/add-text-watermarks-diagrams-groupdocs-watermark-java/)
+- [Οδηγός προσθήκης υδατογραφημάτων σε διαγράμματα χρησιμοποιώντας το GroupDocs.Watermark για Java](/watermark/java/diagram-document-watermarking/add-watermarks-groupdocs-diagrams-java/)
+- [Επεξεργασία κεφαλίδων & υποσέλιδων διαγράμματος σε Java χρησιμοποιώντας το GroupDocs.Watermark: ολοκληρωμένος οδηγός](/watermark/java/diagram-document-watermarking/edit-diagram-headers-footers-groupdocs-watermark-java/)

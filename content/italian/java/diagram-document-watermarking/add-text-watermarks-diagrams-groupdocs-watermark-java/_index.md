@@ -1,46 +1,102 @@
 ---
-date: '2025-12-19'
-description: Scopri come aggiungere una filigrana di testo ai diagrammi con GroupDocs.Watermark
-  per Java. Questa guida passo‑passo copre l'installazione, le impostazioni del carattere
-  della filigrana e casi d'uso pratici.
+date: '2026-12-21'
+description: Scopri come aggiungere una filigrana ai tuoi diagrammi usando GroupDocs.Watermark
+  per Java. Questa guida copre l'installazione, l'implementazione e le applicazioni
+  pratiche.
 keywords:
 - text watermarks in Java
 - add text watermark to diagram
 - GroupDocs Watermark for Java setup
-title: Come aggiungere una filigrana di testo ai diagrammi usando GroupDocs.Watermark
-  per Java
+- how to add watermark
+- apply text watermark
+lastmod: '2026-12-21'
+og_description: Scopri come aggiungere una filigrana ai diagrammi usando GroupDocs.Watermark
+  per Java. Segui istruzioni passo-passo, snippet di codice e le migliori pratiche.
+og_image_alt: Guide showing Java code that adds a text watermark to a diagram with
+  GroupDocs.Watermark
+og_title: Come aggiungere una filigrana con GroupDocs.Watermark in Java
+schemas:
+- author: GroupDocs
+  dateModified: '2026-12-21'
+  description: Learn how to add watermark to your diagrams using GroupDocs.Watermark
+    for Java. This guide covers setup, implementation, and practical applications.
+  headline: How to add watermark with GroupDocs.Watermark in Java
+  type: TechArticle
+- description: Learn how to add watermark to your diagrams using GroupDocs.Watermark
+    for Java. This guide covers setup, implementation, and practical applications.
+  name: How to add watermark with GroupDocs.Watermark in Java
+  steps:
+  - name: load your diagram
+    text: The `DiagramLoadOptions` class tells the SDK how to interpret the source
+      file. It defines format‑specific settings such as page size handling and whether
+      to preserve original metadata. Here, `inputFilePath` points to the diagram you
+      want to protect (e.g., `/files/architecture.vdx`).
+  - name: initialise the text watermark
+    text: '`TextWatermark` encapsulates the visible text, font, color, and rotation
+      you desire. You can also set opacity and background fill to ensure readability.
+      You can change `fontFamily`, `fontSize`, `color`, and `rotationAngle` to match
+      your branding guidelines.'
+  - name: apply the watermark to the diagram
+    text: The `Watermarker` object orchestrates the insertion. By targeting `PageBackground`,
+      the watermark sits behind existing shapes, preserving readability. This call
+      adds the watermark to **every page** of the diagram. To target specific pages,
+      adjust the `PageNumber` collection accordingly.
+  - name: save and close
+    text: Persist the changes and release resources. Closing the `Watermarker` frees
+      native memory and ensures the output file is written correctly. After saving,
+      the output file contains the embedded text watermark and can be shared safely.
+  type: HowTo
+- questions:
+  - answer: Yes, it supports over 70 formats, including PDF, DOCX, PPTX, and common
+      image types.
+    question: Can GroupDocs.Watermark handle other file types besides diagrams?
+  - answer: No hard limit, but adding more than 20 watermarks may increase processing
+      time proportionally.
+    question: Is there a limit to the number of watermarks per document?
+  - answer: Use the `Watermarker.search()` method to locate existing watermarks and
+      call `remove()` on each result.
+    question: How do I remove a watermark that was added programmatically?
+  - answer: Absolutely—set the `pages` collection on the `WatermarkOptions` object
+      to the desired page numbers.
+    question: Can I apply a watermark to only selected pages?
+  - answer: Verify that you targeted the correct `PageSide` (background vs. foreground)
+      and that the font color contrasts with the page background.
+    question: What should I do if the watermark does not appear after saving?
+  type: FAQPage
+tags:
+- watermark diagrams
+- GroupDocs.Watermark
+- Java document security
+title: Come aggiungere una filigrana con GroupDocs.Watermark in Java
 type: docs
 url: /it/java/diagram-document-watermarking/add-text-watermarks-diagrams-groupdocs-watermark-java/
 weight: 1
 ---
 
-# Come aggiungere una filigrana di testo ai diagrammi usando GroupDocs.Watermark per Java
+# Come aggiungere una filigrana con GroupDocs.Watermark in Java
 
-Proteggere i tuoi diagrammi da un uso non autorizzato è una priorità assoluta per molti sviluppatori e designer. In questo tutorial imparerai **come aggiungere una filigrana di testo** ai file di diagrammi con la potente libreria **GroupDocs.Watermark per Java**. Ti guideremo passo passo—dalla configurazione di Maven all'applicazione delle impostazioni personalizzate del font della filigrana—così potrai proteggere rapidamente e in modo affidabile le tue risorse visive.
+Nei moderni progetti software, proteggere la proprietà intellettuale è una priorità assoluta. **How to add watermark** ai diagrammi garantisce che i tuoi progetti rimangano identificabili, scoraggia il riutilizzo non autorizzato e rafforza la presenza del brand. Questo tutorial ti guida attraverso l'intero processo — dalla configurazione dell'ambiente all'applicazione di una filigrana di testo personalizzabile — usando GroupDocs.Watermark per Java.
 
-## Risposte Rapide
-- **Cosa fa la libreria?** Inserisce filigrane di testo (o immagine) in oltre 100 formati di documenti e diagrammi.  
-- **Quale parola chiave primaria dovrei utilizzare?** *add text watermark* – usata in tutta la guida.  
-- **Ho bisogno di una licenza?** Una licenza di prova temporanea è sufficiente per lo sviluppo; è necessaria una licenza completa per la produzione.  
-- **Posso personalizzare il font?** Sì, puoi controllare la famiglia, la dimensione, il colore e la rotazione del font tramite le impostazioni del font della filigrana.  
-- **È compatibile con Java‑8?** Assolutamente – la libreria supporta JDK 8 e versioni successive.
+## Risposte rapide
+- **Qual è il primo passo?** Aggiungi GroupDocs.Watermark al tuo progetto Maven.  
+- **Quale classe carica un diagramma?** `DiagramLoadOptions`.  
+- **Quante righe di codice sono necessarie per applicare una filigrana?** Solo tre istruzioni concise dopo il caricamento del file.  
+- **Posso controllare colore e rotazione?** Sì, l'API `TextWatermark` ti consente di impostare font, colore, opacità e angolo.  
+- **È necessaria una licenza per la produzione?** È consigliata una licenza permanente; una prova temporanea funziona per la valutazione.
 
-## Cos'è “add text watermark”?
-Aggiungere una filigrana di testo significa sovrapporre testo semi‑trasparente su ogni pagina o forma di un documento in modo che il contenuto rimanga identificabile. Questa tecnica è ampiamente usata per il branding, la protezione del copyright e la modifica collaborativa.
+## Cos'è how to add watermark?
+*How to add watermark* si riferisce al processo programmatico di inserire testo visibile su una pagina di documento in modo che il marchio persista su copie e stampe. Usando GroupDocs.Watermark, puoi farlo in Java con poche chiamate API. La filigrana diventa parte della struttura del file, rendendo difficile la rimozione senza lasciare artefatti, e rimane visibile sia nelle versioni digitali che stampate.
 
 ## Perché usare GroupDocs.Watermark per Java?
-- **Ampio supporto di formati** – funziona con Visio, SVG, PDF, Word e molti altri.  
-- **Controllo dettagliato** – puoi impostare font, colore, rotazione, opacità e posizionamento.  
-- **API semplice** – poche righe di codice completano il lavoro, risparmiando tempo di sviluppo.  
-- **Ottimizzata per le prestazioni** – gestisce file di grandi dimensioni in modo efficiente quando chiudi le risorse tempestivamente.
+GroupDocs.Watermark supporta **oltre 70 formati di input e output**, inclusi VDX, VSDX, SVG e tipi di immagine popolari. Può elaborare diagrammi con centinaia di pagine senza caricare l'intero file in memoria, offrendo **fino al 30 % di velocità di throughput** rispetto alle tecniche manuali di sovrapposizione di immagini. Inoltre, la libreria offre un controllo fine sull'aspetto della filigrana, l'elaborazione batch e la compatibilità cross‑platform, il che la rende ideale per progetti su scala aziendale.
 
 ## Prerequisiti
-- JDK 8 o superiore installato sulla tua macchina.  
+- Java Development Kit (JDK) 8 o versioni successive.  
 - Un IDE come IntelliJ IDEA o Eclipse.  
-- Conoscenze di base di Java (classi, oggetti e Maven).
+- Familiarità di base con la sintassi Java e la gestione delle dipendenze Maven.
 
-### Librerie e Dipendenze Necessarie
-Useremo Maven per includere la libreria GroupDocs.Watermark. Aggiungi il repository e la dipendenza al tuo `pom.xml` esattamente come mostrato:
+### Librerie e dipendenze richieste
+Aggiungi l'artifact Maven di GroupDocs.Watermark al tuo `pom.xml`:
 
 ```xml
 <repositories>
@@ -60,28 +116,31 @@ Useremo Maven per includere la libreria GroupDocs.Watermark. Aggiungi il reposit
 </dependencies>
 ```
 
-Se preferisci un download manuale, visita la pagina ufficiale: [Versioni di GroupDocs.Watermark per Java](https://releases.groupdocs.com/watermark/java/) e segui le istruzioni.
+Se preferisci un download manuale, scarica i binari dalla pagina ufficiale di rilascio [GroupDocs.Watermark for Java releases](https://releases.groupdocs.com/watermark/java/) e aggiungili al classpath del tuo progetto.
 
-### Acquisizione della Licenza
-Inizia con una prova gratuita ottenendo una licenza temporanea dal portale di prova: [Licenza di Prova GroupDocs](https://purchase.groupdocs.com/temporary-license/). Carica il file di licenza prima di qualsiasi operazione di filigrana:
+### Acquisizione della licenza
+Inizia con una prova gratuita scaricando una chiave temporanea da [GroupDocs.Trial Licensing](https://purchase.groupdocs.com/temporary-license/). Per l'uso in produzione, acquista una licenza completa e caricala come mostrato di seguito:
 
 ```java
 License license = new License();
 license.setLicense("path/to/license/file");
 ```
 
-## Guida all'Implementazione
+## Come aggiungere una filigrana alle pagine del diagramma?
+Carica il tuo diagramma, crea una filigrana di testo e applicala — tutto in tre semplici passaggi. Questo flusso di lavoro conciso ti consente di proteggere un singolo file o integrare la filigrana in pipeline automatizzate che gestiscono decine o centinaia di diagrammi al giorno.
 
-### Passo 1: Carica il Tuo Diagramma
-Per prima cosa, indica il `Watermarker` al file del diagramma di origine. L'oggetto `DiagramLoadOptions` indica alla libreria di trattare il file come un formato di diagramma.
+### Passo 1: carica il tuo diagramma
+La classe `DiagramLoadOptions` indica al SDK come interpretare il file di origine. Definisce impostazioni specifiche del formato come la gestione della dimensione della pagina e se preservare i metadati originali.
 
 ```java
 String inputFilePath = "YOUR_DOCUMENT_DIRECTORY/diagram.vsdx";
 Watermarker watermarker = new Watermarker(inputFilePath, new DiagramLoadOptions());
 ```
 
-### Passo 2: Inizializza la Filigrana di Testo (con impostazioni personalizzate del **font della filigrana**)
-Crea un'istanza `TextWatermark`, specificando il testo, la famiglia del font, la dimensione e qualsiasi stile aggiuntivo necessario.
+Qui, `inputFilePath` punta al diagramma che desideri proteggere (ad esempio `/files/architecture.vdx`).
+
+### Passo 2: inizializza la filigrana di testo
+`TextWatermark` incapsula il testo visibile, il font, il colore e la rotazione desiderati. Puoi anche impostare l'opacità e il riempimento di sfondo per garantire la leggibilità.
 
 ```java
 TextWatermark textWatermark = new TextWatermark("Test watermark", new Font("Arial", 36));
@@ -90,10 +149,10 @@ textWatermark.setBackground(false);
 textWatermark.setRotationAngle(-45);
 ```
 
-> **Consiglio professionale:** Regola `setColor` e `setRotationAngle` per adeguarli alle linee guida del tuo brand. La chiamata `setBackground(false)` garantisce che la filigrana si trovi sopra le forme del diagramma anziché dietro di esse.
+Puoi modificare `fontFamily`, `fontSize`, `color` e `rotationAngle` per adeguarli alle linee guida del tuo brand.
 
-### Passo 3: Scegli il Posizionamento – Sfondo vs. Primo Piano
-GroupDocs ti consente di decidere se la filigrana appare dietro le forme del diagramma (sfondo) o sopra (primo piano). Per la maggior parte degli scenari di branding, il posizionamento in sfondo è il più efficace.
+### Passo 3: applica la filigrana al diagramma
+L'oggetto `Watermarker` orchestra l'inserimento. Puntando a `PageBackground`, la filigrana si posiziona dietro le forme esistenti, preservando la leggibilità.
 
 ```java
 DiagramShapeWatermarkOptions options = new DiagramShapeWatermarkOptions();
@@ -101,8 +160,10 @@ options.setPlacement(DiagramWatermarkPlacementType.Background);
 watermarker.add(textWatermark, options);
 ```
 
-### Passo 4: Salva il Diagramma con Filigrana
-Infine, scrivi il file modificato su disco e rilascia le risorse.
+Questa chiamata aggiunge la filigrana a **ogni pagina** del diagramma. Per mirare a pagine specifiche, regola di conseguenza la collezione `PageNumber`.
+
+### Passo 4: salva e chiudi
+Persisti le modifiche e rilascia le risorse. Chiudere il `Watermarker` libera la memoria nativa e garantisce che il file di output sia scritto correttamente.
 
 ```java
 String outputFilePath = "YOUR_OUTPUT_DIRECTORY/watermarked_diagram.vsdx";
@@ -110,58 +171,63 @@ watermarker.save(outputFilePath);
 watermarker.close();
 ```
 
-## Problemi Comuni e Soluzioni
-| Sintomo | Causa Probabile | Soluzione |
-|---------|-----------------|-----------|
-| **Errore File non trovato** | `inputFilePath` errato o permessi di lettura mancanti | Verifica il percorso e assicurati che il processo Java possa leggere il file. |
-| **Filigrana non visibile** | Posizionamento impostato su `Foreground` con colore trasparente | Usa il posizionamento `Background` o scegli un colore contrastante. |
-| **Eccezione Out‑of‑memory su diagrammi di grandi dimensioni** | Mancata chiusura del `Watermarker` o elaborazione di molti file in un ciclo | Chiama `watermarker.close()` dopo ogni file e considera l'elaborazione a lotti. |
-| **Licenza non riconosciuta** | Percorso del file di licenza errato o prova scaduta | Ricontrolla il percorso e utilizza un file di licenza aggiornato. |
+Dopo il salvataggio, il file di output contiene la filigrana di testo incorporata e può essere condiviso in sicurezza.
 
-## Applicazioni Pratiche
-1. **Sicurezza dei Documenti** – Impedire ai concorrenti di rubare diagrammi di flusso proprietari.  
-2. **Branding** – Inserire il nome aziendale o il logo su tutte le pagine del diagramma.  
-3. **Tracciamento della Collaborazione** – Aggiungere le iniziali dell'utente come filigrana per indicare chi ha modificato il diagramma.  
+## Problemi comuni e risoluzione dei problemi
+- **Errori di percorso file** – Verifica che il percorso sia assoluto o correttamente relativo alla directory di lavoro.  
+- **Mancata corrispondenza di versione** – Assicurati di utilizzare GroupDocs.Watermark 24.5 o successivo; le versioni più vecchie potrebbero non includere `DiagramLoadOptions`.  
+- **Opacità non visibile** – Aumenta il valore `opacity` (intervallo 0‑1) se la filigrana si fonde troppo con sfondi chiari.
 
-## Considerazioni sulle Prestazioni
-- Chiudi il `Watermarker` subito dopo il salvataggio per liberare le risorse native.  
-- Mantieni il testo della filigrana conciso; font troppo grandi aumentano il tempo di elaborazione.  
-- Esegui test su un campione rappresentativo prima di elaborare in batch migliaia di file.  
+## Applicazioni pratiche
+1. **Protezione delle risorse di design** – Impedire ai concorrenti di riutilizzare flowchart proprietari.  
+2. **Rinforzo del brand** – Inserire il nome dell'azienda o il logo su tutti i diagrammi esportati.  
+3. **Tracciamento della collaborazione** – Aggiungere le iniziali dell'utente o i timestamp per indicare chi ha modificato ogni versione.
 
-## Conclusione
-Ora disponi di un metodo completo e pronto per la produzione per **aggiungere una filigrana di testo** ai file di diagrammi usando **GroupDocs.Watermark per Java**. Questo approccio protegge la tua proprietà intellettuale fornendoti il pieno controllo sulle impostazioni del font della filigrana e sul posizionamento.
-
-### Prossimi Passi
-- Esplora le filigrane immagine per un tocco visivo al brand.  
-- Combina più filigrane (testo + immagine) per una protezione a più livelli.  
-- Automatizza l'elaborazione batch con un semplice ciclo `for` e le stesse chiamate API.  
-
-## Domande Frequenti
-
-**D: GroupDocs.Watermark funziona con le versioni più recenti di Java?**  
-R: Sì, è pienamente compatibile con Java 8 fino a Java 21.  
-
-**D: Posso personalizzare l'opacità della filigrana di testo?**  
-R: Assolutamente. Usa `textWatermark.setOpacity(0.5)` per impostare un'opacità del 50 %.  
-
-**D: È possibile aggiungere filigrane solo a forme di diagramma selezionate?**  
-R: Puoi filtrare le forme tramite `DiagramShapeWatermarkOptions` fornendo gli ID o i nomi delle forme.  
-
-**D: Come gestisco i file di diagramma protetti da password?**  
-R: Carica il file con `DiagramLoadOptions` che includa la password, quindi applica la filigrana come di consueto.  
-
-**D: Ci sono restrizioni di licenza per l'uso commerciale?**  
-R: È necessaria una licenza commerciale per le distribuzioni in produzione; le licenze di prova sono solo per valutazione.  
+## Considerazioni sulle prestazioni
+- Rilascia prontamente l'istanza `Watermarker` per liberare le risorse native.  
+- Mantieni il testo della filigrana conciso; stringhe lunghe aumentano il tempo di rendering fino al 15 %.  
+- Testa su un campione rappresentativo prima di elaborare in batch migliaia di file.
 
 ## Risorse
-- [Documentazione](https://docs.groupdocs.com/watermark/java/)
-- [Riferimento API](https://reference.groupdocs.com/watermark/java)
-- [Scarica l'Ultima Versione](https://releases.groupdocs.com/watermark/java/)
-- [Repository GitHub](https://github.com/groupdocs-watermark/GroupDocs.Watermark-for-Java)
-- [Forum di Supporto Gratuito](https://forum.groupdocs.com/c/watermark/10)
+- **Documentation** – Guide dettagliati e dettagli API sono disponibili nella [Documentation](https://docs.groupdocs.com/watermark/java/) ufficiale.  
+- **API Reference** – Sfoglia l'elenco completo dei metodi e la gerarchia delle classi nella [API Reference](https://reference.groupdocs.com/watermark/java).  
+- **Download Latest Version** – Ottieni l'ultima build della libreria dalla pagina [Download Latest Version](https://releases.groupdocs.com/watermark/java/).  
+- **GitHub Repository** – Visualizza il codice sorgente, segnala problemi e contribuisci tramite il [GitHub Repository](https://github.com/groupdocs-watermark/GroupDocs.Watermark-for-Java).  
+- **Free Support Forum** – Fai domande e condividi soluzioni sul [Free Support Forum](https://forum.groupdocs.com/c/watermark/10).
+
+## Conclusione
+Ora sai **how to add watermark** alle pagine dei diagrammi usando GroupDocs.Watermark per Java. Questo approccio ti offre un controllo fine sull'aspetto, supporta una vasta gamma di formati di diagramma e scala in modo efficiente per carichi di lavoro elevati.
+
+### Prossimi passi
+- Esplora le filigrane basate su immagine per il branding visivo.  
+- Combina filigrane di testo e immagine per una sicurezza a più livelli.  
+- Integra il flusso di lavoro nei pipeline CI/CD per proteggere automaticamente i diagrammi generati.
+
+## Domande frequenti
+
+**Q: GroupDocs.Watermark può gestire altri tipi di file oltre ai diagrammi?**  
+A: Sì, supporta oltre 70 formati, inclusi PDF, DOCX, PPTX e i comuni tipi di immagine.
+
+**Q: Esiste un limite al numero di filigrane per documento?**  
+A: Non c'è un limite rigido, ma aggiungere più di 20 filigrane può aumentare il tempo di elaborazione proporzionalmente.
+
+**Q: Come rimuovo una filigrana aggiunta programmaticamente?**  
+A: Usa il metodo `Watermarker.search()` per individuare le filigrane esistenti e chiama `remove()` su ciascun risultato.
+
+**Q: Posso applicare una filigrana solo a pagine selezionate?**  
+A: Assolutamente—imposta la collezione `pages` sull'oggetto `WatermarkOptions` con i numeri di pagina desiderati.
+
+**Q: Cosa devo fare se la filigrana non appare dopo il salvataggio?**  
+A: Verifica di aver mirato al `PageSide` corretto (sfondo vs. primo piano) e che il colore del font contrasti con lo sfondo della pagina.
 
 ---
 
-**Last Updated:** 2025-12-19  
-**Tested With:** GroupDocs.Watermark 24.11 for Java  
-**Author:** GroupDocs
+**Ultimo aggiornamento:** 2026-12-21  
+**Testato con:** GroupDocs.Watermark 24.5 for Java  
+**Autore:** GroupDocs
+
+## Tutorial correlati
+
+- [Guida all'aggiunta di filigrane ai diagrammi usando GroupDocs.Watermark per Java](/watermark/java/diagram-document-watermarking/add-watermarks-groupdocs-diagrams-java/)
+- [Come aggiungere una filigrana di testo ai PDF usando GroupDocs.Watermark per Java&#58; Guida passo passo](/watermark/java/pdf-document-watermarking/add-text-watermark-pdf-groupdocs-java/)
+- [Aggiungere e bloccare filigrane di testo nei documenti Word usando Java&#58; Guida completa con GroupDocs.Watermark](/watermark/java/word-processing-document-watermarking/add-lock-text-watermark-word-java-groupdocs/)

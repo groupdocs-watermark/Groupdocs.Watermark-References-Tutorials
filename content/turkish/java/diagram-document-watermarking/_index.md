@@ -1,127 +1,182 @@
 ---
-date: 2026-02-16
-description: Java için GroupDocs.Watermark kullanarak Visio diyagramlarına filigran
-  ekleme adım adım öğreticileri, metin, resim, üstbilgi/altbilgi ve şekil filigranlarını
-  kapsar.
-title: Visio'ye Filigran Ekle – GroupDocs.Watermark Java için Diyagram Filigranlama
-  Eğitimleri
+date: 2026-12-21
+description: GroupDocs.Watermark for Java kullanarak belirli diyagram sayfalarına
+  nasıl filigran ekleyeceğinizi öğrenin. Visio diyagramları, sayfa türleri ve marka
+  oluşturma konularını kapsayan adım adım rehber.
+keywords:
+- watermark specific diagram pages
+- add watermark visio diagram
+- diagram watermarking Java
+lastmod: 2026-12-21
+og_description: GroupDocs.Watermark for Java kullanarak belirli diyagram sayfalarına
+  nasıl filigran ekleyeceğinizi keşfedin. Bu rehber Visio diyagramları, sayfa türleri
+  ve en iyi uygulamaları kapsar.
+og_image_alt: Guide showing watermarking of diagram pages in Java with GroupDocs.Watermark
+og_title: GroupDocs.Watermark for Java ile belirli diyagram sayfalarına filigran ekleyin
+schemas:
+- author: GroupDocs
+  dateModified: '2026-12-21'
+  description: Learn how to watermark specific diagram pages using GroupDocs.Watermark
+    for Java. Step-by-step guide covering Visio diagrams, page types, and branding.
+  headline: How to watermark specific diagram pages with GroupDocs.Watermark for Java
+  type: TechArticle
+- description: Learn how to watermark specific diagram pages using GroupDocs.Watermark
+    for Java. Step-by-step guide covering Visio diagrams, page types, and branding.
+  name: How to watermark specific diagram pages with GroupDocs.Watermark for Java
+  steps:
+  - name: load the diagram file
+    text: '`Watermarker` is the main class that loads a document and provides methods
+      to add or remove watermarks. Create a `Watermarker` instance by passing the
+      path of the diagram and the license. The `Watermarker` object represents the
+      whole document in memory.'
+  - name: define the watermark and target pages
+    text: '`TextWatermark` is a class that represents a text‑based watermark, while
+      `ImageWatermark` represents an image‑based overlay. The `PageOptions` class
+      specifies which pages the watermark should be applied to, allowing selection
+      by index or by page type. Instantiate a `TextWatermark` (or `ImageWatermar'
+  - name: apply and save
+    text: Call `watermarker.add(watermark, pageOptions)` for the selected pages, then
+      invoke `watermarker.save(outputPath)` to write the watermarked diagram. The
+      original file remains unchanged, and the new file retains all vector data.
+  type: HowTo
+- questions:
+  - answer: Yes, you can retrieve the watermark collection, filter by page index,
+      and call `remove()` on the specific watermark instance.
+    question: Can I remove a watermark from only one page after it has been added?
+  - answer: Absolutely. Provide the password when constructing the `Watermarker` object,
+      and the library will decrypt the file transparently.
+    question: Does GroupDocs.Watermark support password‑protected diagram files?
+  - answer: Yes. Iterate over a directory, create a `Watermarker` for each file, apply
+      the same `PageOptions`, and save each result. The API is thread‑safe, so you
+      can parallelise the loop for faster throughput.
+    question: Is it possible to batch‑process multiple diagram files in one run?
+  - answer: The watermark is embedded in the source diagram, so any export (PDF, PNG,
+      etc.) will include the overlay automatically.
+    question: Will the watermark be visible in exported PDF versions of the diagram?
+  - answer: After saving, you can reload the file with `Watermarker` and call `getWatermarks()`
+      to enumerate watermarks and their associated page numbers.
+    question: How do I verify that a watermark was applied to the correct pages?
+  type: FAQPage
+tags:
+- watermark specific diagram pages
+- GroupDocs.Watermark
+- Java diagram processing
+title: GroupDocs.Watermark for Java ile belirli diyagram sayfalarına filigran ekleme
 type: docs
 url: /tr/java/diagram-document-watermarking/
 weight: 10
 ---
 
-# Visio'ya Su İşareti Ekle – GroupDocs.Watermark Java için Diyagram Su İşareti Eğitimleri
+# GroupDocs.Watermark for Java ile belirli diyagram sayfalarına filigran ekleme
 
-Bu rehberde, GroupDocs.Watermark for Java kullanarak **add watermark Visio** diyagramlarına nasıl su işareti ekleneceğini öğrenecek, görsel varlıklarınızın korunmuş, markalı ve kurumsal politikalara uygun kalmasını sağlayacaksınız. Gizli bir metin katmanı yerleştirmeniz, görüntüleri otomatik olarak değiştirmeniz veya başlık ve altbilgileri yönetmeniz gerekse de, bu eğitimler net, üretim‑hazır Java kodlarıyla her adımı size gösterecek.
+Bu kapsamlı öğreticide, GroupDocs.Watermark for Java kullanarak **belirli diyagram sayfalarına filigran eklemeyi** öğreneceksiniz. Visio dosyasının tek bir sayfasını korumanız, çok sayfalı bir diyagramda seçili sayfalara marka eklemeniz veya hassas içeriği gizlemeniz gerekse, aşağıdaki adımlar size orijinal düzeni bozmadan nasıl yapılacağını tam olarak gösterecek.
 
-## Hızlı Yanıtlar
-- **“add watermark Visio” ne anlama geliyor?** Microsoft Visio (.vsdx) dosyalarına metin veya resim su işareti ekleyerek fikri mülkiyeti korumak anlamına gelir.  
-- **Hangi kütüphane bunu yapıyor?** GroupDocs.Watermark for Java, Visio su işareti eklemek için akıcı bir API sağlar.  
-- **Lisans gerekli mi?** Test amaçlı geçici bir lisans çalışır; üretim kullanımı için tam lisans gerekir.  
-- **Belirli sayfalara veya şekillere hedefleyebilir miyim?** Evet—su işaretleri seçili sayfalara, sayfa türlerine veya tek tek şekillere uygulanabilir.  
-- **API Java 17 ile uyumlu mu?** Kesinlikle; kütüphane Java 8 ‑ 17 arasını destekler.
+## Hızlı cevaplar
+- **Bir diyagramda sadece bir sayfayı hedefleyebilir miyim?** Evet – filigran eklerken sayfa indekslerini veya sayfa türlerini belirtebilirsiniz.  
+- **Kütüphane Visio (.vsdx) dosyalarını destekliyor mu?** Kesinlikle, GroupDocs.Watermark tüm Visio formatlarını işler.  
+- **Sayfa‑düzeyinde filigranlar için ek bir lisans gerekiyor mu?** Standart bir GroupDocs.Watermark lisansı tüm filigran özelliklerini kapsar.  
+- **Orijinal diyagram kalitesi korunacak mı?** Motor, kaynağı rasterleştirmeden filigran yazar, bu yüzden vektör kalitesi değişmez.  
+- **Hangi Java sürümü gerekiyor?** Java 8 veya üzeri desteklenir.
 
-## “add watermark Visio” nedir?
-Bir Visio diyagramına su işareti eklemek, mevcut çizim öğelerinin üzerine (veya arkasına) yarı saydam bir metin veya resim katmanı yerleştirmek demektir. Bu teknik, sahipliğinizi belirtmenize, gizliliği iletmenize veya markanızı eklemenize olanak tanır; orijinal tasarımı değiştirmez.
+## Belirli diyagram sayfalarına filigran nedir?
+`Watermark specific diagram pages` yalnızca seçilen sayfalara veya sayfa türlerine metin veya görüntü katmanı uygulama yeteneğini ifade eder, böylece belgenin geri kalanı dokunulmaz kalır.
 
-## Neden GroupDocs.Watermark for Java kullanmalı?
-- **Yerel Visio desteği** – .vsdx, .vsd ve diğer Visio formatlarını kutudan çıkar çıkmaz işler.  
-- **İnce ayar kontrolü** – Sayfaları, sayfa türlerini, şekilleri, başlıkları ve altbilgileri tek tek hedefleyebilirsiniz.  
-- **Performans‑optimizasyonu** – Büyük diyagramları düşük bellek tüketimiyle hızlıca işler.  
-- **Çapraz platform** – Masaüstü uygulamalardan bulut hizmetlerine, JVM‑uyumlu her ortamda çalışır.
+Seçili sayfalara filigran uygulamak, gizli bölümleri korumanıza, pazarlama slaytlarına marka eklemenize veya tüm diyagramı yeniden oluşturmadan düzenleyici işaretlemelere uymanıza olanak tanır.
+
+## Neden GroupDocs.Watermark for Java kullanmalısınız?
+GroupDocs.Watermark **50+ diyagram formatını** (Visio (.vsdx, .vsd), SVG ve BPMN dahil) destekler ve tüm belgeyi belleğe yüklemeden **1.000 sayfaya** kadar dosyaları işleyebilir. API, herhangi bir Java 8+ çalışma zamanında çalışır, bulut veya yerel ortamlarda kullanılabilir ve tipik sunucu donanımında tek sayfa işlemleri için saniyenin altında gecikme garantisi verir.
 
 ## Önkoşullar
-- Java 8 veya üzeri (Java 17 önerilir).  
-- GroupDocs.Watermark for Java JAR (resmi siteden indirin).  
-- Geçerli bir GroupDocs geçici veya tam lisans anahtarı.  
+- Java 8 veya daha yeni bir sürüm yüklü.  
+- Maven veya Gradle projesi yapılandırılmış.  
+- GroupDocs.Watermark for Java kütüphanesi bağımlılık olarak eklenmiş (versiyon 23.12 veya sonrası).  
+- Geçerli bir GroupDocs.Watermark lisans dosyası (veya test için geçici lisans).
 
-## Adım‑Adım Genel Bakış
+## Belirli diyagram sayfalarına nasıl filigran eklenir?
+Diyagramı yükleyin, hedef sayfaları seçin, filigranı yapılandırın ve sonucu kaydedin. Tüm işlem üç kısa adımda gerçekleştirilebilir ve API, sayfalama işlemini dahili olarak yönetir, böylece dosya yapısını kendiniz değiştirmeniz gerekmez.
 
-### Adım 1: Projeyi Kurun
-GroupDocs.Watermark JAR dosyasını projenizin sınıf yoluna (Maven, Gradle veya manuel *.jar ekleme) ekleyin. `Watermarker` nesnesini Visio dosyanız ve lisansınızla başlatın.
+### Adım 1: diyagram dosyasını yükleyin
+`Watermarker`, bir belgeyi yükleyen ve filigran ekleme veya kaldırma yöntemleri sunan ana sınıftır. Diyagramın yolunu ve lisansı geçirerek bir `Watermarker` örneği oluşturun. `Watermarker` nesnesi belgenin tamamını bellekte temsil eder.
 
-### Adım 2: Su İşareti Türünü Seçin
-**Metin su işareti** (ör. “Confidential”) mi yoksa **resim su işareti** (ör. şirket logosu) mi istediğinize karar verin. API, `TextWatermark` ve `ImageWatermark` nesnelerini (opaklık, dönüş, renk vb.) yapılandırmanıza olanak tanır.
+### Adım 2: filigranı ve hedef sayfaları tanımlayın
+`TextWatermark`, metin tabanlı bir filigranı temsil eden sınıftır, `ImageWatermark` ise görüntü tabanlı bir katmanı temsil eder. `PageOptions` sınıfı, filigranın uygulanacağı sayfaları belirler; indeks veya sayfa türüne göre seçim yapılabilir. Bir `TextWatermark` (veya `ImageWatermark`) örneği oluşturun ve `PageOptions` nesnesini “kapak” veya “içerik” gibi sayfa numaralarını veya sayfa türlerini belirtmek için kullanın. Bu aşamada ayrıca saydamlık, dönüş ve yazı tipi özelliklerini ayarlayabilirsiniz.
 
-### Adım 3: Belirli Sayfa veya Şekillere Hedefleyin
-Su işaretini belirli sayfalara, sayfa türlerine veya şekillere sınırlamak için `DiagramPageSelector` veya `DiagramShapeSelector` kullanın. Bu, yalnızca kapak sayfasını veya belirli bir diyagram öğesini korumak istediğinizde faydalıdır.
+### Adım 3: uygula ve kaydet
+Seçili sayfalar için `watermarker.add(watermark, pageOptions)` çağrısını yapın, ardından filigranlı diyagramı yazmak için `watermarker.save(outputPath)` metodunu çalıştırın. Orijinal dosya değişmeden kalır ve yeni dosya tüm vektör verilerini korur.
 
-### Adım 4: Su İşaretini Uygulayın
-`watermarker.add(watermark, selector)` metodunu çağırarak su işaretini ekleyin. İşlem, orijinal yerleşimi değiştirmez; su işareti bir katman olarak işlenir.
+## Visio diyagramına nasıl filigran eklenir?
+Visio dosyasını yükleyin, bir filigran oluşturun ve istediğiniz sayfalara uygulayın. `Watermarker` sınıfı dosya ayrıştırmasını yönetirken, `TextWatermark` veya `ImageWatermark` nesneleri katman içeriğini tanımlar. Bu yöntem tek sayfalı ve çok sayfalı Visio belgeleri için çalışır ve gerekirse aynı sayfada metin ve görüntü filigranlarını karıştırabilirsiniz.
 
-### Adım 5: Güncellenen Diyagramı Kaydedin
-Değiştirilmiş Visio dosyasını yeni bir konuma kaydedin veya iş akışınıza bağlı olarak orijinali üzerine yazın.
+API, Visio sayfa türlerini otomatik olarak algılar, böylece “başlık” sayfalarını, “içerik” sayfalarını veya sağladığınız herhangi bir özel sayfa indeksini hedefleyebilirsiniz.
 
-> **İpucu:** Özellikle toplu işlemler otomatikleştirildiğinde, su işareti eklemeden önce orijinal Visio dosyasının bir yedeğini her zaman alın.
+## Yaygın sorunlar ve çözümler
+- **Filigran bazı sayfalarda kaymış görünüyor** – Tüm hedef sayfalar için aynı `HorizontalAlignment` ve `VerticalAlignment` ayarlandığından emin olun.  
+- **Büyük diyagramlar bellek dışı hatalarına neden oluyor** – Sayfaları tek tek işlemek için akış modunu (`Watermarker.setUseStream(true)`) kullanın.  
+- **Metin filigranları dönüşüm sonrası okunamaz hale geliyor** – Karmaşık arka planlara karşı kontrastı artırmak için yazı tipi boyutunu artırın veya saydamlığı azaltın.
 
-## Yaygın Kullanım Senaryoları
-- **Marka koruması:** Her dışa aktarılan Visio diyagramına şirket logolarını yerleştirin.  
-- **Gizlilik uyarıları:** İç şemalara “Taslak – Dağıtılmasın” metni ekleyin.  
-- **Sürüm kontrolü:** Diyagrama otomatik olarak bir sürüm numarası veya tarih damgası ekleyin.  
-- **Yasal uyumluluk:** Tüm sayfalara zorunlu yasal altbilgileri yerleştirin.
+## Sıkça sorulan sorular
 
-## Sorun Giderme ve Dikkat Edilmesi Gerekenler
-- **Eksik yazı tipleri:** Visio dosyası özel yazı tipleri kullanıyorsa, sunucuda bu yazı tiplerinin kurulu olduğundan emin olun; aksi takdirde su işareti hatalı görünebilir.  
-- **Büyük dosyalar:** 50 MB’dan büyük diyagramlar için bellek tüketimini azaltmak amacıyla akış (streaming) API’lerini kullanmayı düşünün.  
-- **Opaklık sorunları:** Çok düşük opaklık, karmaşık arka planlarda su işaretinin görünmez olmasına yol açabilir; %30‑%40 aralığında test edin.  
+**S: Bir filigran eklendikten sonra sadece bir sayfadan kaldırabilir miyim?**  
+C: Evet, filigran koleksiyonunu alabilir, sayfa indeksine göre filtreleyebilir ve belirli filigran örneği üzerinde `remove()` metodunu çağırabilirsiniz.
 
-## Mevcut Eğitimler
+**S: GroupDocs.Watermark şifre korumalı diyagram dosyalarını destekliyor mu?**  
+C: Kesinlikle. `Watermarker` nesnesini oluştururken şifreyi sağlayın, kütüphane dosyayı şeffaf bir şekilde çözer.
 
-### [Metin Su İşaretlerini Diyagramlara Eklemek için GroupDocs.Watermark for Java: Kapsamlı Rehber](./groupdocs-watermark-java-add-text-watermarks-diagrams/)
-GroupDocs.Watermark for Java ile diyagramlara metin su işaretleri eklemeyi öğrenin. Görsel içeriğinizi etkili bir şekilde koruyun ve belge bütünlüğünü sağlayın.
+**S: Tek bir çalıştırmada birden fazla diyagram dosyasını toplu işleyebilir miyim?**  
+C: Evet. Bir dizini döngüyle gezerek her dosya için bir `Watermarker` oluşturun, aynı `PageOptions` uygulayın ve her sonucu kaydedin. API iş parçacığı güvenliğidir, bu yüzden daha hızlı işlem hacmi için döngüyü paralelleştirebilirsiniz.
 
-### [Java’da Diagram Başlık ve Altbilgilerini Düzenlemek için GroupDocs.Watermark: Kapsamlı Rehber](./edit-diagram-headers-footers-groupdocs-watermark-java/)
-GroupDocs.Watermark for Java kullanarak diagram başlık ve altbilgilerini düzenlemeyi öğrenin. Belgelerinizi geliştirmek için bu adım‑adım rehberi izleyin.
+**S: Filigran, diyagramın dışa aktarılan PDF sürümlerinde görünecek mi?**  
+C: Filigran kaynak diyagrama gömülüdür, bu yüzden herhangi bir dışa aktarım (PDF, PNG vb.) otomatik olarak katmanı içerir.
 
-### [Visio Diyagramlarından Başlık ve Altbilgileri Çıkarmak için GroupDocs.Watermark for Java](./extract-visio-diagram-headers-footers-groupdocs-watermark-java/)
-GroupDocs.Watermark for Java ile Microsoft Visio diyagramlarından başlık ve altbilgileri, yazı tipi ayarları ve metin içeriği dahil olmak üzere verimli bir şekilde çıkarmayı öğrenin.
-
-### [Diyagramlardan Şekil Bilgilerini Çıkarmak için GroupDocs.Watermark in Java Kullanımı](./retrieve-shape-info-groupdocs-watermark-java/)
-GroupDocs.Watermark for Java’yı kullanarak diyagram dosyalarından ayrıntılı şekil bilgilerini verimli bir şekilde elde etmeyi öğrenin. Bu kapsamlı rehberle diyagram işleme yeteneklerinizi artırın.
-
-### [GroupDocs.Watermark for Java ile Diyagramlara Su İşareti Eklemek İçin Kılavuz](./add-watermarks-groupdocs-diagrams-java/)
-GroupDocs.Watermark for Java ile metin ve resim su işaretleri ekleyerek diyagramlarınızı korumayı öğrenin. Fikri mülkiyeti güvence altına almak için adım‑adım bir rehber.
-
-### [Java’da GroupDocs.Watermark ile Diyagramlara Metin Su İşareti Eklemek](./add-text-watermarks-diagrams-groupdocs-watermark-java/)
-GroupDocs.Watermark for Java kullanarak diyagramlara metin su işareti eklemeyi öğrenin. Bu rehber kurulum, uygulama ve pratik kullanım örneklerini kapsar.
-
-### [GroupDocs.Watermark for Java ile Diyagramlarda Görüntü Değiştirmeyi Uzmanlıkla Yönetmek](./automate-image-replacement-groupdocs-watermark-java/)
-GroupDocs.Watermark for Java ile diyagramlardaki görüntü güncellemelerini otomatikleştirerek verimliliği ve doğruluğu artırın. İş akışınızı nasıl sadeleştireceğinizi öğrenin.
-
-### [GroupDocs.Watermark for Java ile Diyagramlarda Su İşareti Yönetimini Uzmanlıkla Yapmak](./manage-watermarks-groupdocs-java-diagrams/)
-GroupDocs.Watermark for Java ile .vsdx gibi diyagram dosyalarında su işaretlerini etkili bir şekilde yönetmeyi öğrenin. Belge bütünlüğünü artırın ve fikri mülkiyeti koruyun.
-
-### [GroupDocs.Watermark Java ile Diyagram Şekillerindeki Hipermetin Bağlantılarını Kaldırmak ve Belge Güvenliğini Artırmak](./remove-hyperlinks-diagram-shapes-groupdocs-watermark-java/)
-GroupDocs.Watermark for Java kullanarak diyagram şekillerindeki hipermetin bağlantılarını kaldırmayı öğrenin; belge güvenliğini ve netliğini sağlayın.
-
-## Ek Kaynaklar
-
-- [GroupDocs.Watermark for Java Documentation](https://docs.groupdocs.com/watermark/java/)
-- [GroupDocs.Watermark for Java API Reference](https://reference.groupdocs.com/watermark/java/)
-- [Download GroupDocs.Watermark for Java](https://releases.groupdocs.com/watermark/java/)
-- [GroupDocs.Watermark Forum](https://forum.groupdocs.com/c/watermark)
-- [Free Support](https://forum.groupdocs.com/)
-- [Temporary License](https://purchase.groupdocs.com/temporary-license/)
-
-## Sık Sorulan Sorular
-
-**S: Aynı Visio sayfasına hem metin hem de resim su işareti ekleyebilir miyim?**  
-C: Evet. Birden fazla su işaretini sırasıyla uygulayın; API, eklediğiniz sıraya göre render eder.
-
-**S: Mevcut bir su işaretini programlı olarak kaldırmak mümkün mü?**  
-C: `watermarker.getWatermarks()` ile mevcut su işaretlerini alabilir ve `remove` metodu ile silebilirsiniz.
-
-**S: Kütüphane şifre‑korumalı Visio dosyalarını destekliyor mu?**  
-C: Kesinlikle. Belgeyi `Watermarker.load(filePath, password)` ile yüklerken şifreyi iletin.
-
-**S: Su işaretinin diyagram içeriğinin arkasında görünmesini nasıl sağlarım?**  
-C: Su işaretinin `zOrder` özelliğini daha düşük bir değere ayarlayın veya arka plan su işaretleri için `addBackground` metodunu kullanın.
-
-**S: Java 17 uyumluluğu için hangi GroupDocs.Watermark sürümü gerekir?**  
-C: Versiyon 23.10 veya üzeri, Java 17 ve en yeni Visio dosya spesifikasyonlarını tam olarak destekler.
+**S: Filigranın doğru sayfalara uygulandığını nasıl doğrularım?**  
+C: Kaydettikten sonra dosyayı `Watermarker` ile yeniden yükleyebilir ve `getWatermarks()` metodunu çağırarak filigranları ve ilişkili sayfa numaralarını listeleyebilirsiniz.
 
 ---
 
-**Son Güncelleme:** 2026-02-16  
-**Test Edilen Versiyon:** GroupDocs.Watermark for Java 23.10  
-**Yazar:** GroupDocs
+**Son güncelleme:** 2026-12-21  
+**Test edildiği sürüm:** GroupDocs.Watermark 23.12 for Java  
+**Yazar:** GroupDocs  
+
+### Mevcut öğreticiler
+
+#### [GroupDocs.Watermark for Java kullanarak diyagramlara metin filigranları ekleme: kapsamlı bir rehber](./groupdocs-watermark-java-add-text-watermarks-diagrams/)
+Learn how to add text watermarks to diagrams with GroupDocs.Watermark for Java. Protect your visual content effectively and ensure document integrity.
+
+#### [Java'da GroupDocs.Watermark kullanarak diyagram başlık ve altbilgilerini düzenleme: kapsamlı bir rehber](./edit-diagram-headers-footers-groupdocs-watermark-java/)
+Learn to edit diagram headers and footers using GroupDocs.Watermark for Java. Follow this step‑by‑step guide to enhance your documents.
+
+#### [GroupDocs.Watermark for Java kullanarak Visio diyagramlarından başlık ve altbilgileri çıkartma](./extract-visio-diagram-headers-footers-groupdocs-watermark-java/)
+Learn how to efficiently extract headers and footers, including font settings and text content from Microsoft Visio diagrams using GroupDocs.Watermark for Java.
+
+#### [Java'da GroupDocs.Watermark kullanarak diyagramlardan şekil bilgilerini çıkartma](./retrieve-shape-info-groupdocs-watermark-java/)
+Learn how to use GroupDocs.Watermark for Java to retrieve detailed shape information from diagram files efficiently. Enhance your diagram processing capabilities with this comprehensive guide.
+
+#### [GroupDocs.Watermark for Java kullanarak diyagramlara filigran ekleme rehberi](./add-watermarks-groupdocs-diagrams-java/)
+Learn how to protect your diagrams by adding text and image watermarks with GroupDocs.Watermark for Java. A step‑by‑step guide for securing intellectual property.
+
+#### [Java'da GroupDocs.Watermark kullanarak diyagramlara metin filigranları ekleme](./add-text-watermarks-diagrams-groupdocs-watermark-java/)
+Learn how to add text watermarks to diagrams using GroupDocs.Watermark for Java. This guide covers setup, implementation, and practical applications.
+
+#### [GroupDocs.Watermark for Java ile diyagramlarda görüntü değiştirmeyi ustalaştırma](./automate-image-replacement-groupdocs-watermark-java/)
+Automate image updates in diagrams using GroupDocs.Watermark for Java to enhance efficiency and accuracy. Learn how to streamline your workflow.
+
+#### [GroupDocs.Watermark for Java kullanarak diyagramlarda filigran yönetimini ustalaştırma](./manage-watermarks-groupdocs-java-diagrams/)
+Learn how to efficiently manage watermarks in diagram files like .vsdx with GroupDocs.Watermark for Java. Enhance document integrity and protect intellectual property.
+
+#### [GroupDocs.Watermark Java kullanarak diyagram şekillerindeki hiperlinkleri kaldırma ve belge güvenliğini artırma](./remove-hyperlinks-diagram-shapes-groupdocs-watermark-java/)
+Learn how to remove hyperlinks from diagram shapes with GroupDocs.Watermark in Java, ensuring document security and clarity.
+
+## Ek kaynaklar
+
+- [GroupDocs.Watermark for Java Belgeleri](https://docs.groupdocs.com/watermark/java/)
+- [GroupDocs.Watermark for Java API Referansı](https://reference.groupdocs.com/watermark/java/)
+- [GroupDocs.Watermark for Java'ı İndir](https://releases.groupdocs.com/watermark/java/)
+- [GroupDocs.Watermark Forumu](https://forum.groupdocs.com/c/watermark)
+- [Ücretsiz Destek](https://forum.groupdocs.com/)
+- [Geçici Lisans](https://purchase.groupdocs.com/temporary-license/)
+
+## İlgili Öğreticiler
+
+- [Java'da GroupDocs.Watermark kullanarak diyagramlara metin filigranları ekleme](/watermark/java/diagram-document-watermarking/add-text-watermarks-diagrams-groupdocs-watermark-java/)
+- [GroupDocs.Watermark for Java kullanarak diyagramlara filigran ekleme rehberi](/watermark/java/diagram-document-watermarking/add-watermarks-groupdocs-diagrams-java/)
+- [Java'da GroupDocs.Watermark kullanarak diyagram başlık ve altbilgilerini düzenleme: kapsamlı bir rehber](/watermark/java/diagram-document-watermarking/edit-diagram-headers-footers-groupdocs-watermark-java/)

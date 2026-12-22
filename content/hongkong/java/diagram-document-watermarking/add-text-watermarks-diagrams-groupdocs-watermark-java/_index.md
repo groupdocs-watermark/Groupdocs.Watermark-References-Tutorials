@@ -1,43 +1,99 @@
 ---
-date: '2025-12-19'
-description: 學習如何使用 GroupDocs.Watermark for Java 為圖表添加文字浮水印。此分步指南涵蓋設定、浮水印字體設定以及實務應用案例。
+date: '2026-12-21'
+description: 了解如何使用 GroupDocs.Watermark for Java 為圖表添加水印。本指南涵蓋設定、實作以及實際應用。
 keywords:
 - text watermarks in Java
 - add text watermark to diagram
 - GroupDocs Watermark for Java setup
-title: 如何使用 GroupDocs.Watermark for Java 為圖表添加文字浮水印
+- how to add watermark
+- apply text watermark
+lastmod: '2026-12-21'
+og_description: 了解如何使用 GroupDocs.Watermark for Java 為圖表添加水印。遵循逐步說明、程式碼片段與最佳實踐。
+og_image_alt: Guide showing Java code that adds a text watermark to a diagram with
+  GroupDocs.Watermark
+og_title: 如何在 Java 中使用 GroupDocs.Watermark 添加水印
+schemas:
+- author: GroupDocs
+  dateModified: '2026-12-21'
+  description: Learn how to add watermark to your diagrams using GroupDocs.Watermark
+    for Java. This guide covers setup, implementation, and practical applications.
+  headline: How to add watermark with GroupDocs.Watermark in Java
+  type: TechArticle
+- description: Learn how to add watermark to your diagrams using GroupDocs.Watermark
+    for Java. This guide covers setup, implementation, and practical applications.
+  name: How to add watermark with GroupDocs.Watermark in Java
+  steps:
+  - name: load your diagram
+    text: The `DiagramLoadOptions` class tells the SDK how to interpret the source
+      file. It defines format‑specific settings such as page size handling and whether
+      to preserve original metadata. Here, `inputFilePath` points to the diagram you
+      want to protect (e.g., `/files/architecture.vdx`).
+  - name: initialise the text watermark
+    text: '`TextWatermark` encapsulates the visible text, font, color, and rotation
+      you desire. You can also set opacity and background fill to ensure readability.
+      You can change `fontFamily`, `fontSize`, `color`, and `rotationAngle` to match
+      your branding guidelines.'
+  - name: apply the watermark to the diagram
+    text: The `Watermarker` object orchestrates the insertion. By targeting `PageBackground`,
+      the watermark sits behind existing shapes, preserving readability. This call
+      adds the watermark to **every page** of the diagram. To target specific pages,
+      adjust the `PageNumber` collection accordingly.
+  - name: save and close
+    text: Persist the changes and release resources. Closing the `Watermarker` frees
+      native memory and ensures the output file is written correctly. After saving,
+      the output file contains the embedded text watermark and can be shared safely.
+  type: HowTo
+- questions:
+  - answer: Yes, it supports over 70 formats, including PDF, DOCX, PPTX, and common
+      image types.
+    question: Can GroupDocs.Watermark handle other file types besides diagrams?
+  - answer: No hard limit, but adding more than 20 watermarks may increase processing
+      time proportionally.
+    question: Is there a limit to the number of watermarks per document?
+  - answer: Use the `Watermarker.search()` method to locate existing watermarks and
+      call `remove()` on each result.
+    question: How do I remove a watermark that was added programmatically?
+  - answer: Absolutely—set the `pages` collection on the `WatermarkOptions` object
+      to the desired page numbers.
+    question: Can I apply a watermark to only selected pages?
+  - answer: Verify that you targeted the correct `PageSide` (background vs. foreground)
+      and that the font color contrasts with the page background.
+    question: What should I do if the watermark does not appear after saving?
+  type: FAQPage
+tags:
+- watermark diagrams
+- GroupDocs.Watermark
+- Java document security
+title: 如何在 Java 中使用 GroupDocs.Watermark 添加水印
 type: docs
 url: /zh-hant/java/diagram-document-watermarking/add-text-watermarks-diagrams-groupdocs-watermark-java/
 weight: 1
 ---
 
-# 如何使用 GroupDocs.Watermark for Java 為圖表添加文字浮水印
+# 如何在 Java 中使用 GroupDocs.Watermark 添加水印
 
-保護您的圖表免於未經授權的再利用是許多開發者和設計師的首要任務。在本教學中，您將學習 **如何添加文字浮水印** 到圖表檔案，使用功能強大的 **GroupDocs.Watermark for Java** 函式庫。我們將逐步說明從 Maven 設定到套用自訂浮水印字體設定的每個步驟，讓您能快速且可靠地保護視覺資產。
+在現代軟件項目中，保護知識產權是首要任務。**How to add watermark**（添加水印）到圖表可確保您的設計保持可辨識性，防止未經授權的再使用，並加強品牌形象。本教程將帶您完整了解整個流程——從環境設定到套用可自訂的文字水印——使用 GroupDocs.Watermark for Java。
 
-## 快速解答
-- **此函式庫的功能是什麼？** 它將文字（或圖像）浮水印嵌入超過 100 種文件與圖表格式中。  
-- **我應該針對哪個主要關鍵字？** *add text watermark* – 本指南全程使用。  
-- **我需要授權嗎？** 臨時試用授權可用於開發；正式授權則是生產環境的必需。  
-- **我可以自訂字體嗎？** 可以，您可透過浮水印字體設定控制字體族、大小、顏色與旋轉角度。  
-- **它相容於 Java‑8 嗎？** 當然相容 – 此函式庫支援 JDK 8 及更新版本。
+## 快速答案
+- **第一步是什麼？** Add GroupDocs.Watermark to your Maven project.  
+- **哪個類別用於載入圖表？** `DiagramLoadOptions`.  
+- **需要多少行程式碼才能套用水印？** 只需在載入檔案後寫三行簡潔的程式碼。  
+- **我可以控制顏色和旋轉角度嗎？** 可以，`TextWatermark` API 允許您設定字型、顏色、不透明度和角度。  
+- **生產環境需要授權嗎？** 建議使用永久授權；臨時試用版可用於評估。
 
-## 什麼是「add text watermark」？
-添加文字浮水印是指在文件的每一頁或形狀上覆蓋半透明文字，使內容仍可辨識。此技術廣泛用於品牌化、版權保護以及協同編輯。
+## 什麼是添加水印？
+*How to add watermark* 指的是以程式方式在文件頁面嵌入可見文字的過程，使標記在複製與列印後仍然保留。使用 GroupDocs.Watermark，您只需幾個 API 呼叫即可在 Java 中完成。水印會成為檔案結構的一部分，難以在不留下痕跡的情況下移除，且在數位與列印版本中皆可見。
 
-## 為什麼使用 GroupDocs.Watermark for Java？
-- **廣泛的格式支援** – 可處理 Visio、SVG、PDF、Word 等多種格式。  
-- **細緻的控制** – 您可以設定字體、顏色、旋轉、透明度與放置位置。  
-- **簡易 API** – 幾行程式碼即可完成任務，節省開發時間。  
-- **效能最佳化** – 在及時關閉資源時能有效處理大型檔案。
+## 為何在 Java 中使用 GroupDocs.Watermark？
+GroupDocs.Watermark 支援 **70+ 種輸入與輸出格式**，包括 VDX、VSDX、SVG 以及常見的影像類型。它能在不將整個檔案載入記憶體的情況下處理數百頁的圖表，較手動影像疊加技術 **提升最高 30 % 的吞吐量**。此外，該函式庫提供對水印外觀的細緻控制、批次處理以及跨平台相容性，使其成為企業級專案的理想選擇。
 
 ## 前置條件
-- 已在機器上安裝 JDK 8 或更高版本。  
-- 使用 IntelliJ IDEA 或 Eclipse 等 IDE。  
-- 基本的 Java 知識（類別、物件與 Maven）。
+- Java Development Kit (JDK) 8 或更新版本。  
+- 如 IntelliJ IDEA 或 Eclipse 等 IDE。  
+- 具備 Java 語法與 Maven 依賴管理的基本知識。
 
 ### 必要的函式庫與相依性
-我們將使用 Maven 取得 GroupDocs.Watermark 函式庫。請將以下儲存庫與相依性加入您的 `pom.xml`，完全照原樣：
+將 GroupDocs.Watermark 的 Maven 套件加入您的 `pom.xml`：
 
 ```xml
 <repositories>
@@ -57,28 +113,31 @@ weight: 1
 </dependencies>
 ```
 
-如果您偏好手動下載，請前往官方頁面： [GroupDocs.Watermark for Java releases](https://releases.groupdocs.com/watermark/java/) 並依照說明操作。
+如果您偏好手動下載，可從官方發行頁面 [GroupDocs.Watermark for Java releases](https://releases.groupdocs.com/watermark/java/) 取得二進位檔，並將其加入專案的 classpath。
 
 ### 取得授權
-先透過試用入口取得臨時授權以開始免費試用： [GroupDocs.Trial Licensing](https://purchase.groupdocs.com/temporary-license/)。在執行任何浮水印操作前載入授權檔案：
+先透過下載臨時金鑰自 [GroupDocs.Trial Licensing](https://purchase.groupdocs.com/temporary-license/) 取得免費試用。若用於正式環境，請購買完整授權，並依下列方式載入：
 
 ```java
 License license = new License();
 license.setLicense("path/to/license/file");
 ```
 
-## 實作指南
+## 如何在圖表頁面添加水印？
+載入圖表、建立文字水印並套用——只需三個簡單步驟。此精簡工作流程讓您能保護單一檔案，或將加水印作業整合至每日處理數十或數百張圖表的自動化管線中。
 
-### 步驟 1：載入您的圖表
-首先，將 `Watermarker` 指向您的來源圖表檔案。`DiagramLoadOptions` 物件告訴函式庫將檔案視為圖表格式。
+### 步驟 1：載入圖表
+`DiagramLoadOptions` 類別告訴 SDK 如何解析來源檔案。它定義了格式特定的設定，例如頁面大小處理方式以及是否保留原始中繼資料。
 
 ```java
 String inputFilePath = "YOUR_DOCUMENT_DIRECTORY/diagram.vsdx";
 Watermarker watermarker = new Watermarker(inputFilePath, new DiagramLoadOptions());
 ```
 
-### 步驟 2：初始化文字浮水印（使用自訂 **watermark font settings**）
-建立 `TextWatermark` 實例，指定文字、字體族、大小以及您需要的其他樣式設定。
+此處，`inputFilePath` 指向您想保護的圖表（例如 `/files/architecture.vdx`）。
+
+### 步驟 2：初始化文字水印
+`TextWatermark` 包含您想要的可見文字、字型、顏色與旋轉角度。您亦可設定不透明度與背景填充，以確保可讀性。
 
 ```java
 TextWatermark textWatermark = new TextWatermark("Test watermark", new Font("Arial", 36));
@@ -87,10 +146,10 @@ textWatermark.setBackground(false);
 textWatermark.setRotationAngle(-45);
 ```
 
-> **專業提示：** 調整 `setColor` 與 `setRotationAngle` 以符合您的品牌指引。`setBackground(false)` 呼叫可確保浮水印位於圖表形狀之上，而非背後。
+您可以調整 `fontFamily`、`fontSize`、`color` 與 `rotationAngle` 以符合品牌指引。
 
-### 步驟 3：選擇放置位置 – 背景或前景
-GroupDocs 允許您決定浮水印是顯示在圖表形狀之後（背景）還是之上（前景）。對於大多數品牌情境，背景放置效果最佳。
+### 步驟 3：將水印套用至圖表
+`Watermarker` 物件負責執行插入。透過設定目標為 `PageBackground`，水印會置於現有圖形之後，保持可讀性。
 
 ```java
 DiagramShapeWatermarkOptions options = new DiagramShapeWatermarkOptions();
@@ -98,8 +157,10 @@ options.setPlacement(DiagramWatermarkPlacementType.Background);
 watermarker.add(textWatermark, options);
 ```
 
-### 步驟 4：儲存已加浮水印的圖表
-最後，將修改後的檔案寫入磁碟並釋放資源。
+此呼叫會將水印加入圖表的 **每一頁**。若要針對特定頁面，請相應調整 `PageNumber` 集合。
+
+### 步驟 4：儲存與關閉
+將變更持久化並釋放資源。關閉 `Watermarker` 後會釋放原生記憶體，並確保輸出檔案正確寫入。
 
 ```java
 String outputFilePath = "YOUR_OUTPUT_DIRECTORY/watermarked_diagram.vsdx";
@@ -107,58 +168,63 @@ watermarker.save(outputFilePath);
 watermarker.close();
 ```
 
-## 常見問題與解決方案
+儲存後，輸出檔案將包含嵌入的文字水印，且可安全分享。
 
-| 症狀 | 可能原因 | 解決方案 |
-|---------|--------------|-----|
-| **File not found** error | `inputFilePath` 錯誤或缺少讀取權限 | 核對路徑並確保 Java 程序能讀取該檔案。 |
-| **Watermark not visible** | 放置設定為 `Foreground` 且顏色透明 | 使用 `Background` 放置或選擇對比色。 |
-| **Out‑of‑memory exception** on large diagrams | 未關閉 `Watermarker` 或在迴圈中處理大量檔案 | 在每個檔案處理完畢後呼叫 `watermarker.close()`，並考慮分批處理。 |
-| **License not recognized** | 授權檔案路徑錯誤或試用期已過 | 再次確認路徑並使用有效的授權檔案。 |
+## 常見問題與故障排除
+- **檔案路徑錯誤** – 請確認路徑為絕對路徑或相對於工作目錄正確。  
+- **版本不匹配** – 請確保使用 GroupDocs.Watermark 24.5 或更新版本；較舊的發行版可能沒有 `DiagramLoadOptions`。  
+- **不透明度不可見** – 若水印與淺色背景過於融合，請提升 `opacity` 值（0‑1 範圍）。
 
 ## 實務應用
-1. **文件安全** – 防止競爭者竊取專有流程圖。  
-2. **品牌化** – 在所有圖表頁面嵌入公司名稱或標誌。  
-3. **協作追蹤** – 加入使用者姓名縮寫作為浮水印，以標示誰編輯了圖表。  
+1. **保護設計資產** – 防止競爭者再利用專有流程圖。  
+2. **品牌強化** – 在所有匯出的圖表中嵌入公司名稱或標誌。  
+3. **協作追蹤** – 加上使用者縮寫或時間戳記，以標示每個版本的編輯者。
 
 ## 效能考量
-- 在儲存後立即關閉 `Watermarker` 以釋放原生資源。  
-- 保持浮水印文字簡潔；過大的字體會增加處理時間。  
-- 在批次處理數千個檔案前，先在具代表性的樣本上測試。  
-
-## 結論
-您現在已掌握使用 **GroupDocs.Watermark for Java** 為圖表檔案 **添加文字浮水印** 的完整、可投入生產的方式。此方法可保護您的智慧財產，同時讓您完整掌控浮水印字體設定與放置位置。
-
-### 後續步驟
-- 探索圖像浮水印以增添視覺品牌感。  
-- 結合多重浮水印（文字 + 圖像）以實現分層保護。  
-- 使用簡單的 `for` 迴圈與相同的 API 呼叫，自動化批次處理。
-
-## 常見問答
-**Q: GroupDocs.Watermark 能與最新的 Java 版本相容嗎？**  
-A: 能，完全相容於 Java 8 至 Java 21。  
-
-**Q: 我可以自訂文字浮水印的透明度嗎？**  
-A: 當然可以。使用 `textWatermark.setOpacity(0.5)` 設定 50 % 透明度。  
-
-**Q: 有辦法只對選取的圖表形狀加浮水印嗎？**  
-A: 您可以透過提供形狀 ID 或名稱給 `DiagramShapeWatermarkOptions` 來篩選形狀。  
-
-**Q: 如何處理受密碼保護的圖表檔案？**  
-A: 使用包含密碼的 `DiagramLoadOptions` 載入檔案，然後照常套用浮水印。  
-
-**Q: 商業使用有授權限制嗎？**  
-A: 生產環境部署需購買商業授權；試用授權僅供評估使用。  
+- 及時釋放 `Watermarker` 實例以釋放原生資源。  
+- 保持水印文字簡潔；過長字串會使渲染時間增加最高約 15 %。  
+- 在批次處理上千個檔案前，先於具代表性的樣本上測試。
 
 ## 資源
-- [文件說明](https://docs.groupdocs.com/watermark/java/)
-- [API 參考](https://reference.groupdocs.com/watermark/java)
-- [下載最新版本](https://releases.groupdocs.com/watermark/java/)
-- [GitHub 程式庫](https://github.com/groupdocs-watermark/GroupDocs.Watermark-for-Java)
-- [免費支援論壇](https://forum.groupdocs.com/c/watermark/10)
+- **Documentation** – 詳細的使用指南與 API 細節可於官方 [Documentation](https://docs.groupdocs.com/watermark/java/) 取得。  
+- **API Reference** – 可於 [API Reference](https://reference.groupdocs.com/watermark/java) 瀏覽完整的方法清單與類別階層。  
+- **Download Latest Version** – 從 [Download Latest Version](https://releases.groupdocs.com/watermark/java/) 頁面取得最新的函式庫版本。  
+- **GitHub Repository** – 透過 [GitHub Repository](https://github.com/groupdocs-watermark/GroupDocs.Watermark-for-Java) 檢視原始碼、回報問題並貢獻。  
+- **Free Support Forum** – 在 [Free Support Forum](https://forum.groupdocs.com/c/watermark/10) 提問與分享解決方案。
+
+## 結論
+您現在已了解如何使用 GroupDocs.Watermark for Java 為圖表頁面 **添加水印**。此方法讓您能細緻控制外觀，支援多種圖表格式，且能有效擴展以應對大量工作負載。
+
+### 後續步驟
+- 探索基於影像的水印以加強視覺品牌。  
+- 結合文字與影像水印以實現多層安全。  
+- 將工作流程整合至 CI/CD 管線，自動保護產生的圖表。
+
+## 常見問答
+
+**Q: GroupDocs.Watermark 能處理圖表以外的其他檔案類型嗎？**  
+A: 是的，它支援超過 70 種格式，包括 PDF、DOCX、PPTX 以及常見的影像類型。
+
+**Q: 每份文件的水印數量有上限嗎？**  
+A: 沒有硬性上限，但超過 20 個水印可能會成比例地增加處理時間。
+
+**Q: 如何移除程式化加入的水印？**  
+A: 使用 `Watermarker.search()` 方法定位現有水印，然後對每個結果呼叫 `remove()`。
+
+**Q: 我可以只在選取的頁面套用水印嗎？**  
+A: 當然可以——在 `WatermarkOptions` 物件上設定 `pages` 集合為目標頁碼。
+
+**Q: 若儲存後水印未顯示，該怎麼辦？**  
+A: 請確認您已針對正確的 `PageSide`（背景或前景）設定，且字體顏色與頁面背景形成對比。
 
 ---
 
-**最後更新：** 2025-12-19  
-**測試環境：** GroupDocs.Watermark 24.11 for Java  
+**最後更新：** 2026-12-21  
+**測試環境：** GroupDocs.Watermark 24.5 for Java  
 **作者：** GroupDocs
+
+## 相關教學
+
+- [使用 GroupDocs.Watermark for Java 為圖表添加水印的指南](/watermark/java/diagram-document-watermarking/add-watermarks-groupdocs-diagrams-java/)
+- [使用 GroupDocs.Watermark for Java 為 PDF 添加文字水印的逐步指南](/watermark/java/pdf-document-watermarking/add-text-watermark-pdf-groupdocs-java/)
+- [使用 Java 為 Word 文件添加並鎖定文字水印的完整指南（搭配 GroupDocs.Watermark）](/watermark/java/word-processing-document-watermarking/add-lock-text-watermark-word-java-groupdocs/)

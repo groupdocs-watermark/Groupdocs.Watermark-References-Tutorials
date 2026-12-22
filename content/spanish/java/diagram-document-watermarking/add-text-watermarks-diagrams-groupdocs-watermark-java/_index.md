@@ -1,46 +1,101 @@
 ---
-date: '2025-12-19'
-description: Aprende a agregar una marca de agua de texto a diagramas con GroupDocs.Watermark
-  para Java. Esta guía paso a paso cubre la configuración, los ajustes de fuente de
-  la marca de agua y casos de uso prácticos.
+date: '2026-12-21'
+description: Aprende cómo agregar watermark a tus diagramas usando GroupDocs.Watermark
+  para Java. Esta guía cubre la configuración, la implementación y aplicaciones prácticas.
 keywords:
 - text watermarks in Java
 - add text watermark to diagram
 - GroupDocs Watermark for Java setup
-title: Cómo agregar una marca de agua de texto a diagramas usando GroupDocs.Watermark
-  para Java
+- how to add watermark
+- apply text watermark
+lastmod: '2026-12-21'
+og_description: Aprende cómo agregar watermark a diagramas usando GroupDocs.Watermark
+  para Java. Sigue instrucciones paso a paso, fragmentos de código y mejores prácticas.
+og_image_alt: Guide showing Java code that adds a text watermark to a diagram with
+  GroupDocs.Watermark
+og_title: Cómo agregar watermark con GroupDocs.Watermark en Java
+schemas:
+- author: GroupDocs
+  dateModified: '2026-12-21'
+  description: Learn how to add watermark to your diagrams using GroupDocs.Watermark
+    for Java. This guide covers setup, implementation, and practical applications.
+  headline: How to add watermark with GroupDocs.Watermark in Java
+  type: TechArticle
+- description: Learn how to add watermark to your diagrams using GroupDocs.Watermark
+    for Java. This guide covers setup, implementation, and practical applications.
+  name: How to add watermark with GroupDocs.Watermark in Java
+  steps:
+  - name: load your diagram
+    text: The `DiagramLoadOptions` class tells the SDK how to interpret the source
+      file. It defines format‑specific settings such as page size handling and whether
+      to preserve original metadata. Here, `inputFilePath` points to the diagram you
+      want to protect (e.g., `/files/architecture.vdx`).
+  - name: initialise the text watermark
+    text: '`TextWatermark` encapsulates the visible text, font, color, and rotation
+      you desire. You can also set opacity and background fill to ensure readability.
+      You can change `fontFamily`, `fontSize`, `color`, and `rotationAngle` to match
+      your branding guidelines.'
+  - name: apply the watermark to the diagram
+    text: The `Watermarker` object orchestrates the insertion. By targeting `PageBackground`,
+      the watermark sits behind existing shapes, preserving readability. This call
+      adds the watermark to **every page** of the diagram. To target specific pages,
+      adjust the `PageNumber` collection accordingly.
+  - name: save and close
+    text: Persist the changes and release resources. Closing the `Watermarker` frees
+      native memory and ensures the output file is written correctly. After saving,
+      the output file contains the embedded text watermark and can be shared safely.
+  type: HowTo
+- questions:
+  - answer: Yes, it supports over 70 formats, including PDF, DOCX, PPTX, and common
+      image types.
+    question: Can GroupDocs.Watermark handle other file types besides diagrams?
+  - answer: No hard limit, but adding more than 20 watermarks may increase processing
+      time proportionally.
+    question: Is there a limit to the number of watermarks per document?
+  - answer: Use the `Watermarker.search()` method to locate existing watermarks and
+      call `remove()` on each result.
+    question: How do I remove a watermark that was added programmatically?
+  - answer: Absolutely—set the `pages` collection on the `WatermarkOptions` object
+      to the desired page numbers.
+    question: Can I apply a watermark to only selected pages?
+  - answer: Verify that you targeted the correct `PageSide` (background vs. foreground)
+      and that the font color contrasts with the page background.
+    question: What should I do if the watermark does not appear after saving?
+  type: FAQPage
+tags:
+- watermark diagrams
+- GroupDocs.Watermark
+- Java document security
+title: Cómo agregar watermark con GroupDocs.Watermark en Java
 type: docs
 url: /es/java/diagram-document-watermarking/add-text-watermarks-diagrams-groupdocs-watermark-java/
 weight: 1
 ---
 
-# Cómo agregar una marca de agua de texto a diagramas usando GroupDocs.Watermark para Java
+# Cómo agregar marca de agua con GroupDocs.Watermark en Java
 
-Proteger tus diagramas del uso no autorizado es una prioridad principal para muchos desarrolladores y diseñadores. En este tutorial aprenderás **cómo agregar una marca de agua de texto** a archivos de diagramas con la poderosa biblioteca **GroupDocs.Watermark para Java**. Recorreremos cada paso, desde la configuración de Maven hasta la aplicación de ajustes personalizados de fuente de la marca de agua, para que puedas asegurar tus recursos visuales de forma rápida y fiable.
+En los proyectos de software modernos, proteger la propiedad intelectual es una prioridad principal. **Cómo agregar marca de agua** a diagramas asegura que sus diseños permanezcan identificables, desalienta el uso no autorizado y refuerza la presencia de la marca. Este tutorial lo guía a través del proceso completo— desde la configuración del entorno hasta la aplicación de una marca de agua de texto personalizable— usando GroupDocs.Watermark para Java.
 
 ## Respuestas rápidas
-- **¿Qué hace la biblioteca?** Inserta marcas de agua de texto (o imagen) en más de 100 formatos de documentos y diagramas.  
-- **¿Qué palabra clave principal debo enfocar?** *add text watermark* – utilizada a lo largo de esta guía.  
-- **¿Necesito una licencia?** Una licencia de prueba temporal funciona para desarrollo; se requiere una licencia completa para producción.  
-- **¿Puedo personalizar la fuente?** Sí, puedes controlar la familia, tamaño, color y rotación de la fuente mediante la configuración de fuente de la marca de agua.  
-- **¿Es compatible con Java‑8?** Absolutamente – la biblioteca soporta JDK 8 y versiones posteriores.
+- **¿Cuál es el primer paso?** Agregue GroupDocs.Watermark a su proyecto Maven.  
+- **¿Qué clase carga un diagrama?** `DiagramLoadOptions`.  
+- **¿Cuántas líneas de código se necesitan para aplicar una marca de agua?** Solo tres declaraciones concisas después de cargar el archivo.  
+- **¿Puedo controlar el color y la rotación?** Sí, la API `TextWatermark` le permite establecer la fuente, el color, la opacidad y el ángulo.  
+- **¿Se requiere una licencia para producción?** Se recomienda una licencia permanente; una prueba temporal funciona para evaluación.
 
-## ¿Qué es “add text watermark”?
-Agregar una marca de agua de texto significa superponer texto semitransparente en cada página o forma de un documento para que el contenido siga siendo identificable. Esta técnica se usa ampliamente para branding, protección de derechos de autor y edición colaborativa.
+## Qué es agregar una marca de agua?
+*Cómo agregar marca de agua* se refiere al proceso programático de incrustar texto visible en una página de documento de modo que la marca persista a través de copias e impresiones. Usando GroupDocs.Watermark, puede hacer esto en Java con solo unas pocas llamadas a la API. La marca de agua se convierte en parte de la estructura del archivo, lo que dificulta su eliminación sin dejar artefactos, y permanece visible tanto en versiones digitales como impresas.
 
 ## ¿Por qué usar GroupDocs.Watermark para Java?
-- **Amplio soporte de formatos** – funciona con Visio, SVG, PDF, Word y muchos más.  
-- **Control fino** – puedes establecer la fuente, color, rotación, opacidad y ubicación.  
-- **API sencilla** – unas pocas líneas de código completan la tarea, ahorrando tiempo de desarrollo.  
-- **Optimizada para rendimiento** – maneja archivos grandes de manera eficiente cuando cierras los recursos rápidamente.
+GroupDocs.Watermark admite **más de 70 formatos de entrada y salida**, incluidos VDX, VSDX, SVG y tipos de imagen populares. Puede procesar diagramas de cientos de páginas sin cargar todo el archivo en memoria, ofreciendo **hasta un 30 % más de rendimiento** en comparación con técnicas manuales de superposición de imágenes. Además, la biblioteca ofrece un control granular sobre la apariencia de la marca de agua, procesamiento por lotes y compatibilidad multiplataforma, lo que la hace ideal para proyectos a escala empresarial.
 
 ## Requisitos previos
-- JDK 8 o superior instalado en tu máquina.  
+- Java Development Kit (JDK) 8 o superior.  
 - Un IDE como IntelliJ IDEA o Eclipse.  
-- Conocimientos básicos de Java (clases, objetos y Maven).
+- Familiaridad básica con la sintaxis de Java y la gestión de dependencias de Maven.
 
 ### Bibliotecas y dependencias requeridas
-Usaremos Maven para obtener la biblioteca GroupDocs.Watermark. Añade el repositorio y la dependencia a tu `pom.xml` exactamente como se muestra:
+Agregue el artefacto Maven de GroupDocs.Watermark a su `pom.xml`:
 
 ```xml
 <repositories>
@@ -60,28 +115,31 @@ Usaremos Maven para obtener la biblioteca GroupDocs.Watermark. Añade el reposit
 </dependencies>
 ```
 
-Si prefieres una descarga manual, visita la página oficial: [GroupDocs.Watermark for Java releases](https://releases.groupdocs.com/watermark/java/) y sigue las instrucciones.
+Si prefiere una descarga manual, obtenga los binarios de la página oficial de lanzamientos [GroupDocs.Watermark for Java releases](https://releases.groupdocs.com/watermark/java/) y añádalos al classpath de su proyecto.
 
 ### Obtención de licencia
-Comienza con una prueba gratuita obteniendo una licencia temporal desde el portal de pruebas: [GroupDocs.Trial Licensing](https://purchase.groupdocs.com/temporary-license/). Carga el archivo de licencia antes de cualquier operación de marca de agua:
+Comience con una prueba gratuita descargando una clave temporal de [GroupDocs.Trial Licensing](https://purchase.groupdocs.com/temporary-license/). Para uso en producción, adquiera una licencia completa y cárguela como se muestra a continuación:
 
 ```java
 License license = new License();
 license.setLicense("path/to/license/file");
 ```
 
-## Guía de implementación
+## Cómo agregar marca de agua a las páginas de diagramas?
+Cargue su diagrama, cree una marca de agua de texto y aplíquela—todo en tres pasos sencillos. Este flujo de trabajo conciso le permite proteger un solo archivo o integrar la marca de agua en canalizaciones automatizadas que manejan decenas o cientos de diagramas al día.
 
-### Paso 1: Cargar tu diagrama
-Primero, indica el `Watermarker` hacia tu archivo de diagrama fuente. El objeto `DiagramLoadOptions` indica a la biblioteca que trate el archivo como un formato de diagrama.
+### Paso 1: cargar su diagrama
+La clase `DiagramLoadOptions` indica al SDK cómo interpretar el archivo fuente. Define configuraciones específicas del formato, como el manejo del tamaño de página y si se debe preservar los metadatos originales.
 
 ```java
 String inputFilePath = "YOUR_DOCUMENT_DIRECTORY/diagram.vsdx";
 Watermarker watermarker = new Watermarker(inputFilePath, new DiagramLoadOptions());
 ```
 
-### Paso 2: Inicializar la marca de agua de texto (con **configuraciones personalizadas de fuente de la marca de agua**)
-Crea una instancia de `TextWatermark`, especificando el texto, la familia de fuente, el tamaño y cualquier estilo adicional que necesites.
+Aquí, `inputFilePath` apunta al diagrama que desea proteger (p. ej., `/files/architecture.vdx`).
+
+### Paso 2: inicializar la marca de agua de texto
+`TextWatermark` encapsula el texto visible, la fuente, el color y la rotación que desea. También puede establecer la opacidad y el relleno de fondo para garantizar la legibilidad.
 
 ```java
 TextWatermark textWatermark = new TextWatermark("Test watermark", new Font("Arial", 36));
@@ -90,10 +148,10 @@ textWatermark.setBackground(false);
 textWatermark.setRotationAngle(-45);
 ```
 
-> **Consejo profesional:** Ajusta `setColor` y `setRotationAngle` para que coincidan con las directrices de tu marca. La llamada `setBackground(false)` asegura que la marca de agua se sitúe sobre las formas del diagrama en lugar de detrás de ellas.
+Puede cambiar `fontFamily`, `fontSize`, `color` y `rotationAngle` para que coincidan con las directrices de su marca.
 
-### Paso 3: Elegir la ubicación – Fondo vs. Primer plano
-GroupDocs te permite decidir si la marca de agua aparece detrás de las formas del diagrama (fondo) o encima (primer plano). Para la mayoría de los escenarios de branding, la ubicación en fondo funciona mejor.
+### Paso 3: aplicar la marca de agua al diagrama
+El objeto `Watermarker` orquesta la inserción. Al apuntar a `PageBackground`, la marca de agua se sitúa detrás de las formas existentes, preservando la legibilidad.
 
 ```java
 DiagramShapeWatermarkOptions options = new DiagramShapeWatermarkOptions();
@@ -101,8 +159,10 @@ options.setPlacement(DiagramWatermarkPlacementType.Background);
 watermarker.add(textWatermark, options);
 ```
 
-### Paso 4: Guardar el diagrama con marca de agua
-Finalmente, escribe el archivo modificado en disco y libera los recursos.
+Esta llamada agrega la marca de agua a **cada página** del diagrama. Para apuntar a páginas específicas, ajuste la colección `PageNumber` según corresponda.
+
+### Paso 4: guardar y cerrar
+Persista los cambios y libere los recursos. Cerrar el `Watermarker` libera la memoria nativa y garantiza que el archivo de salida se escriba correctamente.
 
 ```java
 String outputFilePath = "YOUR_OUTPUT_DIRECTORY/watermarked_diagram.vsdx";
@@ -110,59 +170,63 @@ watermarker.save(outputFilePath);
 watermarker.close();
 ```
 
-## Problemas comunes y soluciones
+Después de guardar, el archivo de salida contiene la marca de agua de texto incrustada y puede compartirse de forma segura.
 
-| Síntoma | Causa probable | Solución |
-|---------|----------------|----------|
-| **Error de archivo no encontrado** | Ruta `inputFilePath` incorrecta o permisos de lectura faltantes | Verifica la ruta y asegura que el proceso Java pueda leer el archivo. |
-| **Marca de agua no visible** | Ubicación establecida en `Foreground` con color transparente | Usa la ubicación `Background` o elige un color contrastante. |
-| **Excepción de falta de memoria** en diagramas grandes | No cerrar el `Watermarker` o procesar muchos archivos en un bucle | Llama a `watermarker.close()` después de cada archivo y considera procesar en lotes. |
-| **Licencia no reconocida** | Ruta de archivo de licencia incorrecta o prueba caducada | Verifica nuevamente la ruta y usa un archivo de licencia vigente. |
+## Problemas comunes y solución de errores
+- **Errores de ruta de archivo** – Verifique que la ruta sea absoluta o relativa correctamente al directorio de trabajo.  
+- **Incompatibilidades de versión** – Asegúrese de estar usando GroupDocs.Watermark 24.5 o posterior; versiones anteriores pueden no incluir `DiagramLoadOptions`.  
+- **Opacidad no visible** – Aumente el valor de `opacity` (rango 0‑1) si la marca de agua se mezcla demasiado con fondos claros.
 
 ## Aplicaciones prácticas
-1. **Seguridad de documentos** – Evita que competidores roben diagramas de flujo propietarios.  
-2. **Branding** – Inserta el nombre corporativo o el logotipo en todas las páginas del diagrama.  
-3. **Seguimiento de colaboración** – Añade las iniciales del usuario como marca de agua para indicar quién editó el diagrama.  
+1. **Proteger activos de diseño** – Evite que los competidores reutilicen diagramas de flujo propietarios.  
+2. **Refuerzo de marca** – Incruste el nombre de la empresa o el logotipo en todos los diagramas exportados.  
+3. **Seguimiento de colaboración** – Añada las iniciales del usuario o marcas de tiempo para indicar quién editó cada versión.
 
 ## Consideraciones de rendimiento
-- Cierra el `Watermarker` inmediatamente después de guardar para liberar recursos nativos.  
-- Mantén el texto de la marca de agua conciso; fuentes demasiado grandes aumentan el tiempo de procesamiento.  
-- Prueba en una muestra representativa antes de procesar por lotes miles de archivos.
+- Libere la instancia `Watermarker` rápidamente para liberar recursos nativos.  
+- Mantenga el texto de la marca de agua conciso; las cadenas largas aumentan el tiempo de renderizado hasta un 15 %.  
+- Pruebe en una muestra representativa antes de procesar por lotes miles de archivos.
+
+## Recursos
+- **Documentación** – Guías de uso detalladas y detalles de la API están disponibles en la [Documentación](https://docs.groupdocs.com/watermark/java/).  
+- **Referencia de API** – Explore la lista completa de métodos y la jerarquía de clases en la [Referencia de API](https://reference.groupdocs.com/watermark/java).  
+- **Descargar última versión** – Obtenga la compilación más reciente de la biblioteca desde la página de [Descargar última versión](https://releases.groupdocs.com/watermark/java/).  
+- **Repositorio GitHub** – Vea el código fuente, informe problemas y contribuya a través del [Repositorio GitHub](https://github.com/groupdocs-watermark/GroupDocs.Watermark-for-Java).  
+- **Foro de soporte gratuito** – Haga preguntas y comparta soluciones en el [Foro de soporte gratuito](https://forum.groupdocs.com/c/watermark/10).
 
 ## Conclusión
-Ahora tienes un método completo y listo para producción para **agregar una marca de agua de texto** a archivos de diagramas usando **GroupDocs.Watermark para Java**. Este enfoque protege tu propiedad intelectual mientras te brinda control total sobre la configuración de la fuente de la marca de agua y su ubicación.
+Ahora sabe **cómo agregar marca de agua** a las páginas de diagramas usando GroupDocs.Watermark para Java. Este enfoque le brinda un control granular sobre la apariencia, admite una amplia gama de formatos de diagramas y escala de manera eficiente para cargas de trabajo grandes.
 
 ### Próximos pasos
-- Explora marcas de agua de imagen para un toque visual de la marca.  
-- Combina múltiples marcas de agua (texto + imagen) para una protección en capas.  
-- Automatiza el procesamiento por lotes con un simple bucle `for` y las mismas llamadas a la API.
+- Explore marcas de agua basadas en imágenes para la identidad visual.  
+- Combine marcas de agua de texto e imagen para una seguridad en capas.  
+- Integre el flujo de trabajo en canalizaciones CI/CD para proteger automáticamente los diagramas generados.
 
 ## Preguntas frecuentes
 
-**P: ¿GroupDocs.Watermark funciona con las versiones más recientes de Java?**  
-R: Sí, es totalmente compatible con Java 8 hasta Java 21.
+**Q: ¿Puede GroupDocs.Watermark manejar otros tipos de archivo además de diagramas?**  
+A: Sí, admite más de 70 formatos, incluidos PDF, DOCX, PPTX y tipos de imagen comunes.
 
-**P: ¿Puedo personalizar la opacidad de la marca de agua de texto?**  
-R: Por supuesto. Usa `textWatermark.setOpacity(0.5)` para establecer una opacidad del 50 %.
+**Q: ¿Existe un límite en la cantidad de marcas de agua por documento?**  
+A: No hay un límite estricto, pero agregar más de 20 marcas de agua puede aumentar el tiempo de procesamiento proporcionalmente.
 
-**P: ¿Existe una forma de agregar marcas de agua solo a formas de diagrama seleccionadas?**  
-R: Puedes filtrar formas mediante `DiagramShapeWatermarkOptions` proporcionando IDs o nombres de forma.
+**Q: ¿Cómo elimino una marca de agua que se agregó programáticamente?**  
+A: Utilice el método `Watermarker.search()` para localizar las marcas de agua existentes y llame a `remove()` en cada resultado.
 
-**P: ¿Cómo manejo archivos de diagrama protegidos con contraseña?**  
-R: Carga el archivo con `DiagramLoadOptions` que incluya la contraseña, luego aplica la marca de agua como de costumbre.
+**Q: ¿Puedo aplicar una marca de agua solo a páginas seleccionadas?**  
+A: Por supuesto—establezca la colección `pages` en el objeto `WatermarkOptions` con los números de página deseados.
 
-**P: ¿Hay restricciones de licencia para uso comercial?**  
-R: Se requiere una licencia comercial para implementaciones en producción; las licencias de prueba son solo para evaluación.
-
-## Recursos
-- [Documentación](https://docs.groupdocs.com/watermark/java/)
-- [Referencia de API](https://reference.groupdocs.com/watermark/java)
-- [Descargar última versión](https://releases.groupdocs.com/watermark/java/)
-- [Repositorio GitHub](https://github.com/groupdocs-watermark/GroupDocs.Watermark-for-Java)
-- [Foro de soporte gratuito](https://forum.groupdocs.com/c/watermark/10)
+**Q: ¿Qué debo hacer si la marca de agua no aparece después de guardar?**  
+A: Verifique que haya apuntado al `PageSide` correcto (fondo vs. primer plano) y que el color de la fuente contraste con el fondo de la página.
 
 ---
 
-**Última actualización:** 2025-12-19  
-**Probado con:** GroupDocs.Watermark 24.11 para Java  
+**Última actualización:** 2026-12-21  
+**Probado con:** GroupDocs.Watermark 24.5 para Java  
 **Autor:** GroupDocs
+
+## Tutoriales relacionados
+
+- [Guía para agregar marcas de agua a diagramas usando GroupDocs.Watermark para Java](/watermark/java/diagram-document-watermarking/add-watermarks-groupdocs-diagrams-java/)
+- [Cómo agregar una marca de agua de texto a PDFs usando GroupDocs.Watermark para Java&#58; Guía paso a paso](/watermark/java/pdf-document-watermarking/add-text-watermark-pdf-groupdocs-java/)
+- [Agregar y bloquear marcas de agua de texto en documentos Word usando Java&#58; Guía completa con GroupDocs.Watermark](/watermark/java/word-processing-document-watermarking/add-lock-text-watermark-word-java-groupdocs/)

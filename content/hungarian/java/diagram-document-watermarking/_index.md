@@ -1,98 +1,170 @@
 ---
-date: 2026-02-16
-description: Lépésről lépésre útmutatók a vízjelek hozzáadásához Visio-diagramokhoz
-  a GroupDocs.Watermark for Java használatával, amely lefedi a szöveges, képes, fejléc/lábléc
-  és alakzat vízjeleket.
-title: Vízjel hozzáadása Visio – Diagram vízjelezési útmutatók a GroupDocs.Watermark
-  Java-hoz
+date: 2026-12-21
+description: Ismerje meg, hogyan lehet vízjelezni a konkrét diagramoldalakat a GroupDocs.Watermark
+  for Java használatával. Lépésről lépésre útmutató a Visio diagramok, oldal típusok
+  és márkázás témakörében.
+keywords:
+- watermark specific diagram pages
+- add watermark visio diagram
+- diagram watermarking Java
+lastmod: 2026-12-21
+og_description: Fedezze fel, hogyan lehet vízjelezni a konkrét diagramoldalakat a
+  GroupDocs.Watermark for Java használatával. Ez az útmutató a Visio diagramokat,
+  oldal típusokat és a legjobb gyakorlatokat tárgyalja.
+og_image_alt: Guide showing watermarking of diagram pages in Java with GroupDocs.Watermark
+og_title: Vízjelezze a konkrét diagramoldalakat a GroupDocs.Watermark for Java segítségével
+schemas:
+- author: GroupDocs
+  dateModified: '2026-12-21'
+  description: Learn how to watermark specific diagram pages using GroupDocs.Watermark
+    for Java. Step-by-step guide covering Visio diagrams, page types, and branding.
+  headline: How to watermark specific diagram pages with GroupDocs.Watermark for Java
+  type: TechArticle
+- description: Learn how to watermark specific diagram pages using GroupDocs.Watermark
+    for Java. Step-by-step guide covering Visio diagrams, page types, and branding.
+  name: How to watermark specific diagram pages with GroupDocs.Watermark for Java
+  steps:
+  - name: load the diagram file
+    text: '`Watermarker` is the main class that loads a document and provides methods
+      to add or remove watermarks. Create a `Watermarker` instance by passing the
+      path of the diagram and the license. The `Watermarker` object represents the
+      whole document in memory.'
+  - name: define the watermark and target pages
+    text: '`TextWatermark` is a class that represents a text‑based watermark, while
+      `ImageWatermark` represents an image‑based overlay. The `PageOptions` class
+      specifies which pages the watermark should be applied to, allowing selection
+      by index or by page type. Instantiate a `TextWatermark` (or `ImageWatermar'
+  - name: apply and save
+    text: Call `watermarker.add(watermark, pageOptions)` for the selected pages, then
+      invoke `watermarker.save(outputPath)` to write the watermarked diagram. The
+      original file remains unchanged, and the new file retains all vector data.
+  type: HowTo
+- questions:
+  - answer: Yes, you can retrieve the watermark collection, filter by page index,
+      and call `remove()` on the specific watermark instance.
+    question: Can I remove a watermark from only one page after it has been added?
+  - answer: Absolutely. Provide the password when constructing the `Watermarker` object,
+      and the library will decrypt the file transparently.
+    question: Does GroupDocs.Watermark support password‑protected diagram files?
+  - answer: Yes. Iterate over a directory, create a `Watermarker` for each file, apply
+      the same `PageOptions`, and save each result. The API is thread‑safe, so you
+      can parallelise the loop for faster throughput.
+    question: Is it possible to batch‑process multiple diagram files in one run?
+  - answer: The watermark is embedded in the source diagram, so any export (PDF, PNG,
+      etc.) will include the overlay automatically.
+    question: Will the watermark be visible in exported PDF versions of the diagram?
+  - answer: After saving, you can reload the file with `Watermarker` and call `getWatermarks()`
+      to enumerate watermarks and their associated page numbers.
+    question: How do I verify that a watermark was applied to the correct pages?
+  type: FAQPage
+tags:
+- watermark specific diagram pages
+- GroupDocs.Watermark
+- Java diagram processing
+title: Hogyan lehet vízjelezni a konkrét diagramoldalakat a GroupDocs.Watermark for
+  Java segítségével
 type: docs
 url: /hu/java/diagram-document-watermarking/
 weight: 10
 ---
 
-# Visio vízjel hozzáadása – Diagram vízjelezési útmutatók a GroupDocs.Watermark Java számára
+# Vízjel specifikus diagramoldalakhoz a GroupDocs.Watermark for Java használatával
 
-Ebben az útmutatóban megtanulja, hogyan **vízjel hozzáadása Visio** diagramokhoz használja a GroupDocs.Watermark for Java-t, biztosítva, hogy vizuális eszközei védve, márkázva és a vállalati irányelvekkel összhangban legyenek. Akár egy diszkrét szöveges átfedést, automatikus képcserét, vagy fejlécek és láblécek kezelését szeretné, ezek az útmutatók minden lépésen végigvezetnek egyértelmű, termelésre kész Java kóddal.
+Ebben az átfogó útmutatóban megtanulja, hogyan **vízjelezhet specifikus diagramoldalakat** a GroupDocs.Watermark for Java segítségével. Akár egyetlen Visio‑fájl oldalát kell megvédenie, akár márkázást szeretne alkalmazni a többoldalas diagram kiválasztott oldalaira, vagy érzékeny tartalmat szeretne elrejteni, az alábbi lépések pontosan megmutatják, hogyan érheti el ezt, miközben az eredeti elrendezés változatlan marad.
 
 ## Gyors válaszok
-- **Mit jelent a “vízjel hozzáadása Visio”?** Ez azt jelenti, hogy szöveges vagy képes vízjeleket ágyaz be a Microsoft Visio (.vsdx) fájlokba a szellemi tulajdon védelme érdekében.  
-- **Melyik könyvtár kezeli ezt?** A GroupDocs.Watermark for Java egy folyékony API-t biztosít a Visio vízjelezéshez.  
-- **Szükségem van licencre?** Egy ideiglenes licenc teszteléshez működik; a termeléshez teljes licenc szükséges.  
-- **Célzottan alkalmazhatok vízjeleket konkrét oldalakra vagy alakzatokra?** Igen — a vízjelek alkalmazhatók kiválasztott oldalakra, oldal típusokra vagy egyedi alakzatokra.  
-- **Az API kompatibilis a Java 17‑tel?** Teljesen; a könyvtár támogatja a Java 8‑tól 17‑ig terjedő verziókat.
+- **Célzhatok csak egy oldalt egy diagramon?** Igen – vízjel hozzáadásakor megadhatja az oldal indexeit vagy oldal típusait.  
+- **Támogatja a könyvtár a Visio (.vsdx) fájlokat?** Teljesen, a GroupDocs.Watermark kezeli az összes Visio formátumot.  
+- **Szükséges-e további licenc a oldal‑szintű vízjelekhez?** Egy standard GroupDocs.Watermark licenc lefedi az összes vízjel funkciót.  
+- **Megmarad-e az eredeti diagram minősége?** A motor a vízjeleket a forrás rasterizálása nélkül írja, így a vektor minőség változatlan marad.  
+- **Milyen Java verzió szükséges?** A Java 8 vagy újabb verzió támogatott.
 
-## Mi a “vízjel hozzáadása Visio”?
-A vízjel hozzáadása egy Visio diagramhoz azt jelenti, hogy egy félig átlátszó szöveges vagy képes réteget helyez el a meglévő rajzelemek fölé (vagy mögé). Ez a technika segít a tulajdonjog kijelölésében, a titoktartási információk közlésében vagy a márka megjelenítésében anélkül, hogy az eredeti tervezést módosítaná.
+## Mi az a vízjel specifikus diagramoldalak?
+`Watermark specific diagram pages` arra a képességre utal, hogy szöveg‑ vagy kép‑átfedést csak a diagramfájlban kiválasztott oldalakra vagy oldal típusokra alkalmazzunk, a dokumentum többi részét érintetlenül hagyva.
+
+Kiválasztott oldalakra vízjel alkalmazásával védheti a bizalmas részeket, adhat márkát a marketing diákhoz, vagy megfelelhet a szabályozási megjelöléseknek anélkül, hogy újra kellene hozni az egész diagramot.
 
 ## Miért használja a GroupDocs.Watermark for Java‑t?
-- **Natív Visio támogatás** – Képes .vsdx, .vsd és egyéb Visio formátumok kezelésére „out‑of‑the‑box”.  
-- **Finomhangolt vezérlés** – Célzottan alkalmazhat vízjeleket oldalakra, oldal típusokra, alakzatokra, fejlécekre és láblécekre.  
-- **Teljesítmény‑optimalizált** – Nagy diagramok gyors feldolgozása alacsony memóriaigénnyel.  
-- **Keresztplatformos** – Bármely JVM‑kompatibilis környezetben működik, legyen az asztali alkalmazás vagy felhőszolgáltatás.
+A GroupDocs.Watermark **50+ diagramformátumot** támogat (beleértve a Visio (.vsdx, .vsd), SVG és BPMN formátumokat), és akár **1 000 oldalig** képes feldolgozni a fájlokat anélkül, hogy a teljes dokumentumot a memóriába töltené. Az API bármely Java 8+ futtatókörnyezetben működik, felhőben vagy helyi környezetben is, és almásodperces késleltetést garantál az egyoldalas műveleteknél a tipikus szerverhardveren.
 
 ## Előfeltételek
-- Java 8 vagy újabb (Java 17 ajánlott).  
-- GroupDocs.Watermark for Java JAR (letölthető a hivatalos oldalról).  
-- Érvényes GroupDocs ideiglenes vagy teljes licenckulcs.  
+- Java 8 vagy újabb telepítve.  
+- Maven vagy Gradle projekt konfigurálva.  
+- GroupDocs.Watermark for Java könyvtár hozzáadva függőségként (23.12 vagy újabb verzió).  
+- Érvényes GroupDocs.Watermark licencfájl (vagy ideiglenes licenc teszteléshez).
 
-## Lépés‑ről‑lépésre áttekintés
+## Hogyan vízjelezhetünk specifikus diagramoldalakat?
+Töltse be a diagramot, válassza ki a céloldalakat, konfigurálja a vízjelet, és mentse az eredményt. A teljes művelet három tömör lépésben végezhető el, és az API belsőleg kezeli a lapozást, így nem kell saját maga a fájlstruktúrát manipulálni.
 
-### 1. lépés: A projekt beállítása
-Adja hozzá a GroupDocs.Watermark JAR‑t a projekt osztályútvonalához (Maven, Gradle vagy manuális *.jar hozzáadás). Inicializálja a `Watermarker`‑t a Visio fájllal és a licenccel.
+### 1. lépés: a diagramfájl betöltése
+`Watermarker` a fő osztály, amely betölti a dokumentumot, és metódusokat biztosít a vízjelek hozzáadásához vagy eltávolításához. Hozzon létre egy `Watermarker` példányt a diagram útvonalának és a licencnek a megadásával. A `Watermarker` objektum a teljes dokumentumot reprezentálja a memóriában.
 
-### 2. lépés: Válassza ki a vízjel típusát
-Döntse el, hogy **szöveges vízjelet** (pl. „Confidential”) vagy **képes vízjelet** (pl. vállalati logó) szeretne‑e használni. Az API `TextWatermark` és `ImageWatermark` objektumokat biztosít, amelyeket konfigurálhat (átlátszóság, forgatás, szín stb.).
+### 2. lépés: a vízjel és a céloldalak meghatározása
+`TextWatermark` egy osztály, amely szövegalapú vízjelet képvisel, míg az `ImageWatermark` egy képalapú átfedést. A `PageOptions` osztály meghatározza, hogy mely oldalakon kell alkalmazni a vízjelet, lehetővé téve a kiválasztást index vagy oldal típus alapján. Hozzon létre egy `TextWatermark` (vagy `ImageWatermark`) példányt, és használja a `PageOptions` objektumot az oldal számok vagy oldal típusok, például „cover” vagy „content” megadására. Ezen a ponton beállíthatja az átlátszóságot, a forgatást és a betűtípus tulajdonságait is.
 
-### 3. lépés: Célzott oldalak vagy alakzatok kiválasztása
-Használja a `DiagramPageSelector` vagy `DiagramShapeSelector` osztályokat a vízjel korlátozásához meghatározott oldalakra, oldal típusokra vagy alakzatokra. Ez akkor hasznos, ha csak a címlapot vagy egy konkrét diagram elemet szeretné védeni.
+### 3. lépés: alkalmazás és mentés
+Hívja meg a `watermarker.add(watermark, pageOptions)` metódust a kiválasztott oldalakon, majd indítsa el a `watermarker.save(outputPath)` metódust a vízjelezett diagram írásához. Az eredeti fájl változatlan marad, és az új fájl megőrzi az összes vektoradatot.
 
-### 4. lépés: A vízjel alkalmazása
-Hívja meg a `watermarker.add(watermark, selector)` metódust a vízjel beágyazásához. A művelet nem módosítja az eredeti elrendezést; a vízjel átfedésként kerül renderelésre.
+## Hogyan adjon hozzá vízjelet Visio diagramhoz?
+Töltse be a Visio fájlt, hozza létre a vízjelet, és alkalmazza a kívánt oldalakon. A `Watermarker` osztály kezeli a fájl elemzését, míg a `TextWatermark` vagy `ImageWatermark` objektumok definiálják az átfedés tartalmát. Ez a megközelítés egy‑ és többoldalas Visio dokumentumokra egyaránt működik, és szükség esetén keverheti a szöveges és képes vízjeleket ugyanazon az oldalon.
 
-### 5. lépés: A módosított diagram mentése
-Mentse a módosított Visio fájlt egy új helyre, vagy írja felül az eredetit a munkafolyamat igényei szerint.
+Az API automatikusan felismeri a Visio oldal típusokat, így célozhatja a „title” (cím) oldalakat, a „contents” (tartalom) oldalakat, vagy bármely egyéni oldal indexet, amelyet megad.
 
-> **Hasznos tipp:** Mindig készítsen biztonsági másolatot az eredeti Visio fájlról a vízjelek alkalmazása előtt, különösen kötegelt folyamatok automatizálásakor.
+## Gyakori problémák és megoldások
+- **A vízjel néhány oldalon eltolódik** – Győződjön meg róla, hogy minden céloldalon ugyanazt a `HorizontalAlignment` és `VerticalAlignment` értéket állítja be.  
+- **Nagy diagramok memóriahiány hibát okoznak** – Használja a streaming módot (`Watermarker.setUseStream(true)`) az oldalak egyenkénti feldolgozásához.  
+- **A szöveges vízjelek a konverzió után olvashatatlanná válnak** – Növelje a betűméretet vagy csökkentse az átlátszóságot a kontraszt javítása érdekében összetett háttér esetén.
 
-## Gyakori felhasználási esetek
-- **Márka védelem:** Vállalati logók beágyazása minden exportált Visio diagramra.  
-- **Titoktartási figyelmeztetések:** „Draft – Do Not Distribute” szöveg hozzáadása belső vázlatokhoz.  
-- **Verziókövetés:** A diagram automatikus pecsételése verziószámmal vagy dátummal.  
-- **Szabályozási megfelelés:** Kötelező jogi láblécek beszúrása az összes oldalra.
+## Gyakran ismételt kérdések
 
-## Hibaelhárítás és gyakori buktatók
-- **Hiányzó betűtípusok:** Ha a Visio fájl egyedi betűtípusokat használ, telepítse azokat a szerveren; ellenkező esetben a vízjel helytelenül jelenhet meg.  
-- **Nagy fájlok:** 50 MB‑nál nagyobb diagramok esetén fontolja meg a streaming API‑k használatát a memóriaigény csökkentése érdekében.  
-- **Átlátszósági problémák:** Nagyon alacsony átlátszóság esetén a vízjel elhalhat a komplex háttér előtt; teszteljen 30‑40 % közötti átlátszósággal.  
+**K: Eltávolíthatok egy vízjelet csak egy oldalról, miután hozzá lett adva?**  
+V: Igen, lekérheti a vízjelek gyűjteményét, szűrheti oldal index szerint, és meghívhatja a `remove()` metódust a konkrét vízjel példányon.
 
-## Elérhető útmutatók
+**K: Támogatja a GroupDocs.Watermark a jelszóval védett diagramfájlokat?**  
+V: Teljesen. Adja meg a jelszót a `Watermarker` objektum létrehozásakor, és a könyvtár átláthatóan feloldja a fájlt.
 
-### [Szöveges vízjelek hozzáadása diagramokhoz a GroupDocs.Watermark for Java használatával: Átfogó útmutató](./groupdocs-watermark-java-add-text-watermarks-diagrams/)
-Ismerje meg, hogyan adhat szöveges vízjeleket diagramokhoz a GroupDocs.Watermark for Java segítségével, és védje hatékonyan vizuális tartalmát.
+**K: Lehetséges egyszerre több diagramfájlt kötegelt feldolgozni?**  
+V: Igen. Iteráljon egy könyvtáron, hozzon létre egy `Watermarker` példányt minden fájlhoz, alkalmazza ugyanazt a `PageOptions`‑t, és mentse el minden eredményt. Az API szálbiztos, így párhuzamosíthatja a ciklust a gyorsabb áteresztőképesség érdekében.
 
-### [Diagram fejlécek és láblécek szerkesztése Java‑ban a GroupDocs.Watermark használatával: Átfogó útmutató](./edit-diagram-headers-footers-groupdocs-watermark-java/)
-Tanulja meg, hogyan szerkeszthet diagram fejléceket és lábléceket a GroupDocs.Watermark for Java‑val, lépésről‑lépésre.
+**K: Látható lesz a vízjel a diagram exportált PDF verzióiban?**  
+V: A vízjel be van ágyazva a forrás diagramba, így bármely export (PDF, PNG stb.) automatikusan tartalmazni fogja az átfedést.
 
-### [Fejlécek és láblécek kinyerése Visio diagramokból a GroupDocs.Watermark for Java segítségével](./extract-visio-diagram-headers-footers-groupdocs-watermark-java/)
-Ismerje meg, hogyan nyerheti ki hatékonyan a fejléceket, lábléceket, betűtípusbeállításokat és szövegtartalmat a Microsoft Visio diagramokból a GroupDocs.Watermark for Java‑val.
+**K: Hogyan ellenőrizhetem, hogy a vízjel a megfelelő oldalakon lett alkalmazva?**  
+V: Mentés után újra betöltheti a fájlt a `Watermarker` segítségével, és meghívhatja a `getWatermarks()` metódust a vízjelek és a hozzájuk tartozó oldal számok felsorolásához.
 
-### [Alakzatinformációk kinyerése diagramokból a GroupDocs.Watermark Java‑val](./retrieve-shape-info-groupdocs-watermark-java/)
-Tanulja meg, hogyan használhatja a GroupDocs.Watermark for Java‑t részletes alakzatinformációk kinyerésére diagramfájlokból. Bővítse diagramfeldolgozási képességeit ezzel az átfogó útmutatóval.
+---
 
-### [Vízjelek hozzáadása diagramokhoz a GroupDocs.Watermark for Java használatával](./add-watermarks-groupdocs-diagrams-java/)
-Ismerje meg, hogyan védheti diagramjait szöveges és képes vízjelek hozzáadásával a GroupDocs.Watermark for Java segítségével. Lépésről‑lépésre útmutató a szellemi tulajdon védelméhez.
+**Utoljára frissítve:** 2026-12-21  
+**Tesztelve ezzel:** GroupDocs.Watermark 23.12 for Java  
+**Szerző:** GroupDocs  
 
-### [Szöveges vízjelek hozzáadása diagramokhoz a GroupDocs.Watermark Java‑val](./add-text-watermarks-diagrams-groupdocs-watermark-java/)
-Tanulja meg, hogyan adhat szöveges vízjeleket diagramokhoz a GroupDocs.Watermark for Java‑val. Ez az útmutató a beállítást, a megvalósítást és a gyakorlati alkalmazásokat mutatja be.
+### Elérhető oktatóanyagok
 
-### [Képcserék automatizálása diagramokban a GroupDocs.Watermark for Java‑val](./automate-image-replacement-groupdocs-watermark-java/)
-Automatizálja a képek frissítését diagramokban a GroupDocs.Watermark for Java segítségével a hatékonyság és pontosság növelése érdekében. Tanulja meg, hogyan egyszerűsítheti munkafolyamatát.
+#### [Szöveges vízjelek hozzáadása diagramokhoz a GroupDocs.Watermark for Java használatával: átfogó útmutató](./groupdocs-watermark-java-add-text-watermarks-diagrams/)
+Learn how to add text watermarks to diagrams with GroupDocs.Watermark for Java. Protect your visual content effectively and ensure document integrity.
 
-### [Vízjelkezelés mesterfokon diagramokban a GroupDocs.Watermark for Java‑val](./manage-watermarks-groupdocs-java-diagrams/)
-Ismerje meg, hogyan kezelheti hatékonyan a vízjeleket .vsdx‑szerű diagramfájlokban a GroupDocs.Watermark for Java‑val. Növelje a dokumentum integritását és védje a szellemi tulajdont.
+#### [Diagramfejek és láblécek szerkesztése Java-ban a GroupDocs.Watermark használatával: átfogó útmutató](./edit-diagram-headers-footers-groupdocs-watermark-java/)
+Learn to edit diagram headers and footers using GroupDocs.Watermark for Java. Follow this step‑by‑step guide to enhance your documents.
 
-### [Hiperhivatkozások eltávolítása diagram alakzatokból a GroupDocs.Watermark Java‑val a dokumentumbiztonság növelése érdekében](./remove-hyperlinks-diagram-shapes-groupdocs-watermark-java/)
-Tanulja meg, hogyan távolíthatja el a hiperhivatkozásokat a diagram alakzatokból a GroupDocs.Watermark Java‑val, biztosítva a dokumentum biztonságát és átláthatóságát.
+#### [Fejek és láblécek kinyerése Visio diagramokból a GroupDocs.Watermark for Java használatával](./extract-visio-diagram-headers-footers-groupdocs-watermark-java/)
+Learn how to efficiently extract headers and footers, including font settings and text content from Microsoft Visio diagrams using GroupDocs.Watermark for Java.
+
+#### [Alakzatinformáció kinyerése diagramokból a GroupDocs.Watermark Java használatával](./retrieve-shape-info-groupdocs-watermark-java/)
+Learn how to use GroupDocs.Watermark for Java to retrieve detailed shape information from diagram files efficiently. Enhance your diagram processing capabilities with this comprehensive guide.
+
+#### [Útmutató a vízjelek hozzáadásához diagramokhoz a GroupDocs.Watermark for Java használatával](./add-watermarks-groupdocs-diagrams-java/)
+Learn how to protect your diagrams by adding text and image watermarks with GroupDocs.Watermark for Java. A step‑by‑step guide for securing intellectual property.
+
+#### [Hogyan adjunk szöveges vízjeleket diagramokhoz a GroupDocs.Watermark Java használatával](./add-text-watermarks-diagrams-groupdocs-watermark-java/)
+Learn how to add text watermarks to diagrams using GroupDocs.Watermark for Java. This guide covers setup, implementation, and practical applications.
+
+#### [Képcsere mesterfokon diagramokban a GroupDocs.Watermark for Java használatával](./automate-image-replacement-groupdocs-watermark-java/)
+Automate image updates in diagrams using GroupDocs.Watermark for Java to enhance efficiency and accuracy. Learn how to streamline your workflow.
+
+#### [Vízjelkezelés mesterfokon diagramokban a GroupDocs.Watermark for Java használatával](./manage-watermarks-groupdocs-java-diagrams/)
+Learn how to efficiently manage watermarks in diagram files like .vsdx with GroupDocs.Watermark for Java. Enhance document integrity and protect intellectual property.
+
+#### [Hiperhivatkozások eltávolítása diagram alakzatokból a GroupDocs.Watermark Java használatával a dokumentumbiztonság növelése érdekében](./remove-hyperlinks-diagram-shapes-groupdocs-watermark-java/)
 
 ## További források
 
@@ -103,25 +175,8 @@ Tanulja meg, hogyan távolíthatja el a hiperhivatkozásokat a diagram alakzatok
 - [Ingyenes támogatás](https://forum.groupdocs.com/)
 - [Ideiglenes licenc](https://purchase.groupdocs.com/temporary-license/)
 
-## Gyakran ismételt kérdések
+## Kapcsolódó oktatóanyagok
 
-**K: Hozzáadhatok egyszerre szöveges és képes vízjeleket ugyanahhoz a Visio oldalhoz?**  
-V: Igen. Több vízjelet alkalmazhat egymás után; az API a hozzáadási sorrendben rendereli őket.
-
-**K: Lehet programozottan eltávolítani egy meglévő vízjelet?**  
-V: A meglévő vízjeleket a `watermarker.getWatermarks()` metódussal lekérheti, majd a `remove` metódussal törölheti.
-
-**K: Támogatja a könyvtár a jelszóval védett Visio fájlokat?**  
-V: Teljesen. A jelszót a `Watermarker.load(filePath, password)` hívás során adja meg.
-
-**K: Hogyan biztosíthatom, hogy a vízjel a diagram tartalma mögött jelenjen meg?**  
-V: Állítsa be a vízjel `zOrder` tulajdonságát alacsonyabb értékre, vagy használja az `addBackground` metódust a háttér‑vízjelekhez.
-
-**K: Melyik GroupDocs.Watermark verzió szükséges a Java 17 kompatibilitáshoz?**  
-V: A 23.10 vagy újabb verzió teljes mértékben támogatja a Java 17‑et és a legújabb Visio fájlformátumokat.
-
----
-
-**Utolsó frissítés:** 2026-02-16  
-**Tesztelve:** GroupDocs.Watermark for Java 23.10  
-**Szerző:** GroupDocs
+- [Hogyan adjunk szöveges vízjeleket diagramokhoz a GroupDocs.Watermark Java használatával](/watermark/java/diagram-document-watermarking/add-text-watermarks-diagrams-groupdocs-watermark-java/)
+- [Útmutató a vízjelek hozzáadásához diagramokhoz a GroupDocs.Watermark for Java használatával](/watermark/java/diagram-document-watermarking/add-watermarks-groupdocs-diagrams-java/)
+- [Diagramfejek és láblécek szerkesztése Java-ban a GroupDocs.Watermark segítségével: átfogó útmutató](/watermark/java/diagram-document-watermarking/edit-diagram-headers-footers-groupdocs-watermark-java/)

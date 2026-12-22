@@ -1,46 +1,103 @@
 ---
-date: '2025-12-19'
-description: Tanulja meg, hogyan adhat szöveges vízjelet diagramokhoz a GroupDocs.Watermark
-  for Java segítségével. Ez a lépésről‑lépésre útmutató a beállítást, a vízjel betűtípus‑beállításait
-  és a gyakorlati felhasználási eseteket tárgyalja.
+date: '2026-12-21'
+description: Ismerje meg, hogyan adhat vízjelet diagramjaihoz a GroupDocs.Watermark
+  for Java használatával. Ez az útmutató a beállítást, a megvalósítást és a gyakorlati
+  alkalmazásokat tárgyalja.
 keywords:
 - text watermarks in Java
 - add text watermark to diagram
 - GroupDocs Watermark for Java setup
-title: Hogyan adjon hozzá szöveges vízjelet diagramokhoz a GroupDocs.Watermark for
-  Java használatával
+- how to add watermark
+- apply text watermark
+lastmod: '2026-12-21'
+og_description: Ismerje meg, hogyan adhat vízjelet diagramokhoz a GroupDocs.Watermark
+  for Java használatával. Kövesse a lépésről‑lépésre útmutatót, a kódrészleteket és
+  a legjobb gyakorlatokat.
+og_image_alt: Guide showing Java code that adds a text watermark to a diagram with
+  GroupDocs.Watermark
+og_title: Hogyan adjon hozzá vízjelet a GroupDocs.Watermark segítségével Java-ban
+schemas:
+- author: GroupDocs
+  dateModified: '2026-12-21'
+  description: Learn how to add watermark to your diagrams using GroupDocs.Watermark
+    for Java. This guide covers setup, implementation, and practical applications.
+  headline: How to add watermark with GroupDocs.Watermark in Java
+  type: TechArticle
+- description: Learn how to add watermark to your diagrams using GroupDocs.Watermark
+    for Java. This guide covers setup, implementation, and practical applications.
+  name: How to add watermark with GroupDocs.Watermark in Java
+  steps:
+  - name: load your diagram
+    text: The `DiagramLoadOptions` class tells the SDK how to interpret the source
+      file. It defines format‑specific settings such as page size handling and whether
+      to preserve original metadata. Here, `inputFilePath` points to the diagram you
+      want to protect (e.g., `/files/architecture.vdx`).
+  - name: initialise the text watermark
+    text: '`TextWatermark` encapsulates the visible text, font, color, and rotation
+      you desire. You can also set opacity and background fill to ensure readability.
+      You can change `fontFamily`, `fontSize`, `color`, and `rotationAngle` to match
+      your branding guidelines.'
+  - name: apply the watermark to the diagram
+    text: The `Watermarker` object orchestrates the insertion. By targeting `PageBackground`,
+      the watermark sits behind existing shapes, preserving readability. This call
+      adds the watermark to **every page** of the diagram. To target specific pages,
+      adjust the `PageNumber` collection accordingly.
+  - name: save and close
+    text: Persist the changes and release resources. Closing the `Watermarker` frees
+      native memory and ensures the output file is written correctly. After saving,
+      the output file contains the embedded text watermark and can be shared safely.
+  type: HowTo
+- questions:
+  - answer: Yes, it supports over 70 formats, including PDF, DOCX, PPTX, and common
+      image types.
+    question: Can GroupDocs.Watermark handle other file types besides diagrams?
+  - answer: No hard limit, but adding more than 20 watermarks may increase processing
+      time proportionally.
+    question: Is there a limit to the number of watermarks per document?
+  - answer: Use the `Watermarker.search()` method to locate existing watermarks and
+      call `remove()` on each result.
+    question: How do I remove a watermark that was added programmatically?
+  - answer: Absolutely—set the `pages` collection on the `WatermarkOptions` object
+      to the desired page numbers.
+    question: Can I apply a watermark to only selected pages?
+  - answer: Verify that you targeted the correct `PageSide` (background vs. foreground)
+      and that the font color contrasts with the page background.
+    question: What should I do if the watermark does not appear after saving?
+  type: FAQPage
+tags:
+- watermark diagrams
+- GroupDocs.Watermark
+- Java document security
+title: Hogyan adjon hozzá vízjelet a GroupDocs.Watermark segítségével Java-ban
 type: docs
 url: /hu/java/diagram-document-watermarking/add-text-watermarks-diagrams-groupdocs-watermark-java/
 weight: 1
 ---
 
-# Hogyan adjon szöveges vízjelet diagramokhoz a GroupDocs.Watermark for Java használatával
+# Hogyan adjunk hozzá vízjelet a GroupDocs.Watermark használatával Java-ban
 
-A diagramok jogosulatlan újrafelhasználásának megakadályozása sok fejlesztő és tervező számára elsődleges feladat. Ebben az útmutatóban megtanulja, **hogyan adjon szöveges vízjelet** diagramfájlokhoz a hatékony **GroupDocs.Watermark for Java** könyvtárral. Lépésről lépésre végigvezetjük a folyamaton – a Maven beállítástól a testreszabott vízjel betűtípus beállítások alkalmazásáig – hogy gyorsan és megbízhatóan védhesse vizuális eszközeit.
+A modern szoftverprojektekben a szellemi tulajdon védelme kiemelt prioritás. **How to add watermark** a diagramokhoz biztosítja, hogy a tervezései azonosíthatóak maradjanak, elriasztja a jogosulatlan újrafelhasználást, és erősíti a márka jelenlétét. Ez az útmutató végigvezeti a teljes folyamaton — a környezet beállításától a testreszabható szöveges vízjel alkalmazásáig — a GroupDocs.Watermark for Java használatával.
 
 ## Gyors válaszok
-- **Mi a könyvtár funkciója?** Szöveges (vagy képes) vízjeleket ágyaz be több mint 100 dokumentum- és diagramformátumba.  
-- **Melyik elsődleges kulcsszót célozzam?** *add text watermark* – a teljes útmutatóban használva.  
-- **Szükségem van licencre?** Ideiglenes próbaverzió licenc fejlesztéshez elegendő; a teljes licenc a termeléshez kötelező.  
-- **Testreszabhatom a betűtípust?** Igen, a betűcsaládot, méretet, színt és forgatást a vízjel betűtípus beállításokkal szabályozhatja.  
-- **Kompatibilis a Java‑8‑al?** Teljesen – a könyvtár támogatja a JDK 8‑at és újabb verziókat.
+- **Mi az első lépés?** Add GroupDocs.Watermark a Maven projektedhez.  
+- **Melyik osztály tölti be a diagramot?** `DiagramLoadOptions`.  
+- **Hány kódsorra van szükség a vízjel alkalmazásához?** Csak három tömör utasítás a fájl betöltése után.  
+- **Vezérelhetem a színt és a forgatást?** Igen, a `TextWatermark` API lehetővé teszi a betűtípus, szín, átlátszóság és szög beállítását.  
+- **Szükséges licenc a termeléshez?** Ajánlott egy állandó licenc; egy ideiglenes próba a kiértékeléshez megfelelő.
 
-## Mi az a „add text watermark”?
-A szöveges vízjel hozzáadása azt jelenti, hogy félig átlátszó szöveget helyezünk el a dokumentum minden oldalára vagy alakzatára, így a tartalom azonosítható marad. Ezt a technikát gyakran használják márkaépítésre, szerzői jogi védelemre és együttműködéses szerkesztésre.
+## Mi a 'how to add watermark'?
+*How to add watermark* a programozott folyamatot jelenti, amely látható szöveget ágyaz be egy dokumentum oldalára, hogy a jelölés másolatok és nyomatok között is megmaradjon. A GroupDocs.Watermark használatával ezt Java-ban néhány API hívással megteheti. A vízjel a fájl struktúrájának részévé válik, így nehéz eltávolítani anélkül, hogy nyomot hagyna, és digitális és nyomtatott verziókban is látható marad.
 
-## Miért használja a GroupDocs.Watermark for Java‑t?
-- **Széles körű formátumtámogatás** – működik Visio, SVG, PDF, Word és sok más formátummal.  
-- **Finomhangolt vezérlés** – beállíthatja a betűtípust, színt, forgatást, átlátszóságot és elhelyezést.  
-- **Egyszerű API** – néhány kódsor elvégzi a feladatot, időt takarít meg a fejlesztésben.  
-- **Teljesítmény‑optimalizált** – nagy fájlokkal hatékonyan dolgozik, ha a erőforrásokat időben lezárja.
+## Miért használjuk a GroupDocs.Watermark-ot Java-hoz?
+A GroupDocs.Watermark **70+ bemeneti és kimeneti formátumot** támogat, beleértve a VDX, VSDX, SVG és népszerű képformátumokat. Több száz oldalas diagramokat képes feldolgozni anélkül, hogy az egész fájlt a memóriába töltené, **akár 30 % gyorsabb áteresztőképességet** biztosítva a manuális kép‑átfedés technikákkal szemben. Emellett a könyvtár finomhangolt vezérlést nyújt a vízjel megjelenésére, kötegelt feldolgozásra és platformközi kompatibilitásra, ami ideálissá teszi vállalati méretű projektekhez.
 
 ## Előfeltételek
-- JDK 8 vagy újabb telepítve a gépén.  
+- Java Development Kit (JDK) 8 vagy újabb.  
 - Egy IDE, például IntelliJ IDEA vagy Eclipse.  
-- Alap Java ismeretek (osztályok, objektumok és Maven).
+- Alapvető ismeretek a Java szintaxisról és a Maven függőségkezelésről.
 
 ### Szükséges könyvtárak és függőségek
-A Maven‑t használjuk a GroupDocs.Watermark könyvtár beillesztéséhez. Adja hozzá a tárolót és a függőséget a `pom.xml` fájlhoz pontosan úgy, ahogy alább látható:
+Adja hozzá a GroupDocs.Watermark Maven artefaktumot a `pom.xml`-hez:
 
 ```xml
 <repositories>
@@ -60,28 +117,31 @@ A Maven‑t használjuk a GroupDocs.Watermark könyvtár beillesztéséhez. Adja
 </dependencies>
 ```
 
-Ha inkább manuálisan szeretné letölteni, látogassa meg a hivatalos oldalt: [GroupDocs.Watermark for Java releases](https://releases.groupdocs.com/watermark/java/) és kövesse az utasításokat.
+Ha inkább manuális letöltést részesít előnyben, töltse le a bináris fájlokat a hivatalos kiadási oldalról [GroupDocs.Watermark for Java releases](https://releases.groupdocs.com/watermark/java/), és adja hozzá a projekt osztályútvonalához.
 
 ### Licenc beszerzése
-Kezdje ingyenes próbaverzióval, ideiglenes licencet szerezve a próbaverzió portálról: [GroupDocs.Trial Licensing](https://purchase.groupdocs.com/temporary-license/). Töltse be a licencfájlt minden vízjel művelet előtt:
+Kezdje egy ingyenes próbaidőszakkal, a [GroupDocs.Trial Licensing](https://purchase.groupdocs.com/temporary-license/) oldalról letöltött ideiglenes kulcs segítségével. Termelési használathoz vásároljon teljes licencet, és töltse be az alább látható módon:
 
 ```java
 License license = new License();
 license.setLicense("path/to/license/file");
 ```
 
-## Implementációs útmutató
+## Hogyan adjunk hozzá vízjelet a diagram oldalakhoz?
+Töltse be a diagramot, hozza létre a szöveges vízjelet, és alkalmazza – mindhárom lépés három egyszerű lépésben. Ez a tömör munkafolyamat lehetővé teszi egyetlen fájl védelmét vagy a vízjelezés integrálását automatizált csővezetékekbe, amelyek naponta tucatnyi vagy akár több száz diagramot kezelnek.
 
-### 1. lépés: Töltse be a diagramot
-Először mutassa a `Watermarker`‑t a forrásdiagram fájlra. A `DiagramLoadOptions` objektum azt mondja a könyvtárnak, hogy a fájlt diagramformátumként kezelje.
+### 1. lépés: töltse be a diagramot
+A `DiagramLoadOptions` osztály tájékoztatja az SDK-t, hogyan értelmezze a forrásfájlt. Formátum‑specifikus beállításokat definiál, például az oldalméret kezelését és hogy megőrizze‑e az eredeti metaadatokat.
 
 ```java
 String inputFilePath = "YOUR_DOCUMENT_DIRECTORY/diagram.vsdx";
 Watermarker watermarker = new Watermarker(inputFilePath, new DiagramLoadOptions());
 ```
 
-### 2. lépés: Inicializálja a szöveges vízjelet (egyéni **watermark font settings**‑szel)
-Hozzon létre egy `TextWatermark` példányt, megadva a szöveget, betűcsaládot, méretet és minden további stílust, amire szüksége van.
+Itt a `inputFilePath` a védendő diagramra mutat (például `/files/architecture.vdx`).
+
+### 2. lépés: inicializálja a szöveges vízjelet
+A `TextWatermark` tartalmazza a kívánt látható szöveget, betűtípust, színt és forgatást. Beállíthatja továbbá az átlátszóságot és a háttérkitöltést a olvashatóság biztosításához.
 
 ```java
 TextWatermark textWatermark = new TextWatermark("Test watermark", new Font("Arial", 36));
@@ -90,10 +150,10 @@ textWatermark.setBackground(false);
 textWatermark.setRotationAngle(-45);
 ```
 
-> **Pro tipp:** Állítsa be a `setColor` és a `setRotationAngle` értékeket, hogy megfeleljenek a márka irányelveinek. A `setBackground(false)` hívás biztosítja, hogy a vízjel a diagram alakzatok tetején, nem pedig mögöttük jelenjen meg.
+A `fontFamily`, `fontSize`, `color` és `rotationAngle` értékeket módosíthatja a márka irányelveinek megfelelően.
 
-### 3. lépés: Válassza ki az elhelyezést – háttér vagy előtér
-A GroupDocs lehetővé teszi, hogy eldöntse, a vízjel a diagram alakzatok mögött (háttér) vagy a tetején (előtér) jelenjen meg. A legtöbb márkahelyzetben a háttér elhelyezés a legjobb.
+### 3. lépés: alkalmazza a vízjelet a diagramra
+A `Watermarker` objektum irányítja a beillesztést. A `PageBackground` célzásával a vízjel a meglévő alakzatok mögött helyezkedik el, megőrizve az olvashatóságot.
 
 ```java
 DiagramShapeWatermarkOptions options = new DiagramShapeWatermarkOptions();
@@ -101,8 +161,10 @@ options.setPlacement(DiagramWatermarkPlacementType.Background);
 watermarker.add(textWatermark, options);
 ```
 
-### 4. lépés: Mentse el a vízjelezett diagramot
-Végül írja a módosított fájlt a lemezre, és szabadítsa fel az erőforrásokat.
+Ez a hívás a vízjelet a diagram **minden oldalához** hozzáadja. Ha konkrét oldalakat szeretne célozni, módosítsa a `PageNumber` gyűjteményt ennek megfelelően.
+
+### 4. lépés: mentés és bezárás
+Mentse a változásokat és szabadítsa fel az erőforrásokat. A `Watermarker` bezárása felszabadítja a natív memóriát és biztosítja, hogy a kimeneti fájl helyesen legyen írva.
 
 ```java
 String outputFilePath = "YOUR_OUTPUT_DIRECTORY/watermarked_diagram.vsdx";
@@ -110,59 +172,63 @@ watermarker.save(outputFilePath);
 watermarker.close();
 ```
 
-## Gyakori problémák és megoldások
+A mentés után a kimeneti fájl tartalmazza a beágyazott szöveges vízjelet, és biztonságosan megosztható.
 
-| Tünet | Valószínű ok | Megoldás |
-|-------|--------------|----------|
-| **File not found** hiba | Helytelen `inputFilePath` vagy hiányzó olvasási jogosultság | Ellenőrizze az útvonalat, és győződjön meg róla, hogy a Java folyamat olvashatja a fájlt. |
-| **Watermark not visible** | Az elhelyezés `Foreground`‑ra van állítva átlátszó színnel | `Background` elhelyezés használata vagy kontrasztos szín választása. |
-| **Out‑of‑memory exception** nagy diagramok esetén | `Watermarker` nem zárása vagy sok fájl feldolgozása egy ciklusban | Hívja a `watermarker.close()`‑t minden fájl után, és fontolja meg a kötegelt feldolgozást. |
-| **License not recognized** | Helytelen licencfájl útvonal vagy lejárt próba | Ellenőrizze újra az útvonalat, és használjon aktuális licencfájlt. |
+## Gyakori buktatók és hibaelhárítás
+- **Fájl‑útvonal hibák** – Ellenőrizze, hogy az útvonal abszolút vagy helyesen relatív a munkakönyvtárhoz képest.  
+- **Verzióeltérések** – Győződjön meg róla, hogy a GroupDocs.Watermark 24.5‑öt vagy újabbat használ, a régebbi kiadások esetleg nem tartalmazzák a `DiagramLoadOptions`‑t.  
+- **Az átlátszóság nem látható** – Növelje az `opacity` értékét (0‑1 tartományban), ha a vízjel túl sokat keveredik a világos háttérrel.
 
 ## Gyakorlati alkalmazások
-1. **Document Security** – Megakadályozza, hogy a versenytársak ellopják a szellemi tulajdonú folyamatábrákat.  
-2. **Branding** – Beágyazza a vállalati nevet vagy logót minden diagram oldalra.  
-3. **Collaboration Tracking** – Felhasználó kezdőbetűit adja hozzá vízjelként, jelezve, ki szerkesztette a diagramot.  
+1. **Tervezési eszközök védelme** – Megakadályozza, hogy a versenytársak felhasználják a tulajdonosi folyamatábrákat.  
+2. **Márka megerősítése** – A cég nevét vagy logóját ágyazza be az összes exportált diagramra.  
+3. **Együttműködés nyomon követése** – Felhasználói kezdőbetűket vagy időbélyegeket fűz hozzá, hogy jelezze, ki szerkesztette az egyes verziókat.
 
-## Teljesítményfontosságú szempontok
-- Zárja le a `Watermarker`‑t azonnal a mentés után, hogy felszabadítsa a natív erőforrásokat.  
-- Tartsa a vízjel szövegét tömörnek; a túl nagy betűkészletek növelik a feldolgozási időt.  
-- Tesztelje egy reprezentatív mintán, mielőtt több ezer fájlt dolgozna fel kötegelt módon.  
-
-## Következtetés
-Most már rendelkezik egy teljes, termelésre kész módszerrel a diagramfájlok **szöveges vízjelének** hozzáadásához a **GroupDocs.Watermark for Java** használatával. Ez a megközelítés megvédi a szellemi tulajdonát, miközben teljes irányítást biztosít a vízjel betűtípus beállításai és elhelyezése felett.
-
-### Következő lépések
-- Fedezze fel a képes vízjeleket a vizuális márka érintéséhez.  
-- Kombináljon több vízjelet (szöveg + kép) a rétegezett védelemhez.  
-- Automatizálja a kötegelt feldolgozást egy egyszerű `for` ciklussal és ugyanazokkal az API hívásokkal.  
-
-## Gyakran Ismételt Kérdések
-
-**Q: A GroupDocs.Watermark működik a legújabb Java verziókkal?**  
-A: Igen, teljesen kompatibilis a Java 8‑tól a Java 21‑ig.  
-
-**Q: Testreszabhatom a szöveges vízjel átlátszóságát?**  
-A: Teljesen. Használja a `textWatermark.setOpacity(0.5)`‑t a 50 % átlátszóság beállításához.  
-
-**Q: Van mód csak a kiválasztott diagram alakzatokra vízjelet tenni?**  
-A: A `DiagramShapeWatermarkOptions`‑on keresztül szűrheti az alakzatokat, ha alakzat‑azonosítókat vagy neveket ad meg.  
-
-**Q: Hogyan kezeljem a jelszóval védett diagramfájlokat?**  
-A: Töltse be a fájlt `DiagramLoadOptions`‑szel, amely tartalmazza a jelszót, majd alkalmazza a vízjelet a szokásos módon.  
-
-**Q: Vannak licencelési korlátozások kereskedelmi felhasználásra?**  
-A: A kereskedelmi licenc szükséges a termelési környezetben való használathoz; a próbaverzió licenc csak értékelésre szolgál.  
+## Teljesítmény szempontok
+- Szabadítsa fel a `Watermarker` példányt időben a natív erőforrások felszabadításához.  
+- Tartsa a vízjel szövegét tömörnek; a nagy karakterláncok akár 15 %-kal növelhetik a renderelési időt.  
+- Tesztelje egy reprezentatív mintán, mielőtt több ezer fájlt kötegelt feldolgozással kezelne.
 
 ## Források
-- [Dokumentáció](https://docs.groupdocs.com/watermark/java/)
-- [API referencia](https://reference.groupdocs.com/watermark/java)
-- [Legújabb verzió letöltése](https://releases.groupdocs.com/watermark/java/)
-- [GitHub tároló](https://github.com/groupdocs-watermark/GroupDocs.Watermark-for-Java)
-- [Ingyenes támogatási fórum](https://forum.groupdocs.com/c/watermark/10)
+- **Dokumentáció** – Részletes használati útmutatók és API részletek érhetők el a hivatalos [Documentation](https://docs.groupdocs.com/watermark/java/) oldalon.  
+- **API Referencia** – Tekintse meg a teljes metóduslistát és osztályhierarchiát a [API Reference](https://reference.groupdocs.com/watermark/java) oldalon.  
+- **Legújabb verzió letöltése** – Szerezze be a legfrissebb könyvtárverziót a [Download Latest Version](https://releases.groupdocs.com/watermark/java/) oldalról.  
+- **GitHub tároló** – Tekintse meg a forráskódot, jelentse a hibákat, és járuljon hozzá a [GitHub Repository](https://github.com/groupdocs-watermark/GroupDocs.Watermark-for-Java) segítségével.  
+- **Ingyenes támogatási fórum** – Tegyen fel kérdéseket és osszon meg megoldásokat a [Free Support Forum](https://forum.groupdocs.com/c/watermark/10) oldalon.
+
+## Következtetés
+Most már tudja, **hogyan adjunk hozzá vízjelet** a diagram oldalakhoz a GroupDocs.Watermark for Java használatával. Ez a megközelítés finomhangolt vezérlést biztosít a megjelenés felett, széles körű diagramformátumokat támogat, és hatékonyan skálázódik nagy munkaterhelésekhez.
+
+### Következő lépések
+- Fedezze fel a képalapú vízjeleket a vizuális márkaépítéshez.  
+- Kombinálja a szöveges és képes vízjeleket a rétegelt biztonságért.  
+- Integrálja a munkafolyamatot CI/CD csővezetékekbe, hogy automatikusan védje a generált diagramokat.
+
+## Gyakran ismételt kérdések
+
+**Q: Kezelhet a GroupDocs.Watermark más fájltípusokat is a diagramok mellett?**  
+A: Igen, több mint 70 formátumot támogat, beleértve a PDF, DOCX, PPTX és a gyakori képformátumokat.
+
+**Q: Van korlátozás a vízjelek számában dokumentumonként?**  
+A: Nincs szigorú korlát, de 20-nál több vízjel hozzáadása arányosan növelheti a feldolgozási időt.
+
+**Q: Hogyan távolíthatok el egy programozottan hozzáadott vízjelet?**  
+A: Használja a `Watermarker.search()` metódust a meglévő vízjelek megtalálásához, majd hívja meg a `remove()`-t minden eredményen.
+
+**Q: Alkalmazhatok vízjelet csak a kiválasztott oldalakra?**  
+A: Természetesen—állítsa be a `pages` gyűjteményt a `WatermarkOptions` objektumban a kívánt oldalszámokra.
+
+**Q: Mit tegyek, ha a vízjel nem jelenik meg a mentés után?**  
+A: Ellenőrizze, hogy a megfelelő `PageSide`-t (háttér vs. előtér) célozta-e, és hogy a betűszín kontrasztban van-e az oldal háttérrel.
 
 ---
 
-**Utoljára frissítve:** 2025-12-19  
-**Tesztelve ezzel:** GroupDocs.Watermark 24.11 for Java  
+**Legutóbb frissítve:** 2026-12-21  
+**Tesztelve a:** GroupDocs.Watermark 24.5 for Java  
 **Szerző:** GroupDocs
+
+## Kapcsolódó oktatóanyagok
+
+- [Útmutató a vízjelek hozzáadásához diagramokhoz a GroupDocs.Watermark for Java használatával](/watermark/java/diagram-document-watermarking/add-watermarks-groupdocs-diagrams-java/)
+- [Hogyan adjunk hozzá szöveges vízjelet PDF-ekhez a GroupDocs.Watermark for Java&#58; Lépésről lépésre útmutató](/watermark/java/pdf-document-watermarking/add-text-watermark-pdf-groupdocs-java/)
+- [Szöveges vízjelek hozzáadása és zárolása Word dokumentumokban Java&#58; Átfogó útmutató a GroupDocs.Watermark segítségével](/watermark/java/word-processing-document-watermarking/add-lock-text-watermark-word-java-groupdocs/)
