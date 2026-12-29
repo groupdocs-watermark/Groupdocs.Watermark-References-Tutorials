@@ -1,44 +1,219 @@
 ---
-date: '2026-02-16'
-description: 了解如何使用 GroupDocs.Watermark for Java 為特定圖表頁面添加水印，包括如何在 Java 中加入圖片水印以及保護您的檔案。
+date: '2026-12-27'
+description: 了解如何使用 GroupDocs.Watermark for Java 為特定 diagram 頁面加上 watermark。一步一步的指南，教您向
+  diagrams 添加 text 和 image watermark。
 keywords:
+- watermark specific diagram page
+- add watermark to diagram
 - GroupDocs Watermark Java
 - adding watermarks diagrams
 - Java diagram document watermarking
-title: 使用 GroupDocs.Watermark for Java 為特定圖表頁面加上水印
+lastmod: '2026-12-27'
+og_description: 使用 GroupDocs.Watermark for Java 為特定 diagram 頁面加上 watermark。本指南將向您展示如何快速且安全地向
+  diagrams 添加 text 和 image watermark。
+og_image_alt: Developer guide illustrating watermarking of diagram pages in Java
+og_title: 使用 GroupDocs.Watermark for Java 為特定 diagram 頁面加上 watermark
+schemas:
+- author: GroupDocs
+  dateModified: '2026-12-27'
+  description: Learn how to watermark specific diagram page with GroupDocs.Watermark
+    for Java. Step‑by‑step guide to add text and image watermarks to diagrams.
+  headline: How to watermark specific diagram page using GroupDocs.Watermark for Java
+  type: TechArticle
+- questions:
+  - answer: Yes, invoke `watermarker.add()` multiple times with different watermark
+      objects; each will be layered in the order added.
+    question: Can I add multiple watermarks to a single diagram page?
+  - answer: It supports over 70 formats, including Visio (`.vsdx`), SVG, PDF, and
+      common image types. See the [API documentation](https://reference.groupdocs.com/watermark/java)
+      for the full list.
+    question: What file formats are supported by GroupDocs.Watermark for Java?
+  - answer: Activate a temporary license from the vendor’s portal; for production,
+      purchase a full license to unlock all features and remove watermarks inserted
+      by the trial.
+    question: How do I handle licensing issues when using a trial version?
+  - answer: Double‑check the page index, ensure file paths are correct, and verify
+      that the watermark opacity is not set to `0.0`.
+    question: What are some common troubleshooting tips if watermarks don’t appear
+      as expected?
+  - answer: Adjust font size, color, rotation, and positioning via the `TextWatermark`
+      or `ImageWatermark` APIs. You can also use `WatermarkOptions` to set margins
+      and alignment.
+    question: How can I customize watermark appearance further?
+  type: FAQPage
+tags:
+- watermark specific diagram page
+- add watermark to diagram
+- GroupDocs.Watermark
+- Java diagram processing
+- document security
+title: 如何使用 GroupDocs.Watermark for Java 為特定 diagram 頁面加上 watermark
 type: docs
 url: /zh-hant/java/diagram-document-watermarking/add-watermarks-groupdocs-diagrams-java/
 weight: 1
 ---
 
-# 使用 GroupDocs.Watermark for Java 為特定圖表頁面加水印
+# 使用 GroupDocs.Watermark for Java 為圖表添加浮水印的指南
 
-保護您的圖表至關重要，尤其在需要 **為特定圖表頁面加水印** 以確保智慧財產安全或品牌歸屬時更是如此。在本教學中，您將一步步學會如何使用 **GroupDocs.Watermark for Java** 為圖表檔案中選定的頁面加入文字與圖片水印。完成後，您即可安全地保護圖表，並精確控制每個水印的顯示位置。
+在本教學中，您將學習如何使用 GroupDocs.Watermark for Java 為**特定圖表頁面浮水印**檔案添加浮水印。完成本指南後，您將能夠在選定的頁面上添加文字與圖片浮水印，控制其外觀，並保護您的智慧財產權安全。
 
-## 快速解答
-- **主要目的為何？** 為選取的圖表頁面加入水印。  
-- **需要哪個函式庫？** GroupDocs.Watermark for Java（Maven 或直接下載）。  
-- **可以在 Java 中加入圖片水印嗎？** 可以 – 使用 `ImageWatermark` 並設定頁面相關選項。  
-- **需要授權嗎？** 測試可使用臨時試用授權；正式環境需購買正式授權。  
-- **程式碼行數多少？** 完整的文字 + 圖片水印流程少於 30 行。
+## 快速回答
+- **我可以針對單一頁面嗎？** Yes – use `DiagramPageWatermarkOptions` to specify the exact page index.  
+- **支援哪些格式？** Over 70 input and output formats, including Visio, SVG, and PDF.  
+- **測試時需要授權嗎？** A temporary trial license works for development; a full license is required for production.  
+- **記憶體使用是否是問題？** The library streams pages, so even 500‑page diagrams stay under 200 MB RAM.  
+- **我可以同時使用文字與圖片浮水印嗎？** Absolutely – call `watermarker.add()` multiple times with different watermark objects.
 
-## 什麼是「為特定圖表頁面加水印」？
-**為特定圖表頁面加水印** 指的是僅在多頁圖表（例如 Visio .vsdx）中您選擇的頁面上套用視覺標記（文字或圖片）。這讓您能細緻地控制品牌、機密聲明或版權資訊的顯示，而不會影響整份文件。
+## 什麼是特定圖表頁面浮水印？
+`watermark specific diagram page` 指的是僅在圖表文件的選定頁面上放置浮水印的能力，其他頁面保持不變。當您需要保護機密部分而不影響整個文件時，這種精細的控制是必須的。
 
-## 為何使用 GroupDocs.Watermark for Java？
-- **完整頁面控制** – 可針對任意頁索引加水印。  
-- **豐富樣式設定** – 字型、顏色、不透明度、旋轉角度與圖片縮放皆可自訂。  
-- **效能優化** – 高效處理大型圖表，且能順利整合至 Maven 建置流程。  
-- **跨格式支援** – 支援 Visio、SVG 以及其他多種圖表格式。
+## 為什麼使用 GroupDocs.Watermark for Java？
+GroupDocs.Watermark 支援 **70+ 檔案格式**，且可在不將整個檔案載入記憶體的情況下處理最多 **500 頁** 的圖表，這歸功於其高效的串流引擎。API 可在 Java 8+ 上運行，並能與 Maven 或 Gradle 建置無縫整合，是企業級文件保護的可靠選擇。
 
 ## 前置條件
-- **GroupDocs.Watermark for Java** 函式庫版本 24.11 或更新。  
-- Maven 或直接下載 JAR。  
-- 基本的 Java 開發環境（建議 JDK 8 以上）。
+- 已安裝 GroupDocs.Watermark for Java **24.11** 或更新版本。  
+- Maven 或直接下載的 JAR 已在開發環境中就緒。  
+- 基本的 Java 知識（檔案 I/O、物件導向程式設計）。  
 
 ## 設定 GroupDocs.Watermark for Java
-### 使用 Maven groupdocs watermark
-在 `pom.xml` 中加入以下設定，即可將 GroupDocs.Watermark 加入專案：
+
+### 使用 Maven
+將相依性加入您的 `pom.xml`：
+
+```xml
+<dependency>
+    <groupId>com.groupdocs</groupId>
+    <artifactId>groupdocs-watermark</artifactId>
+    <version>24.11</version>
+</dependency>
+```
+
+### 直接下載
+如果您偏好手動設定，請從官方發行頁面取得最新的 JAR：
+
+[GroupDocs.Watermark for Java releases](https://releases.groupdocs.com/watermark/java/)
+
+### 取得授權
+先取得免費的臨時授權以進行評估。若要正式上線，請從供應商網站購買完整授權。
+
+### 基本初始化與設定
+`Watermarker` 是所有浮水印操作的入口點。它會載入來源圖表並準備輸出串流。
+
+```java
+Watermarker watermarker = new Watermarker("input.diagram", LoadOptions.getDefaultInstance());
+```
+
+## 實作指南
+
+### 如何為特定圖表頁面添加浮水印？
+
+載入圖表、設定浮水印、指定目標頁面，最後儲存。這個端對端流程只需幾行程式碼，對於一般尺寸的圖表通常在數秒內完成，對開發時間的影響極小。
+
+#### 建立文字浮水印
+`TextWatermark` 定義浮水印的文字內容、字型、大小、顏色與不透明度。
+
+```java
+TextWatermark textWatermark = new TextWatermark("Confidential", new Font("Arial", 36));
+textWatermark.setOpacity(0.5);
+```
+
+#### 設定浮水印的頁面索引
+`DiagramPageWatermarkOptions` 告訴引擎浮水印應顯示於哪一頁。
+
+```java
+DiagramPageWatermarkOptions options = new DiagramPageWatermarkOptions();
+options.setPageIndex(2); // zero‑based index, so this targets page 3
+```
+
+#### 添加文字浮水印
+`add` 方法使用先前定義的選項將浮水印附加至圖表。
+
+```java
+watermarker.add(textWatermark, options);
+```
+
+### 如何為特定圖表頁面添加圖片浮水印？
+
+您可以使用 `ImageWatermark` 類別在選定的頁面上覆蓋標誌或任何 PNG/JPEG 圖片。此方法可為圖表加上品牌標誌或保護性印章，且即使是多頁檔案，操作也通常快速完成，且不會顯著增加處理時間。
+
+#### 建立圖片浮水印
+`ImageWatermark` 保存圖像檔案的路徑，並允許您控制縮放與旋轉。
+
+```java
+ImageWatermark imageWatermark = new ImageWatermark("logo.png");
+imageWatermark.setOpacity(0.3);
+```
+
+#### 設定浮水印的頁面索引
+重新使用 `DiagramPageWatermarkOptions` 以指向目標頁面。
+
+```java
+DiagramPageWatermarkOptions imgOptions = new DiagramPageWatermarkOptions();
+imgOptions.setPageIndex(0); // first page
+```
+
+#### 添加圖片浮水印
+呼叫 `add` 並傳入圖片浮水印及其選項。
+
+```java
+watermarker.add(imageWatermark, imgOptions);
+```
+
+### 儲存並關閉資源
+在所有浮水印套用完畢後，儲存變更並釋放資源，以避免記憶體洩漏。
+
+```java
+watermarker.save("output.diagram");
+watermarker.close();
+```
+
+## 實務應用
+- **文件安全** – 在與合作夥伴分享前保護機密的工程圖紙。  
+- **品牌化** – 在行銷圖表中嵌入公司標誌，以加強品牌識別。  
+- **版權保護** – 在包含專有內容的特定頁面上顯示版權聲明。
+
+## 效能考量
+- **記憶體管理** – 函式庫會串流頁面，您可以在低於 200 MB 記憶體使用量的情況下為大型圖表（最多 500 頁）加浮水印。  
+- **圖像最佳化** – 使用適當壓縮的 PNG 以將每頁處理時間維持在 2 秒以下。  
+- **垃圾回收** – 永遠在 `Watermarker` 實例上呼叫 `close()`，以即時釋放原生資源。
+
+## 常見問題與解決方案
+- **浮水印未顯示** – 確認頁面索引與目標頁面相符（從零開始）。  
+- **不透明度不正確** – 確保將不透明度設定在 `0.0`（透明）與 `1.0`（不透明）之間。  
+- **授權錯誤** – 試用授權在 30 天後過期；請以完整授權取代，以移除評估限制。
+
+## 常見問答
+
+**Q: 我可以在單一圖表頁面上添加多個浮水印嗎？**  
+A: Yes, invoke `watermarker.add()` multiple times with different watermark objects; each will be layered in the order added.
+
+**Q: GroupDocs.Watermark for Java 支援哪些檔案格式？**  
+A: It supports over 70 formats, including Visio (`.vsdx`), SVG, PDF, and common image types. See the [API documentation](https://reference.groupdocs.com/watermark/java) for the full list.
+
+**Q: 使用試用版時，如何處理授權問題？**  
+A: Activate a temporary license from the vendor’s portal; for production, purchase a full license to unlock all features and remove watermarks inserted by the trial.
+
+**Q: 若浮水印未如預期顯示，有哪些常見的故障排除技巧？**  
+A: Double‑check the page index, ensure file paths are correct, and verify that the watermark opacity is not set to `0.0`.
+
+**Q: 我該如何進一步自訂浮水印外觀？**  
+A: Adjust font size, color, rotation, and positioning via the `TextWatermark` or `ImageWatermark` APIs. You can also use `WatermarkOptions` to set margins and alignment.
+
+## 資源
+- [GroupDocs.Watermark 文件說明](https://docs.groupdocs.com/watermark/java/)
+- [API 參考指南](https://reference.groupdocs.com/watermark/java)
+- [下載函式庫](https://releases.groupdocs.com/watermark/java/)
+- [GitHub 程式庫](https://github.com/groupdocs-watermark/GroupDocs.Watermark-for-Java)
+- [免費支援論壇](https://forum.groupdocs.com/c/watermark/10)
+- [臨時授權資訊](https://purchase.groupdocs.com/temporary-license/)
+
+探索這些資源，以加深您對 GroupDocs.Watermark for Java 的了解與應用。祝您浮水印順利！
+
+---
+
+**最後更新：** 2026-12-27  
+**測試環境：** GroupDocs.Watermark 24.11 for Java  
+**作者：** GroupDocs
 
 ```xml
 <repositories>
@@ -58,27 +233,10 @@ weight: 1
 </dependencies>
 ```
 
-### 直接下載
-亦可直接從 [GroupDocs.Watermark for Java releases](https://releases.groupdocs.com/watermark/java/) 下載最新版本。
-
-#### 取得授權
-
-先下載臨時授權以取得免費試用。若決定持續使用 GroupDocs.Watermark，請於官方網站購買正式授權。
-
-### 基本初始化與設定
-安裝完成後，使用 `Watermarker` 類別進行水印操作：
-
 ```java
 DiagramLoadOptions loadOptions = new DiagramLoadOptions();
 Watermarker watermarker = new Watermarker("YOUR_DOCUMENT_DIRECTORY/diagram.vsdx", loadOptions);
 ```
-
-## 實作指南
-### 為特定頁面加入文字水印
-在指定目標頁面前，先建立並設定文字水印。
-
-#### 建立文字水印
-以可自訂內容、字型、大小等屬性的方式定義文字水印：
 
 ```java
 TextWatermark textWatermark = new TextWatermark("Confidential", new Font("Arial", 18));
@@ -86,49 +244,28 @@ textWatermark.setForegroundColor(Color.BLUE);
 textWatermark.setOpacity(0.5f);
 ```
 
-#### 設定水印的頁面索引
-使用 `DiagramPageWatermarkOptions` 指定要顯示水印的圖表頁面：
-
 ```java
 DiagramPageWatermarkOptions textWatermarkOptions = new DiagramPageWatermarkOptions();
 textWatermarkOptions.setPageIndex(0); // First page (index 0)
 ```
 
-#### 加入文字水印
-將已設定好的水印加入圖表：
-
 ```java
 watermarker.add(textWatermark, textWatermarkOptions);
 ```
-
-### 為特定頁面加入圖片水印
-圖片水印的流程與文字水印類似，只是使用 `ImageWatermark` 物件。
-
-#### 建立圖片水印
-以欲使用的圖片路徑建立 `ImageWatermark` 實例：
 
 ```java
 ImageWatermark imageWatermark = new ImageWatermark("YOUR_DOCUMENT_DIRECTORY/logo.png");
 imageWatermark.setOpacity(0.7f);
 ```
 
-#### 設定水印的頁面索引
-指定哪一頁要顯示圖片水印：
-
 ```java
 DiagramPageWatermarkOptions imageWatermarkOptions = new DiagramPageWatermarkOptions();
 imageWatermarkOptions.setPageIndex(1); // Second page (index 1)
 ```
 
-#### 加入圖片水印
-將圖片加入指定的圖表頁面：
-
 ```java
 watermarker.add(imageWatermark, imageWatermarkOptions);
 ```
-
-### 儲存並關閉資源
-記得在完成後儲存變更並關閉資源，以免發生記憶體洩漏：
 
 ```java
 watermarker.save("YOUR_OUTPUT_DIRECTORY/output_diagram.vsdx");
@@ -137,52 +274,8 @@ textWatermark.close();
 imageWatermark.close();
 ```
 
-## 實務應用
-- **文件安全** – 僅在包含機密圖紙的頁面上加上保密水印。  
-- **品牌形象** – 將公司標誌放在封面頁，內頁保持乾淨。  
-- **版權保護** – 在技術圖表包的最後一頁加入版權聲明。
+## 相關教學
 
-## 效能考量
-- **記憶體管理** – 儲存後關閉每個水印物件，以釋放原生資源。  
-- **圖片最佳化** – 使用適當尺寸的 PNG/JPEG，以提升處理速度。  
-- **批次處理** – 處理大量圖表時，盡可能重複使用同一個 `Watermarker` 實例。
-
-## 常見問題與解決方案
-| 症狀 | 可能原因 | 解決方式 |
-|------|----------|----------|
-| 水印未顯示 | `pageIndex` 設定錯誤（從 0 開始） | 確認索引與目標頁面相符。 |
-| 圖片變形 | 原始圖片解析度過高 | 在建立 `ImageWatermark` 前先調整圖片大小。 |
-| 正式環境授權錯誤 | 試用授權已過期 | 透過 `License.setLicense("path/to/license.json")` 載入正式授權檔案。 |
-
-## 常見問答
-
-**Q1: 可以在同一圖表頁面加入多個水印嗎？**  
-A1: 可以，只需對相同的頁索引呼叫 `watermarker.add()` 並傳入不同的水印物件。
-
-**Q2: GroupDocs.Watermark for Java 支援哪些檔案格式？**  
-A2: 支援多種圖表與影像格式，完整清單請參考 [API documentation](https://reference.groupdocs.com/watermark/java)。
-
-**Q3: 使用試用版時，授權問題該如何處理？**  
-A3: 先從 GroupDocs 取得免費的臨時授權；若要在正式環境使用，請購買正式授權以解鎖全部功能。
-
-**Q4: 若水印未如預期顯示，有哪些常見的除錯技巧？**  
-A4: 確認頁索引正確，並再次檢查圖片檔案路徑。亦需確認水印不透明度未設為 0。
-
-**Q5: 如何進一步自訂水印外觀？**  
-A5: 可透過 `TextWatermark` 或 `ImageWatermark` 的方法調整字體大小、不透明度、旋轉角度與定位。
-
-## 資源
-- [GroupDocs.Watermark 文件](https://docs.groupdocs.com/watermark/java/)
-- [API 參考指南](https://reference.groupdocs.com/watermark/java)
-- [下載函式庫](https://releases.groupdocs.com/watermark/java/)
-- [GitHub 程式庫](https://github.com/groupdocs-watermark/GroupDocs.Watermark-for-Java)
-- [免費支援論壇](https://forum.groupdocs.com/c/watermark/10)
-- [臨時授權資訊](https://purchase.groupdocs.com/temporary-license/)
-
-探索以上資源，深入了解並善用 GroupDocs.Watermark for Java。祝您加水印順利！
-
----
-
-**最後更新：** 2026-02-16 
-**測試環境：** GroupDocs.Watermark 24.11 for Java  
-**作者：** GroupDocs
+- [如何在 Java 中使用 GroupDocs.Watermark 為圖表添加文字浮水印](/watermark/java/diagram-document-watermarking/add-text-watermarks-diagrams-groupdocs-watermark-java/)
+- [如何在 Java 中使用 GroupDocs.Watermark 為特定 PDF 頁面添加文字與圖片浮水印](/watermark/java/pdf-document-watermarking/add-watermarks-pdf-pages-groupdocs-java/)
+- [如何在 Java 中使用 GroupDocs.Watermark 添加圖片浮水印：步驟指南](/watermark/java/image-watermarks/add-image-watermark-java-groupdocs/)

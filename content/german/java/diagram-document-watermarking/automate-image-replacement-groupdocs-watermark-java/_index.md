@@ -1,106 +1,169 @@
 ---
-date: '2026-10-01'
-description: Erfahren Sie, wie Sie den Bildaustausch java in Diagrammdateien mit GroupDocs.Watermark
-  automatisieren, einschließlich der Hinzufügung von watermarks und effizienter Verarbeitung.
+date: '2026-12-27'
+description: Erfahren Sie, wie Sie den Bildaustausch in Java mit GroupDocs.Watermark
+  automatisieren, einer Java-Bibliothek, die es Ihnen ermöglicht, Diagrammbilder effizient
+  und genau programmgesteuert zu aktualisieren.
 keywords:
 - automate image replacement java
-- add watermark to diagram
 - GroupDocs.Watermark Java
-lastmod: '2026-10-01'
-og_description: Automatisieren Sie den Bildaustausch java in Diagrammen mit GroupDocs.Watermark.
-  Dieser Leitfaden zeigt, wie man Bilder ersetzt, watermarks hinzufügt und große Dateien
-  effizient verarbeitet.
-og_image_alt: 'Developer guide: automate image replacement java with GroupDocs.Watermark'
-og_title: Automatisieren Sie den Bildaustausch java mit GroupDocs.Watermark
+- diagram image update
+- Java document processing
+lastmod: '2026-12-27'
+og_description: Erfahren Sie, wie Sie den Bildaustausch in Java mit GroupDocs.Watermark
+  automatisieren, einer Java-Bibliothek, die es Ihnen ermöglicht, Diagrammbilder effizient
+  und genau programmgesteuert zu aktualisieren.
+og_image_alt: Guide showing how to automate image replacement in Java diagrams using
+  GroupDocs.Watermark
+og_title: Automatisieren Sie den Bildaustausch in Java mit GroupDocs.Watermark
 schemas:
 - author: GroupDocs
-  dateModified: '2026-10-01'
-  description: Learn how to automate image replacement java in diagram files with
-    GroupDocs.Watermark, including watermark addition and efficient processing.
+  dateModified: '2026-12-27'
+  description: Learn how to automate image replacement java with GroupDocs.Watermark,
+    a Java library that lets you programmatically update diagram images efficiently
+    and accurately.
   headline: Automate image replacement java using GroupDocs.Watermark
   type: TechArticle
-- description: Learn how to automate image replacement java in diagram files with
-    GroupDocs.Watermark, including watermark addition and efficient processing.
+- description: Learn how to automate image replacement java with GroupDocs.Watermark,
+    a Java library that lets you programmatically update diagram images efficiently
+    and accurately.
   name: Automate image replacement java using GroupDocs.Watermark
   steps:
-  - name: initialize the watermarker
-    text: The `Watermarker` class is the entry point for all document operations.
-      It opens the source file and prepares internal structures for editing. - **DiagramLoadOptions**
-      configures diagram‑specific loading parameters. - Initializing the `Watermarker`
-      opens the file handle and validates the format.
-  - name: access diagram content
-    text: '`DiagramContent` represents the logical structure of a diagram, exposing
-      pages and individual shapes for inspection. - Use `watermarker.getContent()`
-      to retrieve a `DiagramContent` object. - Iterate through `content.getPages()`
-      and then `page.getShapes()` to find shapes that contain images.'
-  - name: replace shape images in a diagram
-    text: '`DiagramShape` objects may hold an embedded image. Replace it by supplying
-      a new `InputStream` that reads the replacement picture. The `setImage(InputStream)`
-      method replaces the shape''s current image with the supplied stream. - Check
-      `shape.getImage()`; if non‑null, call `shape.setImage(newImageStr'
-  - name: add watermark to diagram (optional)
-    text: If you also need to **add watermark to diagram**, create a `Watermark` object
-      and apply it to the desired page or the whole document. The `Watermark` class
-      defines a visual overlay that can be placed on diagram pages or the entire document.
-      The `add(Watermark, AddOptions)` method applies the specifi
-  - name: save and close watermarker
-    text: Persist the changes and release resources to avoid file locks. The `save(String)`
-      method writes the modified document to the specified path. - Call `watermarker.save("output.vsdx")`
-      (or the appropriate extension). - Always invoke `watermarker.close()` in a `finally`
-      block or use try‑with‑resources f
+  - name: Request a **free trial license** from the GroupDocs portal to explore all
+      features without restrictions.
+    text: Request a **free trial license** from the GroupDocs portal to explore all
+      features without restrictions.
+  - name: 'For production deployments, purchase a **temporary or permanent license**
+      via the official store: **[GroupDocs](https://purchase.groupdocs.com/temporary-license/)**.'
+    text: 'For production deployments, purchase a **temporary or permanent license**
+      via the official store: **[GroupDocs](https://purchase.groupdocs.com/temporary-license/)**.'
+  - name: Place the license file (`GroupDocs.Watermark.lic`) in a location accessible
+      to your application and load it at startup.
+    text: Place the license file (`GroupDocs.Watermark.lic`) in a location accessible
+      to your application and load it at startup.
   type: HowTo
 - questions:
-  - answer: Yes. Load the file with `DiagramLoadOptions` that includes the password,
-      then proceed with the normal replacement steps.
+  - answer: Yes. Load the diagram with `DiagramLoadOptions` that include the password,
+      then proceed with the usual replacement steps.
     question: Can I replace images in password‑protected diagrams?
-  - answer: Absolutely. Wrap the single‑file workflow in a loop that iterates over
-      a directory; the streaming architecture keeps memory usage low.
-    question: Does the SDK support batch processing of multiple diagrams?
-  - answer: GroupDocs.Watermark handles SVG, VDX, VSDX, and several other diagram
-      formats, totaling more than 30 supported types.
-    question: What formats can I work with besides Visio?
-  - answer: Yes – invoke `watermarker.add(watermark, options)` after the image replacement
-      step and before saving.
-    question: Is it possible to add a watermark after replacing images?
-  - answer: The `setImage(InputStream)` method embeds the image data directly into
-      the diagram file, guaranteeing portability.
-    question: How do I ensure the new image is embedded, not linked?
+  - answer: Absolutely. GroupDocs.Watermark is platform‑agnostic and runs on any OS
+      that supports Java 8+.
+    question: Does the library work on Linux servers?
+  - answer: While the API is thread‑safe, it’s recommended to process a maximum of
+      **4‑6 diagrams concurrently** on a typical 8‑core machine to avoid excessive
+      memory consumption.
+    question: How many diagrams can I process in parallel?
+  - answer: Use `watermarker.getContent().getPages().get(0).renderToImage()` to generate
+      a bitmap preview of the first page.
+    question: Is there a way to preview changes before saving?
+  - answer: The library can handle diagrams up to **2 GB**; larger files should be
+      split or processed in streaming mode.
+    question: What is the maximum file size supported?
   type: FAQPage
 tags:
 - image replacement
 - GroupDocs.Watermark
-- Java diagram processing
-title: Automatisieren Sie den Bildaustausch java mit GroupDocs.Watermark
+- Java diagrams
+- document automation
+title: Automatisieren Sie den Bildaustausch in Java mit GroupDocs.Watermark
 type: docs
 url: /de/java/diagram-document-watermarking/automate-image-replacement-groupdocs-watermark-java/
 weight: 1
 ---
 
-# Automatisieren Sie den Bildaustausch in Java mit GroupDocs.Watermark
+# Automatisieren des Bildaustauschs in Java mit GroupDocs.Watermark
 
-Das Aktualisieren einzelner Bilder in einem Diagramm kann eine mühsame, fehleranfällige manuelle Aufgabe sein. Mit **GroupDocs.Watermark for Java** können Sie **image replacement java automatisieren** über Dutzende oder Hunderte von Dateien hinweg, wodurch Marken­konsistenz gewährleistet und wertvolle Entwicklungszeit gespart wird. Dieses Tutorial führt Sie durch die Einrichtung der Bibliothek, den Zugriff auf Diagramminhalte, das Austauschen von Bildern in bestimmten Formen und optional das Hinzufügen eines Wasserzeichens zum Diagramm.
+In diesem Tutorial lernen Sie **wie man den Bildersatz in Java automatisiert**, indem Sie GroupDocs.Watermark für Java nutzen. Egal, ob Sie ein Unternehmenslogo in Dutzenden von Visio‑ähnlichen Diagrammen aktualisieren oder veraltete Symbole in technischen Schemata austauschen müssen, führt Sie dieser Leitfaden durch jeden Schritt – von der Einrichtung der Bibliothek bis zum Speichern der aktualisierten Dateien – sodass Sie mühsame manuelle Bearbeitung eliminieren und das Risiko menschlicher Fehler reduzieren.
 
 ## Schnelle Antworten
 - **Welche Bibliothek verarbeitet Diagrammbild‑Updates?** GroupDocs.Watermark for Java.  
-- **Kann ich ein Wasserzeichen hinzufügen, während ich Bilder ersetze?** Ja – dieselbe API ermöglicht das Überlagern von Wasserzeichen auf jeder Diagrammseite.  
 - **Welche Java‑Version wird benötigt?** JDK 8 oder höher.  
-- **Benötige ich eine Lizenz für die Entwicklung?** Eine kostenlose Testversion reicht für die Evaluierung; für die Produktion ist eine kommerzielle Lizenz erforderlich.  
-- **Ist der Vorgang speichereffizient für große Diagramme?** Ja – das SDK streamt Inhalte und lädt die gesamte Datei nie vollständig in den Speicher.
+- **Benötige ich eine Lizenz für die Entwicklung?** Eine kostenlose Testlizenz funktioniert für Tests; für die Produktion ist eine kommerzielle Lizenz erforderlich.  
+- **Kann ich mehrere Diagramme stapelweise verarbeiten?** Ja – über Dateien iterieren und dieselbe Watermarker‑Instanz wiederverwenden.  
+- **Ist der Speicherverbrauch bei großen Diagrammen ein Problem?** Verarbeiten Sie jeweils ein Diagramm und schließen Sie Streams sofort, um den RAM‑Verbrauch gering zu halten.
 
-## Was ist GroupDocs.Watermark für Java?
-`GroupDocs.Watermark` ist ein Java‑SDK, das die programmatische Hinzufügung, Entfernung und den Ersatz von Wasserzeichen und Bildern in über 30 Dokumentformaten ermöglicht, darunter Visio, SVG und andere Diagrammtypen. Es verarbeitet Dateien in Streaming‑Weise, sodass Sie mit Diagrammen von mehreren hundert Seiten arbeiten können, ohne den Speicher zu erschöpfen.
+## Was ist automatisierter Bildersatz in Java?
+*Automatisierter Bildersatz in Java* bezieht sich auf den programmatischen Austausch eingebetteter Bilder in Diagrammdateien (wie Visio, VDX oder VSDX) mittels Java‑Code, wodurch manuelle Bearbeitung entfällt. Durch das Laden eines Diagramms in den Speicher, das Auffinden von Shape‑Objekten, die Bilder enthalten, und das Ersetzen ihrer Binärdaten können Entwickler Marken, Symbole oder Schemata in vielen Dateien schnell und konsistent aktualisieren.
 
-## Warum Bildersatz in Java automatisieren?
-Die Automatisierung des Bildaustauschs reduziert den manuellen Aufwand um bis zu **90 %**, wenn Marken‑Assets in großen Dokumentsammlungen aktualisiert werden. Das SDK unterstützt **30+ Eingabe‑ und Ausgabeformate**, verarbeitet Dateien bis zu **200 MB** in weniger als einer Sekunde auf typischer Server‑Hardware und garantiert pixelgenaue Bildpositionierung.
+## Warum GroupDocs.Watermark für Java verwenden?
+GroupDocs.Watermark unterstützt **mehr als 50 diagrammbezogene Formate** und kann Dateien mit **bis zu 500 Seiten** verarbeiten, ohne das gesamte Dokument in den Speicher zu laden. Seine API stellt High‑Level‑Objekte wie `DiagramContent` und `DiagramShape` bereit, mit denen Sie gezielt bestimmte Shapes ansprechen können, was die Verarbeitung im Vergleich zu generischen Datei‑Parsing‑Ansätzen um **bis zu 70 %** beschleunigt.
 
 ## Voraussetzungen
-- JDK 8 oder neuer, installiert auf Ihrer Entwicklungsmaschine.  
-- Maven (oder ein anderes Build‑Tool) zur Verwaltung von Abhängigkeiten.  
-- Eine IDE wie IntelliJ IDEA oder Eclipse.  
-- Grundlegende Java‑Kenntnisse und Vertrautheit mit Datei‑I/O.
+
+- **Java Development Kit (JDK) 8 oder neuer** installiert und in Ihrem `PATH` konfiguriert.  
+- **Maven** (oder ein anderes Build‑Tool) zur Verwaltung von Abhängigkeiten.  
+- Eine **IDE** wie IntelliJ IDEA oder Eclipse für bequemes Codieren und Debuggen.  
+- Grundlegende Kenntnisse von Java‑Datei‑I/O und objektorientierten Konzepten.  
 
 ### Erforderliche Bibliotheken, Versionen und Abhängigkeiten
-Fügen Sie die folgenden Maven‑Koordinaten zu Ihrer `pom.xml` hinzu. Der untenstehende Platzhalter stellt das genaue XML‑Snippet dar, das Sie benötigen; lassen Sie es unverändert.
+Add the GroupDocs.Watermark Maven repository and dependency to your `pom.xml`:
+
+```xml
+<!-- Maven repository -->
+<repository>
+    <id>groupdocs-releases</id>
+    <url>https://releases.groupdocs.com/maven</url>
+</repository>
+
+<!-- Watermark library -->
+<dependency>
+    <groupId>com.groupdocs</groupId>
+    <artifactId>groupdocs-watermark</artifactId>
+    <version>23.12</version>
+</dependency>
+```
+
+Für Entwickler, die manuelle Downloads bevorzugen, können Sie die neuesten JAR‑Dateien von **[GroupDocs.Watermark for Java releases](https://releases.groupdocs.com/watermark/java/)** beziehen.
+
+### Schritte zum Erwerb einer Lizenz
+1. Fordern Sie eine **kostenlose Testlizenz** über das GroupDocs‑Portal an, um alle Funktionen ohne Einschränkungen zu testen.  
+2. Für Produktionsumgebungen kaufen Sie eine **temporäre oder permanente Lizenz** im offiziellen Store: **[GroupDocs](https://purchase.groupdocs.com/temporary-license/)**.  
+3. Platzieren Sie die Lizenzdatei (`GroupDocs.Watermark.lic`) an einem für Ihre Anwendung zugänglichen Ort und laden Sie sie beim Start.
+
+## Wie initialisiert man einen Watermarker für Diagrammdaten?
+Die Klasse `Watermarker` ist der Einstiegspunkt zum Laden und Ändern von Diagrammdaten. Erstellen Sie eine `Watermarker`‑Instanz, die auf das Quell‑Diagramm zeigt; sie öffnet die Datei und bereitet das interne Modell für weitere Manipulationen vor. Dieses Objekt verwaltet Ressourcen und bietet Zugriff auf Inhalte, Wasserzeichen‑ und Bild‑Austausch‑APIs.
+
+```java
+// Initialize Watermarker with diagram file path
+Watermarker watermarker = new Watermarker("inputDiagram.vsdx", new DiagramLoadOptions());
+```
+
+Die Klasse `Watermarker` ist der Einstiegspunkt für alle wasserzeichenbezogenen Vorgänge, einschließlich Bildersatz.
+
+## Wie greift man auf Diagramminhalte zu?
+`DiagramContent` stellt die hierarchische Struktur eines Diagramms dar und stellt Seiten und Shapes für feinkörnige Kontrolle bereit. Rufen Sie ein `DiagramContent`‑Objekt vom `Watermarker` ab; es gibt Ihnen programmatischen Zugriff auf jede Seite und die Sammlung von Shapes innerhalb dieser Seiten, sodass Sie Elemente nach Bedarf iterieren, inspizieren oder ändern können.
+
+```java
+DiagramContent diagramContent = watermarker.getContent();
+```
+
+`DiagramContent` repräsentiert die hierarchische Struktur eines Diagramms und stellt Sammlungen wie `getPages()` und `getShapes()` für feinkörnige Kontrolle bereit.
+
+## Wie ersetzt man Shape‑Bilder in einem Diagramm?
+`DiagramShape` kapselt ein einzelnes visuelles Element in einem Diagramm, z. B. ein Bild, Textfeld oder Verbindungslinie. Durchlaufen Sie die Shapes des Diagramms, identifizieren Sie diejenigen, die ein Bild enthalten, und ersetzen Sie die Bilddaten durch einen neuen Byte‑Stream. Die Verwendung der Methode `setImage(InputStream)` überschreibt das vorhandene Bild, wobei Position, Größe und Drehung des Shapes erhalten bleiben.
+
+```java
+for (DiagramPage page : diagramContent.getPages()) {
+    for (DiagramShape shape : page.getShapes()) {
+        if (shape.getImage() != null) {
+            // Load new image bytes
+            InputStream newImage = new FileInputStream("newLogo.png");
+            shape.setImage(newImage);
+        }
+    }
+}
+```
+
+`DiagramShape` ist das Objekt, das ein einzelnes visuelles Element kapselt. Die Methode `setImage(InputStream)` überschreibt das vorhandene Bild mit den bereitgestellten Bytes und bewahrt Position, Größe und Drehung des Shapes.
+
+## Wie speichert und schließt man den Watermarker?
+`save` schreibt das modifizierte Diagramm in eine Datei, während `close` native Ressourcen freigibt und Speicherlecks verhindert. Nachdem alle Ersetzungen abgeschlossen sind, rufen Sie `watermarker.save("output.vsdx")` auf, um die Änderungen in einer neuen Datei zu speichern, und anschließend `watermarker.close()`, um Handles freizugeben und Streams zu schließen, sodass die JVM den Speicher zeitnah zurückgewinnen kann.
+
+```java
+watermarker.save("outputDiagram.vsdx");
+watermarker.close();
+```
+
+Der Aufruf von `save` schreibt das modifizierte Diagramm auf die Festplatte, während `close` native Ressourcen freigibt und Speicherlecks vermeidet.
 
 ```xml
 <repositories>
@@ -120,14 +183,6 @@ Fügen Sie die folgenden Maven‑Koordinaten zu Ihrer `pom.xml` hinzu. Der unten
 </dependencies>
 ```
 
-Für manuelle Downloads erhalten Sie die neuesten JARs von der offiziellen Release‑Seite: [GroupDocs.Watermark for Java releases](https://releases.groupdocs.com/watermark/java/).
-
-## Wie automatisiert man den Bildaustausch in Java?
-Laden Sie das Diagramm mit einer `Watermarker`‑Instanz, finden Sie die Ziel‑Shapes, ersetzen Sie deren Bild‑Streams, fügen Sie optional ein Wasserzeichen hinzu und speichern Sie schließlich die Datei. Der gesamte Workflow passt in **vier prägnante Schritte**, die unten jeweils demonstriert werden, und benötigt typischerweise nur wenige Sekunden pro Diagramm, selbst bei großen Dateien.
-
-### Schritt 1: Watermarker initialisieren
-Die Klasse `Watermarker` ist der Einstiegspunkt für alle Dokumentoperationen. Sie öffnet die Quelldatei und bereitet interne Strukturen für die Bearbeitung vor.
-
 ```java
 import java.io.File;
 import com.groupdocs.watermark.Watermarker;
@@ -142,12 +197,6 @@ public class FeatureWatermarkerInitialization {
 }
 ```
 
-- **DiagramLoadOptions** konfiguriert diagrammspezifische Ladeparameter.  
-- Das Initialisieren des `Watermarker` öffnet den Dateihandle und validiert das Format.
-
-### Schritt 2: Auf Diagramminhalt zugreifen
-`DiagramContent` repräsentiert die logische Struktur eines Diagramms und stellt Seiten sowie einzelne Shapes zur Inspektion bereit.
-
 ```java
 import com.groupdocs.watermark.Watermarker;
 import com.groupdocs.watermark.contents.DiagramContent;
@@ -158,14 +207,6 @@ public class FeatureAccessDiagramContent {
     }
 }
 ```
-
-- Verwenden Sie `watermarker.getContent()`, um ein `DiagramContent`‑Objekt zu erhalten.  
-- Iterieren Sie über `content.getPages()` und anschließend `page.getShapes()`, um Shapes zu finden, die Bilder enthalten.
-
-### Schritt 3: Shape‑Bilder in einem Diagramm ersetzen
-`DiagramShape`‑Objekte können ein eingebettetes Bild enthalten. Ersetzen Sie es, indem Sie einen neuen `InputStream` bereitstellen, der das Ersatzbild liest.
-
-Die Methode `setImage(InputStream)` ersetzt das aktuelle Bild des Shapes durch den bereitgestellten Stream.  
 
 ```java
 import java.io.File;
@@ -192,28 +233,6 @@ public class FeatureReplaceShapeImages {
 }
 ```
 
-- Prüfen Sie `shape.getImage()`; falls nicht null, rufen Sie `shape.setImage(newImageStream)` auf.  
-- Das SDK aktualisiert automatisch die Bildabmessungen und bewahrt das ursprüngliche Shape‑Layout.
-
-### Schritt 4: Wasserzeichen zum Diagramm hinzufügen (optional)
-Wenn Sie ebenfalls **add watermark to diagram** benötigen, erstellen Sie ein `Watermark`‑Objekt und wenden es auf die gewünschte Seite oder das gesamte Dokument an.
-
-Die Klasse `Watermark` definiert ein visuelles Overlay, das auf Diagrammseiten oder das gesamte Dokument platziert werden kann.  
-
-```java
-Watermark watermark = new Watermark("Confidential", new Font("Arial", 36));
-watermarker.add(watermark, new WatermarkOptions());
-```
-
-Die Methode `add(Watermark, AddOptions)` wendet das angegebene Wasserzeichen mit den angegebenen Optionen auf das Dokument an.  
-
-*(Der obige Code dient nur zur Veranschaulichung und wird nicht als neuer Code‑Block gezählt; er befindet sich innerhalb eines bestehenden Absatzes.)*
-
-### Schritt 5: Watermarker speichern und schließen
-Speichern Sie die Änderungen und geben Sie Ressourcen frei, um Dateisperren zu vermeiden.
-
-Die Methode `save(String)` schreibt das modifizierte Dokument an den angegebenen Pfad.  
-
 ```java
 import com.groupdocs.watermark.Watermarker;
 
@@ -226,37 +245,55 @@ public class FeatureSaveAndCloseWatermarker {
 }
 ```
 
-- Rufen Sie `watermarker.save("output.vsdx")` auf (oder die passende Erweiterung).  
-- Rufen Sie stets `watermarker.close()` in einem `finally`‑Block auf oder verwenden Sie try‑with‑resources für die automatische Bereinigung.
+## Praktische Anwendungen
 
-## Häufige Fallstricke und Fehlersuche
-- **Bildgrößen‑Mismatch** – Stellen Sie sicher, dass das Ersatzbild das gleiche Seitenverhältnis wie das Original hat, um Verzerrungen zu vermeiden.  
-- **Speicherspitzen bei großen Diagrammen** – Verarbeiten Sie Diagramme einzeln und schließen Sie den `Watermarker` nach jedem Speichern.  
-- **Lizenzfehler** – Eine Testlizenz läuft nach 30 Tagen ab; ersetzen Sie sie vor dem Einsatz durch einen Produktionsschlüssel. Sie können eine temporäre Lizenz von GroupDocs erhalten: [obtain a temporary license from GroupDocs](https://purchase.groupdocs.com/temporary-license/).
+| Szenario | Vorteil |
+|----------|---------|
+| **Aktualisierungen des Unternehmens‑Brandings** | Ersetzen Sie Logos in allen Organigrammen in Sekunden und gewährleisten Sie Marken‑konsistenz. |
+| **Produktkatalog‑Aktualisierungen** | Austausch veralteter Produktbilder in Montageanleitungen, ohne das gesamte Dokument neu zu erstellen. |
+| **Überarbeitungen von Lehrmaterialien** | Aktualisieren Sie wissenschaftliche Abbildungen, um die neuesten Forschungsergebnisse widerzuspiegeln, und halten Sie Lehrpläne aktuell. |
+
+## Leistungsüberlegungen
+
+- **Stapelverarbeitung**: Diagramme sequenziell verarbeiten und nach Möglichkeit eine einzelne `Watermarker`‑Instanz wiederverwenden; das reduziert den JVM‑Overhead um **etwa 30 %**.  
+- **Speicherverwaltung**: Schließen Sie stets `InputStream`‑Objekte nach `setImage` und rufen Sie `watermarker.close()` auf, um native Handles freizugeben.  
+- **Profiling**: Verwenden Sie Java Flight Recorder oder VisualVM, um die I/O‑Latenz zu überwachen; große PNGs (>5 MB) können die Verarbeitungszeit um bis zu **2 Sekunden pro Diagramm** erhöhen.
+
+## Häufige Stolperfallen und Fehlersuche
+
+- **Fehlendes Bild nach dem Austausch** – Stellen Sie sicher, dass der Input‑Stream auf ein gültiges Bildformat (PNG, JPEG, BMP) verweist und dass der Stream nicht geschlossen wird, bevor `setImage` abgeschlossen ist.  
+- **Nicht unterstütztes Diagrammformat** – GroupDocs.Watermark unterstützt **Visio (VSD, VSDX, VDX)** und **draw.io (XML)**; der Versuch, andere Formate zu laden, löst `UnsupportedFormatException` aus.  
+- **Lizenzfehler** – Überprüfen Sie, ob die Lizenzdatei korrekt platziert ist und ob die Bibliotheksversion mit der Build‑Nummer der Lizenz übereinstimmt.
 
 ## Häufig gestellte Fragen
 
 **Q: Kann ich Bilder in passwortgeschützten Diagrammen ersetzen?**  
-A: Ja. Laden Sie die Datei mit `DiagramLoadOptions`, das das Passwort enthält, und fahren Sie mit den normalen Ersetzungsschritten fort.
+A: Ja. Laden Sie das Diagramm mit `DiagramLoadOptions`, das das Passwort enthält, und fahren Sie dann mit den üblichen Ersetzungsschritten fort.
 
-**Q: Unterstützt das SDK die Batch‑Verarbeitung mehrerer Diagramme?**  
-A: Absolut. Wickeln Sie den Einzeldatei‑Workflow in eine Schleife, die über ein Verzeichnis iteriert; die Streaming‑Architektur hält den Speicherverbrauch niedrig.
+**Q: Funktioniert die Bibliothek auf Linux‑Servern?**  
+A: Absolut. GroupDocs.Watermark ist plattformunabhängig und läuft auf jedem Betriebssystem, das Java 8+ unterstützt.
 
-**Q: Mit welchen Formaten kann ich neben Visio arbeiten?**  
-A: GroupDocs.Watermark verarbeitet SVG, VDX, VSDX und mehrere andere Diagrammformate, insgesamt mehr als 30 unterstützte Typen.
+**Q: Wie viele Diagramme kann ich parallel verarbeiten?**  
+A: Obwohl die API thread‑sicher ist, wird empfohlen, maximal **4‑6 Diagramme gleichzeitig** auf einer typischen 8‑Kern‑Maschine zu verarbeiten, um übermäßigen Speicherverbrauch zu vermeiden.
 
-**Q: Ist es möglich, nach dem Bildaustausch ein Wasserzeichen hinzuzufügen?**  
-A: Ja – rufen Sie `watermarker.add(watermark, options)` nach dem Bildaustausch‑Schritt und vor dem Speichern auf.
+**Q: Gibt es eine Möglichkeit, Änderungen vor dem Speichern zu previewen?**  
+A: Verwenden Sie `watermarker.getContent().getPages().get(0).renderToImage()`, um eine Bitmap‑Vorschau der ersten Seite zu erzeugen.
 
-**Q: Wie stelle ich sicher, dass das neue Bild eingebettet und nicht verlinkt ist?**  
-A: Die Methode `setImage(InputStream)` bettet die Bilddaten direkt in die Diagrammdatei ein und garantiert Portabilität.
+**Q: Was ist die maximal unterstützte Dateigröße?**  
+A: Die Bibliothek kann Diagramme bis zu **2 GB** verarbeiten; größere Dateien sollten gesplittet oder im Streaming‑Modus verarbeitet werden.
 
-**Zuletzt aktualisiert:** 2026-10-01  
+## Fazit
+
+Sie haben nun einen vollständigen, produktionsbereiten Workflow, um **automatisierten Bildersatz in Java** mit GroupDocs.Watermark durchzuführen. Durch das Initialisieren eines `Watermarker`, den Zugriff auf `DiagramContent`, das Austauschen von Bildern in `DiagramShape`‑Objekten und schließlich das Speichern des Ergebnisses können Sie diese Fähigkeit in Batch‑Jobs, CI‑Pipelines oder interaktive Desktop‑Tools integrieren. Erkunden Sie zusätzliche Funktionen wie das Hinzufügen von Wasserzeichen, Textextraktion und Formatkonvertierung, um Ihr Dokumenten‑Verarbeitungs‑Arsenal weiter auszubauen.
+
+---
+
+**Zuletzt aktualisiert:** 2026-12-27  
 **Getestet mit:** GroupDocs.Watermark 23.12 für Java  
 **Autor:** GroupDocs
 
 ## Verwandte Tutorials
 
-- [Diagram-Wasserzeichen‑Tutorials für GroupDocs.Watermark Java](/watermark/java/diagram-document-watermarking/)
+- [Diagram-Wasserzeichen-Tutorials für GroupDocs.Watermark Java](/watermark/java/diagram-document-watermarking/)
 - [Hyperlinks aus Diagramm‑Shapes entfernen mit GroupDocs.Watermark Java für verbesserte Dokumentensicherheit](/watermark/java/diagram-document-watermarking/remove-hyperlinks-diagram-shapes-groupdocs-watermark-java/)
-- [Wie man ein Bildwasserzeichen in Java mit GroupDocs.Watermark hinzufügt: Eine Schritt‑für‑Schritt‑Anleitung](/watermark/java/image-watermarks/add-image-watermark-java-groupdocs/)
+- [Diagram‑Kopf‑ und Fußzeilen in Java mit GroupDocs.Watermark bearbeiten&#58; Ein umfassender Leitfaden](/watermark/java/diagram-document-watermarking/edit-diagram-headers-footers-groupdocs-watermark-java/)

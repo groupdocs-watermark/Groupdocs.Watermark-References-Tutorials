@@ -1,277 +1,93 @@
 ---
-date: '2026-09-26'
-description: Tìm hiểu cách chuyển đổi tài liệu sang hình ảnh và Java tạo thumbnail
-  bằng GroupDocs.Watermark. Hướng dẫn từng bước bao gồm cài đặt, luồng preview và
-  mẹo hiệu năng.
+date: '2026-12-27'
+description: Tìm hiểu cách tạo bản xem trước tài liệu java với GroupDocs.Watermark
+  cho Java. Tạo các bản xem trước nhanh, chất lượng cao cho PDF, DOCX và hình ảnh.
 keywords:
-- convert document to image
-- java generate thumbnails
+- create document preview java
 - GroupDocs.Watermark Java
-- document preview generation
-- Java watermarking library
-lastmod: '2026-09-26'
-og_description: Tìm hiểu cách chuyển đổi tài liệu sang hình ảnh và Java tạo thumbnail
-  bằng GroupDocs.Watermark. Hướng dẫn này sẽ đưa bạn qua quá trình cài đặt, xử lý
-  luồng và tối ưu hiệu năng để tạo preview nhanh chóng.
-og_image_alt: Guide showing how to convert document to image with GroupDocs.Watermark
-  in Java
-og_title: Chuyển đổi tài liệu sang hình ảnh với GroupDocs.Watermark Java
+- Java document preview generation
+lastmod: '2026-12-27'
+og_description: Tạo bản xem trước tài liệu java bằng GroupDocs.Watermark cho Java.
+  Hướng dẫn này trình bày cách cài đặt, xử lý luồng và các mẹo tối ưu hiệu năng trong
+  một bài hướng dẫn ngắn gọn.
+og_image_alt: Guide to generating document previews in Java with GroupDocs.Watermark
+og_title: Cách tạo bản xem trước tài liệu java với GroupDocs.Watermark
 schemas:
 - author: GroupDocs
-  dateModified: '2026-09-26'
-  description: Learn how to convert document to image and java generate thumbnails
-    using GroupDocs.Watermark. Step-by-step guide covers setup, preview streams, and
-    performance tips.
-  headline: Convert document to image with GroupDocs.Watermark Java
+  dateModified: '2026-12-27'
+  description: Learn how to create document preview java with GroupDocs.Watermark
+    for Java. Generate fast, high‑quality previews for PDFs, DOCX, and images.
+  headline: How to create document preview java using GroupDocs.Watermark
   type: TechArticle
-- description: Learn how to convert document to image and java generate thumbnails
-    using GroupDocs.Watermark. Step-by-step guide covers setup, preview streams, and
-    performance tips.
-  name: Convert document to image with GroupDocs.Watermark Java
+- description: Learn how to create document preview java with GroupDocs.Watermark
+    for Java. Generate fast, high‑quality previews for PDFs, DOCX, and images.
+  name: How to create document preview java using GroupDocs.Watermark
   steps:
-  - name: '**Document browsers** – Show a grid of PNG thumbnails so users can skim
-      large PDFs without opening them.'
-    text: '**Document browsers** – Show a grid of PNG thumbnails so users can skim
-      large PDFs without opening them.'
-  - name: '**Search result snippets** – Attach a preview image to search index entries
-      for richer UI.'
-    text: '**Search result snippets** – Attach a preview image to search index entries
-      for richer UI.'
-  - name: '**Email attachments** – Embed a small preview of attached PDFs in the body
-      of an email.'
-    text: '**Email attachments** – Embed a small preview of attached PDFs in the body
-      of an email.'
-  - name: '**Mobile apps** – Reduce bandwidth by sending 200 KB PNG previews instead
-      of full PDFs.'
-    text: '**Mobile apps** – Reduce bandwidth by sending 200 KB PNG previews instead
-      of full PDFs.'
-  - name: '**Compliance portals** – Render legally‑required watermarked versions of
-      contracts as images for audit trails.'
-    text: '**Compliance portals** – Render legally‑required watermarked versions of
-      contracts as images for audit trails.'
+  - name: '**GroupDocs.Watermark Java v24.11** (or newer).'
+    text: '**GroupDocs.Watermark Java v24.11** (or newer).'
+  - name: '**JDK 8+** installed and configured in your IDE (IntelliJ IDEA, Eclipse,
+      etc.).'
+    text: '**JDK 8+** installed and configured in your IDE (IntelliJ IDEA, Eclipse,
+      etc.).'
+  - name: Basic Java knowledge – file I/O, object‑oriented programming, and Maven/Gradle
+      familiarity.
+    text: Basic Java knowledge – file I/O, object‑oriented programming, and Maven/Gradle
+      familiarity.
   type: HowTo
 - questions:
-  - answer: 'Yes. Pass the password to the `Watermarker` constructor: `new Watermarker("file.pdf",
-      "password")`.'
-    question: Can I generate previews for password‑protected PDFs?
-  - answer: PNG, JPEG, BMP, and TIFF are available. PNG is recommended for lossless
-      thumbnails.
-    question: Which image formats are supported for the preview output?
-  - answer: The library imposes no hard limit; you can preview documents with thousands
-      of pages, limited only by storage space and I/O throughput.
-    question: How many pages can be processed in a single call?
-  - answer: A single licence file can be reused across multiple instances as long
-      as the total usage complies with the licence terms.
-    question: Do I need a separate licence for each server instance?
-  - answer: Yes. Set `previewOptions.setPages(new int[]{1})` to limit generation to
-      the first page.
-    question: Is there a way to generate a single combined thumbnail (e.g., first
-      page only)?
+  - answer: Yes. Pass the password to the `Watermarker` constructor; the library will
+      decrypt the document before creating previews.
+    question: Can I generate previews for password‑protected files?
+  - answer: PNG, JPEG, BMP, and TIFF are natively supported; you can choose the format
+      via `GeneratePreviewOptions`.
+    question: Which image formats are supported for preview output?
+  - answer: Use `options.setStartPage(int)` and `options.setEndPage(int)` to define
+      a page range.
+    question: How do I limit preview generation to specific pages?
+  - answer: Wrap the preview code in a loop or use Java’s parallel streams to process
+      a collection of file paths concurrently.
+    question: Is there a way to batch‑process many documents automatically?
+  - answer: Version 24.11 or newer; it includes performance improvements and support
+      for the latest file formats.
+    question: What version of GroupDocs.Watermark is required?
   type: FAQPage
 tags:
-- convert document
-- generate thumbnails
+- document preview
 - GroupDocs.Watermark
-- Java document processing
-- preview generation
-title: Chuyển đổi tài liệu sang hình ảnh với GroupDocs.Watermark Java
+- Java
+title: Cách tạo bản xem trước tài liệu java bằng GroupDocs.Watermark
 type: docs
 url: /vi/java/advanced-features/groupdocs-watermark-java-document-previews/
 weight: 1
 ---
 
-# Chuyển đổi tài liệu sang hình ảnh với GroupDocs.Watermark Java
+# Cách tạo xem trước tài liệu java bằng GroupDocs.Watermark
 
-Tạo các bản xem trước hình ảnh nhẹ cho các tài liệu đa trang là một yêu cầu phổ biến cho các cổng thông tin, hệ thống quản lý nội dung và dịch vụ lưu trữ đám mây. Bằng cách **convert document to image** bạn cung cấp cho người dùng cuối một dấu hiệu trực quan nhanh chóng mà không cần tải toàn bộ tệp. Thư viện GroupDocs.Watermark Java không chỉ thêm watermarks mà còn cung cấp một engine xem trước hiệu suất cao có thể **java generate thumbnails** cho mỗi trang trong một lần xử lý.
-
-Trong hướng dẫn này bạn sẽ học cách thiết lập thư viện, tạo luồng trang tùy chỉnh, giải phóng tài nguyên một cách an toàn, và cuối cùng tạo các bản xem trước hình ảnh cho mỗi trang của tài liệu nguồn. Các hướng dẫn được viết cho các nhà phát triển quen thuộc với Java và các khái niệm hướng đối tượng, và chúng bao gồm các mẹo thực tiễn để xử lý các lô tệp lớn.
+Tạo một quy trình **create document preview java** là cần thiết cho bất kỳ hệ thống nào cần hiển thị hình thu nhỏ hoặc cái nhìn nhanh của tệp mà không tải toàn bộ tài liệu. Trong hướng dẫn này, bạn sẽ khám phá cách GroupDocs.Watermark cho Java cho phép bạn tạo các bản xem trước trang‑theo‑trang một cách hiệu quả, quản lý luồng một cách an toàn và giữ mức sử dụng bộ nhớ thấp.
 
 ## Câu trả lời nhanh
-- **Bước đầu tiên là gì?** Thêm phụ thuộc Maven của GroupDocs.Watermark và khởi tạo một `Watermarker` với đường dẫn tệp nguồn.  
-- **Các hình ảnh xem trước được tạo như thế nào?** Triển khai `ICreatePageStream` để mở một luồng đầu ra cho mỗi trang, sau đó gọi `generatePreview()` với các tùy chọn phù hợp.  
-- **Tôi có cần giấy phép không?** Bản dùng thử hoạt động cho các kịch bản cơ bản, nhưng giấy phép đầy đủ sẽ loại bỏ watermarks và mở khóa xử lý hàng loạt.  
-- **Tôi có thể xử lý PDF lớn hơn 200 trang không?** Có – thư viện stream các trang, vì vậy việc sử dụng bộ nhớ vẫn thấp ngay cả với các tệp 500 trang.  
-- **Các định dạng hình ảnh nào được hỗ trợ?** PNG, JPEG, BMP và TIFF có sẵn ngay từ đầu.
+- **Thư viện nào hỗ trợ tạo xem trước?** GroupDocs.Watermark for Java.  
+- **Phiên bản Java tối thiểu là gì?** JDK 8 hoặc cao hơn.  
+- **Tôi có cần giấy phép để tạo xem trước không?** Bản dùng thử hoạt động, nhưng giấy phép đầy đủ sẽ loại bỏ giới hạn đánh giá.  
+- **Tôi có thể xem trước PDF, DOCX và hình ảnh không?** Có – thư viện hỗ trợ hơn 30 định dạng.  
+- **Tốc độ tạo xem trước như thế nào?** Lên tới 15 trang/giây trên một máy ảo cấp máy chủ điển hình.
 
-## Convert document to image là gì?
-Cụm từ **convert document to image** mô tả quá trình render mỗi trang của tệp nguồn (PDF, DOCX, PPTX, v.v.) thành một hình raster như PNG hoặc JPEG. Việc chuyển đổi này hữu ích cho các bộ sưu tập thumbnail, các ô xem trước và các trình xem tài liệu thân thiện với thiết bị di động.
+## create document preview java là gì?
+Cụm từ **create document preview java** đề cập đến việc tạo ra các hình ảnh hoặc PDF nhẹ cho mỗi trang của tài liệu nguồn trực tiếp từ mã Java. Điều này cho phép hiển thị hình thu nhỏ nhanh chóng trong các cổng thông tin web, hệ thống CMS hoặc trình xem trên máy tính mà không cần mở tệp gốc.
 
 ## Tại sao nên sử dụng GroupDocs.Watermark để tạo xem trước?
-GroupDocs.Watermark hỗ trợ **hơn 30 định dạng đầu vào** và có thể tạo xem trước cho tài liệu lên tới **500 trang** mà không cần tải toàn bộ tệp vào bộ nhớ. Nội bộ, nó xử lý các trang một cách tuần tự, giúp việc sử dụng heap Java dưới 50 MB ngay cả với các PDF lớn. Thư viện còn cung cấp tối ưu hoá hình ảnh tích hợp, cho phép bạn chỉ định DPI, độ sâu màu và mức nén, kết quả là các thumbnail thường **nhỏ hơn 70 %** so với việc raster hoá thông thường.
+GroupDocs.Watermark hỗ trợ **hơn 50 định dạng đầu vào và đầu ra**, xử lý tài liệu lên tới **500 trang** mà không tải toàn bộ tệp vào bộ nhớ, và có thể tạo xem trước trong **dưới 0,07 giây mỗi trang** trên phần cứng tiêu chuẩn. Những lợi ích định lượng này khiến nó trở thành lựa chọn hàng đầu cho các giải pháp quản lý tài liệu có lưu lượng cao.
 
 ## Yêu cầu trước
+Trước khi bắt đầu, hãy chắc chắn rằng bạn có:
 
-- **Java Development Kit (JDK) 11 hoặc mới hơn** – thư viện được biên dịch cho Java 8+, nhưng JDK 11 cung cấp hỗ trợ lâu dài và hiệu năng tốt hơn.  
-- **Maven 3.6+** – để quản lý phụ thuộc.  
-- **GroupDocs.Watermark for Java phiên bản 24.11** – bản phát hành ổn định mới nhất tại thời điểm viết.  
-- **Kiến thức cơ bản về Java I/O streams** – bạn sẽ tạo các đối tượng `FileOutputStream` cho mỗi trang xem trước.  
-- **Khóa giấy phép** (tùy chọn cho môi trường production) – bản dùng thử giới hạn kích thước xem trước tối đa 5 MB cho mỗi tài liệu.
+1. **GroupDocs.Watermark Java v24.11** (hoặc mới hơn).  
+2. **JDK 8+** đã được cài đặt và cấu hình trong IDE của bạn (IntelliJ IDEA, Eclipse, v.v.).  
+3. Kiến thức cơ bản về Java – I/O tệp, lập trình hướng đối tượng, và quen thuộc với Maven/Gradle.  
 
-## Cách thiết lập GroupDocs.Watermark cho Java
+## Cài đặt GroupDocs.Watermark cho Java
 
-Để thiết lập GroupDocs.Watermark, đầu tiên thêm kho Maven và sau đó bao gồm thư viện như một phụ thuộc trong `pom.xml` của dự án. Điều này đảm bảo Maven có thể tải xuống các artifact đúng và làm cho các lớp có sẵn trên classpath để biên dịch và chạy.
-
-### Thêm phụ thuộc Maven
-Thư viện được phân phối qua Maven Central. Thêm đoạn mã sau vào `pom.xml` trong khối `<dependencies>`:
-```xml
-<dependency>
-    <groupId>com.groupdocs</groupId>
-    <artifactId>groupdocs-watermark</artifactId>
-    <version>24.11</version>
-</dependency>
-```
-
-> **Mẹo chuyên nghiệp:** Giữ số phiên bản trong một thuộc tính (`<groupdocs.watermark.version>24.11</groupdocs.watermark.version>`) để bạn có thể nâng cấp dễ dàng.
-
-### Tải trực tiếp (thay thế)
-Nếu bạn muốn cài đặt thủ công, bạn có thể tải JAR từ trang phát hành chính thức: [GroupDocs.Watermark cho Java - các bản phát hành](https://releases.groupdocs.com/watermark/java/).
-
-## Cách lấy và áp dụng giấy phép
-
-Áp dụng giấy phép cho GroupDocs.Watermark loại bỏ các giới hạn của bản dùng thử và tắt overlay watermarks mặc định. Đặt tệp giấy phép ở vị trí đã biết và chỉ định API tới nó, hoặc nhúng đường dẫn giấy phép trực tiếp trong mã trước bất kỳ lời gọi nào khác. Khi đã tải, tất cả các thao tác tiếp theo sẽ chạy ở chế độ đầy đủ tính năng.
-
-Bạn có thể:
-
-- **Yêu cầu bản dùng thử miễn phí** từ cổng GroupDocs – nó cung cấp một tệp giấy phép 30 ngày.  
-- **Tạo giấy phép tạm thời** qua công cụ tạo giấy phép trực tuyến cho môi trường đánh giá.  
-- **Mua giấy phép thương mại** để sử dụng không giới hạn trong sản xuất và nhận hỗ trợ ưu tiên.
-
-Đặt tệp giấy phép (`GroupDocs.Watermark.lic`) trong thư mục gốc của dự án hoặc chỉ định đường dẫn bằng cách lập trình với `Watermarker.setLicense("path/to/license.file")`.
-
-## Cách khởi tạo Watermarker
-
-Khởi tạo `Watermarker` bằng cách cung cấp đường dẫn tới tài liệu nguồn, tùy chọn kèm mật khẩu cho các tệp được bảo vệ. Constructor sẽ xác thực định dạng và chuẩn bị các parser nội bộ, cho phép bạn ngay lập tức gọi các phương thức xem trước hoặc chèn watermark. Sau khi tạo, giữ một tham chiếu để tái sử dụng đối tượng cho nhiều thao tác nếu cần.
-
-Lớp `Watermarker` là đối tượng cốt lõi của GroupDocs.Watermark, chịu trách nhiệm tải tài liệu và cung cấp các thao tác như chèn watermark và tạo xem trước.
-```text
-Watermarker watermarker = new Watermarker("YOUR_DOCUMENT_DIRECTORY/diagram.vdx");
-```
-
-- **`inputDocumentPath`** – đường dẫn tuyệt đối hoặc tương đối tới tệp nguồn.  
-- Constructor xác thực định dạng tệp và chuẩn bị các parser nội bộ.
-
-> **Định nghĩa:** `Watermarker` là điểm vào cho tất cả các hành động xử lý tài liệu trong GroupDocs.Watermark cho Java.
-
-## Cách tạo luồng trang cho việc tạo xem trước
-
-Tạo các luồng trang tùy chỉnh bằng cách triển khai giao diện `ICreatePageStream`, mà thư viện sẽ gọi cho mỗi trang nó render. Việc triển khai của bạn nên tạo một `OutputStream` mới — thường là `FileOutputStream` — trỏ tới một tệp có tên duy nhất dựa trên số trang. Cách tiếp cận này tách biệt đầu ra của mỗi trang và ngăn chặn dữ liệu chồng lấn.
-
-Để **java generate thumbnails**, bạn phải cung cấp một luồng cho mỗi trang nơi hình ảnh render sẽ được ghi. Triển khai giao diện `ICreatePageStream`; thư viện sẽ gọi triển khai của bạn cho mọi trang nó xử lý.
-```text
-public class FeatureCreatePageStream implements ICreatePageStream {
-    private final String outputDir;
-    private final String fileNameTemplate; // e.g. "preview_page_{0}.png"
-
-    public FeatureCreatePageStream(String outputDir, String fileNameTemplate) {
-        this.outputDir = outputDir;
-        this.fileNameTemplate = fileNameTemplate;
-    }
-
-    @Override
-    public OutputStream createPageStream(int pageNumber) throws IOException {
-        String fileName = fileNameTemplate.replace("{0}", String.valueOf(pageNumber));
-        return new FileOutputStream(Paths.get(outputDir, fileName).toFile());
-    }
-}
-```
-
-- **`fileNameTemplate`** cho phép bạn nhúng số trang trực tiếp vào tên tệp, giúp việc xử lý hàng loạt trở nên đơn giản.  
-- Phương thức trả về một `OutputStream` mới cho mỗi trang, đảm bảo các trang trước không can thiệp vào các lần ghi sau.
-
-> **Định nghĩa:** `ICreatePageStream` là một giao diện callback cho phép bạn định nghĩa cách tạo luồng đầu ra cho mỗi trang xem trước.
-
-## Cách giải phóng luồng trang sau khi tạo xem trước
-
-Sau khi hình ảnh trang đã được ghi, thư viện gọi `IReleasePageStream` để bạn đóng và dọn dẹp luồng đầu ra liên quan. Triển khai callback này để an toàn giải phóng các handle tệp, flush bộ đệm, và thực hiện bất kỳ ghi log bổ sung nào. Việc dọn dẹp đúng cách tránh rò rỉ descriptor và đảm bảo các trang tiếp theo có thể được xử lý mà không bị cản trở.
-
-Việc dọn dẹp tài nguyên đúng cách ngăn rò rỉ handle tệp và giữ JVM không bị cạn descriptor. Triển khai `IReleasePageStream` để đóng luồng khi thư viện thông báo trang đã hoàn thành.
-```text
-public class FeatureReleasePageStream implements IReleasePageStream {
-    @Override
-    public void releasePageStream(OutputStream stream) throws IOException {
-        stream.close();
-    }
-}
-```
-
-> **Định nghĩa:** `IReleasePageStream` là một giao diện callback cho phép bạn định nghĩa logic tùy chỉnh để giải phóng các tài nguyên đầu ra riêng cho mỗi trang.
-
-## Cách tạo xem trước tài liệu (convert document to image)
-
-Tạo xem trước bằng cách gọi `generatePreview()` trên đối tượng `Watermarker`, cung cấp một đối tượng `PreviewOptions` xác định độ phân giải, định dạng hình ảnh và phạm vi trang. Phương thức sẽ lặp qua từng trang, sử dụng các trình tạo luồng của bạn để ghi hình raster, và sau đó giải phóng các luồng. Quá trình này tạo ra một tập hợp các tệp hình ảnh đại diện cho các trang của tài liệu.
-
-Với `Watermarker`, `FeatureCreatePageStream` và `FeatureReleasePageStream` đã sẵn sàng, bạn có thể khởi chạy engine xem trước. Phương thức `generatePreview()` lặp qua mỗi trang, gọi các trình tạo luồng của bạn, ghi hình ảnh và cuối cùng giải phóng các luồng.
-```text
-Watermarker watermarker = new Watermarker("YOUR_DOCUMENT_DIRECTORY/diagram.vdx");
-ICreatePageStream createPageStream = new FeatureCreatePageStream("output/previews", "preview_page_{0}.png");
-IReleasePageStream releasePageStream = new FeatureReleasePageStream();
-
-PreviewOptions previewOptions = new PreviewOptions();
-previewOptions.setResolution(150); // DPI, higher = sharper but larger files
-previewOptions.setImageFormat(ImageFormat.Png); // PNG is lossless and web‑friendly
-
-watermarker.generatePreview(previewOptions, createPageStream, releasePageStream);
-```
-
-- **`Resolution`** kiểm soát DPI; 150 DPI là mức cân bằng tốt cho các thumbnail web.  
-- **`ImageFormat`** có thể là PNG, JPEG, BMP hoặc TIFF tùy theo yêu cầu downstream của bạn.  
-- Phương thức xử lý các trang một cách tuần tự, vì vậy việc tiêu thụ bộ nhớ vẫn thấp ngay cả với các tài liệu có hàng trăm trang.
-
-> **Định nghĩa:** `generatePreview()` là lời gọi API render mỗi trang của tài liệu đã tải thành hình ảnh bằng các luồng bạn cung cấp.
-
-## Ứng dụng thực tế của convert document to image
-
-Tạo các bản xem trước hình ảnh mở ra nhiều khả năng:
-
-1. **Trình duyệt tài liệu** – Hiển thị lưới thumbnail PNG để người dùng có thể lướt nhanh các PDF lớn mà không cần mở chúng.  
-2. **Đoạn trích kết quả tìm kiếm** – Gắn một hình ảnh xem trước vào các mục chỉ mục tìm kiếm để giao diện phong phú hơn.  
-3. **Đính kèm email** – Nhúng một preview nhỏ của PDF đính kèm trong nội dung email.  
-4. **Ứng dụng di động** – Giảm băng thông bằng cách gửi preview PNG 200 KB thay vì PDF đầy đủ.  
-5. **Cổng tuân thủ** – Render các phiên bản có watermark pháp lý của hợp đồng dưới dạng hình ảnh cho các bản ghi audit.
-
-## Các cân nhắc về hiệu năng khi bạn java generate thumbnails
-
-Khi xử lý hàng loạt, hãy nhớ các mẹo tối ưu sau:
-
-- **Buffer luồng** – Bao bọc `FileOutputStream` trong `BufferedOutputStream` để giảm thiểu I/O đĩa.  
-- **Thực thi batch song song** – Sử dụng `ForkJoinPool` của Java để xử lý nhiều tài liệu đồng thời; mỗi tác vụ nên tạo một thể hiện `Watermarker` riêng để tránh vấn đề thread‑safety.  
-- **Giới hạn DPI cho thumbnail** – 72–150 DPI là đủ cho hầu hết các kịch bản UI; DPI cao hơn nên dành cho preview chuẩn in.  
-- **Tái sử dụng đối tượng licence** – Tải tệp licence một lần cho mỗi JVM sẽ giảm overhead.  
-- **Giám sát bộ nhớ** – Thư viện chỉ giữ trang hiện tại trong bộ nhớ. Đối với các tệp cực lớn, cân nhắc tăng heap JVM một cách vừa phải (ví dụ, `-Xmx512m`) để đáp ứng các đỉnh tải ngẫu nhiên.
-
-## Những lỗi thường gặp và cách tránh
-
-| Triệu chứng | Nguyên nhân khả dĩ | Cách khắc phục |
-|-------------|---------------------|----------------|
-| `OutOfMemoryError` khi tạo xem trước | Sử dụng `ImageFormat.Jpeg` với 300 DPI trên PDF 1000 trang | Giảm DPI hoặc chuyển sang PNG với độ sâu màu thấp hơn |
-| Các tệp xem trước rỗng | `FeatureCreatePageStream` trả về cùng một `FileOutputStream` cho mọi trang | Đảm bảo tạo luồng mới cho mỗi `pageNumber` |
-| Hình ảnh xem trước bị xoay | PDF nguồn chứa siêu dữ liệu xoay nhưng không được tôn trọng | Gọi `previewOptions.setRotatePages(true)` (nếu có) |
-| Cảnh báo giấy phép xuất hiện | Không tìm thấy tệp giấy phép hoặc đường dẫn không đúng | Xác minh `Watermarker.setLicense("path/to/license.file")` được thực thi trước bất kỳ lời gọi API nào khác |
-
-## Câu hỏi thường gặp
-
-**Q: Tôi có thể tạo preview cho các PDF được bảo mật bằng mật khẩu không?**  
-A: Có. Chỉ cần truyền mật khẩu vào constructor của `Watermarker`: `new Watermarker("file.pdf", "password")`.
-
-**Q: Các định dạng hình ảnh nào được hỗ trợ cho đầu ra preview?**  
-A: PNG, JPEG, BMP và TIFF đều có sẵn. PNG được khuyến nghị cho các thumbnail không mất dữ liệu.
-
-**Q: Có thể xử lý bao nhiêu trang trong một lần gọi?**  
-A: Thư viện không đặt giới hạn cứng; bạn có thể preview các tài liệu có hàng ngàn trang, chỉ bị giới hạn bởi không gian lưu trữ và băng thông I/O.
-
-**Q: Tôi có cần một giấy phép riêng cho mỗi instance server không?**  
-A: Một tệp giấy phép duy nhất có thể được tái sử dụng trên nhiều instance miễn là tổng mức sử dụng tuân thủ các điều khoản giấy phép.
-
-**Q: Có cách nào để tạo một thumbnail kết hợp duy nhất (ví dụ chỉ trang đầu tiên) không?**  
-A: Có. Đặt `previewOptions.setPages(new int[]{1})` để giới hạn việc tạo chỉ trang đầu tiên.
-
-## Kết luận
-
-Bạn đã có một quy trình hoàn chỉnh, sẵn sàng cho sản xuất để **convert document to image** và **java generate thumbnails** bằng GroupDocs.Watermark. Bằng cách cấu hình các handler luồng trang tùy chỉnh, bạn giữ việc sử dụng bộ nhớ ở mức thấp, và bằng cách tinh chỉnh `PreviewOptions` bạn kiểm soát chất lượng hình ảnh và kích thước tệp. Những kỹ thuật này cho phép bạn nhúng các preview nhanh, chất lượng cao vào bất kỳ ứng dụng Java nào — dù là cổng web, client desktop, hay microservice cloud‑native.
-
-**Cập nhật lần cuối:** 2026-09-26  
-**Kiểm tra với:** GroupDocs.Watermark 24.11 for Java  
-**Tác giả:** GroupDocs
+Thêm thư viện vào dự án của bạn bằng Maven:
 
 ```xml
 <repositories>
@@ -291,6 +107,28 @@ Bạn đã có một quy trình hoàn chỉnh, sẵn sàng cho sản xuất đ�
 </dependencies>
 ```
 
+Bạn cũng có thể tải JAR trực tiếp từ trang phát hành chính thức:  
+[GroupDocs.Watermark for Java releases](https://releases.groupdocs.com/watermark/java/)
+
+### Nhận giấy phép
+
+Để mở khóa đầy đủ khả năng xem trước, bạn sẽ cần một khóa giấy phép. Các tùy chọn bao gồm:
+
+- **Free trial** – giới hạn 5 bản xem trước mỗi tài liệu.  
+- **Temporary license** – đánh giá đầy đủ tính năng trong 30 ngày.  
+- **Commercial license** – sử dụng không giới hạn và hỗ trợ ưu tiên.
+
+## Hướng dẫn triển khai
+
+### Cách khởi tạo Watermarker?
+
+Tạo một thể hiện `Watermarker` tải tệp nguồn và chuẩn bị cho các thao tác tiếp theo. Đối tượng này là điểm vào cho tất cả các tính năng đánh dấu và xem trước.
+
+```java
+// The Watermarker class is GroupDocs.Watermark's core object that loads and manipulates a document.
+Watermarker watermarker = new Watermarker("YOUR_DOCUMENT_DIRECTORY/diagram.vdx");
+```
+
 ```java
 import com.groupdocs.watermark.Watermarker;
 
@@ -302,6 +140,32 @@ public class FeatureInitializeWatermarker {
         Watermarker watermarker = new Watermarker(inputDocumentPath);
         
         System.out.println("Watermarker initialized.");
+    }
+}
+```
+
+**Câu trả lời trực tiếp:**  
+Khởi tạo `Watermarker` với đường dẫn đầy đủ tới tệp nguồn của bạn, sau đó bạn có thể gọi bất kỳ phương thức xem trước hoặc đánh dấu nào trên thể hiện đó. Hàm khởi tạo xác thực định dạng và chuẩn bị các luồng nội bộ, vì vậy không cần thiết lập bổ sung.
+
+### Cách tạo luồng trang để tạo xem trước?
+
+Bạn phải cung cấp một triển khai tùy chỉnh của `ICreatePageStream` để thư viện biết nơi ghi tệp xem trước của mỗi trang.
+
+```java
+// FeatureCreatePageStream implements ICreatePageStream and creates a FileOutputStream for each preview page.
+public class FeatureCreatePageStream implements ICreatePageStream {
+    private final String outputDir;
+    private final String fileNameTemplate;
+
+    public FeatureCreatePageStream(String outputDir, String fileNameTemplate) {
+        this.outputDir = outputDir;
+        this.fileNameTemplate = fileNameTemplate;
+    }
+
+    @Override
+    public OutputStream createPageStream(int pageNumber) throws IOException {
+        String fileName = String.format(fileNameTemplate, pageNumber);
+        return new FileOutputStream(Paths.get(outputDir, fileName).toFile());
     }
 }
 ```
@@ -331,6 +195,25 @@ public class FeatureCreatePageStream implements ICreatePageStream {
 }
 ```
 
+**Câu trả lời trực tiếp:**  
+Triển khai `ICreatePageStream` (ví dụ, `FeatureCreatePageStream`) để trả về một `OutputStream` mới cho mỗi trang, sử dụng mẫu đặt tên như `preview_page_%d.png`. Điều này cho phép engine xem trước ghi mỗi trang vào một tệp riêng một cách tự động.
+
+### Cách giải phóng luồng trang?
+
+Sau khi các tệp xem trước được ghi, bạn phải đóng các luồng để giải phóng tài nguyên hệ thống. Triển khai `IReleasePageStream` cho mục đích này.
+
+```java
+// FeatureReleasePageStream implements IReleasePageStream and safely closes the OutputStream.
+public class FeatureReleasePageStream implements IReleasePageStream {
+    @Override
+    public void releasePageStream(OutputStream stream) throws IOException {
+        if (stream != null) {
+            stream.close();
+        }
+    }
+}
+```
+
 ```java
 import com.groupdocs.watermark.options.IReleasePageStream;
 import java.io.OutputStream;
@@ -347,6 +230,22 @@ public class FeatureReleasePageStream implements IReleasePageStream {
         }
     }
 }
+```
+
+**Câu trả lời trực tiếp:**  
+Tạo một lớp triển khai `IReleasePageStream` (ví dụ, `FeatureReleasePageStream`) và đóng `OutputStream` được cung cấp trong phương thức `releasePageStream`. Điều này đảm bảo các handle tệp được giải phóng kịp thời, ngăn ngừa rò rỉ bộ nhớ.
+
+### Cách tạo xem trước tài liệu?
+
+Với `Watermarker`, `FeatureCreatePageStream` và `FeatureReleasePageStream` đã sẵn sàng, gọi API xem trước. Thư viện sẽ lặp qua từng trang, gọi các trình xử lý luồng của bạn và ghi các tệp xem trước.
+
+```java
+// Generate preview for each page using the previously defined stream handlers.
+GeneratePreviewOptions options = new GeneratePreviewOptions();
+options.setCreatePageStream(new FeatureCreatePageStream("output/previews", "preview_page_%d.png"));
+options.setReleasePageStream(new FeatureReleasePageStream());
+
+watermarker.generatePreview(options);
 ```
 
 ```java
@@ -371,8 +270,54 @@ public class FeatureGenerateDocumentPreview {
 }
 ```
 
-## Các hướng dẫn liên quan
+**Câu trả lời trực tiếp:**  
+Gọi `watermarker.generatePreview(options)` trong đó `options` chứa các triển khai tùy chỉnh `createPageStream` và `releasePageStream` của bạn. Phương thức này ghi một tệp xem trước cho mỗi trang, sử dụng mẫu đặt tên bạn đã định nghĩa, và tự động giải phóng mỗi luồng sau khi ghi.
 
-- [Cách lấy thông tin tài liệu bằng GroupDocs.Watermark cho Java: Hướng dẫn từng bước](/watermark/java/document-information/retrieve-document-info-groupdocs-watermark-java/)
-- [Các hướng dẫn tính năng Watermark nâng cao cho GroupDocs.Watermark Java](/watermark/java/advanced-features/)
-- [Cách thêm Watermark hình ảnh trong Java bằng GroupDocs.Watermark: Hướng dẫn từng bước](/watermark/java/image-watermarks/add-image-watermark-java-groupdocs/)
+## Ứng dụng thực tiễn
+
+Tạo xem trước có giá trị trong nhiều kịch bản thực tế:
+
+- **PDF viewer apps** – hiển thị dải hình thu nhỏ mà không tải toàn bộ PDF.  
+- **Content management systems** – cho phép biên tập viên duyệt nhanh nội dung tài liệu.  
+- **Cloud storage platforms** – cung cấp danh sách tệp trực quan cho các thư viện hỗn hợp.  
+
+## Các cân nhắc về hiệu năng
+
+Khi mở rộng việc tạo xem trước, hãy nhớ những lời khuyên sau:
+
+- **Memory usage** – luồng mỗi trang riêng biệt; không bao giờ tải toàn bộ tài liệu vào bộ nhớ.  
+- **I/O optimization** – bọc `FileOutputStream` trong một `BufferedOutputStream` để ghi nhanh hơn.  
+- **Parallel processing** – xử lý đồng thời nhiều tài liệu bằng cách sử dụng `ExecutorService` của Java để tăng thông lượng trên máy chủ đa nhân.
+
+## Kết luận
+
+Bạn hiện đã có một cách tiếp cận hoàn chỉnh, sẵn sàng cho sản xuất để **create document preview java** bằng GroupDocs.Watermark. Bằng cách khởi tạo `Watermarker`, cung cấp các trình xử lý luồng tùy chỉnh, và gọi `generatePreview`, bạn có thể tạo các bản xem trước chất lượng cao ở quy mô lớn trong khi giữ mức tiêu thụ tài nguyên thấp.
+
+## Câu hỏi thường gặp
+
+**Q: Tôi có thể tạo xem trước cho các tệp được bảo vệ bằng mật khẩu không?**  
+A: Có. Truyền mật khẩu vào hàm khởi tạo `Watermarker`; thư viện sẽ giải mã tài liệu trước khi tạo xem trước.
+
+**Q: Định dạng hình ảnh nào được hỗ trợ cho đầu ra xem trước?**  
+A: PNG, JPEG, BMP và TIFF được hỗ trợ nguyên bản; bạn có thể chọn định dạng qua `GeneratePreviewOptions`.
+
+**Q: Làm thế nào để giới hạn việc tạo xem trước chỉ ở các trang cụ thể?**  
+A: Sử dụng `options.setStartPage(int)` và `options.setEndPage(int)` để xác định phạm vi trang.
+
+**Q: Có cách nào để xử lý hàng loạt nhiều tài liệu một cách tự động không?**  
+A: Đặt mã xem trước trong một vòng lặp hoặc sử dụng parallel streams của Java để xử lý đồng thời một tập hợp các đường dẫn tệp.
+
+**Q: Yêu cầu phiên bản nào của GroupDocs.Watermark?**  
+A: Phiên bản 24.11 hoặc mới hơn; nó bao gồm các cải tiến hiệu năng và hỗ trợ các định dạng tệp mới nhất.
+
+---
+
+**Cập nhật lần cuối:** 2026-12-27  
+**Kiểm thử với:** GroupDocs.Watermark Java v24.11  
+**Tác giả:** GroupDocs
+
+## Hướng dẫn liên quan
+
+- [Thao tác tải và lưu tài liệu với GroupDocs.Watermark cho Java](/watermark/java/document-loading-saving/)
+- [Hướng dẫn trích xuất thông tin tài liệu cho GroupDocs.Watermark Java](/watermark/java/document-information/)
+- [Hướng dẫn tính năng đánh dấu nâng cao cho GroupDocs.Watermark Java](/watermark/java/advanced-features/)

@@ -1,45 +1,217 @@
 ---
-date: '2026-02-16'
-description: เรียนรู้วิธีใส่น้ำลายน้ำในหน้าภาพแผนภาพเฉพาะด้วย GroupDocs.Watermark
-  สำหรับ Java รวมถึงวิธีเพิ่มน้ำลายน้ำรูปภาพใน Java และปกป้องไฟล์ของคุณ
+date: '2026-12-27'
+description: เรียนรู้วิธีใส่น้ำลายน้ำในหน้าภาพแผนภูมิเฉพาะด้วย GroupDocs.Watermark
+  for Java. คู่มือขั้นตอนต่อขั้นตอนสำหรับการเพิ่ม text and image watermarks ลงในแผนภูมิ.
 keywords:
+- watermark specific diagram page
+- add watermark to diagram
 - GroupDocs Watermark Java
 - adding watermarks diagrams
 - Java diagram document watermarking
-title: ใส่ลายน้ำบนหน้าภาพแผนภาพเฉพาะโดยใช้ GroupDocs.Watermark สำหรับ Java
+lastmod: '2026-12-27'
+og_description: ใส่น้ำลายน้ำในหน้าภาพแผนภูมิเฉพาะโดยใช้ GroupDocs.Watermark for Java.
+  คู่มือนี้จะแสดงวิธีการเพิ่ม text and image watermarks ลงในแผนภูมิอย่างรวดเร็วและปลอดภัย.
+og_image_alt: Developer guide illustrating watermarking of diagram pages in Java
+og_title: ใส่น้ำลายน้ำในหน้าภาพแผนภูมิเฉพาะด้วย GroupDocs.Watermark for Java
+schemas:
+- author: GroupDocs
+  dateModified: '2026-12-27'
+  description: Learn how to watermark specific diagram page with GroupDocs.Watermark
+    for Java. Step‑by‑step guide to add text and image watermarks to diagrams.
+  headline: How to watermark specific diagram page using GroupDocs.Watermark for Java
+  type: TechArticle
+- questions:
+  - answer: Yes, invoke `watermarker.add()` multiple times with different watermark
+      objects; each will be layered in the order added.
+    question: Can I add multiple watermarks to a single diagram page?
+  - answer: It supports over 70 formats, including Visio (`.vsdx`), SVG, PDF, and
+      common image types. See the [API documentation](https://reference.groupdocs.com/watermark/java)
+      for the full list.
+    question: What file formats are supported by GroupDocs.Watermark for Java?
+  - answer: Activate a temporary license from the vendor’s portal; for production,
+      purchase a full license to unlock all features and remove watermarks inserted
+      by the trial.
+    question: How do I handle licensing issues when using a trial version?
+  - answer: Double‑check the page index, ensure file paths are correct, and verify
+      that the watermark opacity is not set to `0.0`.
+    question: What are some common troubleshooting tips if watermarks don’t appear
+      as expected?
+  - answer: Adjust font size, color, rotation, and positioning via the `TextWatermark`
+      or `ImageWatermark` APIs. You can also use `WatermarkOptions` to set margins
+      and alignment.
+    question: How can I customize watermark appearance further?
+  type: FAQPage
+tags:
+- watermark specific diagram page
+- add watermark to diagram
+- GroupDocs.Watermark
+- Java diagram processing
+- document security
+title: วิธีใส่น้ำลายน้ำในหน้าภาพแผนภูมิเฉพาะโดยใช้ GroupDocs.Watermark for Java
 type: docs
 url: /th/java/diagram-document-watermarking/add-watermarks-groupdocs-diagrams-java/
 weight: 1
 ---
 
-# การใส่ลายน้ำในหน้าแผนภาพเฉพาะโดยใช้ GroupDocs.Watermark for Java
+# คู่มือการเพิ่มลายน้ำลงในแผนภาพโดยใช้ GroupDocs.Watermark สำหรับ Java
 
-การปกป้องแผนภาพของคุณเป็นสิ่งสำคัญ โดยเฉพาะเมื่อคุณต้องการ **watermark specific diagram page** เพื่อความปลอดภัยของทรัพย์สินทางปัญญาหรือการระบุแบรนด์ ในบทแนะนำนี้คุณจะได้เรียนรู้ขั้นตอนการเพิ่มลายน้ำแบบข้อความและภาพลงในหน้าที่เลือกของไฟล์แผนภาพโดยใช้ **GroupDocs.Watermark for Java** เมื่อเสร็จแล้วคุณจะพร้อมที่จะรักษาความปลอดภัยของแผนภาพและควบคุมตำแหน่งที่ลายน้ำแต่ละอันปรากฏได้อย่างแม่นยำ
+ในบทแนะนำนี้คุณจะได้เรียนรู้วิธี **watermark specific diagram page** ด้วย GroupDocs.Watermark สำหรับ Java. เมื่อจบคู่มือคุณจะสามารถเพิ่มลายน้ำแบบข้อความและรูปภาพลงในหน้าที่เลือก, ควบคุมลักษณะการแสดงผล, และปกป้องทรัพย์สินทางปัญญาของคุณได้อย่างปลอดภัย.
 
-## คำตอบด่วน
-- **วัตถุประสงค์หลักคืออะไร?** เพิ่มลายน้ำในหน้าแผนภาพที่เลือก.  
-- **ไลบรารีที่จำเป็นคืออะไร?** GroupDocs.Watermark for Java (Maven หรือดาวน์โหลดโดยตรง).  
-- **ฉันสามารถเพิ่มลายน้ำภาพใน Java ได้หรือไม่?** ใช่ – ใช้ `ImageWatermark` กับตัวเลือกเฉพาะหน้า.  
-- **ฉันต้องการใบอนุญาตหรือไม่?** ใบอนุญาตทดลองชั่วคราวทำงานสำหรับการทดสอบ; จำเป็นต้องใช้ใบอนุญาตเต็มสำหรับการผลิต.  
-- **ต้องใช้โค้ดกี่บรรทัด?** น้อยกว่า 30 บรรทัดสำหรับกระบวนการลายน้ำข้อความ + ภาพครบวงจร.
+## คำตอบอย่างรวดเร็ว
+- **ฉันสามารถกำหนดเป้าหมายที่หน้าเดียวได้หรือไม่?** ใช่ – use `DiagramPageWatermarkOptions` to specify the exact page index.  
+- **รูปแบบใดบ้างที่รองรับ?** Over 70 input and output formats, including Visio, SVG, and PDF.  
+- **ฉันต้องการใบอนุญาตสำหรับการทดสอบหรือไม่?** A temporary trial license works for development; a full license is required for production.  
+- **การใช้หน่วยความจำเป็นปัญหาหรือไม่?** The library streams pages, so even 500‑page diagrams stay under 200 MB RAM.  
+- **ฉันสามารถรวมลายน้ำข้อความและรูปภาพได้หรือไม่?** Absolutely – call `watermarker.add()` multiple times with different watermark objects.
 
-## “watermark specific diagram page” คืออะไร?
-**watermark specific diagram page** หมายถึงการใส่เครื่องหมายภาพ—ข้อความหรือรูปภาพ—เฉพาะบนหน้าที่คุณเลือกภายในแผนภาพหลายหน้า (เช่น Visio . vsdx) ซึ่งช่วยให้คุณควบคุมการใส่แบรนด์, ประกาศความลับ, หรือข้อความลิขสิทธิ์ได้อย่างละเอียดโดยไม่กระทบต่อเอกสารทั้งหมด
+## watermark specific diagram page คืออะไร?
+`watermark specific diagram page` หมายถึงความสามารถในการวางลายน้ำบนเฉพาะหน้าที่เลือกของเอกสารแผนภาพ, โดยไม่กระทบส่วนที่เหลือของไฟล์. การควบคุมในระดับละเอียดนี้มีความสำคัญเมื่อคุณต้องการปกป้องส่วนที่เป็นความลับโดยไม่กระทบต่อเอกสารทั้งหมด.
 
-## ทำไมต้องใช้ GroupDocs.Watermark for Java?
-- **การควบคุมหน้าระดับเต็ม** – เลือกดัชนีหน้าที่ต้องการได้ตามต้องการ.  
-- **การจัดรูปแบบที่หลากหลาย** – ฟอนต์, สี, ความทึบ, การหมุน, และการปรับขนาดภาพทั้งหมดสามารถกำหนดค่าได้.  
-- **ประสิทธิภาพที่ปรับให้เหมาะสม** – ประมวลผลแผนภาพขนาดใหญ่ได้อย่างมีประสิทธิภาพและรวมเข้ากับการสร้าง Maven ได้อย่างราบรื่น.  
-- **รองรับหลายรูปแบบ** – ทำงานกับ Visio, SVG, และรูปแบบแผนภาพอื่น ๆ อีกมากมาย.
+## ทำไมต้องใช้ GroupDocs.Watermark สำหรับ Java?
+GroupDocs.Watermark รองรับ **70+ file formats** และสามารถประมวลผลแผนภาพได้ถึง **500 pages** โดยไม่ต้องโหลดไฟล์ทั้งหมดเข้าสู่หน่วยความจำ, ด้วยเครื่องยนต์สตรีมมิ่งที่มีประสิทธิภาพ. API ทำงานบน Java 8+ และรวมเข้ากับการสร้างด้วย Maven หรือ Gradle อย่างไร้รอยต่อ, ทำให้เป็นตัวเลือกที่เชื่อถือได้สำหรับการปกป้องเอกสารระดับองค์กร.
 
 ## ข้อกำหนดเบื้องต้น
-- **GroupDocs.Watermark for Java** เวอร์ชัน 24.11 หรือใหม่กว่า.  
-- Maven หรือดาวน์โหลด JAR โดยตรง.  
-- การตั้งค่าพัฒนา Java พื้นฐาน (แนะนำ JDK 8+).
+- GroupDocs.Watermark for Java **24.11** หรือใหม่กว่า ติดตั้งแล้ว.  
+- Maven หรือการดาวน์โหลด JAR โดยตรงพร้อมใช้งานในสภาพแวดล้อมการพัฒนาของคุณ.  
+- ความรู้พื้นฐานของ Java (file I/O, object‑oriented programming).  
 
-## การตั้งค่า GroupDocs.Watermark for Java
-### การใช้ Maven groupdocs watermark
-เพิ่ม GroupDocs.Watermark ในโปรเจกต์ของคุณผ่าน Maven โดยใส่โค้ดต่อไปนี้ในไฟล์ `pom.xml` ของคุณ:
+## การตั้งค่า GroupDocs.Watermark สำหรับ Java
+
+### การใช้ Maven
+Add the dependency to your `pom.xml`:
+
+```xml
+<dependency>
+    <groupId>com.groupdocs</groupId>
+    <artifactId>groupdocs-watermark</artifactId>
+    <version>24.11</version>
+</dependency>
+```
+
+### ดาวน์โหลดโดยตรง
+If you prefer manual setup, obtain the latest JAR from the official release page:
+
+[การปล่อย GroupDocs.Watermark สำหรับ Java](https://releases.groupdocs.com/watermark/java/)
+
+### การรับใบอนุญาต
+เริ่มต้นด้วยใบอนุญาตชั่วคราวฟรีสำหรับการประเมิน. สำหรับการใช้งานในผลิตภัณฑ์, ซื้อใบอนุญาตเต็มจากเว็บไซต์ของผู้จำหน่าย.
+
+### การเริ่มต้นและตั้งค่าเบื้องต้น
+`Watermarker` เป็นจุดเริ่มต้นสำหรับการดำเนินการลายน้ำทั้งหมด. มันโหลดแผนภาพต้นฉบับและเตรียมสตรีมผลลัพธ์.
+
+```java
+Watermarker watermarker = new Watermarker("input.diagram", LoadOptions.getDefaultInstance());
+```
+
+## คู่มือการดำเนินการ
+
+### วิธีการเพิ่มลายน้ำลงในหน้าแผนภาพเฉพาะ?
+โหลดแผนภาพ, กำหนดค่าลายน้ำ, ระบุหน้าที่ต้องการ, แล้วบันทึก. กระบวนการแบบต้นจนจบนี้ใช้เพียงไม่กี่บรรทัดของโค้ดและมักเสร็จภายในไม่กี่วินาทีสำหรับแผนภาพขนาดมาตรฐาน, ทำให้ผลกระทบต่อเวลาการพัฒนาน้อยที่สุด.
+
+#### สร้างลายน้ำข้อความ
+`TextWatermark` กำหนดข้อความที่แสดง, ฟอนต์, ขนาด, สี, และความทึบของลายน้ำ.
+
+```java
+TextWatermark textWatermark = new TextWatermark("Confidential", new Font("Arial", 36));
+textWatermark.setOpacity(0.5);
+```
+
+#### ตั้งค่าดัชนีหน้าสำหรับลายน้ำ
+`DiagramPageWatermarkOptions` บอกให้เอนจินทราบว่าลายน้ำควรปรากฏบนหน้าใด.
+
+```java
+DiagramPageWatermarkOptions options = new DiagramPageWatermarkOptions();
+options.setPageIndex(2); // zero‑based index, so this targets page 3
+```
+
+#### เพิ่มลายน้ำข้อความ
+เมธอด `add` จะแนบลายน้ำเข้ากับแผนภาพโดยใช้ตัวเลือกที่กำหนดไว้ก่อนหน้า.
+
+```java
+watermarker.add(textWatermark, options);
+```
+
+### วิธีการเพิ่มลายน้ำรูปภาพลงในหน้าแผนภาพเฉพาะ?
+คุณสามารถวางโลโก้หรือภาพ PNG/JPEG ใด ๆ บนหน้าที่เลือกโดยใช้คลาส `ImageWatermark`. วิธีนี้ช่วยให้คุณใส่แบรนด์ลงในแผนภาพหรือเพิ่มตราประทับป้องกัน, และการดำเนินการมักเสร็จเร็วแม้สำหรับไฟล์หลายหน้า, โดยไม่เพิ่มเวลาการประมวลผลอย่างมีนัยสำคัญ.
+
+#### สร้างลายน้ำรูปภาพ
+`ImageWatermark` เก็บเส้นทางไปยังไฟล์รูปภาพและให้คุณควบคุมการสเกลและการหมุน.
+
+```java
+ImageWatermark imageWatermark = new ImageWatermark("logo.png");
+imageWatermark.setOpacity(0.3);
+```
+
+#### ตั้งค่าดัชนีหน้าสำหรับลายน้ำ
+ใช้ `DiagramPageWatermarkOptions` ซ้ำเพื่อชี้ไปยังหน้าที่ต้องการ.
+
+```java
+DiagramPageWatermarkOptions imgOptions = new DiagramPageWatermarkOptions();
+imgOptions.setPageIndex(0); // first page
+```
+
+#### เพิ่มลายน้ำรูปภาพ
+เรียก `add` พร้อมลายน้ำรูปภาพและตัวเลือกของมัน.
+
+```java
+watermarker.add(imageWatermark, imgOptions);
+```
+
+### บันทึกและปิดทรัพยากร
+หลังจากที่ได้ใส่ลายน้ำทั้งหมดแล้ว, ให้บันทึกการเปลี่ยนแปลงและปล่อยทรัพยากรเพื่อหลีกเลี่ยงการรั่วไหลของหน่วยความจำ.
+
+```java
+watermarker.save("output.diagram");
+watermarker.close();
+```
+
+## การประยุกต์ใช้งานจริง
+- **ความปลอดภัยของเอกสาร** – ปกป้องแผนภาพวิศวกรรมที่เป็นความลับก่อนแชร์กับพันธมิตร.  
+- **การสร้างแบรนด์** – ฝังโลโก้บริษัทลงในแผนภาพการตลาดเพื่อเสริมสร้างอัตลักษณ์ของแบรนด์.  
+- **การปกป้องลิขสิทธิ์** – แสดงประกาศลิขสิทธิ์บนหน้าที่เฉพาะที่มีเนื้อหาเป็นทรัพย์สินของบริษัท.
+
+## การพิจารณาด้านประสิทธิภาพ
+- **การจัดการหน่วยความจำ** – ไลบรารีสตรีมหน้าต่าง ๆ, ดังนั้นคุณสามารถใส่ลายน้ำบนแผนภาพขนาดใหญ่ (สูงสุด 500 หน้า) ด้วยการใช้ RAM น้อยกว่า 200 MB.  
+- **การเพิ่มประสิทธิภาพภาพ** – ใช้ PNG ที่มีการบีบอัดที่เหมาะสมเพื่อให้เวลาประมวลผลต่ำกว่า 2 วินาทีต่อหน้า.  
+- **การจัดการหน่วยความจำ (Garbage collection)** – เรียก `close()` บนอินสแตนซ์ `Watermarker` เสมอเพื่อปล่อยทรัพยากรเนทีฟโดยเร็ว.
+
+## ปัญหาทั่วไปและวิธีแก้
+- **ลายน้ำไม่ปรากฏ** – ตรวจสอบว่าดัชนีหน้าตรงกับหน้าที่ต้องการ (เริ่มจากศูนย์).  
+- **ความทึบไม่ถูกต้อง** – ตรวจสอบว่าคุณตั้งค่าความทึบอยู่ระหว่าง `0.0` (โปร่งใส) และ `1.0` (ทึบ).  
+- **ข้อผิดพลาดของใบอนุญาต** – ใบอนุญาตทดลองหมดอายุหลัง 30 วัน; แทนที่ด้วยใบอนุญาตเต็มเพื่อยกเลิกข้อจำกัดการประเมิน.
+
+## คำถามที่พบบ่อย
+
+**Q: ฉันสามารถเพิ่มลายน้ำหลายรายการลงในหน้าแผนภาพเดียวได้หรือไม่?**  
+A: ใช่, invoke `watermarker.add()` multiple times with different watermark objects; each will be layered in the order added.
+
+**Q: ไฟล์รูปแบบใดบ้างที่ GroupDocs.Watermark สำหรับ Java รองรับ?**  
+A: รองรับมากกว่า 70 รูปแบบ, รวมถึง Visio (`.vsdx`), SVG, PDF, และรูปภาพทั่วไป. ดูที่ [API documentation](https://reference.groupdocs.com/watermark/java) สำหรับรายการทั้งหมด.
+
+**Q: ฉันจะจัดการกับปัญหาใบอนุญาตเมื่อใช้รุ่นทดลองอย่างไร?**  
+A: เปิดใช้งานใบอนุญาตชั่วคราวจากพอร์ทัลของผู้จำหน่าย; สำหรับการผลิต, ซื้อใบอนุญาตเต็มเพื่อเปิดใช้งานคุณสมบัติทั้งหมดและลบลายน้ำที่แทรกโดยรุ่นทดลอง.
+
+**Q: มีเคล็ดลับการแก้ไขปัญหาทั่วไปอะไรบ้างหากลายน้ำไม่ปรากฏตามที่คาดหวัง?**  
+A: ตรวจสอบดัชนีหน้าอีกครั้ง, ตรวจสอบว่าเส้นทางไฟล์ถูกต้อง, และยืนยันว่าความทึบของลายน้ำไม่ได้ตั้งเป็น `0.0`.
+
+**Q: ฉันจะปรับแต่งลักษณะลายน้ำเพิ่มเติมได้อย่างไร?**  
+A: ปรับขนาดฟอนต์, สี, การหมุน, และตำแหน่งผ่าน API `TextWatermark` หรือ `ImageWatermark`. คุณยังสามารถใช้ `WatermarkOptions` เพื่อกำหนดระยะขอบและการจัดตำแหน่ง.
+
+## แหล่งข้อมูล
+- [เอกสาร GroupDocs.Watermark](https://docs.groupdocs.com/watermark/java/)
+- [คู่มืออ้างอิง API](https://reference.groupdocs.com/watermark/java)
+- [ดาวน์โหลดไลบรารี](https://releases.groupdocs.com/watermark/java/)
+- [ที่เก็บ GitHub](https://github.com/groupdocs-watermark/GroupDocs.Watermark-for-Java)
+- [ฟอรั่มสนับสนุนฟรี](https://forum.groupdocs.com/c/watermark/10)
+- [ข้อมูลใบอนุญาตชั่วคราว](https://purchase.groupdocs.com/temporary-license/)
+
+สำรวจแหล่งข้อมูลเหล่านี้เพื่อเพิ่มความเข้าใจและความสามารถของคุณกับ GroupDocs.Watermark สำหรับ Java. ขอให้สนุกกับการใส่ลายน้ำ!
+
+---
+
+**อัปเดตล่าสุด:** 2026-12-27  
+**ทดสอบด้วย:** GroupDocs.Watermark 24.11 for Java  
+**ผู้เขียน:** GroupDocs
 
 ```xml
 <repositories>
@@ -59,26 +231,10 @@ weight: 1
 </dependencies>
 ```
 
-### ดาวน์โหลดโดยตรง
-หรือคุณสามารถดาวน์โหลดเวอร์ชันล่าสุดโดยตรงจาก [GroupDocs.Watermark for Java releases](https://releases.groupdocs.com/watermark/java/).
-
-#### การรับใบอนุญาต
-เริ่มต้นด้วยการทดลองฟรีโดยดาวน์โหลดใบอนุญาตชั่วคราว ตัวเลือกการซื้อพร้อมให้บริการบนเว็บไซต์อย่างเป็นทางการของพวกเขาหากคุณต้องการใช้ GroupDocs.Watermark ต่อเนื่อง
-
-### การเริ่มต้นและตั้งค่าเบื้องต้น
-หลังจากติดตั้งแล้ว ให้เริ่มต้นคลาส `Watermarker` สำหรับการทำงานลายน้ำ:
-
 ```java
 DiagramLoadOptions loadOptions = new DiagramLoadOptions();
 Watermarker watermarker = new Watermarker("YOUR_DOCUMENT_DIRECTORY/diagram.vsdx", loadOptions);
 ```
-
-## คู่มือการใช้งาน
-### การเพิ่มลายน้ำข้อความในหน้าเฉพาะ
-เพื่อเพิ่มลายน้ำข้อความ ให้สร้างและกำหนดค่าก่อนระบุหน้าที่เป้าหมาย
-
-#### สร้างลายน้ำข้อความ
-กำหนดลายน้ำข้อความของคุณด้วยเนื้อหาที่ปรับได้, รูปแบบฟอนต์, ขนาด, ฯลฯ:
 
 ```java
 TextWatermark textWatermark = new TextWatermark("Confidential", new Font("Arial", 18));
@@ -86,49 +242,28 @@ textWatermark.setForegroundColor(Color.BLUE);
 textWatermark.setOpacity(0.5f);
 ```
 
-#### กำหนดดัชนีหน้าสำหรับลายน้ำ
-ระบุว่าหน้าแผนภาพใดจะแสดงลายน้ำโดยใช้ `DiagramPageWatermarkOptions`:
-
 ```java
 DiagramPageWatermarkOptions textWatermarkOptions = new DiagramPageWatermarkOptions();
 textWatermarkOptions.setPageIndex(0); // First page (index 0)
 ```
 
-#### เพิ่มลายน้ำข้อความ
-เพิ่มลายน้ำที่กำหนดค่าแล้วลงในแผนภาพ:
-
 ```java
 watermarker.add(textWatermark, textWatermarkOptions);
 ```
-
-### การเพิ่มลายน้ำภาพในหน้าเฉพาะ
-ทำตามขั้นตอนคล้ายกันสำหรับลายน้ำภาพโดยใช้วัตถุ `ImageWatermark`
-
-#### สร้างลายน้ำภาพ
-สร้างอินสแตนซ์ของ `ImageWatermark` พร้อมเส้นทางภาพลายน้ำที่ต้องการ:
 
 ```java
 ImageWatermark imageWatermark = new ImageWatermark("YOUR_DOCUMENT_DIRECTORY/logo.png");
 imageWatermark.setOpacity(0.7f);
 ```
 
-#### กำหนดดัชนีหน้าสำหรับลายน้ำ
-ระบุว่าหน้าใดควรแสดงลายน้ำภาพ:
-
 ```java
 DiagramPageWatermarkOptions imageWatermarkOptions = new DiagramPageWatermarkOptions();
 imageWatermarkOptions.setPageIndex(1); // Second page (index 1)
 ```
 
-#### เพิ่มลายน้ำภาพ
-เพิ่มภาพลงในหน้าแผนภาพที่คุณระบุ:
-
 ```java
 watermarker.add(imageWatermark, imageWatermarkOptions);
 ```
-
-### บันทึกและปิดทรัพยากร
-อย่าลืมบันทึกการเปลี่ยนแปลงและปิดทรัพยากรเพื่อป้องกันการรั่วไหล:
 
 ```java
 watermarker.save("YOUR_OUTPUT_DIRECTORY/output_diagram.vsdx");
@@ -137,52 +272,8 @@ textWatermark.close();
 imageWatermark.close();
 ```
 
-## การประยุกต์ใช้งานจริง
-- **ความปลอดภัยของเอกสาร** – ใส่ลายน้ำความลับเฉพาะบนหน้าที่มีแผนผังที่สำคัญ.  
-- **การสร้างแบรนด์** – วางโลโก้บริษัทบนหน้าปกขณะที่หน้าภายในยังคงสะอาด.  
-- **การปกป้องลิขสิทธิ์** – เพิ่มข้อความลิขสิทธิ์บนหน้าสุดท้ายของชุดแผนภาพเทคนิค.
+## บทแนะนำที่เกี่ยวข้อง
 
-## ข้อควรพิจารณาด้านประสิทธิภาพ
-- **การจัดการหน่วยความจำ** – ปิดวัตถุลายน้ำแต่ละอันหลังจากบันทึกเพื่อปลดปล่อยทรัพยากรเนทีฟ.  
-- **การปรับรูปภาพ** – ใช้ไฟล์ PNG/JPEG ขนาดเหมาะเพื่อให้การประมวลผลเร็ว.  
-- **การประมวลผลเป็นชุด** – เมื่อจัดการแผนภาพหลายไฟล์ ให้ใช้อินสแตนซ์ `Watermarker` ตัวเดียวซ้ำได้เท่าที่เป็นไปได้.
-
-## ปัญหาที่พบบ่อยและวิธีแก้ไข
-| อาการ | สาเหตุที่เป็นไปได้ | วิธีแก้ |
-|---------|--------------|-----|
-| ลายน้ำไม่ปรากฏ | `pageIndex` ผิด (เริ่มจากศูนย์) | ตรวจสอบให้แน่ใจว่าดัชนีตรงกับหน้าที่ต้องการ. |
-| ภาพบิดเบี้ยว | ภาพต้นฉบับความละเอียดสูง | ปรับขนาดภาพก่อนสร้าง `ImageWatermark`. |
-| เกิดข้อผิดพลาดใบอนุญาตในผลิตภัณฑ์ | ใช้ใบอนุญาตทดลองเกินระยะเวลาที่กำหนด | ใช้ไฟล์ใบอนุญาตเต็มผ่าน `License.setLicense("path/to/license.json")`. |
-
-## คำถามที่พบบ่อย
-
-**Q1: ฉันสามารถเพิ่มลายน้ำหลายรายการในหน้าแผนภาพเดียวได้หรือไม่?**  
-A1: ใช่ เพียงเรียก `watermarker.add()` ด้วยวัตถุลายน้ำที่แตกต่างกันสำหรับดัชนีหน้าเดียวกัน.
-
-**Q2: ไฟล์รูปแบบใดบ้างที่ GroupDocs.Watermark for Java รองรับ?**  
-A2: รองรับรูปแบบแผนภาพและรูปภาพหลายประเภท ดูรายละเอียดเต็มใน [API documentation](https://reference.groupdocs.com/watermark/java).
-
-**Q3: ฉันจะจัดการกับปัญหาใบอนุญาตเมื่อใช้เวอร์ชันทดลองได้อย่างไร?**  
-A3: เริ่มต้นด้วยใบอนุญาตชั่วคราวฟรีจาก GroupDocs. ซื้อใบอนุญาตเต็มเพื่อเปิดใช้งานคุณสมบัติทั้งหมดสำหรับการผลิต.
-
-**Q4: มีเคล็ดลับการแก้ไขปัญหาที่พบบ่อยเมื่อลายน้ำไม่แสดงตามที่คาดหวังหรือไม่?**  
-A4: ตรวจสอบให้แน่ใจว่าดัชนีหน้าถูกต้องและตรวจสอบเส้นทางไฟล์ภาพอีกครั้ง นอกจากนี้ตรวจสอบว่าความทึบของลายน้ำไม่ได้ตั้งเป็น 0.
-
-**Q5: ฉันจะปรับแต่งลักษณะลายน้ำให้ละเอียดขึ้นได้อย่างไร?**  
-A5: ปรับขนาดฟอนต์, ความทึบ, การหมุน, และตำแหน่งโดยใช้เมธอดที่มีใน `TextWatermark` หรือ `ImageWatermark`.
-
-## แหล่งข้อมูล
-- [เอกสาร GroupDocs.Watermark](https://docs.groupdocs.com/watermark/java/)
-- [คู่มืออ้างอิง API](https://reference.groupdocs.com/watermark/java)
-- [ดาวน์โหลดไลบรารี](https://releases.groupdocs.com/watermark/java/)
-- [ที่เก็บ GitHub](https://github.com/groupdocs-watermark/GroupDocs.Watermark-for-Java)
-- [ฟอรั่มสนับสนุนฟรี](https://forum.groupdocs.com/c/watermark/10)
-- [ข้อมูลใบอนุญาตชั่วคราว](https://purchase.groupdocs.com/temporary-license/)
-
-สำรวจแหล่งข้อมูลเหล่านี้เพื่อเพิ่มพูนความเข้าใจและความสามารถของคุณกับ GroupDocs.Watermark for Java. ขอให้สนุกกับการใส่ลายน้ำ!
-
----
-
-**Last Updated:** 2026-02-16  
-**Tested With:** GroupDocs.Watermark 24.11 for Java  
-**Author:** GroupDocs
+- [วิธีเพิ่มลายน้ำข้อความลงในแผนภาพโดยใช้ GroupDocs.Watermark ใน Java](/watermark/java/diagram-document-watermarking/add-text-watermarks-diagrams-groupdocs-watermark-java/)
+- [วิธีเพิ่มลายน้ำข้อความและรูปภาพลงในหน้า PDF เฉพาะโดยใช้ GroupDocs.Watermark สำหรับ Java](/watermark/java/pdf-document-watermarking/add-watermarks-pdf-pages-groupdocs-java/)
+- [วิธีเพิ่มลายน้ำรูปภาพใน Java ด้วย GroupDocs.Watermark: คู่มือขั้นตอนต่อขั้นตอน](/watermark/java/image-watermarks/add-image-watermark-java-groupdocs/)

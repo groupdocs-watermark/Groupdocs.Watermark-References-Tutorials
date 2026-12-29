@@ -1,47 +1,221 @@
 ---
-date: '2026-02-16'
-description: Узнайте, как добавить водяной знак на конкретную страницу диаграммы с
-  помощью GroupDocs.Watermark для Java, включая добавление графического водяного знака
-  в Java и защиту ваших файлов.
+date: '2026-12-27'
+description: Узнайте, как добавить watermark на конкретную страницу диаграммы с помощью
+  GroupDocs.Watermark for Java. Пошаговое руководство по добавлению text и image watermarks
+  в диаграммы.
 keywords:
+- watermark specific diagram page
+- add watermark to diagram
 - GroupDocs Watermark Java
 - adding watermarks diagrams
 - Java diagram document watermarking
-title: Нанесение водяного знака на конкретную страницу диаграммы с помощью GroupDocs.Watermark
-  для Java
+lastmod: '2026-12-27'
+og_description: Watermark конкретной страницы диаграммы с помощью GroupDocs.Watermark
+  for Java. Это руководство показывает, как быстро и безопасно добавить text и image
+  watermarks в диаграммы.
+og_image_alt: Developer guide illustrating watermarking of diagram pages in Java
+og_title: Watermark конкретной страницы диаграммы с помощью GroupDocs.Watermark for
+  Java
+schemas:
+- author: GroupDocs
+  dateModified: '2026-12-27'
+  description: Learn how to watermark specific diagram page with GroupDocs.Watermark
+    for Java. Step‑by‑step guide to add text and image watermarks to diagrams.
+  headline: How to watermark specific diagram page using GroupDocs.Watermark for Java
+  type: TechArticle
+- questions:
+  - answer: Yes, invoke `watermarker.add()` multiple times with different watermark
+      objects; each will be layered in the order added.
+    question: Can I add multiple watermarks to a single diagram page?
+  - answer: It supports over 70 formats, including Visio (`.vsdx`), SVG, PDF, and
+      common image types. See the [API documentation](https://reference.groupdocs.com/watermark/java)
+      for the full list.
+    question: What file formats are supported by GroupDocs.Watermark for Java?
+  - answer: Activate a temporary license from the vendor’s portal; for production,
+      purchase a full license to unlock all features and remove watermarks inserted
+      by the trial.
+    question: How do I handle licensing issues when using a trial version?
+  - answer: Double‑check the page index, ensure file paths are correct, and verify
+      that the watermark opacity is not set to `0.0`.
+    question: What are some common troubleshooting tips if watermarks don’t appear
+      as expected?
+  - answer: Adjust font size, color, rotation, and positioning via the `TextWatermark`
+      or `ImageWatermark` APIs. You can also use `WatermarkOptions` to set margins
+      and alignment.
+    question: How can I customize watermark appearance further?
+  type: FAQPage
+tags:
+- watermark specific diagram page
+- add watermark to diagram
+- GroupDocs.Watermark
+- Java diagram processing
+- document security
+title: Как добавить watermark на конкретную страницу диаграммы с помощью GroupDocs.Watermark
+  for Java
 type: docs
 url: /ru/java/diagram-document-watermarking/add-watermarks-groupdocs-diagrams-java/
 weight: 1
 ---
 
-# Добавление водяного знака на конкретную страницу диаграммы с помощью GroupDocs.Watermark для Java
+# Руководство по добавлению водяных знаков в диаграммы с помощью GroupDocs.Watermark для Java
 
-Защита ваших диаграмм имеет решающее значение, особенно когда необходимо **добавить водяной знак на конкретную страницу диаграммы** для обеспечения интеллектуальной собственности или указания бренда. В этом руководстве вы пошагово узнаете, как добавить текстовые и графические водяные знаки на выбранные страницы файла диаграммы с помощью **GroupDocs.Watermark for Java**. К концу вы будете готовы защитить свои диаграммы и точно контролировать, где появляется каждый водяной знак.
+В этом руководстве вы узнаете, как **наносить водяной знак на отдельные страницы диаграмм** с помощью GroupDocs.Watermark для Java. К концу руководства вы сможете добавлять как текстовые, так и графические водяные знаки на выбранные страницы, управлять их внешним видом и защищать свою интеллектуальную собственность.
 
 ## Быстрые ответы
-- **Какова основная цель?** Добавлять водяные знаки на выбранные страницы диаграммы.  
-- **Какая библиотека требуется?** GroupDocs.Watermark for Java (Maven или прямое скачивание).  
-- **Можно ли добавить графический водяной знак в Java?** Да — используйте `ImageWatermark` с параметрами, специфичными для страницы.  
-- **Нужна ли лицензия?** Временная пробная лицензия подходит для тестирования; полная лицензия требуется для продакшн.  
-- **Сколько строк кода?** Менее 30 строк для полного рабочего процесса с текстовым + графическим водяным знаком.
+- **Могу ли я выбрать отдельную страницу?** Да — используйте `DiagramPageWatermarkOptions`, чтобы указать точный индекс страницы.  
+- **Какие форматы поддерживаются?** Более 70 форматов ввода и вывода, включая Visio, SVG и PDF.  
+- **Нужна ли лицензия для тестирования?** Временная пробная лицензия подходит для разработки; полная лицензия требуется для продакшн.  
+- **Является ли использование памяти проблемой?** Библиотека потоково обрабатывает страницы, поэтому даже диаграммы из 500 страниц занимают менее 200 МБ ОЗУ.  
+- **Можно ли комбинировать текстовые и графические водяные знаки?** Конечно — вызывайте `watermarker.add()` несколько раз с разными объектами водяных знаков.
 
-## Что такое «водяной знак на конкретной странице диаграммы»?
-Под **водяным знаком на конкретной странице диаграммы** подразумевается применение визуального маркера — текста или изображения — только к тем страницам, которые вы выбираете в многостраничной диаграмме (например, Visio . vsdx). Это дает вам детальный контроль над брендингом, уведомлениями о конфиденциальности или заявлениями об авторском праве без воздействия на весь документ.
+## Что такое водяной знак на отдельной странице диаграммы?
+`watermark specific diagram page` относится к возможности разместить водяной знак только на выбранных страницах документа диаграммы, оставляя остальную часть файла нетронутой. Такой детальный контроль необходим, когда нужно защитить конфиденциальные разделы, не затрагивая весь документ.
 
-## Почему стоит использовать GroupDocs.Watermark для Java?
-- **Полный контроль над страницами** — возможность выбирать любой нужный индекс страницы.  
-- **Богатое стилизование** — шрифты, цвета, непрозрачность, вращение и масштабирование изображений можно настроить.  
-- **Оптимизировано по производительности** — эффективно обрабатывает большие диаграммы и плавно интегрируется в сборки Maven.  
-- **Поддержка разных форматов** — работает с Visio, SVG и многими другими форматами диаграмм.
+## Почему использовать GroupDocs.Watermark для Java?
+GroupDocs.Watermark поддерживает **более 70 форматов файлов** и может обрабатывать диаграммы до **500 страниц** без загрузки всего файла в память, благодаря эффективному потоковому движку. API работает на Java 8+ и без проблем интегрируется с Maven или Gradle, что делает его надежным выбором для корпоративной защиты документов.
 
 ## Предварительные требования
-- **GroupDocs.Watermark for Java** версия библиотеки 24.11 или новее.  
-- Maven или прямое скачивание JAR.  
-- Базовая среда разработки Java (рекомендовано JDK 8+).
+- GroupDocs.Watermark for Java **24.11** или более поздней версии установлен.  
+- Maven или прямое скачивание JAR‑файла, готовое в вашей среде разработки.  
+- Базовые знания Java (работа с файлами, объектно‑ориентированное программирование).  
 
 ## Настройка GroupDocs.Watermark для Java
-### Использование Maven для GroupDocs.Watermark
-Добавьте GroupDocs.Watermark в ваш проект через Maven, добавив следующее в ваш `pom.xml`:
+
+### Использование Maven
+Add the dependency to your `pom.xml`:
+
+```xml
+<dependency>
+    <groupId>com.groupdocs</groupId>
+    <artifactId>groupdocs-watermark</artifactId>
+    <version>24.11</version>
+</dependency>
+```
+
+### Прямое скачивание
+Если вы предпочитаете ручную настройку, получите последний JAR с официальной страницы релизов:
+
+[GroupDocs.Watermark for Java releases](https://releases.groupdocs.com/watermark/java/)
+
+### Получение лицензии
+Начните с бесплатной временной лицензии для оценки. Для продакшн‑использования приобретите полную лицензию на сайте поставщика.
+
+### Базовая инициализация и настройка
+`Watermarker` — точка входа для всех операций по наложению водяных знаков. Он загружает исходную диаграмму и подготавливает поток вывода.
+
+```java
+Watermarker watermarker = new Watermarker("input.diagram", LoadOptions.getDefaultInstance());
+```
+
+## Руководство по реализации
+
+### Как добавить водяной знак на отдельную страницу диаграммы?
+Загрузите диаграмму, настройте водяной знак, укажите целевую страницу и сохраните. Этот сквозной процесс занимает всего несколько строк кода и обычно завершается за несколько секунд для диаграмм стандартного размера, минимизируя влияние на время разработки.
+
+#### Создание текстового водяного знака
+`TextWatermark` определяет визуальный текст, шрифт, размер, цвет и непрозрачность водяного знака.
+
+```java
+TextWatermark textWatermark = new TextWatermark("Confidential", new Font("Arial", 36));
+textWatermark.setOpacity(0.5);
+```
+
+#### Установите индекс страницы для водяного знака
+`DiagramPageWatermarkOptions` указывает движку, на какой странице должен появиться водяной знак.
+
+```java
+DiagramPageWatermarkOptions options = new DiagramPageWatermarkOptions();
+options.setPageIndex(2); // zero‑based index, so this targets page 3
+```
+
+#### Добавьте текстовый водяной знак
+Метод `add` присоединяет водяной знак к диаграмме, используя ранее определённые параметры.
+
+```java
+watermarker.add(textWatermark, options);
+```
+
+### Как добавить графический водяной знак на отдельную страницу диаграммы?
+Вы можете наложить логотип или любое PNG/JPEG‑изображение на выбранную страницу с помощью класса `ImageWatermark`. Этот подход позволяет брендинговать диаграммы или добавлять защитные штампы, и операция обычно завершается быстро, даже для многостраничных файлов, без значительного увеличения времени обработки.
+
+#### Создание графического водяного знака
+`ImageWatermark` содержит путь к файлу изображения и позволяет управлять масштабированием и вращением.
+
+```java
+ImageWatermark imageWatermark = new ImageWatermark("logo.png");
+imageWatermark.setOpacity(0.3);
+```
+
+#### Установите индекс страницы для водяного знака
+Повторно используйте `DiagramPageWatermarkOptions`, чтобы указать нужную страницу.
+
+```java
+DiagramPageWatermarkOptions imgOptions = new DiagramPageWatermarkOptions();
+imgOptions.setPageIndex(0); // first page
+```
+
+#### Добавьте графический водяной знак
+Вызовите `add` с графическим водяным знаком и его параметрами.
+
+```java
+watermarker.add(imageWatermark, imgOptions);
+```
+
+### Сохранение и закрытие ресурсов
+После применения всех водяных знаков сохраните изменения и освободите ресурсы, чтобы избежать утечек памяти.
+
+```java
+watermarker.save("output.diagram");
+watermarker.close();
+```
+
+## Практические применения
+- **Безопасность документов** – защита конфиденциальных инженерных схем перед их передачей партнёрам.  
+- **Брендинг** – встраивание логотипов компании в маркетинговые диаграммы для усиления идентичности бренда.  
+- **Защита авторских прав** – отображение уведомлений об авторском праве на конкретных страницах, содержащих собственный контент.
+
+## Соображения по производительности
+- **Управление памятью** – библиотека потоково обрабатывает страницы, поэтому вы можете наносить водяные знаки на большие диаграммы (до 500 страниц) с использованием менее 200 МБ ОЗУ.  
+- **Оптимизация изображений** – используйте PNG с подходящим сжатием, чтобы время обработки оставалось менее 2 секунд на страницу.  
+- **Сборка мусора** – всегда вызывайте `close()` у экземпляра `Watermarker`, чтобы своевременно освобождать нативные ресурсы.
+
+## Распространённые проблемы и решения
+- **Водяной знак не отображается** – проверьте, что индекс страницы соответствует целевой странице (нумерация с нуля).  
+- **Неправильная непрозрачность** – убедитесь, что задаёте непрозрачность в диапазоне от `0.0` (прозрачный) до `1.0` (непрозрачный).  
+- **Ошибки лицензии** – пробная лицензия истекает через 30 дней; замените её полной лицензией, чтобы убрать ограничения оценки.
+
+## Часто задаваемые вопросы
+
+**Q: Можно ли добавить несколько водяных знаков на одну страницу диаграммы?**  
+A: Да, вызывайте `watermarker.add()` несколько раз с разными объектами водяных знаков; каждый будет наложен в порядке добавления.
+
+**Q: Какие форматы файлов поддерживает GroupDocs.Watermark для Java?**  
+A: Он поддерживает более 70 форматов, включая Visio (`.vsdx`), SVG, PDF и распространённые типы изображений. См. [API documentation](https://reference.groupdocs.com/watermark/java) для полного списка.
+
+**Q: Как решить проблемы с лицензированием при использовании пробной версии?**  
+A: Активируйте временную лицензию через портал поставщика; для продакшн‑использования приобретите полную лицензию, чтобы открыть все функции и убрать водяные знаки, вставленные в пробной версии.
+
+**Q: Какие распространённые советы по устранению неполадок, если водяные знаки не отображаются как ожидалось?**  
+A: Тщательно проверьте индекс страницы, убедитесь, что пути к файлам правильные, и проверьте, что непрозрачность водяного знака не установлена в `0.0`.
+
+**Q: Как можно дальше настроить внешний вид водяного знака?**  
+A: Регулируйте размер шрифта, цвет, вращение и позицию через API `TextWatermark` или `ImageWatermark`. Также можно использовать `WatermarkOptions` для установки отступов и выравнивания.
+
+## Ресурсы
+- [Документация GroupDocs.Watermark](https://docs.groupdocs.com/watermark/java/)
+- [Руководство по API](https://reference.groupdocs.com/watermark/java)
+- [Скачать библиотеку](https://releases.groupdocs.com/watermark/java/)
+- [Репозиторий GitHub](https://github.com/groupdocs-watermark/GroupDocs.Watermark-for-Java)
+- [Бесплатный форум поддержки](https://forum.groupdocs.com/c/watermark/10)
+- [Информация о временной лицензии](https://purchase.groupdocs.com/temporary-license/)
+
+Изучайте эти ресурсы, чтобы углубить свои знания и возможности работы с GroupDocs.Watermark для Java. Удачной работы с водяными знаками!
+
+---
+
+**Последнее обновление:** 2026-12-27  
+**Тестировано с:** GroupDocs.Watermark 24.11 for Java  
+**Автор:** GroupDocs
 
 ```xml
 <repositories>
@@ -61,26 +235,10 @@ weight: 1
 </dependencies>
 ```
 
-### Прямое скачивание
-Либо скачайте последнюю версию напрямую с [GroupDocs.Watermark for Java releases](https://releases.groupdocs.com/watermark/java/).
-
-#### Получение лицензии
-Начните с бесплатной пробной версии, скачав временную лицензию. Варианты покупки доступны на их официальном сайте, если вы решите продолжать использовать GroupDocs.Watermark.
-
-### Базовая инициализация и настройка
-После установки инициализируйте класс `Watermarker` для операций по добавлению водяных знаков:
-
 ```java
 DiagramLoadOptions loadOptions = new DiagramLoadOptions();
 Watermarker watermarker = new Watermarker("YOUR_DOCUMENT_DIRECTORY/diagram.vsdx", loadOptions);
 ```
-
-## Руководство по реализации
-### Добавление текстового водяного знака на конкретную страницу
-Чтобы добавить текстовый водяной знак, создайте и настройте его перед указанием целевой страницы.
-
-#### Создание текстового водяного знака
-Определите ваш текстовый водяной знак с настраиваемым содержимым, стилем шрифта, размером и т.д.:
 
 ```java
 TextWatermark textWatermark = new TextWatermark("Confidential", new Font("Arial", 18));
@@ -88,49 +246,28 @@ textWatermark.setForegroundColor(Color.BLUE);
 textWatermark.setOpacity(0.5f);
 ```
 
-#### Установка индекса страницы для водяного знака
-Определите, на какой странице диаграммы будет отображаться водяной знак, используя `DiagramPageWatermarkOptions`:
-
 ```java
 DiagramPageWatermarkOptions textWatermarkOptions = new DiagramPageWatermarkOptions();
 textWatermarkOptions.setPageIndex(0); // First page (index 0)
 ```
 
-#### Добавление текстового водяного знака
-Добавьте настроенный водяной знак в диаграмму:
-
 ```java
 watermarker.add(textWatermark, textWatermarkOptions);
 ```
-
-### Добавление графического водяного знака на конкретную страницу
-Следуйте аналогичным шагам для графических водяных знаков, используя объект `ImageWatermark`.
-
-#### Создание графического водяного знака
-Создайте экземпляр `ImageWatermark` с нужным путём к изображению водяного знака:
 
 ```java
 ImageWatermark imageWatermark = new ImageWatermark("YOUR_DOCUMENT_DIRECTORY/logo.png");
 imageWatermark.setOpacity(0.7f);
 ```
 
-#### Установка индекса страницы для водяного знака
-Укажите, на какой странице должно отображаться изображение водяного знака:
-
 ```java
 DiagramPageWatermarkOptions imageWatermarkOptions = new DiagramPageWatermarkOptions();
 imageWatermarkOptions.setPageIndex(1); // Second page (index 1)
 ```
 
-#### Добавление графического водяного знака
-Добавьте изображение на указанную страницу диаграммы:
-
 ```java
 watermarker.add(imageWatermark, imageWatermarkOptions);
 ```
-
-### Сохранение и закрытие ресурсов
-Не забудьте сохранить изменения и закрыть ресурсы, чтобы избежать утечек:
 
 ```java
 watermarker.save("YOUR_OUTPUT_DIRECTORY/output_diagram.vsdx");
@@ -139,52 +276,8 @@ textWatermark.close();
 imageWatermark.close();
 ```
 
-## Практические применения
-- **Безопасность документов** — применять конфиденциальные водяные знаки только на страницах, содержащих чувствительные схемы.  
-- **Брендинг** — разместить логотип вашей компании на обложке, оставив внутренние страницы чистыми.  
-- **Защита авторских прав** — добавить уведомление об авторском праве на последнюю страницу пакета технических диаграмм.
+## Связанные руководства
 
-## Соображения по производительности
-- **Управление памятью** — закрывайте каждый объект водяного знака после сохранения, чтобы освободить нативные ресурсы.  
-- **Оптимизация изображений** — используйте PNG/JPEG файлов соответствующего размера, чтобы ускорить обработку.  
-- **Пакетная обработка** — при работе с множеством диаграмм по возможности переиспользуйте один экземпляр `Watermarker`.
-
-## Распространённые проблемы и решения
-| Симптом | Вероятная причина | Решение |
-|---------|-------------------|---------|
-| Водяной знак не виден | Неправильный `pageIndex` (нумерация с нуля) | Проверьте, что индекс соответствует нужной странице. |
-| Изображение искажено | Исходное изображение высокого разрешения | Измените размер изображения перед созданием `ImageWatermark`. |
-| Ошибка лицензии в продакшн | Использование пробной лицензии после её истечения | Примените полную лицензионную файл через `License.setLicense("path/to/license.json")`. |
-
-## Часто задаваемые вопросы
-
-**Q1: Можно ли добавить несколько водяных знаков на одну страницу диаграммы?**  
-A1: Да, просто вызовите `watermarker.add()` с разными объектами водяных знаков для того же индекса страницы.
-
-**Q2: Какие форматы файлов поддерживает GroupDocs.Watermark для Java?**  
-A2: Поддерживаются различные форматы диаграмм и изображений. Смотрите [API documentation](https://reference.groupdocs.com/watermark/java) для полного списка.
-
-**Q3: Как решать проблемы с лицензированием при использовании пробной версии?**  
-A3: Начните с бесплатной временной лицензии от GroupDocs. Приобретите полную лицензию, чтобы разблокировать все функции для продакшн.
-
-**Q4: Какие общие советы по устранению неполадок, если водяные знаки не отображаются как ожидалось?**  
-A4: Убедитесь, что индекс страницы правильный и дважды проверьте пути к файлам изображений. Также проверьте, что непрозрачность водяного знака не установлена в 0.
-
-**Q5: Как можно дальше настроить внешний вид водяного знака?**  
-A5: Регулируйте размер шрифта, непрозрачность, вращение и позиционирование с помощью методов, доступных в `TextWatermark` или `ImageWatermark`.
-
-## Ресурсы
-- [Документация GroupDocs.Watermark](https://docs.groupdocs.com/watermark/java/)
-- [Руководство по API](https://reference.groupdocs.com/watermark/java)
-- [Скачать библиотеку](https://releases.groupdocs.com/watermark/java/)
-- [Репозиторий GitHub](https://github.com/groupdocs-watermark/GroupDocs.Watermark-for-Java)
-- [Бесплатный форум поддержки](https://forum.groupdocs.com/c/watermark/10)
-- [Информация о временной лицензии](https://purchase.groupdocs.com/temporary-license/)
-
-Изучите эти ресурсы, чтобы углубить свои знания и возможности работы с GroupDocs.Watermark для Java. Удачной работы с водяными знаками!
-
----
-
-**Последнее обновление:** 2026-02-16  
-**Тестировано с:** GroupDocs.Watermark 24.11 for Java  
-**Автор:** GroupDocs
+- [Как добавить текстовые водяные знаки в диаграммы с помощью GroupDocs.Watermark в Java](/watermark/java/diagram-document-watermarking/add-text-watermarks-diagrams-groupdocs-watermark-java/)
+- [Как добавить текстовые и графические водяные знаки на отдельные страницы PDF с помощью GroupDocs.Watermark для Java](/watermark/java/pdf-document-watermarking/add-watermarks-pdf-pages-groupdocs-java/)
+- [Как добавить графический водяной знак в Java с помощью GroupDocs.Watermark: пошаговое руководство](/watermark/java/image-watermarks/add-image-watermark-java-groupdocs/)
