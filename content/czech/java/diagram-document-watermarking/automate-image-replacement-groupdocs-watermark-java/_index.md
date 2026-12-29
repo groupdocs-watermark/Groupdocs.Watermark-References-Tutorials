@@ -165,7 +165,7 @@ watermarker.close();
 
 Volání `save` zapíše upravený diagram na disk, zatímco `close` uvolní nativní prostředky a zabrání únikům paměti.
 
-### ```xml
+```xml
 <repositories>
    <repository>
       <id>repository.groupdocs.com</id>
@@ -183,7 +183,7 @@ Volání `save` zapíše upravený diagram na disk, zatímco `close` uvolní nat
 </dependencies>
 ```
 
-### ```java
+```java
 import java.io.File;
 import com.groupdocs.watermark.Watermarker;
 import com.groupdocs.watermark.options.DiagramLoadOptions;
@@ -197,7 +197,7 @@ public class FeatureWatermarkerInitialization {
 }
 ```
 
-### ```java
+```java
 import com.groupdocs.watermark.Watermarker;
 import com.groupdocs.watermark.contents.DiagramContent;
 
@@ -208,7 +208,7 @@ public class FeatureAccessDiagramContent {
 }
 ```
 
-### ```java
+```java
 import java.io.File;
 import java.io.FileInputStream;
 import java.io.InputStream;
@@ -233,7 +233,7 @@ public class FeatureReplaceShapeImages {
 }
 ```
 
-### ```java
+```java
 import com.groupdocs.watermark.Watermarker;
 
 public class FeatureSaveAndCloseWatermarker {

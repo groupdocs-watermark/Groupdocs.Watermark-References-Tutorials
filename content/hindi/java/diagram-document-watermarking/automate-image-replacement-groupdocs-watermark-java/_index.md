@@ -174,7 +174,7 @@ watermarker.close();
 
 `save` को कॉल करने से संशोधित डायग्राम डिस्क पर लिखा जाता है, जबकि `close` नेटिव रिसोर्सेज़ को फ्री करता है और मेमोरी लीक्स से बचाता है।
 
-### ```xml
+```xml
 <repositories>
    <repository>
       <id>repository.groupdocs.com</id>
@@ -192,7 +192,7 @@ watermarker.close();
 </dependencies>
 ```
 
-### ```java
+```java
 import java.io.File;
 import com.groupdocs.watermark.Watermarker;
 import com.groupdocs.watermark.options.DiagramLoadOptions;
@@ -206,7 +206,7 @@ public class FeatureWatermarkerInitialization {
 }
 ```
 
-### ```java
+```java
 import com.groupdocs.watermark.Watermarker;
 import com.groupdocs.watermark.contents.DiagramContent;
 
@@ -217,7 +217,7 @@ public class FeatureAccessDiagramContent {
 }
 ```
 
-### ```java
+```java
 import java.io.File;
 import java.io.FileInputStream;
 import java.io.InputStream;
@@ -242,7 +242,7 @@ public class FeatureReplaceShapeImages {
 }
 ```
 
-### ```java
+```java
 import com.groupdocs.watermark.Watermarker;
 
 public class FeatureSaveAndCloseWatermarker {

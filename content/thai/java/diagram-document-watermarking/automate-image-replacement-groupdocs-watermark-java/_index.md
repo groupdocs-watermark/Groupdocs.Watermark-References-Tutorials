@@ -163,7 +163,7 @@ watermarker.close();
 
 การเรียก `save` จะเขียนแผนภาพที่แก้ไขแล้วลงดิสก์ ส่วน `close` จะปล่อยทรัพยากรเนทีฟและหลีกเลี่ยงการรั่วไหลของหน่วยความจำ
 
-### ```xml
+```xml
 <repositories>
    <repository>
       <id>repository.groupdocs.com</id>
@@ -181,7 +181,7 @@ watermarker.close();
 </dependencies>
 ```
 
-### ```java
+```java
 import java.io.File;
 import com.groupdocs.watermark.Watermarker;
 import com.groupdocs.watermark.options.DiagramLoadOptions;
@@ -195,7 +195,7 @@ public class FeatureWatermarkerInitialization {
 }
 ```
 
-### ```java
+```java
 import com.groupdocs.watermark.Watermarker;
 import com.groupdocs.watermark.contents.DiagramContent;
 
@@ -206,7 +206,7 @@ public class FeatureAccessDiagramContent {
 }
 ```
 
-### ```java
+```java
 import java.io.File;
 import java.io.FileInputStream;
 import java.io.InputStream;
@@ -231,7 +231,7 @@ public class FeatureReplaceShapeImages {
 }
 ```
 
-### ```java
+```java
 import com.groupdocs.watermark.Watermarker;
 
 public class FeatureSaveAndCloseWatermarker {
